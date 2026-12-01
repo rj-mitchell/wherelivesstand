@@ -151,3 +151,17 @@ apart (decision 17) but that the UN's record does not treat as speakers (Hong Ko
 and the Cook Islands and Niue, have no page there and so no link; before, every page linked to a search there for its
 name, which on those pages promised statements that do not exist. Neither site's choice implies a view on any place's
 status (22 November 2026).
+
+### 21. The family's header and menu
+
+The six sites of the family share one header from kit 2.4.0: the same band, name, endorsement, menu and beta strip,
+drawn by the kit's classes (`wts-masthead`, `wts-nav`, `wts-phase`) rather than by each site's own styles, with at
+most five links in the menu, the site's main tasks first and About last, and Methodology in the footer rather than
+the header (the family glossary, "Header links"). Here the menu is Rankings, Compare, Behind the rankings, About:
+"Map and rankings" became "Rankings", and Methodology left the header; it stays in the footer of every page, second
+of the family's six links (decision 18), and About and each country's page still link to it. The search, "Find a
+country", stays, since only this site has one: after the menu, at the far end of the band on a computer and on a row
+of its own under the menu on a phone. Before, the menu was one row that scrolled sideways on a phone, with its last
+items off the right-hand edge; now it is one line at 390 pixels wide, wraps "About" to a second line on a narrower
+phone, and never runs off the edge. The beta banner is the kit's grey strip, still one line so that the map comes
+first (decision 6) ([DESIGN.md](DESIGN.md#the-family-kit)) (1 December 2026).

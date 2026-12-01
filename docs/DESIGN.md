@@ -10,8 +10,8 @@ there are no shadows, emoji or decorative icons.
 
 ## The family kit
 
-The header endorsement, the footer shelf, the shared stylesheet, the typefaces and the icons come from the charity's
-family kit, copied into `public/family/` and committed (the kit's version is in `public/family/VERSION`). Nobody
+The header's style and its endorsement, the footer shelf, the shared stylesheet, the typefaces and the icons come
+from the charity's family kit, copied into `public/family/` and committed (the kit's version is in `public/family/VERSION`). Nobody
 edits those files here: the maintainer changes the kit in the charity's repository and syncs again, from a checkout
 of it beside this one.
 
@@ -25,6 +25,13 @@ node ../wheretheystand-charity/family/kit/sync.mjs --site lives --out public/fam
 - `endorsement.html` (the spine and "A Where They Stand project") sits under the site's name in the header, and
   `shelf.html` (every project, the charity line and Donate) at the foot of every page. The app gets both as strings
   from the virtual module `virtual:family`.
+- The header (`src/components/Masthead.tsx`) is drawn by the kit's classes in `family.css`, as on every site in the
+  family (kit 2.4.0; [DECISIONS.md](DECISIONS.md), 21): `wts-masthead` is the band, which takes the site's cloth
+  from `--wts-band`; `wts-masthead__inner` goes on the site's own column; `wts-masthead__brand`, `__mark` and
+  `__name` are the mark, the name and the endorsement; `wts-nav` is the menu, with the current page marked by
+  `aria-current="page"`; `wts-phase` and `wts-phase__tag` are the beta banner. The kit sets the sizes, the gaps,
+  the current page's underline and the phone layout, so `src/index.css` has only what this site adds: the search,
+  the lifted heather of the endorsement's spine, and a thicker underline under the pointer.
 - `<body class="wts-headings">` sets headings in Source Serif 4. `scripts/postbuild.mjs` copies
   `family/favicon.ico` to `/favicon.ico`.
 - `measure.js` and `measure-csp.json` are the family's consent banner and Google tag loader, and the hosts the
@@ -52,8 +59,8 @@ heather, pale to dark, as countries are on the map.
   `--png`, `mark-512.png`. `src/components/Mark.tsx` draws the same shapes in the page, and `test/mark.test.ts`
   checks that the files match the script's output and that the component agrees. To change the mark, change the
   script and run it again.
-- In the header it is 56 pixels at desktop and 52 on phones, about as tall as the name and the endorsement
-  together. It links home, like the name, but is hidden from screen readers and takes no focus, so the name is
+- In the header it is the kit's size, 52 pixels at desktop and 44 on phones, about as tall as the name and the
+  endorsement together. It links home, like the name, but is hidden from screen readers and takes no focus, so the name is
   announced once.
 - `/press` lists the mark's files beside the family icon and the sharing image.
 - The favicons and link card show the mark. The kit draws `icon.svg` and the 16, 32 and 48 pixel icons from
@@ -94,9 +101,12 @@ The map comes first ([DECISIONS.md](DECISIONS.md#6-the-map-comes-first)). Above 
 the one-line beta banner, and one row with the region tabs and zoom buttons. The page's heading is visually hidden.
 The count of countries, the data date and "Copy a link to this view" sit under the map.
 
-- The header band holds the mark, the name and endorsement, the navigation and the search, on one row from 1280
-  pixels wide. Below that the navigation has a row of its own, which scrolls sideways on a phone and fades at the
-  end while more is off screen.
+- The header band holds the mark, the name and endorsement, the menu (Rankings, Compare, Behind the rankings,
+  About) and the search, "Find a country", which only this site has. From 1024 pixels wide they share one row, the
+  menu and the search at the far end. Below that the name has the first row and the menu and the search share the
+  second. On a phone (640 pixels and under) the menu has the second row to itself and the search the third. The
+  menu is one line from 390 pixels wide; on a narrower phone "About" wraps to a second line, and nothing runs off
+  the edge.
 - The region row also scrolls sideways on a phone. Where more tabs lie off either end, that end fades out under an
   arrow that scrolls the row along when tapped, and the chosen region's tab is always scrolled into view. On a wide
   screen every tab fits and neither arrow shows.

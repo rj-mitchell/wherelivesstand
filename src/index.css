@@ -79,6 +79,8 @@
   --nodata-hatch: #A3ADB0;
   --land-stroke: var(--page);
   --wts-focus: var(--heather);
+  /* The family kit's header band (wts-masthead) takes the site's cloth */
+  --wts-band: var(--band);
   /* The header band, the main column and the footer shelf share one column: max-w-page (84rem) with px-4, px-8
      from md */
   --wts-gutter: 1rem;
@@ -254,60 +256,62 @@
     padding: 0;
     border: 0;
   }
-  /* A row that scrolls sideways (the main navigation on a phone, the rankings table) fades out at whichever end
-     has more off screen, where the browser can tie the fade to the scrolling; elsewhere it just scrolls. A
-     focused item scrolls clear of the fade. */
+  /* A row that scrolls sideways (the rankings table) fades out at whichever end has more off screen, where the
+     browser can tie the fade to the scrolling; elsewhere it just scrolls. A focused item scrolls clear of the
+     fade. */
   .scroll-fade-x {
     scroll-padding-inline: 2rem;
   }
-  /* The beta banner's status, as the hub's project tags */
-  .phase-tag {
-    @apply inline-block rounded bg-ink text-page font-sans font-semibold text-xs px-1.5;
-  }
 }
 
-/* The header: the site's cloth as a band across the page, with the name, the endorsement and the navigation in
-   white */
-.site-band {
-  --wts-focus: var(--on-band);
-  background: var(--band);
-  color: var(--on-band);
-}
-.site-band a {
-  color: inherit;
-}
-.site-band .nav-link {
-  text-decoration-thickness: 1px;
-}
-.site-band .nav-link[aria-current] {
-  font-weight: 600;
-  text-decoration-thickness: 3px;
-}
+/* The header is the family kit's (public/family/family.css, "The header": wts-masthead, wts-nav and wts-phase
+   decide the band, the name, the menu, its sizes and the phone layout). What follows is only what this site has
+   of its own. */
+/* A menu link's underline thickens under the pointer; the current page's stays as the kit draws it */
 @media (hover: hover) and (pointer: fine) {
-  .site-band a:hover {
-    color: inherit;
+  .wts-nav a:not([aria-current]):hover {
     text-decoration-thickness: 2px;
-  }
-  .site-band .nav-link[aria-current]:hover {
-    text-decoration-thickness: 3px;
   }
 }
 /* The endorsement's spine is the site's own cloth, so on the band it takes the lifted heather, as the mark's tile
    does */
-.site-band .wts-spine__cloth {
+.wts-masthead .wts-spine__cloth {
   fill: #7F5585;
 }
 @media (prefers-color-scheme: dark) {
-  .site-band .wts-spine__cloth {
+  .wts-masthead .wts-spine__cloth {
     fill: #5E3F63;
   }
 }
-.site-name {
-  text-decoration: none;
+/* "Find a country" (only this site has a search in its header) comes after the menu. From 64rem wide the name,
+   the menu and the search share one row, the menu and the search at the far end. Below that the name has the
+   first row, and the menu and the search share the second; on a phone (the kit's 40rem) the menu has the second
+   row to itself and the search the third. */
+.masthead-search {
+  flex: 1 1 11rem;
+  max-width: 15rem;
 }
-@media (hover: hover) and (pointer: fine) {
-  .site-name:hover {
-    text-decoration: underline;
+.masthead-search .field:focus-visible {
+  outline-offset: 2px;
+}
+@media (min-width: 64rem) {
+  .wts-masthead__brand {
+    margin-inline-end: auto;
+  }
+}
+@media (max-width: 63.999rem) {
+  .wts-masthead__brand {
+    flex: 1 1 100%;
+  }
+}
+@media (max-width: 40rem) {
+  .masthead-menu,
+  .masthead-search {
+    flex: 1 1 100%;
+    max-width: none;
+  }
+  .masthead-search {
+    margin-block: 0.25rem 0.5rem;
   }
 }
 
@@ -607,14 +611,8 @@ tbody .table-pin {
   .keep-colours {
     forced-color-adjust: none;
   }
-  .site-band {
-    border-bottom: 1px solid CanvasText;
-  }
-  .site-band .wts-spine__cloth {
+  .wts-masthead .wts-spine__cloth {
     fill: CanvasText;
-  }
-  .phase-tag {
-    border: 1px solid CanvasText;
   }
   .rsm-geography:focus-visible,
   .rsm-geography.is-selected,
@@ -682,7 +680,7 @@ tbody .table-pin {
 .boot__name {
   margin: 0;
   font-family: var(--wts-serif);
-  font-size: 1.875rem;
+  font-size: 1.75rem;
   font-weight: 600;
   line-height: 1.2;
 }
