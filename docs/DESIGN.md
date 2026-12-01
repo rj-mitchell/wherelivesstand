@@ -30,8 +30,8 @@ node ../wheretheystand-charity/family/kit/sync.mjs --site lives --out public/fam
   from `--wts-band`; `wts-masthead__inner` goes on the site's own column; `wts-masthead__brand`, `__mark` and
   `__name` are the mark, the name and the endorsement; `wts-nav` is the menu, with the current page marked by
   `aria-current="page"`; `wts-phase` and `wts-phase__tag` are the beta banner. The kit sets the sizes, the gaps,
-  the current page's underline and the phone layout, so `src/index.css` has only what this site adds: the search,
-  the lifted heather of the endorsement's spine, and a thicker underline under the pointer.
+  the current page's underline and the phone layout, so `src/index.css` has only what this site adds: the lifted
+  heather of the endorsement's spine, and a thicker underline under the pointer.
 - `<body class="wts-headings">` sets headings in Source Serif 4. `scripts/postbuild.mjs` copies
   `family/favicon.ico` to `/favicon.ico`.
 - `measure.js` and `measure-csp.json` are the family's consent banner and Google tag loader, and the hosts the
@@ -101,12 +101,11 @@ The map comes first ([DECISIONS.md](DECISIONS.md#6-the-map-comes-first)). Above 
 the one-line beta banner, and one row with the region tabs and zoom buttons. The page's heading is visually hidden.
 The count of countries, the data date and "Copy a link to this view" sit under the map.
 
-- The header band holds the mark, the name and endorsement, the menu (Rankings, Compare, Behind the rankings,
-  About) and the search, "Find a country", which only this site has. From 1024 pixels wide they share one row, the
-  menu and the search at the far end. Below that the name has the first row and the menu and the search share the
-  second. On a phone (640 pixels and under) the menu has the second row to itself and the search the third. The
-  menu is one line from 390 pixels wide; on a narrower phone "About" wraps to a second line, and nothing runs off
-  the edge.
+- The header band holds the mark, the name and endorsement, and the menu (Rankings, Compare, Behind the rankings,
+  About), as on the family's other sites, with no search. On a tablet or a computer the menu is at the far end of
+  the band; on a phone (640 pixels and under) it is one line under the name down to 360 pixels wide, and on a
+  narrower phone "About" wraps to a second line, never running off the edge. A place is found on the map, or by
+  name with the table's "Filter by name", which covers the ranked and the unranked alike.
 - The region row also scrolls sideways on a phone. Where more tabs lie off either end, that end fades out under an
   arrow that scrolls the row along when tapped, and the chosen region's tab is always scrolled into view. On a wide
   screen every tab fits and neither arrow shows.
@@ -154,6 +153,6 @@ focus returns to where it was.
   to Z; Enter opens the country's page, and focus draws an ink outline and shows the hover card. A country drawn
   smaller than 2 pixels each way at the current zoom and width (Vatican City, Monaco or Nauru on the whole world, and
   more of the smallest on a phone) is left out of the Tab order, since focus there would show nothing; zooming in
-  brings it back, and every country is in the search and the table.
+  brings it back, and every country is in the table, which its filter finds by name.
 - The hovered, selected and focused countries' outlines are drawn again over the whole map, so that a neighbour
   drawn after them never covers part of the outline.

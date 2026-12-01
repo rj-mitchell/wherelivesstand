@@ -1,12 +1,10 @@
 // The header, on the family kit's classes (public/family/family.css: wts-masthead, wts-nav, wts-phase): the site's
-// cloth as a band across the page, holding the picture mark, the name, the family endorsement, the menu and the
-// search; then the beta banner as a grey strip. Compact, so that the map comes first (docs/DECISIONS.md).
+// cloth as a band across the page, holding the picture mark, the name, the family endorsement and the menu; then
+// the beta banner as a grey strip. Compact, so that the map comes first (docs/DECISIONS.md).
 import React from 'react';
-import type { ComputedCountry } from '../types';
 import type { View } from '../lib/url';
 import { Link } from '../lib/nav';
 import { endorsement } from 'virtual:family';
-import { CountrySearch } from './CountrySearch';
 import { Mark } from './Mark';
 
 interface Props {
@@ -14,11 +12,9 @@ interface Props {
   compareOpen: boolean;
   mapHref: string;
   compareHref: string;
-  countries: ComputedCountry[];
-  onSelectCountry: (iso3: string) => void;
 }
 
-export const Masthead: React.FC<Props> = ({ view, compareOpen, mapHref, compareHref, countries, onSelectCountry }) => {
+export const Masthead: React.FC<Props> = ({ view, compareOpen, mapHref, compareHref }) => {
   // The family's header links (docs/DECISIONS.md, 21): the site's tasks first and About last. Methodology is in
   // the footer.
   const items: { href: string; label: string; current: boolean }[] = [
@@ -30,9 +26,8 @@ export const Masthead: React.FC<Props> = ({ view, compareOpen, mapHref, compareH
 
   return (
     <header className="no-print">
-      {/* The kit lays the band out: one row on a wide screen (the name and endorsement, then the menu and the
-          search at the far end); on a phone the name, the menu on one line, and the search, each on its own row.
-          The search is this site's own (src/index.css, "The header"). */}
+      {/* The kit lays the band out: one row on a wide screen (the name and endorsement, then the menu at the far
+          end); on a phone the name, then the menu on a line of its own, as on the family's other sites. */}
       <div className="wts-masthead">
         <div className="wts-masthead__inner max-w-page mx-auto px-4 md:px-8">
           <div className="wts-masthead__brand">
@@ -58,7 +53,6 @@ export const Masthead: React.FC<Props> = ({ view, compareOpen, mapHref, compareH
               ))}
             </ul>
           </nav>
-          <CountrySearch countries={countries} onSelect={onSelectCountry} className="masthead-search" />
         </div>
       </div>
       {/* The beta banner: the kit's grey strip, its sentence in the site's column and short on a phone so that it

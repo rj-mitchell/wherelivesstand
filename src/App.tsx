@@ -202,9 +202,6 @@ export default function App({ countries, location, lean = false }: Props) {
         compareOpen={Boolean(compare)}
         mapHref={mapHref}
         compareHref={compareHref()}
-        // Every place with a page, ranked or not, so that one too small to pick out on the map, such as Macao, can be found
-        countries={list}
-        onSelectCountry={iso => navigate(hrefFor(iso))}
       />
       <main id="main" tabIndex={-1} className="outline-hidden">
         {/* While measuring (src/config.ts, ADS), where the family kit's banner goes: in the page's column, at the top

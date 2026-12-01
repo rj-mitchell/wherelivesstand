@@ -41,9 +41,14 @@ export const RankingsTable: React.FC<Props> = ({ list, categories, region, onReg
   const unranked = inRegion.filter(c => c.rank == null);
   const regionRank = useMemo(() => new Map(ranked.map((c, i) => [c.iso3, i + 1])), [ranked]);
 
+  // The filter finds a place by name or code among the ranked and the unranked alike: with the map, it is how a
+  // place too small to pick out on the map, such as Macao, is found (docs/DECISIONS.md, 21)
+  const q = fold(filter.trim());
+  const matches = (c: ComputedCountry) => !q || fold(c.name).includes(q) || c.iso3.toLowerCase() === q;
+  const unrankedShown = unranked.filter(matches);
+
   const rows = useMemo(() => {
-    const q = fold(filter.trim());
-    const shown = q ? ranked.filter(c => fold(c.name).includes(q) || c.iso3.toLowerCase() === q) : ranked;
+    const shown = ranked.filter(matches);
     const value = (c: ComputedCountry): number | string | null =>
       sort.key === 'rank' ? c.rank : sort.key === 'name' ? c.name : c.dimensions[sort.key];
     return [...shown].sort((a, b) => {
@@ -57,7 +62,7 @@ export const RankingsTable: React.FC<Props> = ({ list, categories, region, onReg
       const natural = sort.key === 'rank' || sort.key === 'name' ? cmp : -cmp;
       return sort.desc ? -natural : natural;
     });
-  }, [ranked, filter, sort]);
+  }, [ranked, q, sort]);
 
   const header = (key: SortKey, label: React.ReactNode, title?: string) => {
     const active = sort.key === key;
@@ -172,7 +177,7 @@ export const RankingsTable: React.FC<Props> = ({ list, categories, region, onReg
             {rows.length === 0 && (
               <tr>
                 <td colSpan={3 + categories.length} className="px-2! py-6! text-center! text-muted">
-                  No ranked country matches “{filter}”.
+                  No ranked country matches “{filter}”.{unrankedShown.length > 0 ? ' See “Not ranked” below.' : ''}
                 </td>
               </tr>
             )}
@@ -180,14 +185,14 @@ export const RankingsTable: React.FC<Props> = ({ list, categories, region, onReg
         </table>
       </div>
 
-      {unranked.length > 0 && (
+      {unrankedShown.length > 0 && (
         <div className="mt-6">
           <h3 className="text-lg">Not ranked{region !== 'global' ? ` in ${regionName}` : ''}</h3>
           <p className="text-sm text-muted mt-1">
             A country needs at least 20 of the indicators to be ranked. Territories of another country are not listed.
           </p>
           <ul className="mt-2 grid sm:grid-cols-2 gap-x-8 gap-y-1 text-sm">
-            {unranked.map(c => (
+            {unrankedShown.map(c => (
               <li key={c.iso3}>
                 <Link href={hrefFor(c.iso3)} className="text-ink">
                   {c.name}

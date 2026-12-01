@@ -160,8 +160,10 @@ most five links in the menu, the site's main tasks first and About last, and Met
 the header (the family glossary, "Header links"). Here the menu is Rankings, Compare, Behind the rankings, About:
 "Map and rankings" became "Rankings", and Methodology left the header; it stays in the footer of every page, second
 of the family's six links (decision 18), and About and each country's page still link to it. The search, "Find a
-country", stays, since only this site has one: after the menu, at the far end of the band on a computer and on a row
-of its own under the menu on a phone. Before, the menu was one row that scrolled sideways on a phone, with its last
-items off the right-hand edge; now it is one line at 390 pixels wide, wraps "About" to a second line on a narrower
-phone, and never runs off the edge. The beta banner is the kit's grey strip, still one line so that the map comes
+country", has left the header too (the owner, 1 December 2026: "bring Where Lives Stand into parity as well,
+removing the 'find a country'"), so the band holds what the other sites' do. A place is still found on the map, or by
+name with the table's "Filter by name", which now covers the unranked places as well as the ranked, so that one too
+small to pick out on the map, such as Macao, is found there. Before, the menu was one row that scrolled sideways on a
+phone, with its last items off the right-hand edge; now it is one line down to 360 pixels wide, wraps "About" to a
+second line on a narrower phone, and never runs off the edge. The beta banner is the kit's grey strip, still one line so that the map comes
 first (decision 6) ([DESIGN.md](DESIGN.md#the-family-kit)) (1 December 2026).

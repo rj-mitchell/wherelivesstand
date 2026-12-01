@@ -147,8 +147,8 @@ test("every page's header is the family kit's, with the four links of its menu, 
     assert.ok(current.length <= 1, page);
     if (page === 'about' || page === 'behind-the-rankings') assert.deepEqual(current, [`/${page}`], page);
     if (page === 'method') assert.deepEqual(current, [], page);
-    // The search follows the menu
-    assert.match(header, /<\/nav><div class="[^"]*\bmasthead-search\b/, page);
+    // The header holds the menu and no search, as on the family's other sites (docs/DECISIONS.md, 21)
+    assert.doesNotMatch(header, /<input|role="combobox"|Find a country/, page);
   }
 });
 
