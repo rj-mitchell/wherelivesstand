@@ -58,7 +58,7 @@ const jsonLd = value => `<script type="application/ld+json">${JSON.stringify(val
 
 // What readers without JavaScript are told, above the page's static HTML
 const NOSCRIPT =
-  '<noscript><p class="boot__inner boot__status">Without JavaScript, this page shows the figures under the balanced weights, every dimension at 50%. Choosing your own weights, the map and the table’s filter need JavaScript.</p></noscript>';
+  '<noscript><p class="wts-wrap boot__status">Without JavaScript, this page shows the figures under the balanced weights, every dimension at 50%. Choosing your own weights, the map and the table’s filter need JavaScript.</p></noscript>';
 
 function page({ path, title, description, noindex = false, map = false, lean = false, head = '' }) {
   let html = index;

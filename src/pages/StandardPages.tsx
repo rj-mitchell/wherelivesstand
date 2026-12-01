@@ -41,7 +41,7 @@ const PRIVACY_UPDATED = '2026-12-01';
 
 export const About: React.FC<{ rankedCount: number; indicatorCount: number }> = ({ rankedCount, indicatorCount }) => (
   <Page title="About">
-    <p className="text-lg">
+    <p className="wts-lede">
       Where Lives Stand ranks {rankedCount} countries on quality of life, using {indicatorCount} indicators that
       others publish: the World Bank, the World Health Organization, the UN Development Programme, Transparency
       International, Reporters Without Borders, V-Dem, the Institute for Economics and Peace, Yale, Notre Dame, Ookla
@@ -103,7 +103,7 @@ export const About: React.FC<{ rankedCount: number; indicatorCount: number }> = 
 
 export const Method: React.FC = () => (
   <Page title="Methodology">
-    <p className="text-lg">
+    <p className="wts-lede">
       How the figures are chosen, scored and combined, and where each comes from. The rest of this page is generated
       with the dataset itself, from the same build that produces the figures (<a href={SOURCES_URL}>SOURCES.md</a>),
       and was last rebuilt on {formatDate(DATA_UPDATED)}.
@@ -157,7 +157,7 @@ export const Privacy: React.FC = () => (measureTag() ? <PrivacyMeasurement /> : 
 
 const PrivacyToday: React.FC = () => (
   <Page title="Privacy">
-    <p className="text-lg">This site uses no cookies, advertising or tracking, and needs no account.</p>
+    <p className="wts-lede">This site uses no cookies, advertising or tracking, and needs no account.</p>
     <p className="text-sm text-muted">Last updated {formatDate(PRIVACY_UPDATED)}.</p>
     <h2>Data controller</h2>
     <p>
@@ -195,7 +195,7 @@ const PRIVACY_MEASUREMENT_UPDATED = 'Last updated 21 November 2026 (draft, for w
 
 const PrivacyMeasurement: React.FC = () => (
   <Page title="Privacy">
-    <p className="text-lg">
+    <p className="wts-lede">
       This site sets no cookies and measures nothing unless you agree, never shows advertising, and needs no account.
     </p>
     <p className="text-sm text-muted">{PRIVACY_MEASUREMENT_UPDATED}</p>
@@ -269,7 +269,7 @@ const PrivacyMeasurement: React.FC = () => (
 
 export const Terms: React.FC = () => (
   <Page title="Terms of use">
-    <p className="text-lg">
+    <p className="wts-lede">
       You may use the site freely. If you reuse its work, credit it, and check each figure with its publisher first.
     </p>
     <p className="text-sm text-muted">Last updated {formatDate(TERMS_UPDATED)}.</p>
@@ -341,7 +341,7 @@ export const Terms: React.FC = () => (
 
 export const Accessibility: React.FC = () => (
   <Page title="Accessibility">
-    <p className="text-lg">
+    <p className="wts-lede">
       We want everyone to be able to use Where Lives Stand. We aim to meet the Web Content Accessibility Guidelines
       (WCAG) 2.2 at level AA.
     </p>
@@ -377,7 +377,7 @@ export const Accessibility: React.FC = () => (
 
 export const Corrections: React.FC = () => (
   <Page title="Corrections">
-    <p className="text-lg">
+    <p className="wts-lede">
       If a figure looks wrong, a source is out of date, or something on the site does not work, tell us at <Email />.
     </p>
     {/* The family's report form is this section: the site has no server to take a form, so it gives the address
@@ -440,7 +440,7 @@ export const Corrections: React.FC = () => (
 
 export const Press: React.FC<{ rankedCount: number; indicatorCount: number }> = ({ rankedCount, indicatorCount }) => (
   <Page title="Press">
-    <p className="text-lg">
+    <p className="wts-lede">
       Where Lives Stand ranks {rankedCount} countries on quality of life from {indicatorCount} published indicators,
       under weights the reader chooses. This page is for journalists, researchers and anyone quoting the site.
     </p>
@@ -543,7 +543,7 @@ export const Press: React.FC<{ rankedCount: number; indicatorCount: number }> = 
 
 export const NotFound: React.FC<{ mapHref: string }> = ({ mapHref }) => (
   <Page title="Page not found">
-    <p className="text-lg">There is no page at this address. It may have been mistyped, or the page may have moved.</p>
+    <p className="wts-lede">There is no page at this address. It may have been mistyped, or the page may have moved.</p>
     <p>
       Try the <Link href={mapHref}>map and rankings</Link>, <Link href="/compare">compare two countries</Link>, or read{' '}
       <Link href="/behind-the-rankings">Behind the rankings</Link>. To find a country, filter the table under the map by

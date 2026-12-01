@@ -212,7 +212,7 @@ test("the family's words: the banner, the skip link, the report section, the log
   // The charity's family/GLOSSARY.md as revised on 1 December 2026 (docs/DECISIONS.md, 22)
   for (const page of [...TEXT_PAGES, 'index', 'compare', '404', 'country/GBR']) {
     const html = read(`${page}.html`);
-    assert.match(html, /<a href="#main" class="skip-link">Skip to main content<\/a>/, page);
+    assert.match(html, /<a href="#main" class="wts-skip">Skip to main content<\/a>/, page);
     const banner = html.match(/<div class="wts-phase">[\s\S]*?<\/div>/)![0];
     // the tag, a space, the sentence (short on a phone), then the link to the report section
     assert.match(banner, /<strong class="wts-phase__tag">Beta<\/strong> <span[^>]*>Still being improved\.<\/span><span[^>]*>This site is still being improved\.<\/span> <a href="\/corrections#report"[^>]*>Report a problem<\/a>/, page);

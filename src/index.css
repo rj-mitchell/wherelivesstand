@@ -1,9 +1,21 @@
-@import 'tailwindcss';
+/* Tailwind's theme and reset in their layers, and its utilities unlayered at the foot of this file. The family kit's
+   stylesheet (public/family/family.css) is unlayered, and its base (wts-base on <body>) has no weight, so that any
+   rule a site writes wins; a layered utility would lose to it whatever its weight, so the utilities are unlayered
+   too, and win as the site's own rules do. */
+@layer theme, base;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/preflight.css' layer(base);
 
-/* Tailwind's theme: only the site's own colours, type and corners. Colours are CSS custom properties (below), most
-   of them the family kit's, so dark mode swaps them in one place. */
-@theme inline {
+/* Tailwind's theme: only the site's own colours, the kit's type and corners. Colours are CSS custom properties
+   (below), most of them the family kit's, so dark mode swaps them in one place. */
+@theme {
   --color-*: initial;
+  --font-mono: initial;
+  --text-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+}
+@theme inline {
   --color-transparent: transparent;
   --color-current: currentColor;
   --color-page: var(--page);
@@ -20,32 +32,26 @@
   --color-on-band: var(--on-band);
   --color-compare-a: var(--compare-a);
   --color-compare-b: var(--compare-b);
-}
-@theme {
-  --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Source Sans 3', 'Segoe UI', Helvetica, Arial, sans-serif;
-  --font-mono: initial;
-  /* Nothing below 13px */
-  --text-*: initial;
+  /* The family kit's typefaces and type scale (kit 2.5.0): body text, the small size, h3 and h2 (a text page's h1
+     is the kit's, from wts-base). Nothing is smaller than 13px. text-lg and text-3xl stay the site's own, for the
+     headings and figures of the weights, the country page and the comparison. */
+  --font-serif: var(--wts-serif);
+  --font-sans: var(--wts-sans);
   --text-xs: 0.8125rem;
   --text-xs--line-height: 1.3rem;
-  --text-sm: 0.9375rem;
-  --text-sm--line-height: 1.45rem;
-  --text-base: 1.0625rem;
-  --text-base--line-height: 1.65rem;
+  --text-sm: var(--wts-text-small);
+  --text-sm--line-height: 1.45;
+  --text-base: var(--wts-text);
+  --text-base--line-height: var(--wts-leading);
   --text-lg: 1.1875rem;
-  --text-lg--line-height: 1.7rem;
-  --text-xl: 1.375rem;
-  --text-xl--line-height: 1.8rem;
-  --text-2xl: 1.75rem;
-  --text-2xl--line-height: 2.15rem;
+  --text-lg--line-height: 1.45;
+  --text-xl: var(--wts-h3);
+  --text-xl--line-height: var(--wts-leading-tight);
+  --text-2xl: var(--wts-h2);
+  --text-2xl--line-height: var(--wts-leading-tight);
   --text-3xl: 2.25rem;
   --text-3xl--line-height: 2.6rem;
-  --radius-*: initial;
-  --radius: 3px;
-  --shadow-*: initial;
-  --max-width-prose: 52rem;
-  --max-width-page: 84rem;
+  --radius: var(--wts-radius);
 }
 
 /* hover: styles only where there is a real pointer, so a tap on a phone doesn't leave them stuck on */
@@ -58,8 +64,11 @@
 }
 
 /* Where Lives Stand on the family kit's tokens (public/family/family.css): a white page, light grey panels, and
-   heather, the site's cloth, for the header band, links and the map. Dark mode follows the system setting. */
+   heather, the site's cloth, for the header band, links and the map. wts-cloth--lives on <body> sets the band, the
+   link colour and the focus ring. Dark mode follows the system setting. */
 :root {
+  /* The kit's base sets this too; the build turns light-dark() below into a pair of fallbacks that are switched by
+     the color-scheme declarations it sees in this file, so it must see one */
   color-scheme: light dark;
   --page: var(--wts-paper-light);
   --panel: var(--wts-paper);
@@ -70,219 +79,129 @@
   --band: var(--wts-cloth-lives);
   --on-band: var(--wts-on-cloth);
   --heather: var(--wts-cloth-lives-text);
-  --heather-strong: #482E4C;
-  --heather-tint: #EFE7F0;
-  --on-heather: #FFFFFF;
+  --heather-strong: light-dark(#482E4C, #E6D3E9);
+  --heather-tint: light-dark(#EFE7F0, #33283A);
+  --on-heather: light-dark(#FFFFFF, #111517);
   --compare-a: var(--heather);
   --compare-b: var(--wts-ink-muted);
-  --nodata: #E4E8E9;
-  --nodata-hatch: #A3ADB0;
+  --nodata: light-dark(#E4E8E9, #252C30);
+  --nodata-hatch: light-dark(#A3ADB0, #566064);
   --land-stroke: var(--page);
-  --wts-focus: var(--heather);
-  /* The family kit's header band (wts-masthead) takes the site's cloth */
-  --wts-band: var(--band);
-  /* The header band, the main column and the footer shelf share one column: max-w-page (84rem) with px-4, px-8
-     from md */
-  --wts-gutter: 1rem;
-  --wts-shelf-width: calc(84rem - 2 * var(--wts-gutter));
 }
 
-@media (min-width: 768px) {
-  :root { --wts-gutter: 2rem; }
+/* What the site adds to the kit's base (wts-base on <body>) */
+html {
+  /* A long address or code (About, Press) breaks rather than pushing the page wider than a phone */
+  overflow-wrap: break-word;
+}
+/* The app's root holds the header, the main content and the footer, so it carries on the kit's page column: the
+   footer at the foot of a short page, and space under the main content */
+#root {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+#root > main {
+  padding-block-end: 4rem;
+}
+#root > footer {
+  margin-block-start: auto;
+}
+/* Tailwind's reset takes the underline off links and the bullets off lists; the kit's base keeps the browser's */
+:where(a) {
+  text-decoration-line: underline;
+}
+/* text-wrap-style rather than the text-wrap shorthand, so a row kept on one line (white-space: nowrap) stays so */
+:where(p, li, dd, figcaption) {
+  text-wrap-style: pretty;
+}
+:where(a, button, summary, [role='button'], input, select, label) {
+  touch-action: manipulation;
+}
+::selection {
+  background: var(--heather-tint);
+  color: var(--ink);
+}
+/* Behind the rankings' indexes: no disclosure triangle in Safari either (the chevron stands in for it) */
+summary::-webkit-details-marker {
+  display: none;
+}
+/* iOS zooms into inputs smaller than 16px */
+:where(input, select, textarea) {
+  font-size: max(16px, 1rem);
+}
+:where(img, svg) {
+  flex-shrink: 0;
+}
+:where(table) {
+  font-variant-numeric: tabular-nums;
+}
+/* Table cells and options keep the browser's own padding where no utility sets one; buttons show the pointer */
+:where(td, th) {
+  padding: 1px;
+}
+:where(option) {
+  padding: revert;
+}
+:where(button:not(:disabled), [role='button']:not(:disabled)) {
+  cursor: pointer;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --heather-strong: #E6D3E9;
-    --heather-tint: #33283A;
-    --on-heather: #111517;
-    --nodata: #252C30;
-    --nodata-hatch: #566064;
-  }
+/* The map, the table, the weights and the two dialogs are controls and figures, spaced by their own utilities
+   rather than by the kit's margins for running text. With no weight, after the kit's base and before the
+   utilities, so any utility wins. */
+:where(.app-ui) :where(p, h1, h2, h3, h4, ul, ol, dl, dd, li) {
+  margin: 0;
+}
+:where(.app-ui) :where(ul, ol) {
+  padding: 0;
 }
 
-@layer base {
-  html {
-    -webkit-text-size-adjust: 100%;
-    text-size-adjust: 100%;
-    /* The page doesn't jump sideways when a dialog locks its scrolling and the scroll bar goes */
-    scrollbar-gutter: stable;
-    /* A long address or code (About, Press) breaks rather than pushing the page wider than a phone */
-    overflow-wrap: break-word;
-  }
-  /* text-wrap-style rather than the text-wrap shorthand, so a row kept on one line (white-space: nowrap) stays so */
-  p, li, dd, figcaption {
-    text-wrap-style: pretty;
-  }
-  a, button, summary, [role='button'], input, select, label {
-    touch-action: manipulation;
-  }
-  body {
-    @apply bg-page text-ink font-sans;
-    font-size: 1.0625rem;
-    line-height: 1.55;
-    margin: 0;
-    min-height: 100svh;
-  }
-  h1, h2, h3, h4 {
-    @apply font-serif;
-    font-weight: 600;
-    line-height: 1.2;
-    text-wrap: balance;
-  }
-  a {
-    @apply text-heather underline;
-    text-underline-offset: 0.15em;
-    text-decoration-thickness: 1px;
-  }
-  /* Hover only where there is a real pointer, so a tap doesn't leave it stuck on; a firmer underline when pressed */
-  @media (hover: hover) and (pointer: fine) {
-    a:hover {
-      @apply text-ink;
-      text-decoration-thickness: 2px;
-    }
-  }
-  a:active {
-    text-decoration-thickness: 2px;
-  }
-  ::selection {
-    @apply bg-heather-tint text-ink;
-  }
-  :focus-visible {
-    outline: var(--wts-focus-width, 3px) solid var(--wts-focus, var(--heather));
-    outline-offset: var(--wts-focus-offset, 3px);
-  }
-  /* Behind the rankings' indexes: no disclosure triangle in Safari either (the chevron stands in for it) */
-  summary::-webkit-details-marker {
-    display: none;
-  }
-  /* iOS zooms into inputs smaller than 16px */
-  input, select, textarea {
-    font-size: max(16px, 1rem);
-  }
-  img, svg {
-    flex-shrink: 0;
-  }
-  table {
-    font-variant-numeric: tabular-nums;
-  }
-  /* Table cells and options keep the browser's own padding where no utility sets one; search fields draw as plain
-     text fields; buttons show the pointer */
-  td, th {
-    padding: 1px;
-  }
-  option {
-    padding: revert;
-  }
-  [type='search'] {
-    -webkit-appearance: textfield;
-    outline-offset: -2px;
-  }
-  button:not(:disabled), [role='button']:not(:disabled) {
-    cursor: pointer;
-  }
+.num {
+  font-variant-numeric: tabular-nums;
+}
+/* The kit's field takes the size of the text around it, which is the small size in the table's and the dialogs'
+   controls; iOS zooms into a field under 16px */
+.wts-field {
+  font-size: max(16px, 1em);
+}
+/* The text pages (src/pages/Page.tsx): the kit's headings, paragraphs and lists, with running text held to the
+   kit's reading measure; tables and other wide blocks use the whole column */
+.prose-page :is(p, ul, ol, dl, h2, h3, h4, blockquote) {
+  max-width: var(--wts-reading);
+}
+.prose-page ul {
+  list-style: disc;
+}
+.prose-page ol {
+  list-style: decimal;
+}
+.prose-page code {
+  overflow-wrap: anywhere;
+}
+.prose-page blockquote {
+  margin: 0 0 1em;
+  padding: 0.75rem 1rem;
+  background: var(--panel);
+}
+/* The map's two skip links, to the table and to the weights: the kit's skip link, shown over the map only while it
+   has the keyboard's focus, however many lines it wraps to */
+.wts-skip.skip-in-page:not(:focus) {
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 0;
+  border: 0;
+}
+/* A row that scrolls sideways (the rankings table) fades out at whichever end has more off screen, where the
+   browser can tie the fade to the scrolling; elsewhere it just scrolls. A focused item scrolls clear of the
+   fade. */
+.scroll-fade-x {
+  scroll-padding-inline: 2rem;
 }
 
-@layer components {
-  .num {
-    font-variant-numeric: tabular-nums;
-  }
-  /* Running text is held to about two-thirds of the column; tables and other wide blocks use all of it */
-  .prose-page :is(p, ul, ol, dl, h2, h3, h4, blockquote) {
-    max-width: 52rem;
-  }
-  .prose-page code {
-    overflow-wrap: anywhere;
-  }
-  .prose-page p,
-  .prose-page ul,
-  .prose-page ol {
-    @apply my-4;
-  }
-  .prose-page ul {
-    @apply list-disc pl-6;
-  }
-  .prose-page ol {
-    @apply list-decimal pl-6;
-  }
-  .prose-page li {
-    @apply my-1.5;
-  }
-  .prose-page blockquote {
-    @apply my-4 px-4 py-3 bg-panel;
-  }
-  .prose-page h2 {
-    @apply text-2xl mt-12 mb-3;
-  }
-  .prose-page h3 {
-    @apply text-xl mt-8 mb-2;
-  }
-  .btn {
-    @apply inline-flex items-center justify-center gap-1.5 min-h-[40px] px-3 border border-rule bg-panel text-ink text-sm font-sans font-semibold no-underline cursor-pointer;
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .btn:hover {
-      @apply border-heather text-heather;
-    }
-  }
-  .btn:active {
-    @apply border-heather bg-heather-tint;
-  }
-  .field {
-    @apply w-full min-h-[40px] px-3 border border-rule bg-panel text-ink font-sans placeholder:text-muted;
-  }
-  .field:focus-visible {
-    outline-offset: 0;
-  }
-  .visually-hidden {
-    position: absolute !important;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
-  }
-  /* Hidden until focused, however many lines it wraps to on a narrow screen and wherever it sits on the page
-     (the map's skip link shows over the map) */
-  .skip-link {
-    @apply absolute left-2 top-2 z-[100] bg-page text-ink border-2 border-ink px-3 py-2 font-sans;
-  }
-  .skip-link:not(:focus) {
-    clip-path: inset(50%);
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    white-space: nowrap;
-    padding: 0;
-    border: 0;
-  }
-  /* A row that scrolls sideways (the rankings table) fades out at whichever end has more off screen, where the
-     browser can tie the fade to the scrolling; elsewhere it just scrolls. A focused item scrolls clear of the
-     fade. */
-  .scroll-fade-x {
-    scroll-padding-inline: 2rem;
-  }
-}
-
-/* The header is the family kit's (public/family/family.css, "The header": wts-masthead, wts-nav and wts-phase
-   decide the band, the name, the menu, its sizes and the phone layout). What follows is only what this site has
-   of its own. */
-/* A menu link's underline thickens under the pointer; the current page's stays as the kit draws it */
-@media (hover: hover) and (pointer: fine) {
-  .wts-nav a:not([aria-current]):hover {
-    text-decoration-thickness: 2px;
-  }
-}
-/* The endorsement's spine is the site's own cloth, so on the band it takes the lifted heather, as the mark's tile
-   does */
-.wts-masthead .wts-spine__cloth {
-  fill: #7F5585;
-}
-@media (prefers-color-scheme: dark) {
-  .wts-masthead .wts-spine__cloth {
-    fill: #5E3F63;
-  }
-}
 /* The dialog's backdrop */
 .backdrop {
   background: color-mix(in srgb, var(--ink) 40%, transparent);
@@ -439,14 +358,12 @@ input[type='range']::-moz-range-thumb {
 }
 @media (prefers-reduced-motion: no-preference) {
   .sheet-in {
-    animation: sheet-in calc(var(--wts-duration, 160ms) + 40ms) var(--wts-ease-out, ease-out);
+    animation: sheet-in calc(var(--wts-duration) + 50ms) var(--wts-ease-out);
   }
-  /* Buttons give a little as they are pressed */
-  .btn,
+  /* The region tabs and presets give a little as they are pressed */
   .press {
-    transition: transform 120ms var(--wts-ease-out, ease-out);
+    transition: transform var(--wts-duration) var(--wts-ease-out);
   }
-  .btn:active,
   .press:active {
     transform: scale(0.97);
   }
@@ -579,9 +496,6 @@ tbody .table-pin {
   .keep-colours {
     forced-color-adjust: none;
   }
-  .wts-masthead .wts-spine__cloth {
-    fill: CanvasText;
-  }
   .rsm-geography:focus-visible,
   .rsm-geography.is-selected,
   .map-outline-selected,
@@ -637,13 +551,9 @@ tbody .table-pin {
 
 /* Shown in the HTML of `npm run dev` until the app has loaded its figures: the header band, then the status */
 .boot__band {
+  padding-block: 14px;
   background: var(--band);
   color: var(--on-band);
-}
-.boot__inner {
-  max-width: 84rem;
-  margin: 0 auto;
-  padding: 14px var(--wts-gutter);
 }
 .boot__name {
   margin: 0;
@@ -670,12 +580,7 @@ tbody .table-pin {
   flex: none;
 }
 .site-mark__tile {
-  fill: #7F5585;
-}
-@media (prefers-color-scheme: dark) {
-  .site-mark__tile {
-    fill: #5E3F63;
-  }
+  fill: light-dark(#7F5585, #5E3F63);
 }
 @media (forced-colors: active) {
   .site-mark {
@@ -700,3 +605,6 @@ tbody .table-pin {
     fill: none;
   }
 }
+
+/* Tailwind's utilities, unlayered and last (see the top of this file) */
+@tailwind utilities;

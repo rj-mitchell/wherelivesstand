@@ -64,14 +64,14 @@ export const WeightsPanel: React.FC<Props> = ({ categories, indicators, macro, s
         <h2 id="weights-title" className="text-lg">
           Your weights
         </h2>
-        <button type="button" onClick={onReset} className="press inline-flex items-center gap-1 text-sm text-heather hover:text-ink active:text-ink cursor-pointer min-h-[24px]">
+        <button type="button" onClick={onReset} className="press inline-flex items-center gap-1 text-sm text-heather hover:text-ink active:text-ink cursor-pointer min-h-(--wts-target-min) pointer-coarse:min-h-(--wts-target)">
           <Icon name="reset" className="w-3.5 h-3.5" />
           Reset
         </button>
       </div>
 
       <fieldset className="mt-1.5">
-        <legend className="visually-hidden">Start from a preset</legend>
+        <legend className="wts-visually-hidden">Start from a preset</legend>
         <div className="grid grid-cols-[repeat(3,auto)] gap-1">
           {PRESETS.map(p => {
             const on = preset?.id === p.id;
@@ -82,14 +82,14 @@ export const WeightsPanel: React.FC<Props> = ({ categories, indicators, macro, s
                 aria-pressed={on}
                 title={p.summary}
                 onClick={() => onPreset({ ...p.weights })}
-                className={`press min-h-[28px] px-1.5 py-0.5 text-[0.8125rem] leading-tight [text-wrap:balance] border cursor-pointer ${on ? 'bg-heather text-on-heather border-heather font-semibold' : 'bg-panel border-rule hover:border-heather'}`}
+                className={`press min-h-7 pointer-coarse:min-h-(--wts-target) px-1.5 py-0.5 text-[0.8125rem] leading-tight [text-wrap:balance] border cursor-pointer ${on ? 'bg-heather text-on-heather border-heather font-semibold' : 'bg-panel border-rule hover:border-heather'}`}
               >
                 {p.label}
               </button>
             );
           })}
         </div>
-        <p className="visually-hidden" aria-live="polite">
+        <p className="wts-visually-hidden" aria-live="polite">
           {preset ? `${preset.label}. ${preset.summary}` : 'Your own weights. No preset matches the dials.'}
         </p>
       </fieldset>

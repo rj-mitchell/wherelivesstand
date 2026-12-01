@@ -40,6 +40,7 @@ const PAGES = [
   { name: 'behind-the-rankings', path: '/behind-the-rankings', ready: '#page-title' },
   { name: 'about', path: '/about', ready: '#page-title' },
   { name: 'press', path: '/press', ready: '#page-title' },
+  { name: 'corrections', path: '/corrections', ready: '#page-title' },
 ];
 const SIZES = [
   { name: '1280', viewport: { width: 1280, height: 900 } },

@@ -29,7 +29,7 @@ export const Masthead: React.FC<Props> = ({ view, compareOpen, mapHref, compareH
       {/* The kit lays the band out: one row on a wide screen (the name and endorsement, then the menu at the far
           end); on a phone the name, then the menu on a line of its own, as on the family's other sites. */}
       <div className="wts-masthead">
-        <div className="wts-masthead__inner max-w-page mx-auto px-4 md:px-8">
+        <div className="wts-wrap wts-masthead__inner">
           <div className="wts-masthead__brand">
             {/* The picture mark links home like the name, but only the name is announced and takes focus */}
             <Link href={mapHref} tabIndex={-1} aria-hidden="true" className="wts-masthead__mark">
@@ -58,7 +58,7 @@ export const Masthead: React.FC<Props> = ({ view, compareOpen, mapHref, compareH
       {/* The beta banner: the kit's grey strip, its sentence in the site's column and short on a phone so that it
           stays on one line and the map comes first */}
       <div className="wts-phase">
-        <p className="max-w-page mx-auto px-4 md:px-8">
+        <p className="wts-wrap">
           {/* The family's words (the family glossary, “Phase banner”): the tag, a space, the Beta sentence, then
               the link to the Corrections page's report section */}
           <strong className="wts-phase__tag">Beta</strong>{' '}
