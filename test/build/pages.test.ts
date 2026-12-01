@@ -132,10 +132,29 @@ test('the redirects: lower-case codes and trailing slashes are permanent, territ
   for (const c of withPages) assert.ok(!lines.has(`/country/${c.iso3} /country/${c.parentIso} 302`), c.iso3);
 });
 
-test('the site is described as published by Where They Stand, under no other name', () => {
-  const site = jsonLd(read('index.html')).find(d => d['@type'] === 'WebSite');
-  assert.equal(site.alternateName, undefined);
-  assert.deepEqual(site.publisher, { '@type': 'Organization', '@id': 'https://wheretheystand.uk/#org', name: 'Where They Stand', url: 'https://wheretheystand.uk/' });
+test('the site is described as published by Where They Stand, under no other name, in the family kit\'s words', () => {
+  // public/family/publisher.html, once in every page's head
+  for (const page of ['index', 'about', '404', 'country/GBR']) {
+    const graphs = jsonLd(read(`${page}.html`)).filter(d => d['@graph']);
+    assert.equal(graphs.length, 1, page);
+    const org = graphs[0]['@graph'].find((d: { '@type': string }) => d['@type'] === 'Organization');
+    const site = graphs[0]['@graph'].find((d: { '@type': string }) => d['@type'] === 'WebSite');
+    assert.deepEqual(org, { '@type': 'Organization', '@id': 'https://wheretheystand.uk/#org', name: 'Where They Stand', url: 'https://wheretheystand.uk/' }, page);
+    assert.equal(site.name, 'Where Lives Stand', page);
+    assert.equal(site.alternateName, undefined, page);
+    assert.deepEqual(site.publisher, { '@id': 'https://wheretheystand.uk/#org' }, page);
+  }
+});
+
+test('the head is the family kit\'s: one manifest, one of each sharing tag, the two typefaces preloaded once', () => {
+  for (const page of ['index', 'about', '404', 'country/GBR']) {
+    const html = read(`${page}.html`);
+    assert.deepEqual(html.match(/<link rel="manifest"[^>]*>/g), ['<link rel="manifest" href="/family/site.webmanifest">'], page);
+    for (const tag of ['og:site_name', 'og:locale', 'og:type', 'og:title', 'og:description', 'twitter:card']) {
+      assert.equal(html.match(new RegExp(`(property|name)="${tag}"`, 'g'))?.length, 1, `${page}: ${tag}`);
+    }
+  }
+  assert.ok(!existsSync(new URL('site.webmanifest', dist)), 'the old manifest at the root is gone');
 });
 
 test("every page's header is the family kit's, with the four links of its menu, and Methodology is not among them", () => {

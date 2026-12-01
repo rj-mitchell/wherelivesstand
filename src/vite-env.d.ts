@@ -10,4 +10,6 @@ declare module 'virtual:family' {
   export const endorsement: string;
   /** The family kit's footer shelf (public/family/shelf.html). */
   export const shelf: string;
+  /** The family kit's footer links and notices (public/family/footer.html), with a slot for the site's notices. */
+  export const footer: string;
 }

@@ -46,12 +46,7 @@ const MAP_PRELOADS = ['countries-', 'world-50m-']
   .filter(Boolean)
   .map(f => `<link rel="preload" href="/assets/${f}" as="fetch" crossorigin fetchpriority="low">`)
   .join('\n    ');
-// The two typefaces every page's text is set in (the family kit's upright Latin files), so that they arrive with
-// the stylesheets rather than after them and the static HTML isn't redrawn, and shifted, when they do
-const FONT_PRELOADS = [...read('family/fonts.css').matchAll(/url\((fonts\/source-(?:serif-4|sans-3)-normal-latin\.woff2)\)/g)]
-  .map(m => `<link rel="preload" href="/family/${m[1]}" as="font" type="font/woff2" crossorigin>`)
-  .join('\n    ');
-if (!FONT_PRELOADS.includes('serif') || !FONT_PRELOADS.includes('sans')) throw new Error('postbuild: the typefaces were not found in family/fonts.css');
+// The two typefaces every page's text is set in are preloaded by the family kit's head.html.
 
 // The served copy of the figures, minified and without the raw values. Its file name keeps the hash of the source
 // file, which this always turns into the same output.
@@ -88,8 +83,8 @@ function page({ path, title, description, noindex = false, map = false, lean = f
     /<div id="root">[\s\S]*<!-- \/app -->\s*<\/div>/,
     `<div id="root" data-prerendered><p id="boot-status" class="boot-status" role="status"></p>${NOSCRIPT}${render(path, { lean })}</div>`,
   );
-  // The preloads early in the head, before the stylesheets, so the browser asks for them at once
-  set(/(<meta name="viewport"[^>]*>)/, `$1\n    ${[FONT_PRELOADS, map ? MAP_PRELOADS : ''].filter(Boolean).join('\n    ')}`);
+  // The map's preloads early in the head, before the stylesheets, so the browser asks for them at once
+  if (map) set(/(<meta name="viewport"[^>]*>)/, `$1\n    ${MAP_PRELOADS}`);
   if (head) html = html.replace('</head>', `  ${head}\n  </head>`);
   return MEASURE_TAG ? withMeasure(html, MEASURE_TAG, MEASURES) : html;
 }
