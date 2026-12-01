@@ -47,8 +47,8 @@ const WIDTH = 960;
 const HEIGHT = 520;
 
 // A country drawn smaller than this, in pixels each way, at the current zoom and width (Vatican City on the
-// whole world) is left out of the tab order: focus there would show nothing. It is still in the search and the
-// table, and zooming in brings it back.
+// whole world) is left out of the tab order: focus there would show nothing. It is still in the table (which its
+// filter finds by name), and zooming in brings it back.
 const MIN_FOCUS_PX = 2;
 
 export function describeCountry(c: ComputedCountry, rankedCount: number, parentName?: string): string {
