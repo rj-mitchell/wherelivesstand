@@ -1,12 +1,10 @@
-// The header: the site's cloth as a band across the page, holding the picture mark, the name, the family
-// endorsement, the main navigation and the search; then the beta banner. Compact, so that the map comes first
-// (docs/DECISIONS.md).
-import React, { useLayoutEffect, useRef } from 'react';
-import type { ComputedCountry } from '../types';
+// The header, on the family kit's classes (public/family/family.css: wts-masthead, wts-nav, wts-phase): the site's
+// cloth as a band across the page, holding the picture mark, the name, the family endorsement and the menu; then
+// the beta banner as a grey strip. Compact, so that the map comes first (docs/DECISIONS.md).
+import React from 'react';
 import type { View } from '../lib/url';
 import { Link } from '../lib/nav';
 import { endorsement } from 'virtual:family';
-import { CountrySearch } from './CountrySearch';
 import { Mark } from './Mark';
 
 interface Props {
@@ -14,61 +12,41 @@ interface Props {
   compareOpen: boolean;
   mapHref: string;
   compareHref: string;
-  countries: ComputedCountry[];
-  onSelectCountry: (iso3: string) => void;
 }
 
-export const Masthead: React.FC<Props> = ({ view, compareOpen, mapHref, compareHref, countries, onSelectCountry }) => {
+export const Masthead: React.FC<Props> = ({ view, compareOpen, mapHref, compareHref }) => {
+  // The family's header links (docs/DECISIONS.md, 21): the site's tasks first and About last. Methodology is in
+  // the footer.
   const items: { href: string; label: string; current: boolean }[] = [
-    { href: mapHref, label: 'Map and rankings', current: view === 'map' && !compareOpen },
+    { href: mapHref, label: 'Rankings', current: view === 'map' && !compareOpen },
     { href: compareHref, label: 'Compare', current: view === 'map' && compareOpen },
     { href: '/behind-the-rankings', label: 'Behind the rankings', current: view === 'behind-the-rankings' },
-    { href: '/method', label: 'Methodology', current: view === 'method' },
     { href: '/about', label: 'About', current: view === 'about' },
   ];
 
-  // On a phone the navigation scrolls sideways: keep the current page's link in view, clear of the faded edge
-  const nav = useRef<HTMLElement>(null);
-  const currentLabel = items.find(i => i.current)?.label;
-  useLayoutEffect(() => {
-    const row = nav.current;
-    const link = row?.querySelector<HTMLElement>('[aria-current="page"]');
-    if (!row || !link || row.scrollWidth <= row.clientWidth) return;
-    const r = row.getBoundingClientRect();
-    const l = link.getBoundingClientRect();
-    const fade = 32;
-    if (l.right > r.right - fade) row.scrollLeft += l.right - r.right + fade;
-    else if (l.left < r.left + fade) row.scrollLeft -= r.left + fade - l.left;
-  }, [currentLabel]);
-
   return (
     <header className="no-print">
-      {/* One row on a wide screen: the name and endorsement, the navigation, the search. Below 1280 pixels the
-          search moves beside or under the name and the navigation has a row of its own, which scrolls sideways
-          on a phone. */}
-      <div className="site-band">
-        <div className="max-w-page mx-auto px-4 md:px-8 pt-3 pb-1 xl:pb-3 flex flex-wrap items-center gap-x-8 gap-y-2">
-          <div className="flex items-center gap-3 mr-auto xl:mr-0">
+      {/* The kit lays the band out: one row on a wide screen (the name and endorsement, then the menu at the far
+          end); on a phone the name, then the menu on a line of its own, as on the family's other sites. */}
+      <div className="wts-masthead">
+        <div className="wts-masthead__inner max-w-page mx-auto px-4 md:px-8">
+          <div className="wts-masthead__brand">
             {/* The picture mark links home like the name, but only the name is announced and takes focus */}
-            <Link href={mapHref} tabIndex={-1} aria-hidden="true" className="no-underline">
-              <Mark className="w-[52px] h-[52px] md:w-14 md:h-14" />
+            <Link href={mapHref} tabIndex={-1} aria-hidden="true" className="wts-masthead__mark">
+              <Mark />
             </Link>
-            <div className="flex flex-col gap-1">
-              <Link href={mapHref} className="site-name font-serif font-semibold text-[1.625rem] md:text-[1.875rem] leading-none sm:whitespace-nowrap">
-                Where Lives Stand
-              </Link>
-              {/* The family kit's endorsement (public/family/endorsement.html): the spine and "A Where They Stand project" */}
-              <div className="wts-slot-endorsement -my-1" dangerouslySetInnerHTML={{ __html: endorsement }} />
-            </div>
+            <Link href={mapHref} className="wts-masthead__name">
+              Where Lives Stand
+            </Link>
+            {/* The family kit's endorsement (public/family/endorsement.html): the spine and "A Where They Stand
+                project". The wrapper has no box, so the kit places the link itself under the name. */}
+            <div className="contents" dangerouslySetInnerHTML={{ __html: endorsement }} />
           </div>
-          <CountrySearch countries={countries} onSelect={onSelectCountry} className="w-full sm:w-64 xl:w-60 xl:order-last" />
-          {/* Padded by the width of the focus ring, and pulled back by as much, so that a focused link's ring isn't
-              cut off by the scrolling row */}
-          <nav ref={nav} aria-label="Main" className="w-full xl:w-auto xl:flex-1 min-w-0 overflow-x-auto scroll-fade-x p-1.5 -mx-1.5">
-            <ul className="flex gap-x-5 md:gap-x-6 whitespace-nowrap text-base">
+          <nav aria-label="Main" className="masthead-menu">
+            <ul className="wts-nav">
               {items.map(item => (
                 <li key={item.label}>
-                  <Link href={item.href} aria-current={item.current ? 'page' : undefined} className="nav-link inline-flex items-center min-h-[44px]">
+                  <Link href={item.href} aria-current={item.current ? 'page' : undefined}>
                     {item.label}
                   </Link>
                 </li>
@@ -77,15 +55,14 @@ export const Masthead: React.FC<Props> = ({ view, compareOpen, mapHref, compareH
           </nav>
         </div>
       </div>
-      {/* The beta banner, kept to one line so the map comes first */}
-      <div className="border-b border-rule">
-        <p className="max-w-page mx-auto px-4 md:px-8 py-1.5 text-sm flex items-baseline gap-x-2 whitespace-nowrap overflow-hidden">
-          <strong className="phase-tag">Beta</strong>
-          <span className="truncate">
-            <span className="sm:hidden">Still being improved.</span>
-            <span className="hidden sm:inline">This site is still being improved, so figures and methods may change.</span>
-          </span>
-          <Link href="/corrections">Report a problem</Link>
+      {/* The beta banner: the kit's grey strip, its sentence in the site's column and short on a phone so that it
+          stays on one line and the map comes first */}
+      <div className="wts-phase">
+        <p className="max-w-page mx-auto px-4 md:px-8">
+          <strong className="wts-phase__tag">Beta</strong>
+          <span className="sm:hidden">Still being improved.</span>
+          <span className="hidden sm:inline">This site is still being improved, so figures and methods may change.</span>{' '}
+          <Link href="/corrections" className="py-0.5">Report a problem</Link>
         </p>
       </div>
     </header>

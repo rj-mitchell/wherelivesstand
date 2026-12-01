@@ -133,6 +133,25 @@ test('the site is described as published by Where They Stand, under no other nam
   assert.deepEqual(site.publisher, { '@type': 'Organization', '@id': 'https://wheretheystand.uk/#org', name: 'Where They Stand', url: 'https://wheretheystand.uk/' });
 });
 
+test("every page's header is the family kit's, with the four links of its menu, and Methodology is not among them", () => {
+  for (const page of [...TEXT_PAGES, 'index', 'compare', '404', ...withPages.map(c => `country/${c.iso3}`)]) {
+    const header = read(`${page}.html`).match(/<header[\s\S]*?<\/header>/)![0];
+    for (const cls of ['wts-masthead', 'wts-masthead__inner', 'wts-masthead__brand', 'wts-masthead__mark', 'wts-masthead__name', 'wts-phase', 'wts-phase__tag']) {
+      assert.match(header, new RegExp(`class="[^"]*\\b${cls}\\b[^_-]`), `${page}: ${cls}`);
+    }
+    const menu = header.match(/<nav aria-label="Main"[^>]*><ul class="wts-nav">([\s\S]*?)<\/ul><\/nav>/)![1];
+    const links = [...menu.matchAll(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map(m => [m[1].replace(/\?.*$/, ''), m[2]]);
+    assert.deepEqual(links, [['/', 'Rankings'], ['/compare', 'Compare'], ['/behind-the-rankings', 'Behind the rankings'], ['/about', 'About']], page);
+    // One link at most is the current page, and on the text pages it is the page's own
+    const current = [...menu.matchAll(/<a href="([^"]+)" aria-current="page">/g)].map(m => m[1]);
+    assert.ok(current.length <= 1, page);
+    if (page === 'about' || page === 'behind-the-rankings') assert.deepEqual(current, [`/${page}`], page);
+    if (page === 'method') assert.deepEqual(current, [], page);
+    // The header holds the menu and no search, as on the family's other sites (docs/DECISIONS.md, 21)
+    assert.doesNotMatch(header, /<input|role="combobox"|Find a country/, page);
+  }
+});
+
 test("every page's footer has the family's six links, and Corrections and About lead to \"If you're named\"", () => {
   const links = (html: string) =>
     [...html.match(/<nav aria-label="About this site">([\s\S]*?)<\/nav>/)![1].matchAll(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map(m => [m[1], m[2]]);

@@ -18,7 +18,7 @@ Beta, as of 17 November 2026: the site is live, but figures and methods may stil
 - The publishers' terms for the files in `data/sources/` are still being checked.
 - Choosing weights needs JavaScript; without it, a page shows its figures under the balanced weights, and the map
   is blank.
-- Small territories are hard to pick out on the map, but they are all in the table and the search.
+- Small territories are hard to pick out on the map, but they are all in the table, which can be filtered by name.
 - Data years differ between indicators (2015 to 2026), and some figures are modelled estimates.
 
 ## What it does
