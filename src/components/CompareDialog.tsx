@@ -157,7 +157,7 @@ export const CompareDialog: React.FC<Props> = ({ a, b, choices, categories, indi
             <h2 id="cmp-inds" className="text-xl">
               By indicator
             </h2>
-            <p className="text-sm text-muted mt-1">Scores out of 100, with each publisher's own figure beneath.</p>
+            <p className="text-sm text-muted mt-1">Scores out of 100, with each publisher’s own figure beneath.</p>
             <div className="overflow-x-auto">
               <p className="sm:hidden mt-3 flex justify-between text-sm font-semibold border-b border-ink pb-1" aria-hidden="true">
                 <span className="flex items-center gap-1.5"><span className="keep-colours inline-block w-2.5 h-2.5 bg-compare-a" />{a.name}</span>

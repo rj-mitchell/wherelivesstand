@@ -29,7 +29,9 @@ node ../wheretheystand-charity/family/kit/sync.mjs --site lives --out public/fam
   family (kit 2.4.0; [DECISIONS.md](DECISIONS.md), 21): `wts-masthead` is the band, which takes the site's cloth
   from `--wts-band`; `wts-masthead__inner` goes on the site's own column; `wts-masthead__brand`, `__mark` and
   `__name` are the mark, the name and the endorsement; `wts-nav` is the menu, with the current page marked by
-  `aria-current="page"`; `wts-phase` and `wts-phase__tag` are the beta banner. The kit sets the sizes, the gaps,
+  `aria-current="page"`; `wts-phase` and `wts-phase__tag` are the beta banner, whose words are the family
+  glossary's ("Beta", a space, "This site is still being improved.", on a phone "Still being improved.", then
+  "Report a problem", which leads to `/corrections#report`; [DECISIONS.md](DECISIONS.md), 22). The kit sets the sizes, the gaps,
   the current page's underline and the phone layout, so `src/index.css` has only what this site adds: the lifted
   heather of the endorsement's spine, and a thicker underline under the pointer.
 - `<body class="wts-headings">` sets headings in Source Serif 4. `scripts/postbuild.mjs` copies
@@ -74,6 +76,8 @@ heather, pale to dark, as countries are on the map.
 - Source Sans 3 for running text, controls, tables and figures, with tabular numerals in tables.
 - Nothing smaller than 13px (the `@theme` block in `src/index.css` sets the scale).
 - Running text on the text pages is held to 52rem (`.prose-page` in `src/index.css`).
+- Page text has curly apostrophes and quotation marks (’ “ ”), as the family glossary asks; straight ones are for
+  code ([DECISIONS.md](DECISIONS.md), 22).
 
 Both typefaces come from the kit and are served from this site; nothing is loaded from another host.
 

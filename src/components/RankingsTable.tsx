@@ -30,7 +30,7 @@ interface Props {
   balanced: boolean;
 }
 
-const fold = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const fold = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/’/g, "'").toLowerCase();
 
 export const RankingsTable: React.FC<Props> = ({ list, categories, region, onRegion, hrefFor, selectedIso, balanced }) => {
   const [sort, setSort] = useState<{ key: SortKey; desc: boolean }>({ key: 'rank', desc: false });

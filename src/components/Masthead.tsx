@@ -59,10 +59,12 @@ export const Masthead: React.FC<Props> = ({ view, compareOpen, mapHref, compareH
           stays on one line and the map comes first */}
       <div className="wts-phase">
         <p className="max-w-page mx-auto px-4 md:px-8">
-          <strong className="wts-phase__tag">Beta</strong>
+          {/* The family's words (the family glossary, “Phase banner”): the tag, a space, the Beta sentence, then
+              the link to the Corrections page's report section */}
+          <strong className="wts-phase__tag">Beta</strong>{' '}
           <span className="sm:hidden">Still being improved.</span>
-          <span className="hidden sm:inline">This site is still being improved, so figures and methods may change.</span>{' '}
-          <Link href="/corrections" className="py-0.5">Report a problem</Link>
+          <span className="hidden sm:inline">This site is still being improved.</span>{' '}
+          <Link href="/corrections#report" className="py-0.5">Report a problem</Link>
         </p>
       </div>
     </header>

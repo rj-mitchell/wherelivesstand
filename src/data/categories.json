@@ -26,7 +26,7 @@
   {
     "id": "rights",
     "name": "Civil liberties and inclusion",
-    "description": "Press freedom, liberal democracy, academic and religious freedom, women's status, and LGBTQ+ legal equality.",
+    "description": "Press freedom, liberal democracy, academic and religious freedom, women’s status, and LGBTQ+ legal equality.",
     "indicators": [
       "rsf_press_freedom",
       "vdem_liberal_democracy",

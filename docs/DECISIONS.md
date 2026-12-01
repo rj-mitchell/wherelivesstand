@@ -167,3 +167,39 @@ small to pick out on the map, such as Macao, is found there. Before, the menu wa
 phone, with its last items off the right-hand edge; now it is one line down to 360 pixels wide, wraps "About" to a
 second line on a narrower phone, and never runs off the edge. The beta banner is the kit's grey strip, still one line so that the map comes
 first (decision 6) ([DESIGN.md](DESIGN.md#the-family-kit)) (1 December 2026).
+
+### 22. The family's words
+
+The owner reviewed where the six sites' wording had drifted apart and agreed one set of words (1 December 2026); the
+standard is the charity's family glossary (`family/GLOSSARY.md`) as revised that day, and where the site and the
+glossary disagreed the site changed. Here:
+
+- The beta banner says "Beta", a space, "This site is still being improved." (on a phone "Still being improved."),
+  then "Report a problem". Before, it added "so figures and methods may change", and the tag ran into the sentence.
+- The site is served by Cloudflare alone and has no server to take a report form, so, as the glossary allows for
+  it, the Corrections page's "Reporting a problem" section (`/corrections#report`) gives the email address and what
+  to put in the email. The banner's link and the 404 page's "please tell us" lead there.
+- A page reached from the footer has the link's word as its title and heading: "About" (was "About Where Lives
+  Stand"), "Corrections" (was "Corrections and problems"), "Accessibility" (was "Accessibility statement") and
+  "Privacy" (was "Privacy notice"). "Press and citing" became "Press", the name About links to it by.
+- Corrections: the log is headed "Corrections log" (was "Corrections made"); after the response times comes the
+  family's sentence on what comes first; and the words that were linked as "impartiality policy" now say where the
+  link goes, Where They Stand's corrections page, which summarises the policy.
+- About: "Running the site" (was "Who runs it") in the glossary's words, which end "a Where They Stand project"
+  rather than "a project of Where They Stand"; "More about the site" (was "Other pages").
+- Privacy follows the family's skeleton: the first sentence "This site uses no cookies, advertising or tracking, and
+  needs no account.", "Last updated" under it, "Data controller", what is kept, "Your rights", and a link to the
+  Information Commissioner's Office's complaints page. The measurement version (decision 19) has the same headings.
+- Accessibility: "We reply within 5 working days, and decide within 20 working days." (was "We aim to reply within
+  five working days"), the sections named as on the other sites ("Standard and testing", "Known limitations",
+  "Reporting a problem"), and a link to the Equality Advisory and Support Service. Its line on JavaScript was wrong
+  since the pages were prerendered, and now says what a reader without it sees: the figures under the balanced
+  weights.
+- The skip link is "Skip to main content"; the 404 page has the family's sentence, the site's three main links and
+  the request to report a broken link; the footer's licence sentence is "The code is under AGPL-3.0 and the site's
+  own text under CC BY 4.0; each figure is under its publisher's terms."
+- Page text has curly apostrophes and quotation marks, in the pages, the dataset's names and descriptions
+  (`scripts/build_dataset.py`, `SOURCES.md`, "Côte d’Ivoire") and the page descriptions; the two filters match a
+  straight apostrophe typed by a reader. Straight ones stay in code.
+
+The site still writes as "we". `test/build/pages.test.ts` pins these words in the built pages (1 December 2026).

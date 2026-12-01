@@ -29,11 +29,11 @@ const PAGE_TITLES: Record<Exclude<View, 'map'>, string> = {
   'behind-the-rankings': 'Behind the rankings',
   about: 'About',
   method: 'Methodology',
-  privacy: 'Privacy notice',
+  privacy: 'Privacy',
   terms: 'Terms of use',
-  accessibility: 'Accessibility statement',
-  corrections: 'Corrections and problems',
-  press: 'Press and citing',
+  accessibility: 'Accessibility',
+  corrections: 'Corrections',
+  press: 'Press',
   'not-found': 'Page not found',
 };
 
@@ -195,7 +195,7 @@ export default function App({ countries, location, lean = false }: Props) {
   return (
     <NavContext.Provider value={navigate}>
       <a href="#main" className="skip-link">
-        Skip to the content
+        Skip to main content
       </a>
       <Masthead
         view={s.view}
