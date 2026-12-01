@@ -349,8 +349,8 @@ export const Accessibility: React.FC = () => (
     </p>
     <h2>Known limits</h2>
     <ul>
-      <li>The map has about two hundred keyboard stops, one per country. Use the skip links, the search box or the table to go straight to a country. Countries too small to see at the current zoom, such as Vatican City, are not keyboard stops until you zoom in; they are in the search and the table.</li>
-      <li>The small territories and islands on the map are hard to hover or tap; they are all in the table and the search.</li>
+      <li>The map has about two hundred keyboard stops, one per country. Use the skip links or the table, whose “Filter by name” finds a country as you type, to go straight to a country. Countries too small to see at the current zoom, such as Vatican City, are not keyboard stops until you zoom in; they are in the table.</li>
+      <li>The small territories and islands on the map are hard to hover or tap; they are all in the table, which can be filtered by name.</li>
       <li>The site needs JavaScript to work out the scores. Without it you see only the page titles.</li>
     </ul>
     <h2>Problems and feedback</h2>
@@ -524,7 +524,7 @@ export const NotFound: React.FC<{ mapHref: string }> = ({ mapHref }) => (
   <Page title="Page not found">
     <p className="text-lg">There is no page at this address. It may have been mistyped, or it may have moved.</p>
     <p>
-      Try the <Link href={mapHref}>map and rankings</Link>, or find a country with the search above. A country's page is
+      Try the <Link href={mapHref}>map and rankings</Link>, or find a country by name in the table under the map. A country's page is
       at <code>/country/</code> followed by its three-letter code, such as <a href="/country/NOR">/country/NOR</a>.
     </p>
   </Page>
