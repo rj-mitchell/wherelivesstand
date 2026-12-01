@@ -7,9 +7,9 @@ UNDP, Transparency International, Reporters Without Borders, V-Dem, the Institut
 Notre Dame, Ookla and others. Readers choose how much each of eight dimensions counts, and the map, the rankings and
 each country's page follow. Every value links to its publisher and gives its year.
 
-The site is live at [wherelivesstand.com](https://wherelivesstand.com). It is a project of Where They Stand, which is
-applying to register as a charity in England and Wales ([wheretheystand.uk](https://wheretheystand.uk)). It is
-independent and is not affiliated with or endorsed by any of the publishers whose figures it uses.
+The site is live at [wherelivesstand.com](https://wherelivesstand.com). It is a Where They Stand project. Where They
+Stand is applying to register as a charity in England and Wales ([wheretheystand.uk](https://wheretheystand.uk)).
+Where Lives Stand is independent and is not affiliated with or endorsed by any of the publishers whose figures it uses.
 
 ## Status
 

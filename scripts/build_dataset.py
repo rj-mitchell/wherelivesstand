@@ -276,9 +276,9 @@ ind('vdem_religious_freedom', 'Freedom of religion', 'Religious freedom', 'right
     'Expert-coded freedom to choose, practise and change religion, including freedom from state religious repression. '
     'Averaged over the last three years, because this single question is rated by only a handful of experts per country.',
     3, 'Expert Academic', False, lambda: vdem_3yr('v2clrelig'), lambda v: f'{v:+.2f} V-Dem, three-year average')
-ind('georgetown_wps', 'Women, Peace and Security Index 2025', "Women's status", 'rights',
+ind('georgetown_wps', 'Women, Peace and Security Index 2025', "Women’s status", 'rights',
     'Georgetown Institute for Women, Peace and Security & PRIO', 'https://giwps.georgetown.edu/the-index/', 'Index 0-1',
-    "Women's inclusion (education, jobs, finance, politics), justice (legal discrimination, son bias) and security (intimate partner violence, community safety).",
+    "Women’s inclusion (education, jobs, finance, politics), justice (legal discrimination, son bias) and security (intimate partner violence, community safety).",
     2, NORM, False, wps, lambda v: f'{v:.3f} / 1')
 ind('lgbtq_equality', 'LGBTQ+ legal equality index', 'LGBTQ+ equality', 'rights',
     'Equaldex Equality Index via Our World in Data', 'https://ourworldindata.org/grapher/lgbt-legal-equality-index', 'Score 0-100',
@@ -334,7 +334,7 @@ CATEGORIES = [
     dict(id='governance', name='Governance and rule of law',
          description='Clean government, courts and contracts that work, effective public services, and sound regulation.'),
     dict(id='rights', name='Civil liberties and inclusion',
-         description="Press freedom, liberal democracy, academic and religious freedom, women's status, and LGBTQ+ legal equality."),
+         description="Press freedom, liberal democracy, academic and religious freedom, women’s status, and LGBTQ+ legal equality."),
     dict(id='economy', name='Economy, labour and living costs',
          description='Income levels adjusted for local prices, inequality, joblessness, working hours, and economic sophistication.'),
     dict(id='health', name='Health, education and family',
@@ -526,18 +526,18 @@ def write_sources_md(inds, cats, n_ranked):
              '## Scoring each indicator', '',
              'Each indicator is rescaled to a score from 0 to 100 between two goalposts, set at the 2.5th and 97.5th '
              'percentiles of the countries\' values (on a log scale for skewed figures such as income), and turned '
-             'round where a lower value is better. A value beyond a goalpost scores 0 or 100. A country\'s world rank on '
-             'an indicator comes from its value, so values beyond the goalposts still rank in order. A dimension\'s score is the average of the indicator scores a country has in it; if the '
+             'round where a lower value is better. A value beyond a goalpost scores 0 or 100. A country’s world rank on '
+             'an indicator comes from its value, so values beyond the goalposts still rank in order. A dimension’s score is the average of the indicator scores a country has in it; if the '
              'country has fewer than half of them, the dimension is n/a and the overall score is the average of the '
              'other dimensions.', '',
-             f'V-Dem\'s freedom-of-religion score is averaged over its last three years ({vdem_years}), because it '
+             f'V-Dem’s freedom-of-religion score is averaged over its last three years ({vdem_years}), because it '
              'rests on a single question rated by a handful of experts per country and moves a lot from year to '
              'year. It is the only averaged value.', '',
              'The files as downloaded from each publisher are kept in `data/sources/`; `scripts/fetch_sources.sh` '
              'downloads them again.', '',
              '## The indicators', '',
              'Grouped by dimension. “Lower is better” marks an indicator turned round for scoring. The goalposts are '
-             'the values that score 0 and 100, in the publisher\'s units.', '']
+             'the values that score 0 and 100, in the publisher’s units.', '']
     for c in cats:
         lines += [f"### {c['name']}", '',
                   '| Indicator | Publisher | Data years | Countries | Lower is better | Goalposts (score 0 to 100) |',
@@ -555,9 +555,9 @@ def write_sources_md(inds, cats, n_ranked):
               '- The Global Terrorism Index (IEP) was left out because terrorism is already one of the 23 indicators '
               'in the Global Peace Index, and more than half of countries score exactly 0.',
               '- The International Property Rights Index was left out because it is published by an advocacy group '
-              'and largely repeats the World Bank\'s rule-of-law measure.',
+              'and largely repeats the World Bank’s rule-of-law measure.',
               '- The ITUC Global Rights Index was left out because its website was offline when this dataset was '
-              'built. The ILO\'s SDG indicator 8.8.2 was also left out, because the ILO says it “is not intended as '
+              'built. The ILO’s SDG indicator 8.8.2 was also left out, because the ILO says it “is not intended as '
               'a tool to compare compliance among ILO member States”.',
               '- Housing affordability, access to public transport and the KidsRights Index were left out because no '
               'source covers most countries.',

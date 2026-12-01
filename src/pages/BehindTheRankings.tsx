@@ -31,8 +31,10 @@ export const BehindTheRankings: React.FC<Props> = ({ categories, indicators, hre
   const shown = critiques.filter(c => {
     if (cat !== 'all' && c.meta.category !== cat) return false;
     if (risk !== 'all' && c.biasRisk !== risk) return false;
-    const needle = q.trim().toLowerCase();
-    return !needle || [c.meta.name, c.meta.source, c.whatItMeasures, c.blindSpot].some(t => t.toLowerCase().includes(needle));
+    // The page's text has curly apostrophes; a reader may type either kind
+    const fold = (t: string) => t.replace(/’/g, "'").toLowerCase();
+    const needle = fold(q.trim());
+    return !needle || [c.meta.name, c.meta.source, c.whatItMeasures, c.blindSpot].some(t => fold(t).includes(needle));
   });
 
   const query = q.trim();
@@ -101,7 +103,7 @@ export const BehindTheRankings: React.FC<Props> = ({ categories, indicators, hre
 
       <section id="every-index" aria-labelledby="every-title" className="scroll-mt-4">
         <h2 id="every-title">Every index</h2>
-        <p>Each index's strengths, weaknesses and blind spot, with a judgement of how much its design could tilt the results.</p>
+        <p>Each index’s strengths, weaknesses and blind spot, with a judgement of how much its design could tilt the results.</p>
         <div className="mt-4 flex flex-wrap gap-3 font-sans text-sm items-end">
           <div>
             <label htmlFor="bias-cat" className="block font-semibold">Dimension</label>
@@ -155,7 +157,7 @@ export const BehindTheRankings: React.FC<Props> = ({ categories, indicators, hre
                     <>
                       {' '}
                       <a href={c.meta.sourceUrl} data-wts-conversion="source_opened">
-                        The publisher's page
+                        The publisher’s page
                       </a>
                     </>
                   )}

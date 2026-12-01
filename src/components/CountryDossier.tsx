@@ -182,7 +182,7 @@ export const CountryDossier: React.FC<Props> = ({
                 </tbody>
               </table>
               {categories.some(cat => c.dimensions[cat.id] == null) && (
-                <p className="text-sm text-muted mt-2">n/a: fewer than half of that dimension's indicators cover {c.name}, so it is left out of the overall score.</p>
+                <p className="text-sm text-muted mt-2">n/a: fewer than half of that dimension’s indicators cover {c.name}, so it is left out of the overall score.</p>
               )}
             </section>
           )}
@@ -275,7 +275,7 @@ export const CountryDossier: React.FC<Props> = ({
                 ))}
               </dl>
               <p className="text-sm text-muted mt-2">
-                Climate figures are 1970 to 2000 WorldClim normals for the country's cities, weighted by population.
+                Climate figures are 1970 to 2000 WorldClim normals for the country’s cities, weighted by population.
                 {c.coverage && <> {c.name} is covered by {c.coverage.replace('/', ' of ')} indicators.</>}
               </p>
             </section>

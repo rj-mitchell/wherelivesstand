@@ -23,8 +23,8 @@ export const SiteFooter: React.FC = () => (
         </nav>
         <p className="mt-2 max-w-prose">
           Independent. Not affiliated with any of the publishers whose figures it uses. Data last updated{' '}
-          {formatDate(DATA_UPDATED)}. Code under the GNU Affero General Public License 3.0, the site's own text under CC
-          BY 4.0, and each figure under its publisher's terms. Country names and map boundaries are those of the sources
+          {formatDate(DATA_UPDATED)}. The code is under AGPL-3.0 and the site’s own text under CC BY 4.0; each figure
+          is under its publisher’s terms. Country names and map boundaries are those of the sources
           and of Natural Earth, and imply no view on the status of any territory or border.
         </p>
         {/* While measuring (src/config.ts, ADS), a control that opens the family kit's banner again: not one of the six
