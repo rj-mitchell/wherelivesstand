@@ -38,7 +38,7 @@ node ../wheretheystand-charity/family/kit/sync.mjs --site lives --out public/fam
   glossary's ("Beta", a space, "This site is still being improved.", on a phone "Still being improved.", then
   "Report a problem", which leads to `/corrections#report`; [DECISIONS.md](DECISIONS.md), 22). The kit sets the sizes, the gaps,
   the current page's underline, the hover and the phone layout, so `src/index.css` adds nothing to the header.
-- `<body class="wts-base wts-headings wts-cloth--lives">` takes the kit's page (kit 2.5.0, its lists 2.5.1;
+- `<body class="wts-base wts-headings wts-cloth--lives">` takes the kit's page (kit 2.5.0, its lists 2.5.1, now 2.5.2;
   [DECISIONS.md](DECISIONS.md), 23): its text and heading sizes, links, lists, focus ring and the page as a column
   with the footer at its foot (`#root`, which holds the header, the main content and the footer, carries the column
   on); `wts-cloth--lives` gives the band, links and focus ring the site's heather. The kit's base has no weight, so
