@@ -67,5 +67,13 @@ test('on: the privacy notice must be finished before it is built, and says what 
     'https://business.safety.google/privacy/', '“Measurement choices”', 'Nothing is loaded from Google until you choose',
     'No ads are ever shown', 'nothing on them is personalised', 'registered in England and Wales (charity number',
     '<h2>Data controller</h2>', '<h2>Legal basis</h2>', '{LEGAL_BASIS}', '<h2>Your rights</h2>', 'ICO_COMPLAINT_URL',
+    // the owner's privacy audit (docs/DECISIONS.md, 25)
+    'Google LLC receives this information as an independent controller', 'in your own browser (in its local storage',
+    'cookies whose names start “_gcl_”', 'short-lived security cookie', 'Its analytics and visitor tracking are turned off',
+    '<h2>Outside the UK</h2>', 'goes to Google LLC, which is based in the United States',
+    'Google is also certified under the UK Extension', 'CLOUDFLARE_DPA_URL',
+    'You can withdraw your consent to measurement at any time, as above; this does not affect measurement made before you withdrew it.',
+    'You also have the right to object', '<h2>Complaints</h2>', 'Information Commission (the ICO)',
   ]) assert.ok(words.includes(phrase), phrase);
+  assert.ok(!words.includes('Commissioner'));
 });

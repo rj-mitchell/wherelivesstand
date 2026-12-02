@@ -261,3 +261,35 @@ the charity's `family/GLOSSARY.md`; family kit 2.5.2 came with them, changing no
 
 `test/build/pages.test.ts` pins the legal basis and the liability sentence in the built pages, and
 `test/measure.test.ts` the measurement version's "Legal basis".
+
+### 25. The privacy notices after the owner's privacy audit (the owner, 2 December 2026)
+
+The owner had the family's privacy notices audited and asked for the changes to be made at once. Both notices, the
+live one and the draft for when measurement is on (decision 19), are dated 2 December 2026 and now:
+
+- Say that Cloudflare, Inc. hosts the site on its network, as our processor; that its analytics and visitor
+  tracking are turned off; and that if it has to check that a visitor isn't an automated program it may set a
+  short-lived security cookie for that purpose only. The first sentence still says the site uses no cookies, as the
+  glossary has it; the security cookie is the exception the notice explains. The site is a Cloudflare Worker serving
+  static files, so there is no server, AI or backup to describe.
+- Say that email to admin@wherelivesstand.com passes through Cloudflare's email routing to the charity's email
+  account at Google (Gmail).
+- Have an "Outside the UK" section, before "Legal basis" (the site has no "Other organisations" section): Cloudflare
+  in the United States, certified under the UK Extension to the EU–US Data Privacy Framework, with the EU standard
+  contractual clauses and the UK Addendum in its data processing addendum (linked); email kept by Google, also
+  certified under the UK Extension; and that people can ask for a copy of these safeguards. The draft adds that what
+  the Google tag sends goes to Google LLC, in the United States.
+- Name the rights to a copy, correction, deletion and restriction in "Your rights", with the right to object to
+  what rests on legitimate interests in its own paragraph; the draft also says consent to measurement can be
+  withdrawn at any time without affecting measurement made before.
+- Have a "Complaints" section after "Your rights": complain to us first, we acknowledge within 30 days, keep people
+  told and tell them the outcome, and they can complain to the Information Commission (the ICO), which now appears
+  once.
+
+In the draft, Google is named as Google LLC where it is said to receive the measurement, and "no cookie is set"
+became "Google sets no cookie", since Cloudflare's security cookie is possible either way. The draft already said
+that the choice is kept in the reader's own browser storage, that the "_gcl_" cookies last 90 days, and how to
+withdraw. No code changed: the site sets no cookie or storage itself, and the only storage code is the kit's
+measure.js consent record, which is off.
+
+`test/build/pages.test.ts` pins the new parts of the live notice, and `test/measure.test.ts` those of the draft.

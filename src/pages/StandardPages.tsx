@@ -21,6 +21,8 @@ const HUB_URL = 'https://wheretheystand.uk/';
 // The hub's page that summarises the charity's impartiality policy and how corrections are handled
 const HUB_CORRECTIONS_URL = 'https://wheretheystand.uk/corrections';
 const ICO_COMPLAINT_URL = 'https://ico.org.uk/make-a-complaint/';
+// Cloudflare's data processing addendum, which carries the safeguards for information it handles in the United States
+const CLOUDFLARE_DPA_URL = 'https://www.cloudflare.com/cloudflare-customer-dpa/';
 const SISTERS = [
   { name: 'Where MPs Stand', url: 'https://wherempsstand.com' },
   { name: 'Where Councils Stand', url: 'https://wherecouncilsstand.com' },
@@ -170,10 +172,12 @@ const PrivacyToday: React.FC = () => (
     </p>
     <h2>Visiting the site</h2>
     <p>
-      The site is served by Cloudflare, Inc., which handles every request. Like any web server, Cloudflare receives your
-      IP address and the details your browser sends (such as the page asked for and the browser’s name), to deliver
-      the page and to protect the site from attack. Cloudflare’s privacy policy describes how it treats that
-      information. We do not add analytics, and Where They Stand does not receive or keep a record of visits.
+      Cloudflare, Inc. hosts the site on its network, as our processor, and handles every request. Like any web server,
+      Cloudflare receives your IP address and the details your browser sends (such as the page asked for and the
+      browser’s name), to deliver the page and to protect the site from attack. Its analytics and visitor tracking are
+      turned off. If it has to check that a visitor isn’t an automated program, it may set a short-lived security
+      cookie for that purpose only. Cloudflare’s privacy policy describes how it treats that information. We do not add
+      analytics, and Where They Stand does not receive or keep a record of visits.
     </p>
     <p>
       The typefaces, the map and the figures all come from this site; nothing is loaded from Google or any other
@@ -181,16 +185,35 @@ const PrivacyToday: React.FC = () => (
     </p>
     <h2>Emails</h2>
     <p>
-      If you email <Email />, we keep your message and address only as long as we need them to deal with what you
-      raised, and do not pass them on.
+      Email sent to <Email /> passes through Cloudflare’s email routing to the charity’s email account at Google
+      (Gmail). We keep your message and address only as long as we need them to deal with what you raised, and do not
+      pass them on.
+    </p>
+    <h2>Outside the UK</h2>
+    <p>
+      Cloudflare is based in the United States, so information it handles for us may be processed there. Cloudflare is
+      certified under the UK Extension to the EU–US Data Privacy Framework, and its{' '}
+      <a href={CLOUDFLARE_DPA_URL}>data processing addendum</a> adds the EU standard contractual clauses with the UK
+      Addendum. Email we receive is kept by Google under its own terms, possibly in the United States, where Google is
+      also certified under the UK Extension. You can ask us for a copy of these safeguards.
     </p>
     <h2>Legal basis</h2>
     <p>{LEGAL_BASIS}</p>
     <h2>Your rights</h2>
     <p>
-      Under UK data protection law you can ask for a copy of what we hold about you, and ask for it to be corrected or
-      deleted. Email <Email />. You can also{' '}
-      <a href={ICO_COMPLAINT_URL}>complain to the Information Commissioner’s Office</a>.
+      Under UK data protection law you can ask for a copy of information held about you, ask for it to be corrected or
+      deleted, or ask us to restrict how it is used. Email <Email />.
+    </p>
+    <p>
+      You also have the right to object to our using information about you on the basis of legitimate interests (see
+      “Legal basis”). Tell us, and we will stop unless our reasons for carrying on outweigh your interests, rights and
+      freedoms.
+    </p>
+    <h2>Complaints</h2>
+    <p>
+      If you’re unhappy with how we have handled information about you, please tell us first at <Email />. We
+      acknowledge every complaint within 30 days, keep you told of progress and tell you the outcome. You can also
+      complain to the <a href={ICO_COMPLAINT_URL}>Information Commission (the ICO)</a>.
     </p>
   </Page>
 );
@@ -213,10 +236,12 @@ const PrivacyMeasurement: React.FC = () => (
     </p>
     <h2>Visiting the site</h2>
     <p>
-      The site is served by Cloudflare, Inc., which handles every request. Like any web server, Cloudflare receives your
-      IP address and the details your browser sends (such as the page asked for and the browser’s name), to deliver
-      the page and to protect the site from attack. Cloudflare’s privacy policy describes how it treats that
-      information. We do not add analytics, and Where They Stand does not receive or keep a record of visits.
+      Cloudflare, Inc. hosts the site on its network, as our processor, and handles every request. Like any web server,
+      Cloudflare receives your IP address and the details your browser sends (such as the page asked for and the
+      browser’s name), to deliver the page and to protect the site from attack. Its analytics and visitor tracking are
+      turned off. If it has to check that a visitor isn’t an automated program, it may set a short-lived security
+      cookie for that purpose only. Cloudflare’s privacy policy describes how it treats that information. We do not add
+      analytics, and Where They Stand does not receive or keep a record of visits.
     </p>
     <p>
       The typefaces, the map and the figures all come from this site. Unless you agree to measurement (below), nothing
@@ -233,13 +258,13 @@ const PrivacyMeasurement: React.FC = () => (
     </p>
     <p>
       Nothing is loaded from Google until you choose. A box at the top of the page asks you, with “Accept” and
-      “Reject”. If you reject, or don’t choose, nothing is loaded from Google and no cookie is set. If you accept, your
-      browser loads the Google tag from Google, which sets cookies whose names start “_gcl_” on this site, and sends
-      Google your IP address, details of your browser, the address of the page and the action. Google uses them to
-      count how many visits from its ads led to that action.
+      “Reject”. If you reject, or don’t choose, nothing is loaded from Google and Google sets no cookie. If you accept,
+      your browser loads the Google tag from Google, which sets cookies whose names start “_gcl_” on this site, and
+      sends Google your IP address, details of your browser, the address of the page and the action. Google uses them
+      to count how many visits from its ads led to that action.
     </p>
     <p>
-      Google receives this information as an independent controller, for its own purposes, under the{' '}
+      Google LLC receives this information as an independent controller, for its own purposes, under the{' '}
       <a href="https://business.safety.google/adscontrollerterms/">Google Ads Controller-Controller Data Protection Terms</a>.
       How it uses it is set out in <a href="https://policies.google.com/privacy">Google’s privacy policy</a> and on its{' '}
       <a href="https://business.safety.google/privacy/">Business Data Responsibility</a> page. Google says its “_gcl_”
@@ -262,16 +287,37 @@ const PrivacyMeasurement: React.FC = () => (
     </p>
     <h2>Emails</h2>
     <p>
-      If you email <Email />, we keep your message and address only as long as we need them to deal with what you
-      raised, and do not pass them on.
+      Email sent to <Email /> passes through Cloudflare’s email routing to the charity’s email account at Google
+      (Gmail). We keep your message and address only as long as we need them to deal with what you raised, and do not
+      pass them on.
+    </p>
+    <h2>Outside the UK</h2>
+    <p>
+      Cloudflare is based in the United States, so information it handles for us may be processed there. Cloudflare is
+      certified under the UK Extension to the EU–US Data Privacy Framework, and its{' '}
+      <a href={CLOUDFLARE_DPA_URL}>data processing addendum</a> adds the EU standard contractual clauses with the UK
+      Addendum. If you agree to measurement, what the Google tag sends goes to Google LLC, which is based in the United
+      States. Email we receive is kept by Google under its own terms, possibly in the United States. Google is also
+      certified under the UK Extension. You can ask us for a copy of these safeguards.
     </p>
     <h2>Legal basis</h2>
     <p>{LEGAL_BASIS}</p>
     <h2>Your rights</h2>
     <p>
-      Under UK data protection law you can ask for a copy of what we hold about you, ask for it to be corrected or
-      deleted, and withdraw your consent to measurement at any time as above. Email <Email />. You can also{' '}
-      <a href={ICO_COMPLAINT_URL}>complain to the Information Commissioner’s Office</a>.
+      Under UK data protection law you can ask for a copy of information held about you, ask for it to be corrected or
+      deleted, or ask us to restrict how it is used. You can withdraw your consent to measurement at any time, as
+      above; this does not affect measurement made before you withdrew it. Email <Email />.
+    </p>
+    <p>
+      You also have the right to object to our using information about you on the basis of legitimate interests (see
+      “Legal basis”). Tell us, and we will stop unless our reasons for carrying on outweigh your interests, rights and
+      freedoms.
+    </p>
+    <h2>Complaints</h2>
+    <p>
+      If you’re unhappy with how we have handled information about you, please tell us first at <Email />. We
+      acknowledge every complaint within 30 days, keep you told of progress and tell you the outcome. You can also
+      complain to the <a href={ICO_COMPLAINT_URL}>Information Commission (the ICO)</a>.
     </p>
   </Page>
 );

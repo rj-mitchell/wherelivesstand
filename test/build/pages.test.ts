@@ -236,6 +236,22 @@ test("the family's words: the banner, the skip link, the report section, the log
   assert.ok(privacy.includes('<a href="https://ico.org.uk/make-a-complaint/">'));
   // The owner's decisions of 2 December 2026 (docs/DECISIONS.md, 24): the legal basis, and the Terms' liability sentence
   assert.match(text(privacy), /Legal basisWe rely on legitimate interests: /);
+  // The notices after the owner's privacy audit (docs/DECISIONS.md, 25): Cloudflare as host and its security cookie,
+  // email through Cloudflare to Gmail, transfers, the right to object on its own, and complaints to us and the ICO
+  for (const h of ['Outside the UK', 'Legal basis', 'Your rights', 'Complaints']) assert.ok(privacy.includes(`<h2>${h}</h2>`), h);
+  assert.match(text(privacy), /Emails.*Outside the UK.*Legal basis.*Your rights.*Complaints/);
+  for (const words of [
+    'Cloudflare, Inc. hosts the site on its network, as our processor, and handles every request.',
+    'Its analytics and visitor tracking are turned off. If it has to check that a visitor isn’t an automated program, it may set a short-lived security cookie for that purpose only.',
+    'Email sent to admin@wherelivesstand.com passes through Cloudflare’s email routing to the charity’s email account at Google (Gmail).',
+    'Cloudflare is certified under the UK Extension to the EU–US Data Privacy Framework, and its data processing addendum adds the EU standard contractual clauses with the UK Addendum.',
+    'ask us to restrict how it is used.',
+    'Your rightsUnder UK data protection law you can ask for a copy of information held about you, ask for it to be corrected or deleted, or ask us to restrict how it is used. Email admin@wherelivesstand.com.You also have the right to object',
+    'We acknowledge every complaint within 30 days, keep you told of progress and tell you the outcome. You can also complain to the Information Commission (the ICO).',
+  ]) assert.ok(text(privacy).includes(words), words);
+  assert.ok(privacy.includes('<a href="https://www.cloudflare.com/cloudflare-customer-dpa/">data processing addendum</a>'));
+  assert.equal(privacy.split('https://ico.org.uk/make-a-complaint/').length, 2, 'the ICO once');
+  assert.doesNotMatch(text(privacy), /Commissioner|Hostkey|Anthropic|Backblaze|backup/);
   assert.ok(text(read('terms.html')).includes('To the extent the law allows, Where They Stand is not liable for any loss arising from use of, or reliance on, the site.'));
   const about = text(read('about.html'));
   assert.ok(about.includes('Running the siteWhere Lives Stand is a Where They Stand project. Where They Stand is applying to register as a charity in England and Wales (wheretheystand.uk). Until it is registered, the site is run by its founder, Rob Mitchell; once it is registered, the charity will run it.'));
