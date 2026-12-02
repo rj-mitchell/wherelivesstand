@@ -122,9 +122,9 @@ export const WorldMap: React.FC<Props> = ({ byIso, rankedCount, scale, region, r
   return (
     // Positioned, so that the skip link below shows over the map when it is focused rather than at the top of the page
     <figure className="relative m-0" aria-labelledby="map-caption">
-      {/* One row: the region tabs scroll sideways on a phone, with a faded edge where more lie off the row; the
-          zoom buttons stay at the end */}
-      <div className="flex items-center justify-between gap-2 mb-2 no-print">
+      {/* One row: the region tabs scroll sideways on a phone, with a faded edge where more lie off the row; on a
+          computer they wrap, so that every region shows. The zoom buttons stay at the end */}
+      <div className="flex items-center lg:items-start justify-between gap-2 mb-2 no-print">
         <RegionTabs region={region} onRegion={onRegion} />
         <div role="group" aria-label="Zoom" className="flex gap-1 shrink-0">
           <button type="button" className="wts-button wts-button--secondary px-0" onClick={() => zoomBy(1.5)} aria-label="Zoom in">

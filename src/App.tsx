@@ -240,20 +240,22 @@ export default function App({ countries, location, lean = false }: Props) {
                   </button>
                   <span role="status" className="text-ink">{copied ? 'Link copied.' : ''}</span>
                 </p>
-                {!lean && (
-                  <div className="mt-12">
-                    <RankingsTable
-                      list={list}
-                      categories={categories}
-                      region={s.region}
-                      onRegion={setRegion}
-                      hrefFor={hrefFor}
-                      selectedIso={country?.iso3 ?? null}
-                      balanced={balanced}
-                    />
-                  </div>
-                )}
               </div>
+              {/* The rankings come next in the source, as on a phone's screen; on a computer they run under both the
+                  weights and the map, across the whole column, so that every column of the table shows */}
+              {!lean && (
+                <div className="mt-4 lg:col-span-2 lg:row-start-2 min-w-0">
+                  <RankingsTable
+                    list={list}
+                    categories={categories}
+                    region={s.region}
+                    onRegion={setRegion}
+                    hrefFor={hrefFor}
+                    selectedIso={country?.iso3 ?? null}
+                    balanced={balanced}
+                  />
+                </div>
+              )}
               <div
                 ref={panelRef}
                 style={panelHeight ? { minHeight: panelHeight } : undefined}

@@ -129,12 +129,13 @@ The count of countries, the data date and "Copy a link to this view" sit under t
   the band; on a phone (640 pixels and under) it is one line under the name down to 360 pixels wide, and on a
   narrower phone "About" wraps to a second line, never running off the edge. A place is found on the map, or by
   name with the table's "Filter by name", which covers the ranked and the unranked alike.
-- The region row also scrolls sideways on a phone. Where more tabs lie off either end, that end fades out under an
-  arrow that scrolls the row along when tapped, and the chosen region's tab is always scrolled into view. On a
-  computer, beside the weights in the family's column, the last three tabs lie behind the arrow too.
+- The region row also scrolls sideways on a phone or tablet. Where more tabs lie off either end, that end fades
+  out under an arrow that scrolls the row along when tapped, and the chosen region's tab is always scrolled into
+  view. On a computer (1024 pixels and up) the tabs wrap onto a second line beside the zoom buttons instead, so
+  every region shows.
 - In the page's source order the map and the table come first and the weights after them, as on a phone's screen.
-  From 1024 pixels wide the grid places the weights in the left-hand column, sticky and as tall as the map's foot
-  (`App.tsx` measures it).
+  From 1024 pixels wide the grid places the weights in the left-hand column beside the map, as tall as the map's
+  foot (`App.tsx` measures it), and the rankings under both, across the whole column.
 - The map has two skip links, shown when focused: to the table and to the weights.
 - The map's hover card is as wide as its longest line, so no line wraps.
 
@@ -143,9 +144,8 @@ its summary in a tooltip that is also read out to screen readers. Each dimension
 button beside its name, with a slider for each; moving one turns per-indicator weights on, so there is no separate
 switch. The dimensions are spread evenly down to the map's foot, never shorter than their content.
 
-The table of rankings scrolls sideways where it is wider than its column (on a phone or tablet, and beside the
-weights on a computer). Its rank and country columns stay pinned at the start on their
-row's own background, with a rule at their edge once other columns have scrolled under them, so the country stays in
+The table of rankings scrolls sideways where it is wider than its column (on a phone or tablet; from 1024 pixels
+wide every column shows). Its rank and country columns stay pinned at the start on their row's own background, with a rule at their edge once other columns have scrolled under them, so the country stays in
 view; the fade marks only the far end.
 
 The country page and the comparison are modal dialogs. While one is open, everything else on the page is `inert`
