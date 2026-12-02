@@ -66,6 +66,6 @@ test('on: the privacy notice must be finished before it is built, and says what 
     'The legal basis is your consent', '90 days', 'https://policies.google.com/technologies/retention',
     'https://business.safety.google/privacy/', '“Measurement choices”', 'Nothing is loaded from Google until you choose',
     'No ads are ever shown', 'nothing on them is personalised', 'registered in England and Wales (charity number',
-    '<h2>Data controller</h2>', '<h2>Your rights</h2>', 'ICO_COMPLAINT_URL',
+    '<h2>Data controller</h2>', '<h2>Legal basis</h2>', '{LEGAL_BASIS}', '<h2>Your rights</h2>', 'ICO_COMPLAINT_URL',
   ]) assert.ok(words.includes(phrase), phrase);
 });

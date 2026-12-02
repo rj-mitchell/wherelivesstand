@@ -36,8 +36,13 @@ const RUNS_THE_SITES =
   'Where They Stand is applying to register as a charity in England and Wales. Until it is registered, the sites are run by its founder, Rob Mitchell, who is the data controller for the personal information described here. Once it is registered, the charity will be.';
 const RUNS_THE_SITES_SHORT =
   'Where They Stand is applying to register as a charity in England and Wales; until then the site is run by its founder, Rob Mitchell.';
+// The legal basis for what the site keeps to run itself (the family glossary, “The legal basis, on the privacy
+// page”): the emails people send, reports of problems and corrections among them, and Cloudflare's handling of each
+// request. Where They Stand keeps no record of visits itself.
+const LEGAL_BASIS =
+  'We rely on legitimate interests: running a free public website, replying to the people who write to us, including their reports of problems and corrections, and, through Cloudflare, delivering the site and keeping it secure.';
 const TERMS_UPDATED = '2026-11-06';
-const PRIVACY_UPDATED = '2026-12-01';
+const PRIVACY_UPDATED = '2026-12-02';
 
 export const About: React.FC<{ rankedCount: number; indicatorCount: number }> = ({ rankedCount, indicatorCount }) => (
   <Page title="About">
@@ -179,6 +184,8 @@ const PrivacyToday: React.FC = () => (
       If you email <Email />, we keep your message and address only as long as we need them to deal with what you
       raised, and do not pass them on.
     </p>
+    <h2>Legal basis</h2>
+    <p>{LEGAL_BASIS}</p>
     <h2>Your rights</h2>
     <p>
       Under UK data protection law you can ask for a copy of what we hold about you, and ask for it to be corrected or
@@ -191,7 +198,7 @@ const PrivacyToday: React.FC = () => (
 // The privacy notice for when measurement is on. A draft until the charity is registered: before turning measurement
 // on, put the charity number in place of NNNNNNN and change the date (scripts/postbuild.mjs refuses to build it
 // with either still a placeholder).
-const PRIVACY_MEASUREMENT_UPDATED = 'Last updated 21 November 2026 (draft, for when measurement is turned on).';
+const PRIVACY_MEASUREMENT_UPDATED = 'Last updated 2 December 2026 (draft, for when measurement is turned on).';
 
 const PrivacyMeasurement: React.FC = () => (
   <Page title="Privacy">
@@ -258,6 +265,8 @@ const PrivacyMeasurement: React.FC = () => (
       If you email <Email />, we keep your message and address only as long as we need them to deal with what you
       raised, and do not pass them on.
     </p>
+    <h2>Legal basis</h2>
+    <p>{LEGAL_BASIS}</p>
     <h2>Your rights</h2>
     <p>
       Under UK data protection law you can ask for a copy of what we hold about you, ask for it to be corrected or
