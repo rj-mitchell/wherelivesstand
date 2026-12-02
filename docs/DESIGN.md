@@ -20,11 +20,16 @@ node ../wheretheystand-charity/family/kit/sync.mjs --site lives --out public/fam
 node ../wheretheystand-charity/family/kit/sync.mjs --site lives --out public/family --check   # verify
 ```
 
-- `head.html` goes into every page's `<head>` at build time (`vite.config.ts`): the favicons, `theme-color`, the
-  kit's stylesheets and fonts, and the link-preview card.
+- `head.html` goes into every page's `<head>` at build time (`vite.config.ts`): the favicons, the web manifest,
+  `theme-color`, the two typefaces' preloads, the kit's stylesheets and fonts, the site's name, locale and card
+  type for link previews, and the link-preview card. `publisher.html`, after it, tells search engines that Where
+  They Stand publishes the site. The site writes only its own title, description, canonical address and Open Graph
+  title, type, description and address.
 - `endorsement.html` (the spine and "A Where They Stand project") sits under the site's name in the header, and
-  `shelf.html` (every project, the charity line and Donate) at the foot of every page. The app gets both as strings
-  from the virtual module `virtual:family`.
+  `shelf.html` (every project, the charity line and Donate) and `footer.html` under it (the family's six links under
+  "About this site", then the family's short independence line and the site's own notices in its slot) at the foot
+  of every page (`src/components/SiteFooter.tsx`). The app gets the three as strings from the virtual module
+  `virtual:family`.
 - The header (`src/components/Masthead.tsx`) is drawn by the kit's classes in `family.css`, as on every site in the
   family (kit 2.4.0; [DECISIONS.md](DECISIONS.md), 21): `wts-masthead` is the band, which takes the site's cloth
   from `--wts-band`; `wts-masthead__inner` goes on the site's own column; `wts-masthead__brand`, `__mark` and
@@ -32,10 +37,22 @@ node ../wheretheystand-charity/family/kit/sync.mjs --site lives --out public/fam
   `aria-current="page"`; `wts-phase` and `wts-phase__tag` are the beta banner, whose words are the family
   glossary's ("Beta", a space, "This site is still being improved.", on a phone "Still being improved.", then
   "Report a problem", which leads to `/corrections#report`; [DECISIONS.md](DECISIONS.md), 22). The kit sets the sizes, the gaps,
-  the current page's underline and the phone layout, so `src/index.css` has only what this site adds: the lifted
-  heather of the endorsement's spine, and a thicker underline under the pointer.
-- `<body class="wts-headings">` sets headings in Source Serif 4. `scripts/postbuild.mjs` copies
-  `family/favicon.ico` to `/favicon.ico`.
+  the current page's underline, the hover and the phone layout, so `src/index.css` adds nothing to the header.
+- `<body class="wts-base wts-headings wts-cloth--lives">` takes the kit's page (kit 2.5.0; [DECISIONS.md](DECISIONS.md),
+  23): its text and heading sizes, links, lists, focus ring and the page as a column with the footer at its foot
+  (`#root`, which holds the header, the main content and the footer, carries the column on); `wts-cloth--lives`
+  gives the band, links and focus ring the site's heather. The kit's base has no weight, so any rule in
+  `src/index.css` wins over it; Tailwind's utilities are left out of its layers for the same reason. The map,
+  table, weights and dialogs (`.app-ui`) are spaced by their own utilities rather than by the kit's margins for
+  running text.
+- The page's column is the kit's `wts-wrap` (72rem with its gutter): the header's inner row, the beta banner's
+  sentence, the map view and the text pages (`src/pages/Page.tsx`); the shelf and the footer keep to it by
+  themselves. The map view has no wider column of its own ([DECISIONS.md](DECISIONS.md), 23).
+- The kit's parts for the rest: `wts-skip` (the page's skip link, and the map's two in-page ones, shown only while
+  focused), `wts-visually-hidden`, `wts-button` and `wts-button--secondary` (the zoom buttons, Close, Swap and
+  Compare), `wts-field` and `wts-label` (the filters and the dialogs' menus), `wts-choice` (the map's choice of
+  colour scale in a region), and `wts-lede` (a
+  text page's first paragraph). `scripts/postbuild.mjs` copies `family/favicon.ico` to `/favicon.ico`.
 - `measure.js` and `measure-csp.json` are the family's consent banner and Google tag loader, and the hosts the
   content security policy adds for it. While measurement is off, as it ships (`ADS` in `src/config.ts`;
   [DECISIONS.md](DECISIONS.md), 19), no page loads them. On, the banner sits at the top of the main content, or at
@@ -75,7 +92,9 @@ heather, pale to dark, as countries are on the map.
 - Source Serif 4 for the site's name and headings.
 - Source Sans 3 for running text, controls, tables and figures, with tabular numerals in tables.
 - Nothing smaller than 13px (the `@theme` block in `src/index.css` sets the scale).
-- Running text on the text pages is held to 52rem (`.prose-page` in `src/index.css`).
+- Body text is the kit's `--wts-text` (17px on a phone, 18px on a computer) and headings the kit's `--wts-h1` to
+  `--wts-h3`; Tailwind's `text-base`, `text-sm`, `text-xl` and `text-2xl` are those tokens.
+- Running text on the text pages is held to the kit's reading measure, 46rem (`.prose-page` in `src/index.css`).
 - Page text has curly apostrophes and quotation marks (’ “ ”), as the family glossary asks; straight ones are for
   code ([DECISIONS.md](DECISIONS.md), 22).
 
@@ -84,8 +103,8 @@ Both typefaces come from the kit and are served from this site; nothing is loade
 ## Colour
 
 Colours are CSS custom properties in `src/index.css`, most of them taken from the kit's tokens
-(`public/family/family.css`), so dark mode, which follows the system setting, swaps them in one place. Tailwind's
-default palette is not included.
+(`public/family/family.css`), so dark mode, which follows the system setting, swaps them in one place; the site's own
+colours give both values with `light-dark()`. Tailwind's default palette is not included.
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
@@ -111,8 +130,8 @@ The count of countries, the data date and "Copy a link to this view" sit under t
   narrower phone "About" wraps to a second line, never running off the edge. A place is found on the map, or by
   name with the table's "Filter by name", which covers the ranked and the unranked alike.
 - The region row also scrolls sideways on a phone. Where more tabs lie off either end, that end fades out under an
-  arrow that scrolls the row along when tapped, and the chosen region's tab is always scrolled into view. On a wide
-  screen every tab fits and neither arrow shows.
+  arrow that scrolls the row along when tapped, and the chosen region's tab is always scrolled into view. On a
+  computer, beside the weights in the family's column, the last three tabs lie behind the arrow too.
 - In the page's source order the map and the table come first and the weights after them, as on a phone's screen.
   From 1024 pixels wide the grid places the weights in the left-hand column, sticky and as tall as the map's foot
   (`App.tsx` measures it).
@@ -125,7 +144,7 @@ button beside its name, with a slider for each; moving one turns per-indicator w
 switch. The dimensions are spread evenly down to the map's foot, never shorter than their content.
 
 The table of rankings scrolls sideways where it is wider than its column (on a phone or tablet, and beside the
-weights on a laptop narrower than about 1400 pixels). Its rank and country columns stay pinned at the start on their
+weights on a computer). Its rank and country columns stay pinned at the start on their
 row's own background, with a rule at their edge once other columns have scrolled under them, so the country stays in
 view; the fade marks only the far end.
 
