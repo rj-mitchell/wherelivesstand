@@ -64,7 +64,7 @@ export const CompareDialog: React.FC<Props> = ({ a, b, choices, categories, indi
 
   const picker = (which: 'a' | 'b', value: string) => (
     <div className="flex-1 min-w-[12rem]">
-      <label htmlFor={`cmp-${which}`} className="flex items-center gap-2 text-sm font-semibold">
+      <label htmlFor={`cmp-${which}`} className="wts-label flex items-center gap-2 text-sm">
         <span className={`keep-colours inline-block w-3 h-3 ${which === 'a' ? 'bg-compare-a' : 'bg-compare-b'}`} aria-hidden="true" />
         {which === 'a' ? 'First country' : 'Second country'}
       </label>
@@ -72,7 +72,7 @@ export const CompareDialog: React.FC<Props> = ({ a, b, choices, categories, indi
         id={`cmp-${which}`}
         value={value}
         onChange={e => (which === 'a' ? onChange(e.target.value, b.iso3 === e.target.value ? a.iso3 : b.iso3) : onChange(a.iso3 === e.target.value ? b.iso3 : a.iso3, e.target.value))}
-        className="field mt-1"
+        className="wts-field"
       >
         {sorted.map(c => (
           <option key={c.iso3} value={c.iso3}>
@@ -88,7 +88,7 @@ export const CompareDialog: React.FC<Props> = ({ a, b, choices, categories, indi
   // grid, with the same columns in both
   const head = (
     <tr className="border-b border-ink text-left max-sm:hidden">
-      <th scope="col" className="py-1.5 pr-2 font-semibold w-[30%]"><span className="visually-hidden">Measure</span></th>
+      <th scope="col" className="py-1.5 pr-2 font-semibold w-[30%]"><span className="wts-visually-hidden">Measure</span></th>
       <th scope="col" className="py-1.5 px-2 font-semibold text-right w-[20%]">{a.name}</th>
       <th scope="col" className="py-1.5 px-2 font-semibold text-center w-[30%]">Who leads, and by how much</th>
       <th scope="col" className="py-1.5 pl-2 font-semibold w-[20%]">{b.name}</th>
@@ -106,7 +106,7 @@ export const CompareDialog: React.FC<Props> = ({ a, b, choices, categories, indi
           </h1>
           <div className="mt-4 flex flex-wrap items-end gap-3 no-print">
             {picker('a', a.iso3)}
-            <button type="button" className="btn" onClick={() => onChange(b.iso3, a.iso3)} aria-label="Swap the two countries">
+            <button type="button" className="wts-button wts-button--secondary" onClick={() => onChange(b.iso3, a.iso3)} aria-label="Swap the two countries">
               <Icon name="swap" />
               Swap
             </button>

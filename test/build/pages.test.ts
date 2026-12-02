@@ -132,10 +132,29 @@ test('the redirects: lower-case codes and trailing slashes are permanent, territ
   for (const c of withPages) assert.ok(!lines.has(`/country/${c.iso3} /country/${c.parentIso} 302`), c.iso3);
 });
 
-test('the site is described as published by Where They Stand, under no other name', () => {
-  const site = jsonLd(read('index.html')).find(d => d['@type'] === 'WebSite');
-  assert.equal(site.alternateName, undefined);
-  assert.deepEqual(site.publisher, { '@type': 'Organization', '@id': 'https://wheretheystand.uk/#org', name: 'Where They Stand', url: 'https://wheretheystand.uk/' });
+test('the site is described as published by Where They Stand, under no other name, in the family kit\'s words', () => {
+  // public/family/publisher.html, once in every page's head
+  for (const page of ['index', 'about', '404', 'country/GBR']) {
+    const graphs = jsonLd(read(`${page}.html`)).filter(d => d['@graph']);
+    assert.equal(graphs.length, 1, page);
+    const org = graphs[0]['@graph'].find((d: { '@type': string }) => d['@type'] === 'Organization');
+    const site = graphs[0]['@graph'].find((d: { '@type': string }) => d['@type'] === 'WebSite');
+    assert.deepEqual(org, { '@type': 'Organization', '@id': 'https://wheretheystand.uk/#org', name: 'Where They Stand', url: 'https://wheretheystand.uk/' }, page);
+    assert.equal(site.name, 'Where Lives Stand', page);
+    assert.equal(site.alternateName, undefined, page);
+    assert.deepEqual(site.publisher, { '@id': 'https://wheretheystand.uk/#org' }, page);
+  }
+});
+
+test('the head is the family kit\'s: one manifest, one of each sharing tag, the two typefaces preloaded once', () => {
+  for (const page of ['index', 'about', '404', 'country/GBR']) {
+    const html = read(`${page}.html`);
+    assert.deepEqual(html.match(/<link rel="manifest"[^>]*>/g), ['<link rel="manifest" href="/family/site.webmanifest">'], page);
+    for (const tag of ['og:site_name', 'og:locale', 'og:type', 'og:title', 'og:description', 'twitter:card']) {
+      assert.equal(html.match(new RegExp(`(property|name)="${tag}"`, 'g'))?.length, 1, `${page}: ${tag}`);
+    }
+  }
+  assert.ok(!existsSync(new URL('site.webmanifest', dist)), 'the old manifest at the root is gone');
 });
 
 test("every page's header is the family kit's, with the four links of its menu, and Methodology is not among them", () => {
@@ -166,6 +185,11 @@ test("every page's footer has the family's six links, and Corrections and About 
       ['/accessibility', 'Accessibility'], ['/privacy', 'Privacy'],
     ], page);
     assert.equal(links(read(`${page}.html`))[5][1], 'Source code', page);
+    // the family kit's footer (public/family/footer.html) under the shelf, with the site's notices in its slot
+    const html = read(`${page}.html`);
+    assert.match(html, /<nav class="wts-shelf"[\s\S]*<\/nav>\s*(<\/div>)?\s*<div>\s*<!-- Where They Stand family kit 2\.5\.0: footer/, page);
+    assert.match(html, /<p class="wts-foot__notices">Independent\. Not affiliated with any of the publishers whose figures it uses\. Data last updated [^<]+\. The code is under AGPL-3\.0/, page);
+    assert.ok(!html.includes('wts:notices'), page);
   }
   // The site names no people, so "If you're named" is a section of Corrections (docs/DECISIONS.md, 18)
   assert.match(read('corrections.html'), /<h2 id="named">If you’re named<\/h2>/);
@@ -193,7 +217,7 @@ test("the family's words: the banner, the skip link, the report section, the log
   // The charity's family/GLOSSARY.md as revised on 1 December 2026 (docs/DECISIONS.md, 22)
   for (const page of [...TEXT_PAGES, 'index', 'compare', '404', 'country/GBR']) {
     const html = read(`${page}.html`);
-    assert.match(html, /<a href="#main" class="skip-link">Skip to main content<\/a>/, page);
+    assert.match(html, /<a href="#main" class="wts-skip">Skip to main content<\/a>/, page);
     const banner = html.match(/<div class="wts-phase">[\s\S]*?<\/div>/)![0];
     // the tag, a space, the sentence (short on a phone), then the link to the report section
     assert.match(banner, /<strong class="wts-phase__tag">Beta<\/strong> <span[^>]*>Still being improved\.<\/span><span[^>]*>This site is still being improved\.<\/span> <a href="\/corrections#report"[^>]*>Report a problem<\/a>/, page);

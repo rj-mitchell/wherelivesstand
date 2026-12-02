@@ -194,7 +194,7 @@ export default function App({ countries, location, lean = false }: Props) {
 
   return (
     <NavContext.Provider value={navigate}>
-      <a href="#main" className="skip-link">
+      <a href="#main" className="wts-skip">
         Skip to main content
       </a>
       <Masthead
@@ -206,18 +206,18 @@ export default function App({ countries, location, lean = false }: Props) {
       <main id="main" tabIndex={-1} className="outline-hidden">
         {/* While measuring (src/config.ts, ADS), where the family kit's banner goes: in the page's column, at the top
             of the main content (docs/DECISIONS.md, 19) */}
-        {measureTag() ? <div data-wts-measure-slot="" className="max-w-page mx-auto px-4 md:px-8" /> : null}
+        {measureTag() ? <div data-wts-measure-slot="" className="wts-wrap" /> : null}
         {s.view === 'map' && (
-          <div className="max-w-page mx-auto px-4 md:px-8 pt-3 md:pt-4">
+          <div className="wts-wrap app-ui pt-3 md:pt-4">
             {/* The map comes first (docs/DECISIONS.md): the page's heading is for screen readers and the outline */}
-            <MapTitle id="map-title" tabIndex={-1} className="visually-hidden">
+            <MapTitle id="map-title" tabIndex={-1} className="wts-visually-hidden">
               {TAGLINE}: the map and rankings
             </MapTitle>
             {/* The map comes first in the page, as on screen on a phone; at desktop widths the grid puts the weights to
                 its left (docs/DECISIONS.md) */}
             <div className="grid lg:grid-cols-[minmax(17rem,22rem)_1fr] gap-x-10 gap-y-8 items-start">
               <div className="lg:col-start-2 lg:row-start-1 min-w-0">
-                <h2 className="visually-hidden">Map</h2>
+                <h2 className="wts-visually-hidden">Map</h2>
                 <WorldMap
                   byIso={byIso}
                   rankedCount={rankedCount}
@@ -235,25 +235,27 @@ export default function App({ countries, location, lean = false }: Props) {
                     {rankedCount} countries scored on {indicators.length} published indicators. Data last updated{' '}
                     {formatDate(DATA_UPDATED)}.
                   </span>
-                  <button type="button" onClick={copyLink} className="min-h-6 text-heather underline underline-offset-2 hover:text-ink active:decoration-2 cursor-pointer no-print">
+                  <button type="button" onClick={copyLink} className="min-h-6 pointer-coarse:min-h-11 text-heather underline underline-offset-[0.15em] hover:decoration-2 active:decoration-2 cursor-pointer no-print">
                     Copy a link to this view
                   </button>
                   <span role="status" className="text-ink">{copied ? 'Link copied.' : ''}</span>
                 </p>
-                {!lean && (
-                  <div className="mt-12">
-                    <RankingsTable
-                      list={list}
-                      categories={categories}
-                      region={s.region}
-                      onRegion={setRegion}
-                      hrefFor={hrefFor}
-                      selectedIso={country?.iso3 ?? null}
-                      balanced={balanced}
-                    />
-                  </div>
-                )}
               </div>
+              {/* The rankings come next in the source, as on a phone's screen; on a computer they run under both the
+                  weights and the map, across the whole column, so that every column of the table shows */}
+              {!lean && (
+                <div className="mt-4 lg:col-span-2 lg:row-start-2 min-w-0">
+                  <RankingsTable
+                    list={list}
+                    categories={categories}
+                    region={s.region}
+                    onRegion={setRegion}
+                    hrefFor={hrefFor}
+                    selectedIso={country?.iso3 ?? null}
+                    balanced={balanced}
+                  />
+                </div>
+              )}
               <div
                 ref={panelRef}
                 style={panelHeight ? { minHeight: panelHeight } : undefined}

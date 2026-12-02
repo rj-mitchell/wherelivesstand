@@ -203,3 +203,34 @@ glossary disagreed the site changed. Here:
   straight apostrophe typed by a reader. Straight ones stay in code.
 
 The site still writes as "we". `test/build/pages.test.ts` pins these words in the built pages (1 December 2026).
+
+### 23. The family's page, type, buttons and fields (kit 2.5.0)
+
+The owner agreed to bring the six sites into line wherever they had drifted apart (1 December 2026), and the family
+kit 2.5.0 now holds the parts each site had built for itself. Where the kit's value and the site's differed, the
+kit's was taken ([DESIGN.md](DESIGN.md#the-family-kit)):
+
+- The column is the family's: 72rem with the kit's gutter (16px on a phone, 48px on a computer), for the header,
+  the beta banner, the map view, the text pages and the footer alike; the owner agreed the move to 72rem with the
+  rest of the kit. It was 84rem with a 32px gutter, so on a computer the name, the text and the footer start further
+  in, at the same place as on the other sites. The map view takes the same column, with no wider one of its own,
+  since every part of a page lines up with the header (the family glossary, Design). From about 1200 pixels wide the
+  map is 664 pixels across rather than 808 (at 1280) or 856 (at 1440); at 1024 it is the same size as before. So that
+  nothing else is lost in the narrower column, on a computer the region tabs wrap onto a second line beside the zoom
+  buttons rather than scrolling, so every region shows, and the rankings table runs under both the weights and the
+  map, across the whole column, so every column of it shows from 1024 pixels wide. The weights no longer stay in
+  view beside the table as it scrolls; they stay beside the map.
+- Running text is held to the kit's reading measure, 46rem (was 52rem), and a page's first paragraph is the kit's
+  lede. Body text is 17px on a phone and 18px on a computer (was 17px everywhere); headings take the kit's sizes
+  (a text page's title 32 to 44px, a section 24 to 30px).
+- Links are heather and underlined, and no longer turn ink under the pointer; the underline thickens instead. Focus
+  is the kit's heather ring.
+- Buttons and fields are the kit's: 44px tall, with a 1px edge that meets 3:1 contrast (the site's fields were
+  40px with a grey fill and a 1.6:1 edge). The zoom buttons, the dialogs' Close and Swap and the country page's
+  Compare are the kit's buttons; the region tabs are 44px tall (36px with a mouse on a computer, as before),
+  and the presets and Reset reach 44px on a touch screen.
+- The skip link, visually hidden text, the footer's links and notices (now under the family's "About this site",
+  starting with the family's short independence line), the web manifest, the font preloads, the sharing tags and
+  the description of who publishes the site are the kit's, and the site's own copies are gone.
+
+`test/build/pages.test.ts` pins the kit's head, publisher and skip link in the built pages (2 December 2026).

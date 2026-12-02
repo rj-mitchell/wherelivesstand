@@ -104,10 +104,10 @@ export const RankingsTable: React.FC<Props> = ({ list, categories, region, onReg
         {/* On a phone the two controls share the row equally */}
         <div className="flex flex-wrap gap-2 items-end no-print max-sm:w-full max-sm:[&>div]:flex-1 max-sm:[&>div]:min-w-[9rem]">
           <div>
-            <label htmlFor="table-region" className="block text-sm font-semibold">
+            <label htmlFor="table-region" className="wts-label text-sm">
               Region
             </label>
-            <select id="table-region" value={region} onChange={e => onRegion(e.target.value as RegionId)} className="field sm:w-44">
+            <select id="table-region" value={region} onChange={e => onRegion(e.target.value as RegionId)} className="wts-field sm:w-44">
               {REGIONS.map(r => (
                 <option key={r.id} value={r.id}>
                   {r.name}
@@ -116,10 +116,10 @@ export const RankingsTable: React.FC<Props> = ({ list, categories, region, onReg
             </select>
           </div>
           <div>
-            <label htmlFor="table-filter" className="block text-sm font-semibold">
+            <label htmlFor="table-filter" className="wts-label text-sm">
               Filter by name
             </label>
-            <input id="table-filter" type="search" value={filter} onChange={e => setFilter(e.target.value)} className="field sm:w-52" autoComplete="off" />
+            <input id="table-filter" type="search" value={filter} onChange={e => setFilter(e.target.value)} className="wts-field sm:w-52" autoComplete="off" />
           </div>
         </div>
       </div>
@@ -133,7 +133,7 @@ export const RankingsTable: React.FC<Props> = ({ list, categories, region, onReg
         {/* The rows' styles are set once on the table rather than on every cell, which keeps the home page's static
             HTML (prerender.tsx), with every country in it, small. The selected country's row is tinted. */}
         <table className="w-full text-sm border-collapse min-w-[44rem] [&_tbody_tr]:border-b [&_tbody_tr]:border-faint [&_tbody_tr]:bg-page [&_tbody_tr:not([data-selected])]:hover:bg-panel [&_tbody_tr[data-selected]]:bg-heather-tint [&_tbody_tr>*]:px-1.5 [&_tbody_tr>*]:py-1.5 [&_tbody_td]:text-right [&_tbody_td]:tabular-nums [&_tbody_th]:text-left [&_tbody_th]:font-normal [&_tbody_a]:text-ink">
-          <caption className="visually-hidden">
+          <caption className="wts-visually-hidden">
             Overall and dimension scores for each ranked country{region !== 'global' ? ` in ${regionName}` : ''}, under the current weights
           </caption>
           <thead className="border-b border-ink">
@@ -156,7 +156,7 @@ export const RankingsTable: React.FC<Props> = ({ list, categories, region, onReg
                   {region !== 'global' ? (
                     <>
                       {regionRank.get(c.iso3)}
-                      <span className="visually-hidden"> in {regionName}; </span>
+                      <span className="wts-visually-hidden"> in {regionName}; </span>
                       <span className="block text-xs">world {c.rank}</span>
                     </>
                   ) : (

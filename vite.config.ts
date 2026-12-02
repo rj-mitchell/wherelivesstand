@@ -4,8 +4,9 @@ import tailwindcss from '@tailwindcss/vite';
 import { readFileSync } from 'node:fs';
 
 // The Where They Stand family kit, synced into public/family/ by the charity's kit/sync.mjs (see
-// docs/DESIGN.md). Its head.html goes into every page's <head>; the endorsement and the footer shelf are
-// handed to the app as strings by the virtual module "virtual:family".
+// docs/DESIGN.md). Its head.html and publisher.html (who publishes the site, for search engines) go into every
+// page's <head>; the endorsement, the footer shelf and the footer's links are handed to the app as strings by the
+// virtual module "virtual:family".
 const family = (name: string) => readFileSync(new URL(`./public/family/${name}`, import.meta.url), 'utf8');
 
 function familyKit(): Plugin {
@@ -15,9 +16,10 @@ function familyKit(): Plugin {
     resolveId: source => (source === id ? `\0${id}` : null),
     load(source) {
       if (source !== `\0${id}`) return null;
-      return `export const endorsement = ${JSON.stringify(family('endorsement.html'))};\nexport const shelf = ${JSON.stringify(family('shelf.html'))};`;
+      return ['endorsement', 'shelf', 'footer'].map(part => `export const ${part} = ${JSON.stringify(family(`${part}.html`))};`).join('\n');
     },
-    transformIndexHtml: html => html.replace('<!-- family:head -->', family('head.html').trim()),
+    transformIndexHtml: html =>
+      html.replace('<!-- family:head -->', family('head.html').trim()).replace('<!-- family:publisher -->', family('publisher.html').trim()),
   };
 }
 
