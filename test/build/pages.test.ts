@@ -234,6 +234,9 @@ test("the family's words: the banner, the skip link, the report section, the log
   for (const h of ['Data controller', 'Your rights']) assert.ok(privacy.includes(`<h2>${h}</h2>`), h);
   assert.match(text(privacy), /needs no account\.Last updated \d+ [A-Z][a-z]+ 20\d\d\.Data controllerWhere Lives Stand is a Where They Stand project\. Where They Stand is applying to register as a charity in England and Wales\. Until it is registered, the sites are run by its founder, Rob Mitchell, who is the data controller/);
   assert.ok(privacy.includes('<a href="https://ico.org.uk/make-a-complaint/">'));
+  // The owner's decisions of 2 December 2026 (docs/DECISIONS.md, 24): the legal basis, and the Terms' liability sentence
+  assert.match(text(privacy), /Legal basisWe rely on legitimate interests: /);
+  assert.ok(text(read('terms.html')).includes('To the extent the law allows, Where They Stand is not liable for any loss arising from use of, or reliance on, the site or its briefings.'));
   const about = text(read('about.html'));
   assert.ok(about.includes('Running the siteWhere Lives Stand is a Where They Stand project. Where They Stand is applying to register as a charity in England and Wales (wheretheystand.uk). Until it is registered, the site is run by its founder, Rob Mitchell; once it is registered, the charity will run it.'));
   const notFound = read('404.html');

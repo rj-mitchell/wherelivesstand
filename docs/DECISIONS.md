@@ -238,3 +238,27 @@ kit's was taken ([DESIGN.md](DESIGN.md#the-family-kit)):
 Kit 2.5.1 (2 December 2026) keeps the space between list items for plain lists only, so the footer's shelf sits a
 few pixels tighter and the site's own lists in the map, the table and the dialogs no longer need `li` in their
 `.app-ui` margin rule.
+
+### 24. The owner's decisions of 2 December 2026
+
+The owner settled the points the family glossary had left open (the owner, 2 December 2026), and they are rows in
+the charity's `family/GLOSSARY.md`; family kit 2.5.2 came with them, changing nothing this site shows. Here:
+
+- "The legal basis, on the privacy page": Privacy has a "Legal basis" section, before "Your rights", saying the site
+  relies on legitimate interests for what it handles to run itself: the emails people send, with their reports of
+  problems and corrections, and Cloudflare's handling of each request to deliver the site and keep it secure. The
+  measurement version (decision 19) has the same section; it already said that the legal basis for measurement is
+  your consent, so that is not said twice. Both dates are 2 December 2026.
+- "Liability, in the Terms": the sentence is the glossary's, word for word, the same on every site: "To the extent
+  the law allows, Where They Stand is not liable for any loss arising from use of, or reliance on, the site or its
+  briefings." (it ended "the site."). The Terms are dated 2 December 2026.
+- Already so, and checked: "Home page title" ("Where Lives Stand: quality of life, country by country", in the
+  title, `og:title` and the title the app sets); "The mark in the header" (a link home, out of the tab order and
+  hidden from screen readers, beside the name); "The About page's opening" (the `wts-lede` paragraph); "The press
+  page" ("Press" as About's link, the title and the heading, decision 22).
+- Not applicable: "Impartiality" (the site has no section on staying fair to parties; Corrections' link to the
+  charity's impartiality policy goes to Where They Stand's corrections page, which summarises it); "Menu groups"
+  (the menu has no groups); "The kinds of briefing" (the site has no question box).
+
+`test/build/pages.test.ts` pins the legal basis and the liability sentence in the built pages, and
+`test/measure.test.ts` the measurement version's "Legal basis".
