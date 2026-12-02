@@ -249,9 +249,8 @@ the charity's `family/GLOSSARY.md`; family kit 2.5.2 came with them, changing no
   problems and corrections, and Cloudflare's handling of each request to deliver the site and keep it secure. The
   measurement version (decision 19) has the same section; it already said that the legal basis for measurement is
   your consent, so that is not said twice. Both dates are 2 December 2026.
-- "Liability, in the Terms": the sentence is the glossary's, word for word, the same on every site: "To the extent
-  the law allows, Where They Stand is not liable for any loss arising from use of, or reliance on, the site or its
-  briefings." (it ended "the site."). The Terms are dated 2 December 2026.
+- "Liability, in the Terms": already the glossary's sentence for a site that writes no briefings, "To the extent the
+  law allows, Where They Stand is not liable for any loss arising from use of, or reliance on, the site."; unchanged.
 - Already so, and checked: "Home page title" ("Where Lives Stand: quality of life, country by country", in the
   title, `og:title` and the title the app sets); "The mark in the header" (a link home, out of the tab order and
   hidden from screen readers, beside the name); "The About page's opening" (the `wts-lede` paragraph); "The press

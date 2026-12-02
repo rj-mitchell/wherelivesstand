@@ -41,7 +41,7 @@ const RUNS_THE_SITES_SHORT =
 // request. Where They Stand keeps no record of visits itself.
 const LEGAL_BASIS =
   'We rely on legitimate interests: running a free public website, replying to the people who write to us, including their reports of problems and corrections, and, through Cloudflare, delivering the site and keeping it secure.';
-const TERMS_UPDATED = '2026-12-02';
+const TERMS_UPDATED = '2026-11-06';
 const PRIVACY_UPDATED = '2026-12-02';
 
 export const About: React.FC<{ rankedCount: number; indicatorCount: number }> = ({ rankedCount, indicatorCount }) => (
@@ -338,7 +338,7 @@ export const Terms: React.FC = () => (
       Every effort is made to keep the site accurate and fair, and our mistakes are corrected when found and listed on
       the <Link href="/corrections">corrections page</Link>. The site makes no promise that the figures are complete,
       correct or up to date. To the extent the law allows, Where They Stand is not liable for any loss arising from use
-      of, or reliance on, the site or its briefings. Nothing in these terms limits liability that cannot be limited by law.
+      of, or reliance on, the site. Nothing in these terms limits liability that cannot be limited by law.
     </p>
     <h2>Changes and law</h2>
     <p>
