@@ -150,7 +150,7 @@ summary::-webkit-details-marker {
 /* The map, the table, the weights and the two dialogs are controls and figures, spaced by their own utilities
    rather than by the kit's margins for running text. With no weight, after the kit's base and before the
    utilities, so any utility wins. */
-:where(.app-ui) :where(p, h1, h2, h3, h4, ul, ol, dl, dd, li) {
+:where(.app-ui) :where(p, h1, h2, h3, h4, ul, ol, dl, dd) {
   margin: 0;
 }
 :where(.app-ui) :where(ul, ol) {

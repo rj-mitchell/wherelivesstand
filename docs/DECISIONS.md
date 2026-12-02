@@ -234,3 +234,7 @@ kit's was taken ([DESIGN.md](DESIGN.md#the-family-kit)):
   the description of who publishes the site are the kit's, and the site's own copies are gone.
 
 `test/build/pages.test.ts` pins the kit's head, publisher and skip link in the built pages (2 December 2026).
+
+Kit 2.5.1 (2 December 2026) keeps the space between list items for plain lists only, so the footer's shelf sits a
+few pixels tighter and the site's own lists in the map, the table and the dialogs no longer need `li` in their
+`.app-ui` margin rule.
