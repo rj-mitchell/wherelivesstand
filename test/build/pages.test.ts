@@ -71,6 +71,19 @@ test('the home page links to every country page, ranked in the table and the res
   assert.ok(text(html).includes(`1${first.name}${first.compositeScore!.toFixed(1)}`));
 });
 
+test('the methodology and Behind the rankings have no copy slips the audit of December 2026 found', () => {
+  const method = read('method.html');
+  // a link whose address holds parentheses keeps them all, and leaves no stray one in the text
+  assert.ok(method.includes('href="https://www.who.int/data/gho/data/indicators/indicator-details/GHO/estimated-road-traffic-death-rate-(per-100-000-population)"'));
+  assert.ok(!text(method).includes('Road traffic death rate)'));
+  for (const page of ['method', 'behind-the-rankings']) {
+    const t = text(read(`${page}.html`));
+    assert.ok(!/from Derived from|\+ GeoNames|\b100k\b/.test(t), page);
+    assert.ok(!/\b(?:lower|higher|0) = /.test(t), `${page}: "=" in running text`);
+    assert.ok(!/\b(?:Score|Index|Gini) \d+-\d+\b/.test(t), `${page}: a range written with a hyphen`);
+  }
+});
+
 test('on the home page the weights come before the table, so a phone meets the presets first (decision 26)', () => {
   const html = read('index.html');
   const [map, weights, table] = ['id="map-frame"', 'id="weights"', 'id="rankings"'].map((id) => html.indexOf(id));

@@ -173,45 +173,45 @@ EMP, EXP, NORM, DER = 'Technocratic / Empirical', 'Expert / Institutional', 'Nor
 
 # Safety and peace
 ind('unodc_homicide', 'Intentional homicide rate', 'Homicide rate', 'safety',
-    'UNODC via World Bank WDI', 'https://data.worldbank.org/indicator/VC.IHR.PSRC.P5', 'per 100k',
+    'UNODC via World Bank WDI', 'https://data.worldbank.org/indicator/VC.IHR.PSRC.P5', 'per 100,000',
     'Intentional homicides per 100,000 people (UNODC International Homicide Statistics). The most comparable cross-country measure of lethal violence.',
     1, EMP, True, lambda: wb('VC.IHR.PSRC.P5'), lambda v: f'{v:.1f} / 100k', 'log')
 ind('who_traffic_safety', 'Road traffic death rate', 'Road deaths', 'safety',
     'WHO Global Health Observatory', 'https://www.who.int/data/gho/data/indicators/indicator-details/GHO/estimated-road-traffic-death-rate-(per-100-000-population)',
-    'deaths per 100k', 'WHO-modelled road traffic deaths per 100,000 people (Global Status Report on Road Safety).',
+    'deaths per 100,000', 'WHO-modelled road traffic deaths per 100,000 people (Global Status Report on Road Safety).',
     1, EMP, True, lambda: who('RS_198'), lambda v: f'{v:.1f} / 100k', 'log')
 ind('global_peace_index', 'Global Peace Index 2026', 'Peace Index', 'safety',
-    'Institute for Economics & Peace (IEP)', 'https://www.visionofhumanity.org/maps/', 'Score 1-5 (lower = more peaceful)',
+    'Institute for Economics & Peace (IEP)', 'https://www.visionofhumanity.org/maps/', 'Score 1 to 5 (lower is more peaceful)',
     '23 indicators of societal safety, ongoing domestic and international conflict, and militarisation. Includes terrorism impact.',
     2, NORM, True, gpi, lambda v: f'{v:.3f} / 5 (GPI)')
 ind('organized_crime_index', 'Organised crime: criminality score', 'Organised crime', 'safety',
-    'Global Initiative Against Transnational Organized Crime', 'https://ocindex.net/', 'Score 1-10 (lower = less crime)',
+    'Global Initiative Against Transnational Organized Crime', 'https://ocindex.net/', 'Score 1 to 10 (lower is less crime)',
     'Expert-assessed scale and influence of 15 criminal markets and 5 types of criminal actor (Global Organized Crime Index 2025).',
     3, EXP, True, ocindex, lambda v: f'{v:.2f} / 10')
 ind('world_risk_index', 'WorldRiskIndex 2026 (disaster risk)', 'Disaster risk', 'safety',
-    'Bündnis Entwicklung Hilft & IFHV Ruhr University Bochum', 'https://weltrisikobericht.de/en/', 'Risk score 0-100 (lower = safer)',
+    'Bündnis Entwicklung Hilft & IFHV Ruhr University Bochum', 'https://weltrisikobericht.de/en/', 'Risk score 0 to 100 (lower is safer)',
     'Exposure to earthquakes, tsunamis, floods, cyclones, drought and sea-level rise, combined with societal vulnerability.',
     2, NORM, True, wri, lambda v: f'{v:.2f} WRI', 'log')
 
 # Governance
 ind('ti_cpi', 'Corruption Perceptions Index 2025', 'Anti-corruption', 'governance',
-    'Transparency International', 'https://www.transparency.org/en/cpi/2025', 'Score 0-100 (higher = cleaner)',
+    'Transparency International', 'https://www.transparency.org/en/cpi/2025', 'Score 0 to 100 (higher is cleaner)',
     'Perceived public-sector corruption, aggregated from 13 expert and business surveys.',
     3, 'Expert Perception', False, cpi, lambda v: f'{v:.0f} / 100')
 ind('wgi_rule_of_law', 'Rule of law (WGI)', 'Rule of law', 'governance',
-    'World Bank Worldwide Governance Indicators', 'https://www.worldbank.org/en/publication/worldwide-governance-indicators', 'Estimate -2.5 to +2.5',
+    'World Bank Worldwide Governance Indicators', 'https://www.worldbank.org/en/publication/worldwide-governance-indicators', 'Estimate −2.5 to +2.5',
     'Confidence in and abidance by the rules of society: contract enforcement, property rights, police, courts and crime.',
     3, EXP, False, lambda: wb('GOV_WGI_RL.EST'), lambda v: f'{v:+.2f} WGI')
 ind('wgi_gov_effectiveness', 'Government effectiveness (WGI)', 'Government effectiveness', 'governance',
-    'World Bank Worldwide Governance Indicators', 'https://www.worldbank.org/en/publication/worldwide-governance-indicators', 'Estimate -2.5 to +2.5',
+    'World Bank Worldwide Governance Indicators', 'https://www.worldbank.org/en/publication/worldwide-governance-indicators', 'Estimate −2.5 to +2.5',
     'Quality of public services and the civil service, and the credibility of policy formulation and implementation.',
     3, EXP, False, lambda: wb('GOV_WGI_GE.EST'), lambda v: f'{v:+.2f} WGI')
 ind('wgi_regulatory_quality', 'Regulatory quality (WGI)', 'Regulatory quality', 'governance',
-    'World Bank Worldwide Governance Indicators', 'https://www.worldbank.org/en/publication/worldwide-governance-indicators', 'Estimate -2.5 to +2.5',
+    'World Bank Worldwide Governance Indicators', 'https://www.worldbank.org/en/publication/worldwide-governance-indicators', 'Estimate −2.5 to +2.5',
     'Ability of government to formulate and implement sound policies and regulations that permit and promote private-sector development.',
     3, EXP, False, lambda: wb('GOV_WGI_RQ.EST'), lambda v: f'{v:+.2f} WGI')
 ind('organized_crime_resilience', 'Organised crime: resilience score', 'Crime resilience', 'governance',
-    'Global Initiative Against Transnational Organized Crime', 'https://ocindex.net/', 'Score 1-10 (higher = more resilient)',
+    'Global Initiative Against Transnational Organized Crime', 'https://ocindex.net/', 'Score 1 to 10 (higher is more resilient)',
     'Expert-assessed ability to withstand and disrupt organised crime: leadership, transparency, international cooperation, '
     'laws, courts, policing, territorial control, anti-money-laundering, regulation, victim support, prevention and civil society '
     '(Global Organized Crime Index 2025).',
@@ -223,7 +223,7 @@ ind('gdp_per_capita_ppp', 'GDP per capita (PPP)', 'GDP per capita', 'economy',
     'Gross domestic product per person at purchasing-power parity, i.e. adjusted for local price levels.',
     1, EMP, False, lambda: wb('NY.GDP.PCAP.PP.CD'), lambda v: f'${v:,.0f}', 'log')
 ind('gini_inequality', 'Income inequality (Gini)', 'Income equality', 'economy',
-    'World Bank Poverty & Inequality Platform', 'https://data.worldbank.org/indicator/SI.POV.GINI', 'Gini 0-100 (lower = more equal)',
+    'World Bank Poverty & Inequality Platform', 'https://data.worldbank.org/indicator/SI.POV.GINI', 'Gini 0 to 100 (lower is more equal)',
     'Gini index of household income or consumption from national surveys. Latest available survey year varies by country.',
     1, EMP, True, lambda: wb('SI.POV.GINI'), lambda v: f'{v:.1f} Gini')
 ind('ilo_unemployment', 'Unemployment rate', 'Unemployment', 'economy',
@@ -246,7 +246,7 @@ ind('who_hale', 'Healthy life expectancy (HALE)', 'Healthy lifespan', 'health',
     1, EMP, False, lambda: who('WHOSIS_000002'), lambda v: f'{v:.1f} years')
 ind('who_uhc_coverage', 'Essential health services coverage', 'Essential health services', 'health',
     'WHO / World Bank (SDG 3.8.1)', 'https://www.who.int/data/gho/data/indicators/indicator-details/GHO/uhc-index-of-service-coverage',
-    'Index 0-100', 'Coverage of essential health services (the UN Universal Health Coverage service index): reproductive and child health, '
+    'Index 0 to 100', 'Coverage of essential health services (the UN Universal Health Coverage service index): reproductive and child health, '
     'infectious and non-communicable disease, service capacity. It does not measure insurance coverage or what care costs.',
     2, NORM, False, lambda: who('UHC_INDEX_REPORTED'), lambda v: f'{v:.0f} / 100')
 ind('under5_mortality', 'Under-5 mortality rate', 'Child survival', 'health',
@@ -254,34 +254,34 @@ ind('under5_mortality', 'Under-5 mortality rate', 'Child survival', 'health',
     'Probability of a child dying before age five (UN Inter-agency Group for Child Mortality Estimation).',
     1, EMP, True, lambda: wb('SH.DYN.MORT'), lambda v: f'{v:.1f} / 1,000', 'log')
 ind('undp_education', 'Education Index (HDI)', 'Education', 'health',
-    'UNDP Human Development Report 2025', 'https://hdr.undp.org/data-center/documentation-and-downloads', 'Index 0-1',
+    'UNDP Human Development Report 2025', 'https://hdr.undp.org/data-center/documentation-and-downloads', 'Index 0 to 1',
     'UNDP education index: average of mean years of schooling (adults) and expected years of schooling (children).',
     1, EMP, False, education_index, lambda v: f'{v:.3f} / 1')
 
 # Civil liberties and rights
 ind('rsf_press_freedom', 'World Press Freedom Index 2026', 'Press freedom', 'rights',
-    'Reporters Without Borders (RSF)', 'https://rsf.org/en/index', 'Score 0-100',
+    'Reporters Without Borders (RSF)', 'https://rsf.org/en/index', 'Score 0 to 100',
     'Political, economic, legal, social and safety conditions for journalists, from expert questionnaires and abuse counts.',
     3, 'Expert Rights', False, rsf, lambda v: f'{v:.1f} / 100')
 ind('vdem_liberal_democracy', 'Liberal Democracy Index', 'Liberal democracy', 'rights',
-    'V-Dem Institute (v16)', 'https://www.v-dem.net/data/the-v-dem-dataset/', 'Index 0-1',
+    'V-Dem Institute (v16)', 'https://www.v-dem.net/data/the-v-dem-dataset/', 'Index 0 to 1',
     'Electoral democracy plus constraints on the executive, judicial independence and protection of individual liberties.',
     3, 'Expert Academic', False, lambda: vdem('v2x_libdem'), lambda v: f'{v:.2f} / 1')
 ind('academic_freedom', 'Academic Freedom Index', 'Academic freedom', 'rights',
-    'V-Dem Institute / FAU Erlangen-Nürnberg', 'https://academic-freedom-index.net/', 'Index 0-1',
+    'V-Dem Institute / FAU Erlangen-Nürnberg', 'https://academic-freedom-index.net/', 'Index 0 to 1',
     'Freedom to research and teach, academic exchange, institutional autonomy, campus integrity and freedom of academic expression.',
     3, 'Expert Academic', False, lambda: vdem('v2xca_academ'), lambda v: f'{v:.2f} / 1')
 ind('vdem_religious_freedom', 'Freedom of religion', 'Religious freedom', 'rights',
-    'V-Dem Institute (v16)', 'https://www.v-dem.net/data/the-v-dem-dataset/', 'Latent scale, about -3 to +3',
+    'V-Dem Institute (v16)', 'https://www.v-dem.net/data/the-v-dem-dataset/', 'Latent scale, about −3 to +3',
     'Expert-coded freedom to choose, practise and change religion, including freedom from state religious repression. '
     'Averaged over the last three years, because this single question is rated by only a handful of experts per country.',
     3, 'Expert Academic', False, lambda: vdem_3yr('v2clrelig'), lambda v: f'{v:+.2f} V-Dem, three-year average')
 ind('georgetown_wps', 'Women, Peace and Security Index 2025', "Women’s status", 'rights',
-    'Georgetown Institute for Women, Peace and Security & PRIO', 'https://giwps.georgetown.edu/the-index/', 'Index 0-1',
+    'Georgetown Institute for Women, Peace and Security & PRIO', 'https://giwps.georgetown.edu/the-index/', 'Index 0 to 1',
     "Women’s inclusion (education, jobs, finance, politics), justice (legal discrimination, son bias) and security (intimate partner violence, community safety).",
     2, NORM, False, wps, lambda v: f'{v:.3f} / 1')
 ind('lgbtq_equality', 'LGBTQ+ legal equality index', 'LGBTQ+ equality', 'rights',
-    'Equaldex Equality Index via Our World in Data', 'https://ourworldindata.org/grapher/lgbt-legal-equality-index', 'Score 0-100',
+    'Equaldex Equality Index via Our World in Data', 'https://ourworldindata.org/grapher/lgbt-legal-equality-index', 'Score 0 to 100',
     'Legal status of same-sex relationships, marriage, adoption, discrimination protection, gender-marker changes and conversion therapy.',
     2, NORM, False, equaldex, lambda v: f'{v:.0f} / 100')
 
@@ -299,13 +299,13 @@ ind('electricity_access', 'Access to electricity', 'Electricity access', 'infras
     'Share of the population with access to electricity.',
     1, EMP, False, lambda: wb('EG.ELC.ACCS.ZS'), lambda v: f'{v:.1f}%')
 ind('wb_lpi_infrastructure', 'Logistics Performance Index', 'Logistics', 'infrastructure',
-    'World Bank LPI', 'https://lpi.worldbank.org/', 'Score 1-5',
+    'World Bank LPI', 'https://lpi.worldbank.org/', 'Score 1 to 5',
     'Efficiency of customs, quality of trade and transport infrastructure, shipment timeliness and tracking, from a survey of logistics professionals.',
     2, NORM, False, lambda: wb('LP.LPI.OVRL.XQ'), lambda v: f'{v:.1f} / 5')
 
 # Weather and climate
 ind('climate_comfort', 'Climate comfort (where people live)', 'Climate comfort', 'climate',
-    'Derived from WorldClim 2.1 normals + GeoNames city populations', 'https://www.worldclim.org/data/worldclim21.html', 'Score 0-100',
+    'WorldClim 2.1 normals and GeoNames city populations', 'https://www.worldclim.org/data/worldclim21.html', 'Score 0 to 100',
     'Population-weighted climate of every city over 15,000 people. Each month scores 100 minus penalties for daytime highs below 20°C '
     '(4/°C) or above 28°C (6/°C), nights below 5°C (2/°C), dew point above 16°C (5/°C) and rain above 100 mm (0.15/mm, max 30); '
     'the 12-month average makes up 80%, and sunshine (solar radiation 2.5–6 kWh/m²/day) the other 20%.',
@@ -320,11 +320,11 @@ ind('safe_drinking_water', 'Safely managed drinking water', 'Safe water', 'envir
     'Share of people using an improved water source on premises, available when needed and free from contamination.',
     1, EMP, False, lambda: wb('SH.H2O.SMDW.ZS'), lambda v: f'{v:.1f}%')
 ind('yale_epi', 'Environmental Performance Index 2026', 'Environmental performance', 'environment',
-    'Yale & Columbia (EPI)', 'https://epi.yale.edu/', 'Score 0-100',
+    'Yale & Columbia (EPI)', 'https://epi.yale.edu/', 'Score 0 to 100',
     '58 indicators of environmental health, ecosystem vitality and climate-change mitigation.',
     2, NORM, False, epi, lambda v: f'{v:.1f} / 100')
 ind('nd_gain_resilience', 'ND-GAIN Climate Adaptation Index', 'Climate resilience', 'environment',
-    'Notre Dame Global Adaptation Initiative', 'https://gain.nd.edu/our-work/country-index/', 'Score 0-100',
+    'Notre Dame Global Adaptation Initiative', 'https://gain.nd.edu/our-work/country-index/', 'Score 0 to 100',
     'Vulnerability to climate change combined with readiness (economic, governance, social) to adapt.',
     2, NORM, False, ndgain, lambda v: f'{v:.1f} / 100')
 
@@ -525,7 +525,7 @@ def write_sources_md(inds, cats, n_ranked):
              'does not cover has no value for it.', '',
              '## Scoring each indicator', '',
              'Each indicator is rescaled to a score from 0 to 100 between two goalposts, set at the 2.5th and 97.5th '
-             'percentiles of the countries\' values (on a log scale for skewed figures such as income), and turned '
+             'percentiles of the countries’ values (on a log scale for skewed figures such as income), and turned '
              'round where a lower value is better. A value beyond a goalpost scores 0 or 100. A country’s world rank on '
              'an indicator comes from its value, so values beyond the goalposts still rank in order. A dimension’s score is the average of the indicator scores a country has in it; if the '
              'country has fewer than half of them, the dimension is n/a and the overall score is the average of the '
@@ -548,8 +548,9 @@ def write_sources_md(inds, cats, n_ranked):
             ys = sorted(years.get(d['id'], []))
             yr = '1970 to 2000 climate averages' if d['id'] == 'climate_comfort' else (year_span(ys[0], ys[-1]) if ys else '')
             gp = d['goalposts'] if not d['inverted'] else d['goalposts'][::-1]
+            num = lambda v: f'{v:g}'.replace('-', '\u2212')  # a true minus sign in page text, as in the units
             lines.append(f"| [{d['name']}]({d['sourceUrl']}) | {d['source']} | {yr} | {d['coverage']} | "
-                         f"{'yes' if d['inverted'] else ''} | {gp[0]:g} to {gp[1]:g} {d['unit']} |")
+                         f"{'yes' if d['inverted'] else ''} | {num(gp[0])} to {num(gp[1])} {d['unit']} |")
         lines.append('')
     lines += ['## Considered and left out', '',
               '- The Global Terrorism Index (IEP) was left out because terrorism is already one of the 23 indicators '

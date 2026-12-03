@@ -304,3 +304,12 @@ compelling reason not to. Here:
   now they sit straight under the map, as decision 6 says. On a computer nothing moves: the weights stay beside the
   map and the table under both (decision 23). The map's first skip link goes to the weights, the second to the
   table. `test/build/pages.test.ts` and `scripts/a11y.mjs` check the order.
+- Copy slips on the methodology and Behind the rankings, fixed where they are written: the method page's link to
+  WHO's road deaths lost the closing parenthesis of its address, which left a stray ")" after the indicator's name
+  (`src/lib/markdown.tsx` now keeps parentheses that come in pairs); the climate indicator's publisher read "Derived
+  from WorldClim 2.1 normals + GeoNames city populations", so Behind the rankings said "from Derived from"; the
+  units wrote ranges with hyphens and "=" ("Score 1-5 (lower = more peaceful)", "per 100k") where the site writes "1
+  to 5", "lower is" and "per 100,000", and negative numbers with a hyphen rather than a minus sign; the Gini's
+  description said "(0 = equal)"; and "The rest are composite indices" counted climate comfort, which is derived
+  from measurements. `scripts/build_dataset.py` also wrote a straight apostrophe that had been corrected by hand in
+  `SOURCES.md`, so a rebuild had undone it.

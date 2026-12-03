@@ -52,7 +52,7 @@ export const MACRO_THEMES: MacroCritiqueTheme[] = [
     id: 'experts',
     title: 'Measured counts and expert judgement',
     points: [
-      '15 of the 34 indicators are measured counts or rates, such as homicides, road deaths or broadband speed. Ten are expert assessments, including corruption, rule of law, organised crime, press freedom and democracy. The rest are composite indices.',
+      '15 of the 34 indicators are measured counts or rates, such as homicides, road deaths or broadband speed. Ten are expert assessments, including corruption, rule of law, organised crime, press freedom and democracy. Eight are composite indices, and one, climate comfort, is derived from weather measurements.',
       'Expert scores share sources and reputations. Corruption Perceptions and WGI Rule of Law correlate at 0.93, so weighting both mostly counts the same opinion twice. The “kind of data” line on each index below shows how much rests on judgement.'
     ]
   },
@@ -167,7 +167,7 @@ export const INDICATOR_CRITIQUES: IndicatorCritique[] = [
   },
   {
     id: 'gini_inequality',
-    whatItMeasures: 'How unevenly household income or consumption is shared (0 = equal).',
+    whatItMeasures: 'How unevenly household income or consumption is shared (0 is perfectly equal).',
     pros: ['Measured in household surveys of income and spending.'],
     cons: ['Survey years vary (2015 to 2025); some countries measure consumption, which looks more equal.', 'Surveys under-sample the very rich.'],
     blindSpot: 'Little conceptual bias; data quality varies.',

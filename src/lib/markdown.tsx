@@ -5,7 +5,8 @@ import React from 'react';
 
 function inline(text: string, key = 0): React.ReactNode[] {
   const out: React.ReactNode[] = [];
-  const re = /\[([^\]]+)\]\(([^)\s]+(?:\([^)]*\))?[^)\s]*)\)|\*\*([^*]+)\*\*|`([^`]+)`/g;
+  // A link's address may hold parentheses in pairs, as WHO's do ("…death-rate-(per-100-000-population)")
+  const re = /\[([^\]]+)\]\(((?:[^()\s]|\([^()\s]*\))+)\)|\*\*([^*]+)\*\*|`([^`]+)`/g;
   let last = 0;
   let m: RegExpExecArray | null;
   let i = 0;
