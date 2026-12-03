@@ -319,3 +319,6 @@ compelling reason not to. Here:
   minus sign; the sentence on how many indicators cover the country moved under the table, so it shows for every
   country, Palau included, which has no climate figures. `test/build/pages.test.ts` checks that no indicator's
   figure is repeated there.
+- Family kit 2.6.0: the footer's shelf now has a third group, "Games", holding Understudy: Lumaya, which the shelf had
+  drawn under "International". The family glossary names three shelves (United Kingdom; International; Games). CI's
+  kit job is raised to 2.6.0.
