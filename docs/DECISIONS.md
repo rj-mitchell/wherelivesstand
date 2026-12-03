@@ -313,3 +313,9 @@ compelling reason not to. Here:
   description said "(0 = equal)"; and "The rest are composite indices" counted climate comfort, which is derived
   from measurements. `scripts/build_dataset.py` also wrote a straight apostrophe that had been corrected by hand in
   `SOURCES.md`, so a rebuild had undone it.
+- A country's dossier listed seven of its indicators' figures twice: in the table of every indicator and again under
+  "Selected figures". That section now holds only what the table does not, the climate figures behind the climate
+  comfort score, under the heading "Climate where people live", with temperatures below freezing written with a
+  minus sign; the sentence on how many indicators cover the country moved under the table, so it shows for every
+  country, Palau included, which has no climate figures. `test/build/pages.test.ts` checks that no indicator's
+  figure is repeated there.

@@ -258,13 +258,15 @@ export const CountryDossier: React.FC<Props> = ({
               Score: the published value rescaled from 0 (2.5th percentile of countries) to 100 (97.5th), flipped where
               lower is better. Ranks are among the ranked countries each publisher covers
               {ranked ? '' : `; ${c.name} is not ranked, so its figures have no world rank`}. See the <Link href="/method">methodology</Link>.
+              {c.coverage && <> {c.name} is covered by {c.coverage.replace('/', ' of ')} indicators.</>}
             </p>
           </section>
 
           {c.rawFacts?.keyFacts && c.rawFacts.keyFacts.length > 0 && (
             <section aria-labelledby="facts-title">
+              {/* The climate behind the climate comfort score; the indicators' own figures are in the table above */}
               <h2 id="facts-title" className="text-xl">
-                Selected figures
+                Climate where people live
               </h2>
               <dl className="mt-3 grid grid-cols-2 gap-x-6 text-sm">
                 {c.rawFacts.keyFacts.map(f => (
@@ -275,8 +277,7 @@ export const CountryDossier: React.FC<Props> = ({
                 ))}
               </dl>
               <p className="text-sm text-muted mt-2">
-                Climate figures are 1970 to 2000 WorldClim normals for the country’s cities, weighted by population.
-                {c.coverage && <> {c.name} is covered by {c.coverage.replace('/', ' of ')} indicators.</>}
+                1970 to 2000 WorldClim normals for the country’s cities, weighted by population.
               </p>
             </section>
           )}

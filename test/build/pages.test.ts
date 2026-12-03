@@ -84,6 +84,19 @@ test('the methodology and Behind the rankings have no copy slips the audit of De
   }
 });
 
+test("a country's climate figures do not repeat the figures in its table of indicators", () => {
+  for (const iso of ['NOR', 'GBR', 'SGP']) {
+    const html = read(`country/${iso}.html`);
+    const facts = text(html.match(/<section aria-labelledby="facts-title">([\s\S]*?)<\/section>/)?.[1] ?? '');
+    assert.ok(facts.includes('Climate where people live') && facts.includes('Mean temperature'), iso);
+    for (const v of Object.values(countries[iso].indicators)) {
+      if (v) assert.ok(!facts.includes(v.formatted), `${iso}: ${v.formatted} is in the table and again under the climate`);
+    }
+    assert.ok(!text(html).includes('Selected figures'), iso);
+    assert.match(text(html), new RegExp(`${countries[iso].name} is covered by \\d+ of 34 indicators`), iso);
+  }
+});
+
 test('on the home page the weights come before the table, so a phone meets the presets first (decision 26)', () => {
   const html = read('index.html');
   const [map, weights, table] = ['id="map-frame"', 'id="weights"', 'id="rankings"'].map((id) => html.indexOf(id));

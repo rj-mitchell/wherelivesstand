@@ -457,7 +457,8 @@ def main():
         c['coverage'] = f"{sum(1 for d in I if k in raw[d['id']])}/{len(I)}"
         countries[k] = c
 
-    # The note on an unranked country, and the selected figures in each ranked country's dossier
+    # The note on an unranked country, and the climate figures in each ranked country's dossier. The indicators'
+    # own figures are not repeated here: the dossier's table of indicators shows every one of them.
     for k, c in countries.items():
         if not c['hasData']:
             if c.get('isDependency'):
@@ -467,25 +468,15 @@ def main():
             continue
         cl = CLIMATE.get(k)
         facts = []
-
-        def add(label, iid):
-            if iid in c['indicators']:
-                facts.append({'label': label, 'value': c['indicators'][iid]['formatted']})
-        add('Intentional homicides', 'unodc_homicide')
-        add('Road traffic deaths', 'who_traffic_safety')
-        add('Healthy life expectancy', 'who_hale')
-        add('Broadband speed', 'ookla_broadband')
-        add('GDP per capita (PPP)', 'gdp_per_capita_ppp')
-        add('Average working week', 'ilo_working_hours')
-        add('PM2.5 air pollution', 'who_pm25')
+        deg = lambda v: f'{v}°C'.replace('-', '\u2212')  # a true minus sign below freezing
         if cl:
             facts += [
-                {'label': 'Mean temperature', 'value': f"{cl['meanTemp']}°C"},
-                {'label': 'Hottest month, average high', 'value': f"{cl['hottestMonthHigh']}°C"},
-                {'label': 'Coldest month, average low', 'value': f"{cl['coldestMonthLow']}°C"},
+                {'label': 'Mean temperature', 'value': deg(cl['meanTemp'])},
+                {'label': 'Hottest month, average high', 'value': deg(cl['hottestMonthHigh'])},
+                {'label': 'Coldest month, average low', 'value': deg(cl['coldestMonthLow'])},
                 {'label': 'Annual rainfall', 'value': f"{cl['annualPrecip']:,} mm"},
                 {'label': 'Comfortable months', 'value': f"{cl['comfortableMonths']} / 12"},
-                {'label': 'Peak dew point (mugginess)', 'value': f"{cl['maxDewPoint']}°C"},
+                {'label': 'Peak dew point (mugginess)', 'value': deg(cl['maxDewPoint'])},
                 {'label': 'Solar radiation', 'value': f"{cl['solarKwh']} kWh/m²/day"},
             ]
         c['rawFacts'] = {'keyFacts': facts}
