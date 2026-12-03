@@ -293,3 +293,14 @@ withdraw. No code changed: the site sets no cookie or storage itself, and the on
 measure.js consent record, which is off.
 
 `test/build/pages.test.ts` pins the new parts of the live notice, and `test/measure.test.ts` those of the draft.
+
+### 26. The UX audit of December 2026 (the owner, 3 December 2026)
+
+The owner had the family's sites audited for usability and asked for its points to be taken up unless there was a
+compelling reason not to. Here:
+
+- On the map and rankings view the weights now come before the table in the page: the map, then the weights, then
+  the 186 rows of rankings. On a phone a reader met the presets and sliders only after scrolling past the whole table;
+  now they sit straight under the map, as decision 6 says. On a computer nothing moves: the weights stay beside the
+  map and the table under both (decision 23). The map's first skip link goes to the weights, the second to the
+  table. `test/build/pages.test.ts` and `scripts/a11y.mjs` check the order.

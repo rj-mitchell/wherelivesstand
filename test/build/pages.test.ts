@@ -71,6 +71,14 @@ test('the home page links to every country page, ranked in the table and the res
   assert.ok(text(html).includes(`1${first.name}${first.compositeScore!.toFixed(1)}`));
 });
 
+test('on the home page the weights come before the table, so a phone meets the presets first (decision 26)', () => {
+  const html = read('index.html');
+  const [map, weights, table] = ['id="map-frame"', 'id="weights"', 'id="rankings"'].map((id) => html.indexOf(id));
+  assert.ok(map >= 0 && weights >= 0 && table >= 0, 'the map, the weights and the table are all in the page');
+  assert.ok(map < weights && weights < table, 'the map, then the weights, then the table');
+  assert.ok(html.indexOf('href="#weights"') < html.indexOf('href="#rankings"'), 'the skip link to the weights comes first');
+});
+
 test('the text pages and the comparison carry their own text', () => {
   assert.deepEqual(h1s(read('about.html')), ['About']);
   // A page reached from the footer has the link's word as its title and heading (the family glossary, "Page names")

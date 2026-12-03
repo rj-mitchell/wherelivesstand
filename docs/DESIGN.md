@@ -133,10 +133,11 @@ The count of countries, the data date and "Copy a link to this view" sit under t
   out under an arrow that scrolls the row along when tapped, and the chosen region's tab is always scrolled into
   view. On a computer (1024 pixels and up) the tabs wrap onto a second line beside the zoom buttons instead, so
   every region shows.
-- In the page's source order the map and the table come first and the weights after them, as on a phone's screen.
-  From 1024 pixels wide the grid places the weights in the left-hand column beside the map, as tall as the map's
-  foot (`App.tsx` measures it), and the rankings under both, across the whole column.
-- The map has two skip links, shown when focused: to the table and to the weights.
+- In the page's source order the map comes first, then the weights, then the table, as on a phone's screen, so a
+  reader meets the presets and sliders before the long table rather than after it (decision 26). From 1024 pixels
+  wide the grid places the weights in the left-hand column beside the map, as tall as the map's foot (`App.tsx`
+  measures it), and the rankings under both, across the whole column.
+- The map has two skip links, shown when focused: to the weights and to the table.
 - The map's hover card is as wide as its longest line, so no line wraps.
 
 The weights panel has no introduction. Reset sits beside its heading, and the presets sit three to a row, each with
