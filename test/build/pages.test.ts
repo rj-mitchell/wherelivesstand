@@ -130,7 +130,7 @@ test('no page has an inline style, which the content security policy would block
 });
 
 test('only the map views preload the figures and the map; every page preloads the typefaces', () => {
-  const json = /<link rel="preload" href="\/assets\/(countries|world-50m)-[^"]+\.json"/g;
+  const json = /<link rel="preload" href="\/assets\/(countries|world-paths)-[^"]+\.json"/g;
   for (const page of ['index', 'compare', 'country/GBR']) assert.equal(read(`${page}.html`).match(json)?.length, 2, page);
   for (const page of [...TEXT_PAGES, '404']) {
     const html = read(`${page}.html`);

@@ -328,3 +328,16 @@ compelling reason not to. Here:
 After a check of how soon each family site shows its first words on a slow phone connection, the owner asked for the
 fixes. Kit 2.6.1 makes Source Serif 4 its 20pt cut, the font at one optical size, so the file every page preloads is
 49 KB, not 122 KB, and headings no longer wait for it. CI's kit job and the footer test name 2.6.1.
+
+### 28. The map's paths are made ahead of time (the owner, 4 December 2026)
+
+Google's PageSpeed Insights found the home page held a slow phone for about a second while the app took over. Most
+of it was the map: react-simple-maps turned the geometry into paths for 237 shapes in the browser, along with two
+border outlines the site never draws, all in one step. The projection never changes, so `scripts/map_paths.mjs` now
+makes the paths once, from `src/data/world-50m.json`, into `src/data/world-paths.json`, and the map draws them
+straight from that file; `test/map.test.ts` fails if the geometry changes and the paths are not made again. Points are
+kept to a tenth of a unit of the 960 by 520 frame, less than half a pixel on a computer screen at the closest zoom, so
+the file is the same size to download as the geometry was (163 KB compressed). Each shape's size, which decides
+whether it is too small to be a Tab stop, is taken from the rounded path, so the rule goes by what is drawn. The app
+also now replaces the static HTML as a transition (`src/main.tsx`), so the browser can answer taps and scrolling while
+it works. On a phone-speed test the longest pause fell from about 1.1 seconds to about half a second.

@@ -159,7 +159,9 @@ focus returns to where it was.
   far-northern Arctic islands are left out of the geometry, `src/data/world-50m.json`. These are Svalbard, Jan Mayen,
   every Russian island lying wholly north of 67°N and every Canadian one wholly north of 60°N, such as Novaya Zemlya,
   the New Siberian Islands and Canada's Arctic archipelago; `test/map.test.ts` checks they stay out. The world view is
-  960 by 520, scale 150, rotated 10.6° so that the land is centred; the regional views are in `src/data/regions.ts`.
+  960 by 520, scale 150, rotated 10.6° so that the land is centred (`src/lib/mapProjection.ts`); the regional views
+  are in `src/data/regions.ts`. The countries' paths in that projection are made ahead of time,
+  `src/data/world-paths.json` (`scripts/map_paths.mjs`), so the browser only draws them.
   St Lawrence Island, which the map's edge at 169.4°W would cut, is moved 2.82° east to lie beside Alaska.
 - Boundaries: Natural Earth's de facto lines, with Crimea, Western Sahara and the Golan Heights as in its point of
   view for the UK ([DECISIONS.md](DECISIONS.md#16-boundaries-on-the-map)); `scripts/build_map.mjs` builds the file

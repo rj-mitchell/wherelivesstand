@@ -70,3 +70,4 @@ view (`ne_10m_admin_0_countries_gbr`), which is not needed to rebuild.
 | `src/data/indexBiases.ts` | The commentary on Behind the rankings |
 | `src/lib/scoring.ts` | The scoring in the browser: overall scores, ranks, and each country's strengths and weaknesses |
 | `scripts/build_map.mjs` | Builds the map's geometry, `src/data/world-50m.json` |
+| `scripts/map_paths.mjs` | Makes the map's paths from the geometry, `src/data/world-paths.json` ([decision 28](DECISIONS.md#28-the-maps-paths-are-made-ahead-of-time)) |

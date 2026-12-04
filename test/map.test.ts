@@ -6,6 +6,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { geoContains } from 'd3-geo';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 
 interface Topology {
   transform: { scale: [number, number]; translate: [number, number] };
@@ -92,4 +94,13 @@ test('every shape is drawn once, and Western Sahara keeps its numeric code', () 
   assert.equal(new Set(names).size, names.length, 'a shape is in the file twice');
   assert.equal(geometries.find(g => g.properties.name === 'W. Sahara')?.id, '732');
   assert.equal(geometries.find(g => g.properties.name === 'Golan Heights')?.id, undefined);
+});
+
+test('the map draws paths made from this geometry (scripts/map_paths.mjs)', () => {
+  // Fails, with the command to run, if the geometry changed and the paths were not made again
+  execFileSync(process.execPath, [fileURLToPath(new URL('../scripts/map_paths.mjs', import.meta.url)), '--check'], { stdio: 'pipe' });
+  const shapes = JSON.parse(readFileSync(new URL('../src/data/world-paths.json', import.meta.url), 'utf8')) as { name: string; d: string }[];
+  assert.equal(shapes.length, geometries.length);
+  assert.deepEqual(shapes.map(s => s.name), geometries.map(g => g.properties.name));
+  for (const s of shapes) assert.ok(s.d.startsWith('M'), `${s.name} has no path`);
 });

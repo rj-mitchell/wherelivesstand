@@ -41,7 +41,7 @@ const asset = prefix => assets.find(f => f.startsWith(prefix) && f.endsWith('.js
 // The map views need the figures and the map soon, but after the stylesheets and typefaces that the static HTML
 // is drawn with (fetchpriority low). The text pages show their static HTML until the app has fetched the figures,
 // so they leave the bandwidth to the page itself.
-const MAP_PRELOADS = ['countries-', 'world-50m-']
+const MAP_PRELOADS = ['countries-', 'world-paths-']
   .map(asset)
   .filter(Boolean)
   .map(f => `<link rel="preload" href="/assets/${f}" as="fetch" crossorigin fetchpriority="low">`)
