@@ -30,7 +30,7 @@ interface Props {
   balanced: boolean;
 }
 
-const fold = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const fold = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/’/g, "'").toLowerCase();
 
 export const RankingsTable: React.FC<Props> = ({ list, categories, region, onRegion, hrefFor, selectedIso, balanced }) => {
   const [sort, setSort] = useState<{ key: SortKey; desc: boolean }>({ key: 'rank', desc: false });
@@ -41,9 +41,14 @@ export const RankingsTable: React.FC<Props> = ({ list, categories, region, onReg
   const unranked = inRegion.filter(c => c.rank == null);
   const regionRank = useMemo(() => new Map(ranked.map((c, i) => [c.iso3, i + 1])), [ranked]);
 
+  // The filter finds a place by name or code among the ranked and the unranked alike: with the map, it is how a
+  // place too small to pick out on the map, such as Macao, is found (docs/DECISIONS.md, 21)
+  const q = fold(filter.trim());
+  const matches = (c: ComputedCountry) => !q || fold(c.name).includes(q) || c.iso3.toLowerCase() === q;
+  const unrankedShown = unranked.filter(matches);
+
   const rows = useMemo(() => {
-    const q = fold(filter.trim());
-    const shown = q ? ranked.filter(c => fold(c.name).includes(q) || c.iso3.toLowerCase() === q) : ranked;
+    const shown = ranked.filter(matches);
     const value = (c: ComputedCountry): number | string | null =>
       sort.key === 'rank' ? c.rank : sort.key === 'name' ? c.name : c.dimensions[sort.key];
     return [...shown].sort((a, b) => {
@@ -57,7 +62,7 @@ export const RankingsTable: React.FC<Props> = ({ list, categories, region, onReg
       const natural = sort.key === 'rank' || sort.key === 'name' ? cmp : -cmp;
       return sort.desc ? -natural : natural;
     });
-  }, [ranked, filter, sort]);
+  }, [ranked, q, sort]);
 
   const header = (key: SortKey, label: React.ReactNode, title?: string) => {
     const active = sort.key === key;
@@ -99,10 +104,10 @@ export const RankingsTable: React.FC<Props> = ({ list, categories, region, onReg
         {/* On a phone the two controls share the row equally */}
         <div className="flex flex-wrap gap-2 items-end no-print max-sm:w-full max-sm:[&>div]:flex-1 max-sm:[&>div]:min-w-[9rem]">
           <div>
-            <label htmlFor="table-region" className="block text-sm font-semibold">
+            <label htmlFor="table-region" className="wts-label text-sm">
               Region
             </label>
-            <select id="table-region" value={region} onChange={e => onRegion(e.target.value as RegionId)} className="field sm:w-44">
+            <select id="table-region" value={region} onChange={e => onRegion(e.target.value as RegionId)} className="wts-field sm:w-44">
               {REGIONS.map(r => (
                 <option key={r.id} value={r.id}>
                   {r.name}
@@ -111,10 +116,10 @@ export const RankingsTable: React.FC<Props> = ({ list, categories, region, onReg
             </select>
           </div>
           <div>
-            <label htmlFor="table-filter" className="block text-sm font-semibold">
+            <label htmlFor="table-filter" className="wts-label text-sm">
               Filter by name
             </label>
-            <input id="table-filter" type="search" value={filter} onChange={e => setFilter(e.target.value)} className="field sm:w-52" autoComplete="off" />
+            <input id="table-filter" type="search" value={filter} onChange={e => setFilter(e.target.value)} className="wts-field sm:w-52" autoComplete="off" />
           </div>
         </div>
       </div>
@@ -128,7 +133,7 @@ export const RankingsTable: React.FC<Props> = ({ list, categories, region, onReg
         {/* The rows' styles are set once on the table rather than on every cell, which keeps the home page's static
             HTML (prerender.tsx), with every country in it, small. The selected country's row is tinted. */}
         <table className="w-full text-sm border-collapse min-w-[44rem] [&_tbody_tr]:border-b [&_tbody_tr]:border-faint [&_tbody_tr]:bg-page [&_tbody_tr:not([data-selected])]:hover:bg-panel [&_tbody_tr[data-selected]]:bg-heather-tint [&_tbody_tr>*]:px-1.5 [&_tbody_tr>*]:py-1.5 [&_tbody_td]:text-right [&_tbody_td]:tabular-nums [&_tbody_th]:text-left [&_tbody_th]:font-normal [&_tbody_a]:text-ink">
-          <caption className="visually-hidden">
+          <caption className="wts-visually-hidden">
             Overall and dimension scores for each ranked country{region !== 'global' ? ` in ${regionName}` : ''}, under the current weights
           </caption>
           <thead className="border-b border-ink">
@@ -151,7 +156,7 @@ export const RankingsTable: React.FC<Props> = ({ list, categories, region, onReg
                   {region !== 'global' ? (
                     <>
                       {regionRank.get(c.iso3)}
-                      <span className="visually-hidden"> in {regionName}; </span>
+                      <span className="wts-visually-hidden"> in {regionName}; </span>
                       <span className="block text-xs">world {c.rank}</span>
                     </>
                   ) : (
@@ -172,7 +177,7 @@ export const RankingsTable: React.FC<Props> = ({ list, categories, region, onReg
             {rows.length === 0 && (
               <tr>
                 <td colSpan={3 + categories.length} className="px-2! py-6! text-center! text-muted">
-                  No ranked country matches “{filter}”.
+                  No ranked country matches “{filter}”.{unrankedShown.length > 0 ? ' See “Not ranked” below.' : ''}
                 </td>
               </tr>
             )}
@@ -180,14 +185,14 @@ export const RankingsTable: React.FC<Props> = ({ list, categories, region, onReg
         </table>
       </div>
 
-      {unranked.length > 0 && (
+      {unrankedShown.length > 0 && (
         <div className="mt-6">
           <h3 className="text-lg">Not ranked{region !== 'global' ? ` in ${regionName}` : ''}</h3>
           <p className="text-sm text-muted mt-1">
             A country needs at least 20 of the indicators to be ranked. Territories of another country are not listed.
           </p>
           <ul className="mt-2 grid sm:grid-cols-2 gap-x-8 gap-y-1 text-sm">
-            {unranked.map(c => (
+            {unrankedShown.map(c => (
               <li key={c.iso3}>
                 <Link href={hrefFor(c.iso3)} className="text-ink">
                   {c.name}

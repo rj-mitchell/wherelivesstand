@@ -259,34 +259,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "6.8 / 100k (2022)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "29.5 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "52.5 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "46 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$6,470 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "46.5 h/week (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "13.5 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "19.0°C"
     },
@@ -570,34 +542,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "5.2 / 100k (2015)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "16.3 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "56.2 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "69 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$4,379 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "42.9 h/week (2024)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "14.8 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "20.5°C"
     },
@@ -845,22 +789,6 @@
   "coverage": "28/34",
   "rawFacts": {
    "keyFacts": [
-    {
-     "label": "Road traffic deaths",
-     "value": "29.6 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "57.9 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "40 Mbps (2026)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "34.0 μg/m³ (2023)"
-    },
     {
      "label": "Mean temperature",
      "value": "23.2°C"
@@ -1145,30 +1073,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Road traffic deaths",
-     "value": "12.9 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "65.5 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "244 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$18,088 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "41.9 h/week (2024)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "22.8 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "25.5°C"
     },
@@ -1423,26 +1327,6 @@
   "coverage": "29/34",
   "rawFacts": {
    "keyFacts": [
-    {
-     "label": "Intentional homicides",
-     "value": "12.6 / 100k (2022)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "9.6 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "61.8 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "176 Mbps (2026)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "17.2 μg/m³ (2023)"
-    },
     {
      "label": "Mean temperature",
      "value": "24.5°C"
@@ -1720,30 +1604,6 @@
   "coverage": "29/34",
   "rawFacts": {
    "keyFacts": [
-    {
-     "label": "Intentional homicides",
-     "value": "0.3 / 100k (2020)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "10.0 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "59.1 years (2023)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$4,525 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "24.4 h/week (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "6.2 μg/m³ (2023)"
-    },
     {
      "label": "Mean temperature",
      "value": "24.7°C"
@@ -2028,30 +1888,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "1.4 / 100k (2021)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "8.9 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "64.6 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "215 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$13,601 (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "24.1 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "13.9°C"
     },
@@ -2061,7 +1897,7 @@
     },
     {
      "label": "Coldest month, average low",
-     "value": "-4.3°C"
+     "value": "−4.3°C"
     },
     {
      "label": "Annual rainfall",
@@ -2334,34 +2170,6 @@
   "coverage": "33/34",
   "rawFacts": {
    "keyFacts": [
-    {
-     "label": "Intentional homicides",
-     "value": "11.2 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "11.5 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "66.2 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "238 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$38,315 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "36.1 h/week (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "11.5 μg/m³ (2023)"
-    },
     {
      "label": "Mean temperature",
      "value": "16.8°C"
@@ -3014,34 +2822,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "5.8 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "18.4 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "64.6 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "402 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$90,027 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "37.5 h/week (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "9.8 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "14.5°C"
     },
@@ -3051,7 +2831,7 @@
     },
     {
      "label": "Coldest month, average low",
-     "value": "-1.5°C"
+     "value": "−1.5°C"
     },
     {
      "label": "Annual rainfall",
@@ -3657,34 +3437,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "1.1 / 100k (2021)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "2.5 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "68.2 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "304 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$64,606 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "34.9 h/week (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "7.9 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "9.8°C"
     },
@@ -3975,34 +3727,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "0.7 / 100k (2022)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "5.1 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "70.2 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "360 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$79,344 (2024)"
-    },
-    {
-     "label": "Average working week",
-     "value": "50.5 h/week (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "34.0 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "27.5°C"
     },
@@ -4286,30 +4010,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "3.8 / 100k (2021)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "11.1 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "61.6 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "179 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$18,905 (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "9.3 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "8.2°C"
     },
@@ -4319,7 +4019,7 @@
     },
     {
      "label": "Coldest month, average low",
-     "value": "-7.2°C"
+     "value": "−7.2°C"
     },
     {
      "label": "Annual rainfall",
@@ -4600,34 +4300,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "9.0 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "15.7 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "58.1 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "53 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$3,488 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "44.4 h/week (2021)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "29.5 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "21.7°C"
     },
@@ -4904,30 +4576,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "1.0 / 100k (2015)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "6.2 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "60.5 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "85 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$22,602 (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "16.0 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "15.8°C"
     },
@@ -4937,7 +4585,7 @@
     },
     {
      "label": "Coldest month, average low",
-     "value": "-2.7°C"
+     "value": "−2.7°C"
     },
     {
      "label": "Annual rainfall",
@@ -5210,34 +4858,6 @@
   "coverage": "33/34",
   "rawFacts": {
    "keyFacts": [
-    {
-     "label": "Intentional homicides",
-     "value": "3.2 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "8.1 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "65.1 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "208 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$45,288 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "42.1 h/week (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "20.6 μg/m³ (2023)"
-    },
     {
      "label": "Mean temperature",
      "value": "13.8°C"
@@ -5529,34 +5149,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "4.7 / 100k (2020)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "13.0 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "66.2 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "30 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$15,233 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "43.3 h/week (2021)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "21.6 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "18.9°C"
     },
@@ -5833,30 +5425,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "40.4 / 100k (2022)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "4.0 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "59.8 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "225 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$37,121 (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "9.6 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "26.4°C"
     },
@@ -6090,30 +5658,6 @@
   "coverage": "26/34",
   "rawFacts": {
    "keyFacts": [
-    {
-     "label": "Intentional homicides",
-     "value": "0.9 / 100k (2019)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "9.0 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "63.3 years (2023)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$8,675 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "34.1 h/week (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "6.2 μg/m³ (2023)"
-    },
     {
      "label": "Mean temperature",
      "value": "23.9°C"
@@ -6391,26 +5935,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Road traffic deaths",
-     "value": "24.1 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "55.8 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "34 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$4,079 (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "32.7 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "27.2°C"
     },
@@ -6672,34 +6196,6 @@
   "coverage": "30/34",
   "rawFacts": {
    "keyFacts": [
-    {
-     "label": "Intentional homicides",
-     "value": "4.1 / 100k (2015)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "13.6 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "60.8 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "83 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$4,809 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "34.9 h/week (2021)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "11.9 μg/m³ (2023)"
-    },
     {
      "label": "Mean temperature",
      "value": "24.0°C"
@@ -6976,30 +6472,6 @@
   "coverage": "32/34",
   "rawFacts": {
    "keyFacts": [
-    {
-     "label": "Road traffic deaths",
-     "value": "21.9 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "67.8 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "361 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$26,250 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "42.4 h/week (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "25.0 μg/m³ (2023)"
-    },
     {
      "label": "Mean temperature",
      "value": "27.9°C"
@@ -7291,34 +6763,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "3.7 / 100k (2020)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "13.4 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "59.2 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "56 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$4,471 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "42.0 h/week (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "14.3 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "23.3°C"
     },
@@ -7602,30 +7046,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "0.9 / 100k (2020)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "11.1 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "64.6 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "65 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$5,923 (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "31.5 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "13.9°C"
     },
@@ -7635,7 +7055,7 @@
     },
     {
      "label": "Coldest month, average low",
-     "value": "-3.7°C"
+     "value": "−3.7°C"
     },
     {
      "label": "Annual rainfall",
@@ -7957,22 +7377,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Road traffic deaths",
-     "value": "31.7 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "61.3 years (2023)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$4,905 (2022)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "27.8 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "17.6°C"
     },
@@ -8263,34 +7667,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "0.6 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "2.7 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "71.2 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "399 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$102,513 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "35.2 h/week (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "8.1 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "8.9°C"
     },
@@ -8300,7 +7676,7 @@
     },
     {
      "label": "Coldest month, average low",
-     "value": "-2.7°C"
+     "value": "−2.7°C"
     },
     {
      "label": "Annual rainfall",
@@ -8581,34 +7957,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "1.1 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "2.2 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "70.6 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "251 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$72,529 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "34.5 h/week (2024)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "4.6 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "6.4°C"
     },
@@ -8618,7 +7966,7 @@
     },
     {
      "label": "Coldest month, average low",
-     "value": "-5.5°C"
+     "value": "−5.5°C"
     },
     {
      "label": "Annual rainfall",
@@ -8892,34 +8240,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "12.5 / 100k (2021)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "23.4 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "51.1 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "68 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$12,529 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "39.6 h/week (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "14.6 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "19.2°C"
     },
@@ -9182,30 +8502,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "6.5 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "15.7 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "61.2 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "265 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$22,652 (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "9.5 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "27.0°C"
     },
@@ -9446,26 +8742,6 @@
   "coverage": "27/34",
   "rawFacts": {
    "keyFacts": [
-    {
-     "label": "Road traffic deaths",
-     "value": "22.1 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "52.7 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "44 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$1,155 (2015)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "21.8 μg/m³ (2023)"
-    },
     {
      "label": "Mean temperature",
      "value": "26.9°C"
@@ -9735,30 +9011,6 @@
   "coverage": "31/34",
   "rawFacts": {
    "keyFacts": [
-    {
-     "label": "Road traffic deaths",
-     "value": "18.9 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "57.8 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "78 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$2,192 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "50.7 h/week (2022)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "28.5 μg/m³ (2023)"
-    },
     {
      "label": "Mean temperature",
      "value": "28.5°C"
@@ -10050,34 +9302,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "3.3 / 100k (2019)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "12.6 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "66.6 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "62 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$17,065 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "43.0 h/week (2024)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "21.2 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "27.2°C"
     },
@@ -10367,34 +9591,6 @@
   "coverage": "34/34",
   "rawFacts": {
    "keyFacts": [
-    {
-     "label": "Intentional homicides",
-     "value": "0.7 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "3.9 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "71.2 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "328 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$59,868 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "36.1 h/week (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "8.0 μg/m³ (2023)"
-    },
     {
      "label": "Mean temperature",
      "value": "15.3°C"
@@ -10686,34 +9882,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "0.5 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "5.9 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "72.0 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "298 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$63,125 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "38.5 h/week (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "19.2 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "12.2°C"
     },
@@ -10723,7 +9891,7 @@
     },
     {
      "label": "Coldest month, average low",
-     "value": "-6.4°C"
+     "value": "−6.4°C"
     },
     {
      "label": "Annual rainfall",
@@ -11004,34 +10172,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "43.7 / 100k (2022)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "22.1 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "56.2 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "79 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$15,906 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "42.4 h/week (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "18.3 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "17.1°C"
     },
@@ -11287,30 +10427,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Road traffic deaths",
-     "value": "15.1 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "48.6 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "66 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$1,643 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "33.9 h/week (2022)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "16.5 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "25.8°C"
     },
@@ -11544,22 +10660,6 @@
   "coverage": "26/34",
   "rawFacts": {
    "keyFacts": [
-    {
-     "label": "Road traffic deaths",
-     "value": "9.4 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "57.4 years (2023)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$2,788 (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "5.9 μg/m³ (2023)"
-    },
     {
      "label": "Mean temperature",
      "value": "26.1°C"
@@ -11851,34 +10951,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "1.1 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "6.5 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "67.1 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "220 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$49,309 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "37.5 h/week (2023)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "12.3 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "8.8°C"
     },
@@ -11888,7 +10960,7 @@
     },
     {
      "label": "Coldest month, average low",
-     "value": "-5.0°C"
+     "value": "−5.0°C"
     },
     {
      "label": "Annual rainfall",
@@ -12169,34 +11241,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "0.6 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "6.7 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "69.2 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "225 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$59,245 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "37.6 h/week (2024)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "12.1 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "9.3°C"
     },
@@ -12206,7 +11250,7 @@
     },
     {
      "label": "Coldest month, average low",
-     "value": "-4.2°C"
+     "value": "−4.2°C"
     },
     {
      "label": "Annual rainfall",
@@ -12472,30 +11516,6 @@
   "coverage": "32/34",
   "rawFacts": {
    "keyFacts": [
-    {
-     "label": "Intentional homicides",
-     "value": "0.1 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "1.4 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "72.9 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "702 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$163,354 (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "11.8 μg/m³ (2023)"
-    },
     {
      "label": "Mean temperature",
      "value": "26.9°C"
@@ -12780,34 +11800,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "2.2 / 100k (2020)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "19.2 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "53.6 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "54 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$3,717 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "41.1 h/week (2018)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "35.3 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "25.9°C"
     },
@@ -13069,34 +12061,6 @@
   "coverage": "30/34",
   "rawFacts": {
    "keyFacts": [
-    {
-     "label": "Intentional homicides",
-     "value": "8.0 / 100k (2022)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "6.9 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "66.1 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "142 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$35,854 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "40.6 h/week (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "9.6 μg/m³ (2023)"
-    },
     {
      "label": "Mean temperature",
      "value": "26.1°C"
@@ -13388,34 +12352,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "1.3 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "7.6 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "66.0 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "168 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$33,910 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "40.4 h/week (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "18.1 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "11.1°C"
     },
@@ -13425,7 +12361,7 @@
     },
     {
      "label": "Coldest month, average low",
-     "value": "-3.1°C"
+     "value": "−3.1°C"
     },
     {
      "label": "Annual rainfall",
@@ -13706,34 +12642,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "0.3 / 100k (2015)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "22.4 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "59.4 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "70 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$5,463 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "47.3 h/week (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "42.5 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "25.8°C"
     },
@@ -14003,30 +12911,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "0.9 / 100k (2019)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "14.7 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "66.5 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "196 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$73,784 (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "43.9 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "26.3°C"
     },
@@ -14274,22 +13158,6 @@
   "coverage": "28/34",
   "rawFacts": {
    "keyFacts": [
-    {
-     "label": "Road traffic deaths",
-     "value": "10.3 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "63.3 years (2023)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$6,388 (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "26.1 μg/m³ (2023)"
-    },
     {
      "label": "Mean temperature",
      "value": "25.0°C"
@@ -14609,30 +13477,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "6.3 / 100k (2018)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "9.9 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "63.8 years (2023)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$9,319 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "39.8 h/week (2022)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "5.9 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "26.3°C"
     },
@@ -14838,26 +13682,6 @@
   "coverage": "22/34",
   "rawFacts": {
    "keyFacts": [
-    {
-     "label": "Intentional homicides",
-     "value": "51.3 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "7.6 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "61.4 years (2023)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$22,799 (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "8.6 μg/m³ (2023)"
-    },
     {
      "label": "Mean temperature",
      "value": "27.1°C"
@@ -15085,34 +13909,6 @@
   "coverage": "25/34",
   "rawFacts": {
    "keyFacts": [
-    {
-     "label": "Intentional homicides",
-     "value": "39.0 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "10.5 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "61.9 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "214 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$28,674 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "39.8 h/week (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "8.8 μg/m³ (2023)"
-    },
     {
      "label": "Mean temperature",
      "value": "26.2°C"
@@ -15510,34 +14306,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "3.6 / 100k (2020)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "10.4 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "60.0 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "65 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$4,164 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "29.2 h/week (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "29.3 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "19.0°C"
     },
@@ -15821,30 +14589,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "6.8 / 100k (2021)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "8.1 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "62.2 years (2023)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$49,568 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "39.0 h/week (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "7.4 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "4.4°C"
     },
@@ -15854,7 +14598,7 @@
     },
     {
      "label": "Coldest month, average low",
-     "value": "-13.9°C"
+     "value": "−13.9°C"
     },
     {
      "label": "Annual rainfall",
@@ -16135,34 +14879,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "1.1 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "8.9 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "66.0 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "316 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$50,895 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "38.7 h/week (2024)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "10.4 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "9.8°C"
     },
@@ -16172,7 +14888,7 @@
     },
     {
      "label": "Coldest month, average low",
-     "value": "-5.7°C"
+     "value": "−5.7°C"
     },
     {
      "label": "Annual rainfall",
@@ -16445,30 +15161,6 @@
   "coverage": "33/34",
   "rawFacts": {
    "keyFacts": [
-    {
-     "label": "Intentional homicides",
-     "value": "0.1 / 100k (2022)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "7.3 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "69.3 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "414 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$128,883 (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "58.1 μg/m³ (2023)"
-    },
     {
      "label": "Mean temperature",
      "value": "26.9°C"
@@ -16760,34 +15452,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "0.7 / 100k (2022)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "6.6 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "69.8 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "330 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$53,146 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "37.3 h/week (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "6.2 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "15.6°C"
     },
@@ -17078,34 +15742,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "0.8 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "7.2 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "66.9 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "289 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$54,262 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "38.6 h/week (2024)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "14.7 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "8.1°C"
     },
@@ -17115,7 +15751,7 @@
     },
     {
      "label": "Coldest month, average low",
-     "value": "-4.8°C"
+     "value": "−4.8°C"
     },
     {
      "label": "Annual rainfall",
@@ -17395,34 +16031,6 @@
   "coverage": "34/34",
   "rawFacts": {
    "keyFacts": [
-    {
-     "label": "Intentional homicides",
-     "value": "4.3 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "8.3 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "62.0 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "168 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$12,577 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "40.9 h/week (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "16.7 μg/m³ (2023)"
-    },
     {
      "label": "Mean temperature",
      "value": "27.1°C"
@@ -17714,34 +16322,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "8.6 / 100k (2021)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "10.5 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "67.1 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "294 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$18,816 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "39.7 h/week (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "16.2 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "18.7°C"
     },
@@ -18032,34 +16612,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "6.8 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "21.3 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "62.5 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "236 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$20,181 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "41.8 h/week (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "16.3 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "22.5°C"
     },
@@ -18321,26 +16873,6 @@
   "coverage": "30/34",
   "rawFacts": {
    "keyFacts": [
-    {
-     "label": "Road traffic deaths",
-     "value": "13.7 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "59.0 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "105 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$5,215 (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "6.2 μg/m³ (2023)"
-    },
     {
      "label": "Mean temperature",
      "value": "25.0°C"
@@ -18625,34 +17157,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "11.7 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "5.0 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "67.3 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "293 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$43,902 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "36.4 h/week (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "11.9 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "26.5°C"
     },
@@ -18843,24 +17347,7 @@
   },
   "coverage": "20/34",
   "rawFacts": {
-   "keyFacts": [
-    {
-     "label": "Intentional homicides",
-     "value": "11.2 / 100k (2018)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$23,052 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "39.9 h/week (2020)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "6.0 μg/m³ (2023)"
-    }
-   ]
+   "keyFacts": []
   }
  },
  "PAK": {
@@ -19122,34 +17609,6 @@
   "coverage": "34/34",
   "rawFacts": {
    "keyFacts": [
-    {
-     "label": "Intentional homicides",
-     "value": "4.3 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "11.3 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "58.4 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "24 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$6,573 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "46.8 h/week (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "42.9 μg/m³ (2023)"
-    },
     {
      "label": "Mean temperature",
      "value": "23.9°C"
@@ -19426,30 +17885,6 @@
   "coverage": "32/34",
   "rawFacts": {
    "keyFacts": [
-    {
-     "label": "Intentional homicides",
-     "value": "0.1 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "6.8 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "68.2 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "191 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$42,295 (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "30.0 μg/m³ (2023)"
-    },
     {
      "label": "Mean temperature",
      "value": "27.0°C"
@@ -19741,34 +18176,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "0.7 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "2.0 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "70.4 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "232 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$104,044 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "32.6 h/week (2024)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "5.1 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "6.1°C"
     },
@@ -19778,7 +18185,7 @@
     },
     {
      "label": "Coldest month, average low",
-     "value": "-4.8°C"
+     "value": "−4.8°C"
     },
     {
      "label": "Annual rainfall",
@@ -19982,18 +18389,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Road traffic deaths",
-     "value": "54.0 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "63.0 years (2023)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "24.7 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "9.1°C"
     },
@@ -20003,7 +18398,7 @@
     },
     {
      "label": "Coldest month, average low",
-     "value": "-12.2°C"
+     "value": "−12.2°C"
     },
     {
      "label": "Annual rainfall",
@@ -20284,34 +18679,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "15.7 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "17.0 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "54.1 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "43 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$9,532 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "33.5 h/week (2024)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "54.3 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "26.5°C"
     },
@@ -20581,26 +18948,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Road traffic deaths",
-     "value": "27.9 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "53.1 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "38 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$2,177 (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "50.7 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "28.7°C"
     },
@@ -20869,30 +19216,6 @@
   "coverage": "31/34",
   "rawFacts": {
    "keyFacts": [
-    {
-     "label": "Intentional homicides",
-     "value": "11.3 / 100k (2021)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "12.9 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "65.4 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "127 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$9,284 (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "18.1 μg/m³ (2023)"
-    },
     {
      "label": "Mean temperature",
      "value": "25.3°C"
@@ -21169,30 +19492,6 @@
   "coverage": "32/34",
   "rawFacts": {
    "keyFacts": [
-    {
-     "label": "Intentional homicides",
-     "value": "1.5 / 100k (2022)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "8.1 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "68.0 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "273 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$57,350 (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "5.9 μg/m³ (2023)"
-    },
     {
      "label": "Mean temperature",
      "value": "13.8°C"
@@ -21534,34 +19833,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "0.7 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "3.6 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "68.8 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "325 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$87,320 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "30.2 h/week (2024)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "9.0 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "9.7°C"
     },
@@ -21894,30 +20165,6 @@
   "coverage": "33/34",
   "rawFacts": {
    "keyFacts": [
-    {
-     "label": "Intentional homicides",
-     "value": "2.1 / 100k (2020)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "36.2 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "62.1 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "116 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$6,175 (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "46.6 μg/m³ (2023)"
-    },
     {
      "label": "Mean temperature",
      "value": "20.8°C"
@@ -22310,34 +20557,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "11.2 / 100k (2021)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "17.7 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "56.9 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "25 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$11,986 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "44.9 h/week (2018)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "12.8 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "20.1°C"
     },
@@ -22621,30 +20840,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Road traffic deaths",
-     "value": "17.3 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "52.7 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "70 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$1,698 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "37.2 h/week (2022)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "11.9 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "23.7°C"
     },
@@ -22920,30 +21115,6 @@
   "coverage": "32/34",
   "rawFacts": {
    "keyFacts": [
-    {
-     "label": "Intentional homicides",
-     "value": "1.7 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "16.2 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "64.6 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "76 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$11,112 (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "14.2 μg/m³ (2023)"
-    },
     {
      "label": "Mean temperature",
      "value": "17.7°C"
@@ -23256,34 +21427,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "0.8 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "12.6 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "65.0 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "207 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$35,423 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "42.9 h/week (2024)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "14.5 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "13.4°C"
     },
@@ -23574,36 +21717,8 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "5.9 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "11.7 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "64.1 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "113 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$20,798 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "46.9 h/week (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "33.1 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
-     "value": "-1.0°C"
+     "value": "−1.0°C"
     },
     {
      "label": "Hottest month, average high",
@@ -23611,7 +21726,7 @@
     },
     {
      "label": "Coldest month, average low",
-     "value": "-28.1°C"
+     "value": "−28.1°C"
     },
     {
      "label": "Annual rainfall",
@@ -23892,34 +22007,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "2.5 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "8.0 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "62.3 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "261 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$19,996 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "39.4 h/week (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "8.9 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "9.5°C"
     },
@@ -23929,7 +22016,7 @@
     },
     {
      "label": "Coldest month, average low",
-     "value": "-5.6°C"
+     "value": "−5.6°C"
     },
     {
      "label": "Annual rainfall",
@@ -24313,34 +22400,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "24.9 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "11.2 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "63.1 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "152 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$25,868 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "42.1 h/week (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "16.1 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "19.2°C"
     },
@@ -24623,34 +22682,6 @@
   "coverage": "33/34",
   "rawFacts": {
    "keyFacts": [
-    {
-     "label": "Intentional homicides",
-     "value": "2.3 / 100k (2022)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "11.4 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "63.6 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "90 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$33,667 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "38.3 h/week (2024)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "8.1 μg/m³ (2023)"
-    },
     {
      "label": "Mean temperature",
      "value": "23.2°C"
@@ -24935,34 +22966,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "1.0 / 100k (2020)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "4.8 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "61.4 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "55 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$7,676 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "47.6 h/week (2019)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "40.6 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "26.3°C"
     },
@@ -25238,34 +23241,6 @@
   "coverage": "32/34",
   "rawFacts": {
    "keyFacts": [
-    {
-     "label": "Intentional homicides",
-     "value": "0.6 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "3.0 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "70.8 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "275 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$72,210 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "37.1 h/week (2024)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "11.2 μg/m³ (2023)"
-    },
     {
      "label": "Mean temperature",
      "value": "18.8°C"
@@ -25543,30 +23518,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Road traffic deaths",
-     "value": "18.0 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "55.2 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "47 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$3,503 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "42.3 h/week (2024)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "33.1 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "27.8°C"
     },
@@ -25835,34 +23786,6 @@
   "coverage": "31/34",
   "rawFacts": {
    "keyFacts": [
-    {
-     "label": "Intentional homicides",
-     "value": "0.6 / 100k (2019)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "0.9 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "69.6 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "55 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$28,555 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "46.5 h/week (2019)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "10.1 μg/m³ (2023)"
-    },
     {
      "label": "Mean temperature",
      "value": "28.7°C"
@@ -26147,30 +24070,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "0.7 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "10.4 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "65.5 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "270 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$41,498 (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "17.6 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "26.8°C"
     },
@@ -26446,26 +24345,6 @@
   "coverage": "32/34",
   "rawFacts": {
    "keyFacts": [
-    {
-     "label": "Road traffic deaths",
-     "value": "21.7 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "56.0 years (2023)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$1,899 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "28.0 h/week (2024)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "14.6 μg/m³ (2023)"
-    },
     {
      "label": "Mean temperature",
      "value": "20.5°C"
@@ -26749,30 +24628,6 @@
   "coverage": "33/34",
   "rawFacts": {
    "keyFacts": [
-    {
-     "label": "Road traffic deaths",
-     "value": "23.8 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "56.4 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "53 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$1,952 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "35.0 h/week (2022)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "10.6 μg/m³ (2023)"
-    },
     {
      "label": "Mean temperature",
      "value": "21.6°C"
@@ -27064,34 +24919,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "1.5 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "7.2 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "66.5 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "96 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$28,029 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "39.4 h/week (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "22.2 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "10.5°C"
     },
@@ -27101,7 +24928,7 @@
     },
     {
      "label": "Coldest month, average low",
-     "value": "-4.4°C"
+     "value": "−4.4°C"
     },
     {
      "label": "Annual rainfall",
@@ -27368,34 +25195,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "1.5 / 100k (2022)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "4.1 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "71.4 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "347 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$156,542 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "35.2 h/week (2024)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "7.0 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "9.2°C"
     },
@@ -27405,7 +25204,7 @@
     },
     {
      "label": "Coldest month, average low",
-     "value": "-1.3°C"
+     "value": "−1.3°C"
     },
     {
      "label": "Annual rainfall",
@@ -27686,34 +25485,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "2.6 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "6.0 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "66.1 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "276 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$56,838 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "38.0 h/week (2024)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "8.2 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "6.5°C"
     },
@@ -27723,7 +25494,7 @@
     },
     {
      "label": "Coldest month, average low",
-     "value": "-6.5°C"
+     "value": "−6.5°C"
     },
     {
      "label": "Annual rainfall",
@@ -28067,26 +25838,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Road traffic deaths",
-     "value": "33.3 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "58.9 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "23 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$16,521 (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "24.1 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "20.2°C"
     },
@@ -28355,26 +26106,6 @@
   "coverage": "31/34",
   "rawFacts": {
    "keyFacts": [
-    {
-     "label": "Road traffic deaths",
-     "value": "15.9 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "54.2 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "62 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$1,981 (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "29.5 μg/m³ (2023)"
-    },
     {
      "label": "Mean temperature",
      "value": "26.0°C"
@@ -28645,26 +26376,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Road traffic deaths",
-     "value": "19.9 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "47.9 years (2023)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$3,184 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "49.3 h/week (2024)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "17.5 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "14.5°C"
     },
@@ -28674,7 +26385,7 @@
     },
     {
      "label": "Coldest month, average low",
-     "value": "-1.4°C"
+     "value": "−1.4°C"
     },
     {
      "label": "Annual rainfall",
@@ -28954,34 +26665,6 @@
   "coverage": "34/34",
   "rawFacts": {
    "keyFacts": [
-    {
-     "label": "Intentional homicides",
-     "value": "2.2 / 100k (2020)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "6.9 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "66.0 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "38 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$11,917 (2024)"
-    },
-    {
-     "label": "Average working week",
-     "value": "47.6 h/week (2019)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "26.5 μg/m³ (2023)"
-    },
     {
      "label": "Mean temperature",
      "value": "18.9°C"
@@ -29273,34 +26956,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "2.5 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "10.3 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "65.2 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "201 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$46,137 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "37.8 h/week (2024)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "9.6 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "6.4°C"
     },
@@ -29310,7 +26965,7 @@
     },
     {
      "label": "Coldest month, average low",
-     "value": "-6.7°C"
+     "value": "−6.7°C"
     },
     {
      "label": "Annual rainfall",
@@ -29583,30 +27238,6 @@
   "coverage": "33/34",
   "rawFacts": {
    "keyFacts": [
-    {
-     "label": "Road traffic deaths",
-     "value": "11.4 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "61.8 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "75 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$10,383 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "41.5 h/week (2022)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "26.1 μg/m³ (2023)"
-    },
     {
      "label": "Mean temperature",
      "value": "25.5°C"
@@ -29898,34 +27529,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "1.7 / 100k (2020)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "13.8 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "65.1 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "148 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$9,220 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "38.7 h/week (2023)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "20.6 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "10.4°C"
     },
@@ -29935,7 +27538,7 @@
     },
     {
      "label": "Coldest month, average low",
-     "value": "-9.6°C"
+     "value": "−9.6°C"
     },
     {
      "label": "Annual rainfall",
@@ -30201,30 +27804,6 @@
   "coverage": "32/34",
   "rawFacts": {
    "keyFacts": [
-    {
-     "label": "Intentional homicides",
-     "value": "0.2 / 100k (2020)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "8.0 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "69.5 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "255 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$56,468 (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "48.8 μg/m³ (2023)"
-    },
     {
      "label": "Mean temperature",
      "value": "25.9°C"
@@ -30552,26 +28131,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Road traffic deaths",
-     "value": "6.0 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "54.5 years (2023)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$3,937 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "27.7 h/week (2023)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "5.7 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "27.1°C"
     },
@@ -30854,34 +28413,6 @@
   "coverage": "33/34",
   "rawFacts": {
    "keyFacts": [
-    {
-     "label": "Intentional homicides",
-     "value": "4.9 / 100k (2022)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "35.0 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "58.9 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "41 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$7,016 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "39.0 h/week (2021)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "17.4 μg/m³ (2023)"
-    },
     {
      "label": "Mean temperature",
      "value": "20.3°C"
@@ -31166,30 +28697,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "2.6 / 100k (2022)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "13.3 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "64.6 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "165 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$44,293 (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "16.5 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "7.0°C"
     },
@@ -31199,7 +28706,7 @@
     },
     {
      "label": "Coldest month, average low",
-     "value": "-14.5°C"
+     "value": "−14.5°C"
     },
     {
      "label": "Annual rainfall",
@@ -31472,34 +28979,6 @@
   "coverage": "33/34",
   "rawFacts": {
    "keyFacts": [
-    {
-     "label": "Intentional homicides",
-     "value": "1.0 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "13.7 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "68.6 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "253 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$12,632 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "48.1 h/week (2024)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "23.5 μg/m³ (2023)"
-    },
     {
      "label": "Mean temperature",
      "value": "17.5°C"
@@ -31784,30 +29263,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "0.2 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "2.7 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "72.2 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "323 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$55,422 (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "8.5 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "14.5°C"
     },
@@ -31817,7 +29272,7 @@
     },
     {
      "label": "Coldest month, average low",
-     "value": "-0.5°C"
+     "value": "−0.5°C"
     },
     {
      "label": "Annual rainfall",
@@ -32090,34 +29545,6 @@
   "coverage": "33/34",
   "rawFacts": {
    "keyFacts": [
-    {
-     "label": "Intentional homicides",
-     "value": "49.4 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "19.6 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "62.7 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "139 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$13,291 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "39.3 h/week (2024)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "11.1 μg/m³ (2023)"
-    },
     {
      "label": "Mean temperature",
      "value": "24.5°C"
@@ -32409,34 +29836,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "0.6 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "5.3 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "71.2 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "275 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$62,803 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "36.0 h/week (2024)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "13.3 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "14.2°C"
     },
@@ -32727,34 +30126,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "1.6 / 100k (2022)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "4.0 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "71.0 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "392 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$59,717 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "37.7 h/week (2024)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "16.9 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "19.0°C"
     },
@@ -32981,34 +30352,6 @@
   "coverage": "25/34",
   "rawFacts": {
    "keyFacts": [
-    {
-     "label": "Intentional homicides",
-     "value": "0.6 / 100k (2022)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "4.0 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "54.3 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "261 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$5,000 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "41.9 h/week (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "20.4 μg/m³ (2023)"
-    },
     {
      "label": "Mean temperature",
      "value": "18.5°C"
@@ -33300,34 +30643,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "0.7 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "3.5 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "70.2 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "302 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$155,089 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "34.1 h/week (2024)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "6.6 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "9.3°C"
     },
@@ -33611,30 +30926,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Road traffic deaths",
-     "value": "20.4 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "62.4 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "62 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$14,267 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "31.7 h/week (2021)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "39.8 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "22.2°C"
     },
@@ -33911,26 +31202,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Road traffic deaths",
-     "value": "19.4 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "65.6 years (2023)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$19,699 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "46.8 h/week (2024)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "32.3 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "15.9°C"
     },
@@ -33940,7 +31211,7 @@
     },
     {
      "label": "Coldest month, average low",
-     "value": "-1.6°C"
+     "value": "−1.6°C"
     },
     {
      "label": "Annual rainfall",
@@ -34220,34 +31491,6 @@
   "coverage": "34/34",
   "rawFacts": {
    "keyFacts": [
-    {
-     "label": "Intentional homicides",
-     "value": "0.3 / 100k (2022)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "11.4 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "63.7 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "82 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$17,660 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "38.4 h/week (2023)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "17.4 μg/m³ (2023)"
-    },
     {
      "label": "Mean temperature",
      "value": "26.1°C"
@@ -34539,34 +31782,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "2.8 / 100k (2022)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "16.2 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "60.6 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "91 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$11,748 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "45.5 h/week (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "42.5 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "26.0°C"
     },
@@ -34850,34 +32065,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "1.3 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "2.2 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "69.8 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "391 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$83,431 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "35.1 h/week (2023)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "5.6 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "4.1°C"
     },
@@ -34887,7 +32074,7 @@
     },
     {
      "label": "Coldest month, average low",
-     "value": "-3.4°C"
+     "value": "−3.4°C"
     },
     {
      "label": "Annual rainfall",
@@ -35168,34 +32355,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "0.7 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "6.2 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "66.0 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "330 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$49,838 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "37.2 h/week (2024)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "11.2 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "10.8°C"
     },
@@ -35205,7 +32364,7 @@
     },
     {
      "label": "Coldest month, average low",
-     "value": "-3.2°C"
+     "value": "−3.2°C"
     },
     {
      "label": "Annual rainfall",
@@ -35486,34 +32645,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "31.4 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "18.1 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "61.9 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "143 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$7,871 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "43.7 h/week (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "22.5 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "23.2°C"
     },
@@ -35782,30 +32913,6 @@
   "coverage": "31/34",
   "rawFacts": {
    "keyFacts": [
-    {
-     "label": "Intentional homicides",
-     "value": "41.2 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "41.8 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "55.2 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "58 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$3,134 (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "25.9 μg/m³ (2023)"
-    },
     {
      "label": "Mean temperature",
      "value": "25.6°C"
@@ -36083,34 +33190,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "19.1 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "16.7 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "52.6 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "188 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$97,899 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "45.8 h/week (2024)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "10.0 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "26.9°C"
     },
@@ -36387,30 +33466,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "1.1 / 100k (2017)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "28.6 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "52.8 years (2023)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$3,293 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "43.0 h/week (2018)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "33.8 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "26.8°C"
     },
@@ -36679,26 +33734,6 @@
   "coverage": "31/34",
   "rawFacts": {
    "keyFacts": [
-    {
-     "label": "Road traffic deaths",
-     "value": "23.3 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "54.2 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "38 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$4,935 (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "32.9 μg/m³ (2023)"
-    },
     {
      "label": "Mean temperature",
      "value": "26.9°C"
@@ -36990,34 +34025,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "23.4 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "12.1 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "60.5 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "149 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$15,197 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "42.9 h/week (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "24.1 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "19.6°C"
     },
@@ -37244,30 +34251,6 @@
   "coverage": "25/34",
   "rawFacts": {
    "keyFacts": [
-    {
-     "label": "Intentional homicides",
-     "value": "13.7 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "5.8 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "62.7 years (2023)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$21,346 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "42.4 h/week (2023)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "8.9 μg/m³ (2023)"
-    },
     {
      "label": "Mean temperature",
      "value": "25.8°C"
@@ -37559,34 +34542,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "0.8 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "6.4 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "69.8 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "192 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$45,264 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "39.5 h/week (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "14.4 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "16.0°C"
     },
@@ -37876,34 +34831,6 @@
   "coverage": "34/34",
   "rawFacts": {
    "keyFacts": [
-    {
-     "label": "Intentional homicides",
-     "value": "1.8 / 100k (2022)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "36.6 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "58.7 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "92 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$8,610 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "35.5 h/week (2024)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "41.5 μg/m³ (2023)"
-    },
     {
      "label": "Mean temperature",
      "value": "26.6°C"
@@ -38195,34 +35122,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "0.9 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "3.4 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "69.1 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "187 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$75,407 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "33.3 h/week (2024)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "8.7 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "9.3°C"
     },
@@ -38232,7 +35131,7 @@
     },
     {
      "label": "Coldest month, average low",
-     "value": "-1.5°C"
+     "value": "−1.5°C"
     },
     {
      "label": "Annual rainfall",
@@ -38513,34 +35412,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "2.0 / 100k (2019)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "11.8 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "64.6 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "52 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$29,414 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "40.0 h/week (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "17.1 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "12.1°C"
     },
@@ -38550,7 +35421,7 @@
     },
     {
      "label": "Coldest month, average low",
-     "value": "-1.8°C"
+     "value": "−1.8°C"
     },
     {
      "label": "Annual rainfall",
@@ -38816,30 +35687,6 @@
   "coverage": "32/34",
   "rawFacts": {
    "keyFacts": [
-    {
-     "label": "Road traffic deaths",
-     "value": "20.7 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "57.6 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "23 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$3,706 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "43.5 h/week (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "39.6 μg/m³ (2023)"
-    },
     {
      "label": "Mean temperature",
      "value": "26.6°C"
@@ -39116,30 +35963,6 @@
   "coverage": "32/34",
   "rawFacts": {
    "keyFacts": [
-    {
-     "label": "Road traffic deaths",
-     "value": "11.4 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "57.7 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "51 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$22,218 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "46.3 h/week (2024)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "22.0 μg/m³ (2023)"
-    },
     {
      "label": "Mean temperature",
      "value": "25.8°C"
@@ -39430,34 +36253,6 @@
   "coverage": "34/34",
   "rawFacts": {
    "keyFacts": [
-    {
-     "label": "Intentional homicides",
-     "value": "1.3 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "4.9 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "70.0 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "462 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$63,975 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "35.5 h/week (2024)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "8.8 μg/m³ (2023)"
-    },
     {
      "label": "Mean temperature",
      "value": "11.8°C"
@@ -39924,34 +36719,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "1.0 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "3.5 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "69.4 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "249 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$65,884 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "33.8 h/week (2024)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "4.1 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "4.2°C"
     },
@@ -39961,7 +36728,7 @@
     },
     {
      "label": "Coldest month, average low",
-     "value": "-10.5°C"
+     "value": "−10.5°C"
     },
     {
      "label": "Annual rainfall",
@@ -40227,34 +36994,6 @@
   "coverage": "32/34",
   "rawFacts": {
    "keyFacts": [
-    {
-     "label": "Intentional homicides",
-     "value": "2.1 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "4.7 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "59.3 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "117 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$16,338 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "37.3 h/week (2024)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "6.2 μg/m³ (2023)"
-    },
     {
      "label": "Mean temperature",
      "value": "25.1°C"
@@ -40538,30 +37277,6 @@
   "coverage": "33/34",
   "rawFacts": {
    "keyFacts": [
-    {
-     "label": "Road traffic deaths",
-     "value": "16.1 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "59.6 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "22 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$3,622 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "31.9 h/week (2021)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "21.8 μg/m³ (2023)"
-    },
     {
      "label": "Mean temperature",
      "value": "18.4°C"
@@ -40853,34 +37568,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "1.5 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "4.3 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "67.8 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "161 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$52,106 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "35.8 h/week (2024)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "5.2 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "5.6°C"
     },
@@ -40890,7 +37577,7 @@
     },
     {
      "label": "Coldest month, average low",
-     "value": "-7.9°C"
+     "value": "−7.9°C"
     },
     {
      "label": "Annual rainfall",
@@ -41107,18 +37794,6 @@
   "coverage": "25/34",
   "rawFacts": {
    "keyFacts": [
-    {
-     "label": "Road traffic deaths",
-     "value": "14.4 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "56.4 years (2023)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "23.8 μg/m³ (2023)"
-    },
     {
      "label": "Mean temperature",
      "value": "20.3°C"
@@ -41381,26 +38056,6 @@
   "coverage": "30/34",
   "rawFacts": {
    "keyFacts": [
-    {
-     "label": "Road traffic deaths",
-     "value": "11.7 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "55.0 years (2023)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$16,133 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "45.1 h/week (2023)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "27.3 μg/m³ (2023)"
-    },
     {
      "label": "Mean temperature",
      "value": "24.7°C"
@@ -41684,34 +38339,6 @@
   "coverage": "33/34",
   "rawFacts": {
    "keyFacts": [
-    {
-     "label": "Intentional homicides",
-     "value": "7.9 / 100k (2022)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "20.1 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "62.7 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "169 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$14,101 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "42.4 h/week (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "24.9 μg/m³ (2023)"
-    },
     {
      "label": "Mean temperature",
      "value": "23.3°C"
@@ -42003,34 +38630,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "1.3 / 100k (2017)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "7.9 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "61.6 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "81 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$20,204 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "45.1 h/week (2024)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "53.5 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "21.5°C"
     },
@@ -42321,34 +38920,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "45.7 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "19.8 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "66.5 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "290 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$16,757 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "34.1 h/week (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "8.1 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "19.1°C"
     },
@@ -42638,34 +39209,6 @@
   "coverage": "34/34",
   "rawFacts": {
    "keyFacts": [
-    {
-     "label": "Intentional homicides",
-     "value": "10.9 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "30.8 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "64.0 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "93 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$28,721 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "40.4 h/week (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "33.3 μg/m³ (2023)"
-    },
     {
      "label": "Mean temperature",
      "value": "25.9°C"
@@ -43054,30 +39597,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Road traffic deaths",
-     "value": "22.8 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "58.4 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "45 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$8,452 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "44.5 h/week (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "27.6 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "29.5°C"
     },
@@ -43393,34 +39912,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "0.8 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "2.8 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "70.3 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "316 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$83,218 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "32.4 h/week (2024)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "7.7 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "8.2°C"
     },
@@ -43430,7 +39921,7 @@
     },
     {
      "label": "Coldest month, average low",
-     "value": "-2.0°C"
+     "value": "−2.0°C"
     },
     {
      "label": "Annual rainfall",
@@ -43711,34 +40202,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "0.8 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "4.7 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "68.0 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "186 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$60,487 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "38.0 h/week (2024)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "11.0 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "8.6°C"
     },
@@ -43748,7 +40211,7 @@
     },
     {
      "label": "Coldest month, average low",
-     "value": "-3.8°C"
+     "value": "−3.8°C"
     },
     {
      "label": "Annual rainfall",
@@ -44029,34 +40492,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "0.8 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "3.6 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "70.3 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "251 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$64,575 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "37.7 h/week (2024)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "14.2 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "18.9°C"
     },
@@ -44297,22 +40732,6 @@
   "coverage": "27/34",
   "rawFacts": {
    "keyFacts": [
-    {
-     "label": "Intentional homicides",
-     "value": "4.5 / 100k (2019)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "4.1 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "66.2 years (2023)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "12.2 μg/m³ (2023)"
-    },
     {
      "label": "Mean temperature",
      "value": "25.2°C"
@@ -44604,34 +41023,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "0.7 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "7.2 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "67.3 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "208 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$50,946 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "37.6 h/week (2024)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "13.3 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "11.8°C"
     },
@@ -44641,7 +41032,7 @@
     },
     {
      "label": "Coldest month, average low",
-     "value": "-1.3°C"
+     "value": "−1.3°C"
     },
     {
      "label": "Annual rainfall",
@@ -44665,7 +41056,7 @@
  "CIV": {
   "iso3": "CIV",
   "numeric": "384",
-  "name": "Côte d'Ivoire",
+  "name": "Côte d’Ivoire",
   "region": "Africa",
   "indicators": {
    "who_traffic_safety": {
@@ -44914,30 +41305,6 @@
   "coverage": "33/34",
   "rawFacts": {
    "keyFacts": [
-    {
-     "label": "Road traffic deaths",
-     "value": "21.8 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "56.4 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "84 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$8,209 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "42.6 h/week (2019)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "31.0 μg/m³ (2023)"
-    },
     {
      "label": "Mean temperature",
      "value": "26.2°C"
@@ -45229,34 +41596,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "17.7 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "17.9 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "67.1 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "228 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$33,815 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "42.9 h/week (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "15.5 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "21.0°C"
     },
@@ -45540,30 +41879,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Road traffic deaths",
-     "value": "17.6 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "53.1 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "75 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$1,920 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "33.4 h/week (2020)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "27.5 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "24.1°C"
     },
@@ -45833,26 +42148,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Road traffic deaths",
-     "value": "5.7 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "55.9 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "25 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$7,248 (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "25.8 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "25.1°C"
     },
@@ -46107,26 +42402,6 @@
   "coverage": "29/34",
   "rawFacts": {
    "keyFacts": [
-    {
-     "label": "Road traffic deaths",
-     "value": "27.8 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "60.7 years (2023)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$4,238 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "37.8 h/week (2021)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "11.5 μg/m³ (2023)"
-    },
     {
      "label": "Mean temperature",
      "value": "22.9°C"
@@ -46418,34 +42693,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "24.9 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "16.2 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "66.7 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "246 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$22,640 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "42.8 h/week (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "14.6 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "20.1°C"
     },
@@ -46722,30 +42969,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "0.5 / 100k (2020)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "17.5 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "68.0 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "365 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$29,333 (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "31.6 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "15.1°C"
     },
@@ -46755,7 +42978,7 @@
     },
     {
      "label": "Coldest month, average low",
-     "value": "-2.2°C"
+     "value": "−2.2°C"
     },
     {
      "label": "Annual rainfall",
@@ -47015,18 +43238,6 @@
   "coverage": "20/34",
   "rawFacts": {
    "keyFacts": [
-    {
-     "label": "Intentional homicides",
-     "value": "0.4 / 100k (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "452 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$80,423 (2025)"
-    },
     {
      "label": "Mean temperature",
      "value": "22.3°C"
@@ -47318,34 +43529,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "6.3 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "10.5 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "69.0 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "423 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$37,774 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "38.9 h/week (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "21.5 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "14.3°C"
     },
@@ -47622,26 +43805,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Road traffic deaths",
-     "value": "25.3 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "52.8 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "64 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$2,903 (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "48.0 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "28.0°C"
     },
@@ -47911,26 +44074,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "20.1 / 100k (2016)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "23.2 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "44.7 years (2023)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$1,314 (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "25.0 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "24.9°C"
     },
@@ -48185,30 +44328,6 @@
   "coverage": "29/34",
   "rawFacts": {
    "keyFacts": [
-    {
-     "label": "Intentional homicides",
-     "value": "7.0 / 100k (2020)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "15.4 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "65.9 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "63 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$12,165 (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "28.3 μg/m³ (2023)"
-    },
     {
      "label": "Mean temperature",
      "value": "23.7°C"
@@ -48500,34 +44619,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "2.0 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "5.3 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "67.9 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "358 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$66,746 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "34.8 h/week (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "8.8 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "6.7°C"
     },
@@ -48537,7 +44628,7 @@
     },
     {
      "label": "Coldest month, average low",
-     "value": "-11.6°C"
+     "value": "−11.6°C"
     },
     {
      "label": "Annual rainfall",
@@ -48803,30 +44894,6 @@
   "coverage": "32/34",
   "rawFacts": {
    "keyFacts": [
-    {
-     "label": "Intentional homicides",
-     "value": "6.8 / 100k (2022)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "5.3 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "55.8 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "35 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$5,788 (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "53.0 μg/m³ (2023)"
-    },
     {
      "label": "Mean temperature",
      "value": "24.5°C"
@@ -49103,30 +45170,6 @@
   "coverage": "32/34",
   "rawFacts": {
    "keyFacts": [
-    {
-     "label": "Road traffic deaths",
-     "value": "13.3 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "62.3 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "80 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$8,543 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "39.5 h/week (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "20.8 μg/m³ (2023)"
-    },
     {
      "label": "Mean temperature",
      "value": "27.8°C"
@@ -49418,34 +45461,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "2.6 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "14.3 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "60.6 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "44 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$6,012 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "44.6 h/week (2020)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "28.8 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "26.2°C"
     },
@@ -49714,30 +45729,6 @@
   "coverage": "31/34",
   "rawFacts": {
    "keyFacts": [
-    {
-     "label": "Intentional homicides",
-     "value": "5.6 / 100k (2016)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "15.9 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "56.8 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "69 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$1,248 (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "23.6 μg/m³ (2023)"
-    },
     {
      "label": "Mean temperature",
      "value": "20.9°C"
@@ -50021,34 +46012,6 @@
   "coverage": "33/34",
   "rawFacts": {
    "keyFacts": [
-    {
-     "label": "Intentional homicides",
-     "value": "1.3 / 100k (2017)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "31.7 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "55.5 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "55 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$3,072 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "48.9 h/week (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "36.2 μg/m³ (2023)"
-    },
     {
      "label": "Mean temperature",
      "value": "28.0°C"
@@ -50340,34 +46303,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "1.1 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "7.9 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "65.4 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "176 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$44,451 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "39.0 h/week (2024)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "12.6 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "10.8°C"
     },
@@ -50377,7 +46312,7 @@
     },
     {
      "label": "Coldest month, average low",
-     "value": "-4.0°C"
+     "value": "−4.0°C"
     },
     {
      "label": "Annual rainfall",
@@ -50594,30 +46529,6 @@
   "coverage": "25/34",
   "rawFacts": {
    "keyFacts": [
-    {
-     "label": "Road traffic deaths",
-     "value": "2.9 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "66.7 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "120 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$92,430 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "45.2 h/week (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "4.8 μg/m³ (2023)"
-    },
     {
      "label": "Mean temperature",
      "value": "27.2°C"
@@ -50909,34 +46820,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "19.3 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "15.4 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "63.8 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "293 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$23,433 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "38.9 h/week (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "20.4 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "22.0°C"
     },
@@ -51226,34 +47109,6 @@
   "coverage": "34/34",
   "rawFacts": {
    "keyFacts": [
-    {
-     "label": "Intentional homicides",
-     "value": "11.4 / 100k (2021)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "14.8 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "58.1 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "94 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$20,698 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "42.9 h/week (2024)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "14.2 μg/m³ (2023)"
-    },
     {
      "label": "Mean temperature",
      "value": "21.1°C"
@@ -51545,34 +47400,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "1.2 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "12.2 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "67.2 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "64 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$25,814 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "40.7 h/week (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "23.0 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "9.3°C"
     },
@@ -51582,7 +47409,7 @@
     },
     {
      "label": "Coldest month, average low",
-     "value": "-4.1°C"
+     "value": "−4.1°C"
     },
     {
      "label": "Annual rainfall",
@@ -51855,34 +47682,6 @@
   "coverage": "33/34",
   "rawFacts": {
    "keyFacts": [
-    {
-     "label": "Intentional homicides",
-     "value": "4.4 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "15.1 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "62.8 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "109 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$12,873 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "37.3 h/week (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "15.4 μg/m³ (2023)"
-    },
     {
      "label": "Mean temperature",
      "value": "16.9°C"
@@ -52167,34 +47966,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "2.5 / 100k (2020)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "19.1 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "65.0 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "40 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$19,594 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "54.4 h/week (2022)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "24.1 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "13.5°C"
     },
@@ -52478,30 +48249,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "1.1 / 100k (2017)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "27.7 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "56.4 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "59 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$4,817 (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "28.6 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "27.1°C"
     },
@@ -52742,34 +48489,6 @@
   "coverage": "27/34",
   "rawFacts": {
    "keyFacts": [
-    {
-     "label": "Intentional homicides",
-     "value": "28.1 / 100k (2022)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "14.2 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "61.7 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "71 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$14,966 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "38.8 h/week (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "11.4 μg/m³ (2023)"
-    },
     {
      "label": "Mean temperature",
      "value": "25.9°C"
@@ -53061,34 +48780,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "1.1 / 100k (2021)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "4.4 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "69.9 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "254 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$74,676 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "35.0 h/week (2024)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "9.6 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "10.3°C"
     },
@@ -53372,30 +49063,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "2.4 / 100k (2019)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "6.4 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "64.6 years (2023)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$34,716 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "3.9 h/week (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "9.3 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "6.2°C"
     },
@@ -53405,7 +49072,7 @@
     },
     {
      "label": "Coldest month, average low",
-     "value": "-8.4°C"
+     "value": "−8.4°C"
     },
     {
      "label": "Annual rainfall",
@@ -53643,30 +49310,6 @@
   "coverage": "28/34",
   "rawFacts": {
    "keyFacts": [
-    {
-     "label": "Intentional homicides",
-     "value": "7.4 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "9.8 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "67.4 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "224 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$25,894 (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "9.8 μg/m³ (2023)"
-    },
     {
      "label": "Mean temperature",
      "value": "26.6°C"
@@ -53958,34 +49601,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "2.3 / 100k (2018)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "20.4 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "62.4 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "86 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$10,154 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "46.7 h/week (2024)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "43.9 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "25.7°C"
     },
@@ -54262,30 +49877,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "0.2 / 100k (2022)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "8.0 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "68.7 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "213 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$70,997 (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "46.1 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "26.3°C"
     },
@@ -54512,34 +50103,6 @@
   "coverage": "25/34",
   "rawFacts": {
    "keyFacts": [
-    {
-     "label": "Intentional homicides",
-     "value": "32.2 / 100k (2022)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "18.3 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "63.8 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "172 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$41,258 (2024)"
-    },
-    {
-     "label": "Average working week",
-     "value": "39.2 h/week (2023)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "8.1 μg/m³ (2023)"
-    },
     {
      "label": "Mean temperature",
      "value": "25.0°C"
@@ -54809,30 +50372,6 @@
   "coverage": "31/34",
   "rawFacts": {
    "keyFacts": [
-    {
-     "label": "Intentional homicides",
-     "value": "2.2 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "14.8 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "65.2 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "203 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$26,113 (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "23.6 μg/m³ (2023)"
-    },
     {
      "label": "Mean temperature",
      "value": "13.7°C"
@@ -55124,34 +50663,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "0.9 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "4.5 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "69.9 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "174 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$76,778 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "33.5 h/week (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "9.5 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "9.5°C"
     },
@@ -55161,7 +50672,7 @@
     },
     {
      "label": "Coldest month, average low",
-     "value": "-3.6°C"
+     "value": "−3.6°C"
     },
     {
      "label": "Annual rainfall",
@@ -55427,30 +50938,6 @@
   "coverage": "32/34",
   "rawFacts": {
    "keyFacts": [
-    {
-     "label": "Intentional homicides",
-     "value": "0.9 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "4.9 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "69.5 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "261 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$71,934 (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "6.2 μg/m³ (2023)"
-    },
     {
      "label": "Mean temperature",
      "value": "17.3°C"
@@ -55767,34 +51254,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "2.2 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "13.3 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "66.4 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "152 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$24,754 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "38.8 h/week (2018)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "30.1 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "9.0°C"
     },
@@ -55804,7 +51263,7 @@
     },
     {
      "label": "Coldest month, average low",
-     "value": "-8.6°C"
+     "value": "−8.6°C"
     },
     {
      "label": "Annual rainfall",
@@ -56078,34 +51537,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "4.5 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "10.3 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "66.4 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "192 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$32,587 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "36.6 h/week (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "12.5 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "17.3°C"
     },
@@ -56318,34 +51749,6 @@
   "coverage": "23/34",
   "rawFacts": {
    "keyFacts": [
-    {
-     "label": "Intentional homicides",
-     "value": "10.7 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "5.5 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "66.7 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "64 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$35,832 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "40.2 h/week (2023)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "8.6 μg/m³ (2023)"
-    },
     {
      "label": "Mean temperature",
      "value": "26.5°C"
@@ -56630,34 +52033,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "4.1 / 100k (2016)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "13.9 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "55.7 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "38 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$10,251 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "43.5 h/week (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "21.2 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "24.0°C"
     },
@@ -56850,22 +52225,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "2.6 / 100k (2020)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "286 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$79,567 (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "8.6 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "3.6°C"
     },
@@ -56875,7 +52234,7 @@
     },
     {
      "label": "Coldest month, average low",
-     "value": "-7.6°C"
+     "value": "−7.6°C"
     },
     {
      "label": "Annual rainfall",
@@ -57141,30 +52500,6 @@
   "coverage": "32/34",
   "rawFacts": {
    "keyFacts": [
-    {
-     "label": "Intentional homicides",
-     "value": "1.2 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "16.0 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "66.5 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "165 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$18,586 (2025)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "18.6 μg/m³ (2023)"
-    },
     {
      "label": "Mean temperature",
      "value": "17.1°C"
@@ -57456,34 +52791,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "1.4 / 100k (2023)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "9.9 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "68.3 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "151 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$28,221 (2025)"
-    },
-    {
-     "label": "Average working week",
-     "value": "41.3 h/week (2024)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "13.2 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "14.4°C"
     },
@@ -57767,34 +53074,6 @@
   "rawFacts": {
    "keyFacts": [
     {
-     "label": "Intentional homicides",
-     "value": "4.0 / 100k (2021)"
-    },
-    {
-     "label": "Road traffic deaths",
-     "value": "22.9 / 100k (2023)"
-    },
-    {
-     "label": "Healthy life expectancy",
-     "value": "53.3 years (2023)"
-    },
-    {
-     "label": "Broadband speed",
-     "value": "16 Mbps (2026)"
-    },
-    {
-     "label": "GDP per capita (PPP)",
-     "value": "$2,236 (2024)"
-    },
-    {
-     "label": "Average working week",
-     "value": "39.6 h/week (2021)"
-    },
-    {
-     "label": "PM2.5 air pollution",
-     "value": "49.3 μg/m³ (2023)"
-    },
-    {
      "label": "Mean temperature",
      "value": "14.2°C"
     },
@@ -57804,7 +53083,7 @@
     },
     {
      "label": "Coldest month, average low",
-     "value": "-5.7°C"
+     "value": "−5.7°C"
     },
     {
      "label": "Annual rainfall",

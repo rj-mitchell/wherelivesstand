@@ -1,42 +1,43 @@
-// The foot of every page: the family shelf, then the site's own links in the family's order and one paragraph of
-// notices. Terms, press and the other pages are linked from About.
+// The foot of every page: the family kit's shelf, then its footer (public/family/footer.html): the site's six links in
+// the family's order under "About this site", and one paragraph of notices that starts with the family's short
+// independence line, with the site's own sentences in the kit's slot. Terms, press and the other pages are linked
+// from About.
 import React from 'react';
-import { Link } from '../lib/nav';
-import { shelf } from 'virtual:family';
-import { DATA_UPDATED, formatDate, measureTag, REPO_URL } from '../config';
+import { useNavigate } from '../lib/nav';
+import { shelf, footer } from 'virtual:family';
+import { DATA_UPDATED, formatDate, measureTag } from '../config';
 
-export const SiteFooter: React.FC = () => (
-  <footer className="mt-16 no-print">
-    {/* The family kit's shelf (public/family/shelf.html): every project, the charity line and its links */}
-    <div className="wts-slot-shelf [&_.wts-shelf]:mt-0!" dangerouslySetInnerHTML={{ __html: shelf }} />
-    <div className="bg-panel text-muted text-sm">
-      <div className="max-w-page mx-auto px-4 md:px-8 pb-7">
-        <nav aria-label="About this site">
-          <ul className="flex flex-wrap gap-x-5 gap-y-1 [&_a]:inline-flex [&_a]:items-center [&_a]:min-h-6 [&_a]:text-ink">
-            <li><Link href="/about">About</Link></li>
-            <li><Link href="/method">Methodology</Link></li>
-            <li><Link href="/corrections">Corrections</Link></li>
-            <li><Link href="/accessibility">Accessibility</Link></li>
-            <li><Link href="/privacy">Privacy</Link></li>
-            <li><a href={REPO_URL}>Source code</a></li>
-          </ul>
-        </nav>
-        <p className="mt-2 max-w-prose">
-          Independent. Not affiliated with any of the publishers whose figures it uses. Data last updated{' '}
-          {formatDate(DATA_UPDATED)}. Code under the GNU Affero General Public License 3.0, the site's own text under CC
-          BY 4.0, and each figure under its publisher's terms. Country names and map boundaries are those of the sources
-          and of Natural Earth, and imply no view on the status of any territory or border.
-        </p>
-        {/* While measuring (src/config.ts, ADS), a control that opens the family kit's banner again: not one of the six
-            pages the footer links, so a line of its own (docs/DECISIONS.md, 19) */}
-        {measureTag() ? (
-          <p className="mt-2 [&_a]:inline-flex [&_a]:items-center [&_a]:min-h-6 [&_a]:text-ink">
-            <a href="/privacy#measurement" data-wts-measure-open="">
-              Measurement choices
-            </a>
-          </p>
-        ) : null}
-      </div>
-    </div>
-  </footer>
-);
+// The site's own notices, after the kit's independence line: the data date, the licences, and what the names and
+// boundaries imply
+const NOTICES =
+  `Data last updated ${formatDate(DATA_UPDATED)}. The code is under AGPL-3.0 and the site’s own text under CC BY 4.0; ` +
+  'each figure is under its publisher’s terms. Country names and map boundaries are those of the sources and of ' +
+  'Natural Earth, and imply no view on the status of any territory or border.';
+
+// While measuring (src/config.ts, ADS), a control that opens the family kit's banner again: not one of the six pages
+// the footer links, so a second paragraph of notices (docs/DECISIONS.md, 19)
+const MEASUREMENT = '<p class="wts-foot__notices"><a href="/privacy#measurement" data-wts-measure-open="">Measurement choices</a></p>';
+
+const SLOT = '<!-- wts:notices --></p>';
+if (!footer.includes(SLOT)) throw new Error('The family kit\'s footer.html has no notices slot');
+const footerHtml = (measuring: boolean) => footer.replace(SLOT, `${NOTICES}</p>${measuring ? MEASUREMENT : ''}`);
+
+export const SiteFooter: React.FC = () => {
+  const navigate = useNavigate();
+  // The kit's links are plain HTML: an ordinary click on one of this site's pages is handled by the app, as its own
+  // links are (src/lib/nav.tsx), so the weights and the region are kept
+  const onClick = (e: React.MouseEvent<HTMLElement>) => {
+    const a = (e.target as Element).closest?.('a');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (a.target || a.hasAttribute('download') || a.hasAttribute('data-wts-measure-open') || a.origin !== window.location.origin) return;
+    e.preventDefault();
+    navigate(a.pathname + a.search + a.hash);
+  };
+  return (
+    <footer className="no-print" onClick={onClick}>
+      {/* The family kit's shelf (public/family/shelf.html): every project, the charity line and its links */}
+      <div dangerouslySetInnerHTML={{ __html: shelf }} />
+      <div dangerouslySetInnerHTML={{ __html: footerHtml(Boolean(measureTag())) }} />
+    </footer>
+  );
+};

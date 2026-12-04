@@ -7,9 +7,9 @@ UNDP, Transparency International, Reporters Without Borders, V-Dem, the Institut
 Notre Dame, Ookla and others. Readers choose how much each of eight dimensions counts, and the map, the rankings and
 each country's page follow. Every value links to its publisher and gives its year.
 
-The site is live at [wherelivesstand.com](https://wherelivesstand.com). It is a project of Where They Stand, which is
-applying to register as a charity in England and Wales ([wheretheystand.uk](https://wheretheystand.uk)). It is
-independent and is not affiliated with or endorsed by any of the publishers whose figures it uses.
+The site is live at [wherelivesstand.com](https://wherelivesstand.com). It is a Where They Stand project. Where They
+Stand is applying to register as a charity in England and Wales ([wheretheystand.uk](https://wheretheystand.uk)).
+Where Lives Stand is independent and is not affiliated with or endorsed by any of the publishers whose figures it uses.
 
 ## Status
 
@@ -18,7 +18,7 @@ Beta, as of 17 November 2026: the site is live, but figures and methods may stil
 - The publishers' terms for the files in `data/sources/` are still being checked.
 - Choosing weights needs JavaScript; without it, a page shows its figures under the balanced weights, and the map
   is blank.
-- Small territories are hard to pick out on the map, but they are all in the table and the search.
+- Small territories are hard to pick out on the map, but they are all in the table, which can be filtered by name.
 - Data years differ between indicators (2015 to 2026), and some figures are modelled estimates.
 
 ## What it does

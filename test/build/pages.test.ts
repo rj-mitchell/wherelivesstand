@@ -71,8 +71,47 @@ test('the home page links to every country page, ranked in the table and the res
   assert.ok(text(html).includes(`1${first.name}${first.compositeScore!.toFixed(1)}`));
 });
 
+test('the methodology and Behind the rankings have no copy slips the audit of December 2026 found', () => {
+  const method = read('method.html');
+  // a link whose address holds parentheses keeps them all, and leaves no stray one in the text
+  assert.ok(method.includes('href="https://www.who.int/data/gho/data/indicators/indicator-details/GHO/estimated-road-traffic-death-rate-(per-100-000-population)"'));
+  assert.ok(!text(method).includes('Road traffic death rate)'));
+  for (const page of ['method', 'behind-the-rankings']) {
+    const t = text(read(`${page}.html`));
+    assert.ok(!/from Derived from|\+ GeoNames|\b100k\b/.test(t), page);
+    assert.ok(!/\b(?:lower|higher|0) = /.test(t), `${page}: "=" in running text`);
+    assert.ok(!/\b(?:Score|Index|Gini) \d+-\d+\b/.test(t), `${page}: a range written with a hyphen`);
+  }
+});
+
+test("a country's climate figures do not repeat the figures in its table of indicators", () => {
+  for (const iso of ['NOR', 'GBR', 'SGP']) {
+    const html = read(`country/${iso}.html`);
+    const facts = text(html.match(/<section aria-labelledby="facts-title">([\s\S]*?)<\/section>/)?.[1] ?? '');
+    assert.ok(facts.includes('Climate where people live') && facts.includes('Mean temperature'), iso);
+    for (const v of Object.values(countries[iso].indicators)) {
+      if (v) assert.ok(!facts.includes(v.formatted), `${iso}: ${v.formatted} is in the table and again under the climate`);
+    }
+    assert.ok(!text(html).includes('Selected figures'), iso);
+    assert.match(text(html), new RegExp(`${countries[iso].name} is covered by \\d+ of 34 indicators`), iso);
+  }
+});
+
+test('on the home page the weights come before the table, so a phone meets the presets first (decision 26)', () => {
+  const html = read('index.html');
+  const [map, weights, table] = ['id="map-frame"', 'id="weights"', 'id="rankings"'].map((id) => html.indexOf(id));
+  assert.ok(map >= 0 && weights >= 0 && table >= 0, 'the map, the weights and the table are all in the page');
+  assert.ok(map < weights && weights < table, 'the map, then the weights, then the table');
+  assert.ok(html.indexOf('href="#weights"') < html.indexOf('href="#rankings"'), 'the skip link to the weights comes first');
+});
+
 test('the text pages and the comparison carry their own text', () => {
-  assert.deepEqual(h1s(read('about.html')), ['About Where Lives Stand']);
+  assert.deepEqual(h1s(read('about.html')), ['About']);
+  // A page reached from the footer has the link's word as its title and heading (the family glossary, "Page names")
+  for (const [page, name] of [['about', 'About'], ['method', 'Methodology'], ['corrections', 'Corrections'], ['accessibility', 'Accessibility'], ['privacy', 'Privacy']]) {
+    assert.deepEqual(h1s(read(`${page}.html`)), [name], page);
+    assert.match(read(`${page}.html`), new RegExp(`<title>${name} \\| Where Lives Stand</title>`), page);
+  }
   assert.deepEqual(h1s(read('method.html')), ['Methodology']);
   assert.deepEqual(h1s(read('behind-the-rankings.html')), ['Behind the rankings']);
   assert.deepEqual(h1s(read('404.html')), ['Page not found']);
@@ -127,10 +166,48 @@ test('the redirects: lower-case codes and trailing slashes are permanent, territ
   for (const c of withPages) assert.ok(!lines.has(`/country/${c.iso3} /country/${c.parentIso} 302`), c.iso3);
 });
 
-test('the site is described as published by Where They Stand, under no other name', () => {
-  const site = jsonLd(read('index.html')).find(d => d['@type'] === 'WebSite');
-  assert.equal(site.alternateName, undefined);
-  assert.deepEqual(site.publisher, { '@type': 'Organization', '@id': 'https://wheretheystand.uk/#org', name: 'Where They Stand', url: 'https://wheretheystand.uk/' });
+test('the site is described as published by Where They Stand, under no other name, in the family kit\'s words', () => {
+  // public/family/publisher.html, once in every page's head
+  for (const page of ['index', 'about', '404', 'country/GBR']) {
+    const graphs = jsonLd(read(`${page}.html`)).filter(d => d['@graph']);
+    assert.equal(graphs.length, 1, page);
+    const org = graphs[0]['@graph'].find((d: { '@type': string }) => d['@type'] === 'Organization');
+    const site = graphs[0]['@graph'].find((d: { '@type': string }) => d['@type'] === 'WebSite');
+    assert.deepEqual(org, { '@type': 'Organization', '@id': 'https://wheretheystand.uk/#org', name: 'Where They Stand', url: 'https://wheretheystand.uk/' }, page);
+    assert.equal(site.name, 'Where Lives Stand', page);
+    assert.equal(site.alternateName, undefined, page);
+    assert.deepEqual(site.publisher, { '@id': 'https://wheretheystand.uk/#org' }, page);
+  }
+});
+
+test('the head is the family kit\'s: one manifest, one of each sharing tag, the two typefaces preloaded once', () => {
+  for (const page of ['index', 'about', '404', 'country/GBR']) {
+    const html = read(`${page}.html`);
+    assert.deepEqual(html.match(/<link rel="manifest"[^>]*>/g), ['<link rel="manifest" href="/family/site.webmanifest">'], page);
+    for (const tag of ['og:site_name', 'og:locale', 'og:type', 'og:title', 'og:description', 'twitter:card']) {
+      assert.equal(html.match(new RegExp(`(property|name)="${tag}"`, 'g'))?.length, 1, `${page}: ${tag}`);
+    }
+  }
+  assert.ok(!existsSync(new URL('site.webmanifest', dist)), 'the old manifest at the root is gone');
+});
+
+test("every page's header is the family kit's, with the four links of its menu, and Methodology is not among them", () => {
+  for (const page of [...TEXT_PAGES, 'index', 'compare', '404', ...withPages.map(c => `country/${c.iso3}`)]) {
+    const header = read(`${page}.html`).match(/<header[\s\S]*?<\/header>/)![0];
+    for (const cls of ['wts-masthead', 'wts-masthead__inner', 'wts-masthead__brand', 'wts-masthead__mark', 'wts-masthead__name', 'wts-phase', 'wts-phase__tag']) {
+      assert.match(header, new RegExp(`class="[^"]*\\b${cls}\\b[^_-]`), `${page}: ${cls}`);
+    }
+    const menu = header.match(/<nav aria-label="Main"[^>]*><ul class="wts-nav">([\s\S]*?)<\/ul><\/nav>/)![1];
+    const links = [...menu.matchAll(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map(m => [m[1].replace(/\?.*$/, ''), m[2]]);
+    assert.deepEqual(links, [['/', 'Rankings'], ['/compare', 'Compare'], ['/behind-the-rankings', 'Behind the rankings'], ['/about', 'About']], page);
+    // One link at most is the current page, and on the text pages it is the page's own
+    const current = [...menu.matchAll(/<a href="([^"]+)" aria-current="page">/g)].map(m => m[1]);
+    assert.ok(current.length <= 1, page);
+    if (page === 'about' || page === 'behind-the-rankings') assert.deepEqual(current, [`/${page}`], page);
+    if (page === 'method') assert.deepEqual(current, [], page);
+    // The header holds the menu and no search, as on the family's other sites (docs/DECISIONS.md, 21)
+    assert.doesNotMatch(header, /<input|role="combobox"|Find a country/, page);
+  }
 });
 
 test("every page's footer has the family's six links, and Corrections and About lead to \"If you're named\"", () => {
@@ -142,10 +219,15 @@ test("every page's footer has the family's six links, and Corrections and About 
       ['/accessibility', 'Accessibility'], ['/privacy', 'Privacy'],
     ], page);
     assert.equal(links(read(`${page}.html`))[5][1], 'Source code', page);
+    // the family kit's footer (public/family/footer.html) under the shelf, with the site's notices in its slot
+    const html = read(`${page}.html`);
+    assert.match(html, /<nav class="wts-shelf"[\s\S]*<\/nav>\s*(<\/div>)?\s*<div>\s*<!-- Where They Stand family kit 2\.6\.0: footer/, page);
+    assert.match(html, /<p class="wts-foot__notices">Independent\. Not affiliated with any of the publishers whose figures it uses\. Data last updated [^<]+\. The code is under AGPL-3\.0/, page);
+    assert.ok(!html.includes('wts:notices'), page);
   }
   // The site names no people, so "If you're named" is a section of Corrections (docs/DECISIONS.md, 18)
-  assert.match(read('corrections.html'), /<h2 id="named">If you(&#x27;|')re named<\/h2>/);
-  assert.ok(unescape(read('about.html')).includes(`<a href="/corrections#named">If you're named on this site</a>`));
+  assert.match(read('corrections.html'), /<h2 id="named">If you’re named<\/h2>/);
+  assert.ok(read('about.html').includes(`<a href="/corrections#named">If you’re named on this site</a>`));
 });
 
 test('with measurement off, as it ships, no page loads measure.js or anything from Google, and the policy names no Google host', () => {
@@ -157,10 +239,62 @@ test('with measurement off, as it ships, no page loads measure.js or anything fr
   }
   assert.doesNotMatch(read('_headers'), /google|doubleclick/i);
   const privacy = text(read('privacy.html'));
-  assert.ok(privacy.includes('Where Lives Stand does not use cookies, analytics or advertising'));
+  assert.ok(privacy.includes('This site uses no cookies, advertising or tracking, and needs no account.'));
   assert.ok(!privacy.includes('Measuring visits'));
   // the inert marks measure.js would read: the Donate link in the kit's shelf, and each publisher's source
   assert.match(read('country/NOR.html'), /data-wts-conversion="source_opened"/);
   assert.match(read('behind-the-rankings.html'), /data-wts-conversion="source_opened"/);
   assert.match(read('about.html'), /data-wts-conversion="donate_click">Donate<\/a>/);
+});
+
+test("the family's words: the banner, the skip link, the report section, the log, the promise, the privacy skeleton and the 404 page", () => {
+  // The charity's family/GLOSSARY.md as revised on 1 December 2026 (docs/DECISIONS.md, 22)
+  for (const page of [...TEXT_PAGES, 'index', 'compare', '404', 'country/GBR']) {
+    const html = read(`${page}.html`);
+    assert.match(html, /<a href="#main" class="wts-skip">Skip to main content<\/a>/, page);
+    const banner = html.match(/<div class="wts-phase">[\s\S]*?<\/div>/)![0];
+    // the tag, a space, the sentence (short on a phone), then the link to the report section
+    assert.match(banner, /<strong class="wts-phase__tag">Beta<\/strong> <span[^>]*>Still being improved\.<\/span><span[^>]*>This site is still being improved\.<\/span> <a href="\/corrections#report"[^>]*>Report a problem<\/a>/, page);
+    assert.ok(text(html).includes('The code is under AGPL-3.0 and the site’s own text under CC BY 4.0; each figure is under its publisher’s terms.'), page);
+    assert.ok(text(html).includes('Independent. Not affiliated with any of the publishers whose figures it uses.'), page);
+  }
+  const corrections = read('corrections.html');
+  assert.match(corrections, /<h2 id="report">Reporting a problem<\/h2>/);
+  assert.match(corrections, /<h2>Corrections log<\/h2>/);
+  const promise = 'We reply within 5 working days, and decide within 20 working days.';
+  assert.ok(text(corrections).includes(`${promise} Anything that may be unlawful or harmful is dealt with sooner, and requests to remove a private person’s details come first.`));
+  assert.ok(text(read('accessibility.html')).includes(promise));
+  const privacy = read('privacy.html');
+  for (const h of ['Data controller', 'Your rights']) assert.ok(privacy.includes(`<h2>${h}</h2>`), h);
+  assert.match(text(privacy), /needs no account\.Last updated \d+ [A-Z][a-z]+ 20\d\d\.Data controllerWhere Lives Stand is a Where They Stand project\. Where They Stand is applying to register as a charity in England and Wales\. Until it is registered, the sites are run by its founder, Rob Mitchell, who is the data controller/);
+  assert.ok(privacy.includes('<a href="https://ico.org.uk/make-a-complaint/">'));
+  // The owner's decisions of 2 December 2026 (docs/DECISIONS.md, 24): the legal basis, and the Terms' liability sentence
+  assert.match(text(privacy), /Legal basisWe rely on legitimate interests: /);
+  // The notices after the owner's privacy audit (docs/DECISIONS.md, 25): Cloudflare as host and its security cookie,
+  // email through Cloudflare to Gmail, transfers, the right to object on its own, and complaints to us and the ICO
+  for (const h of ['Outside the UK', 'Legal basis', 'Your rights', 'Complaints']) assert.ok(privacy.includes(`<h2>${h}</h2>`), h);
+  assert.match(text(privacy), /Emails.*Outside the UK.*Legal basis.*Your rights.*Complaints/);
+  for (const words of [
+    'Cloudflare, Inc. hosts the site on its network, as our processor, and handles every request.',
+    'Its analytics and visitor tracking are turned off. If it has to check that a visitor isn’t an automated program, it may set a short-lived security cookie for that purpose only.',
+    'Email sent to admin@wherelivesstand.com passes through Cloudflare’s email routing to the charity’s email account at Google (Gmail).',
+    'Cloudflare is certified under the UK Extension to the EU–US Data Privacy Framework, and its data processing addendum adds the EU standard contractual clauses with the UK Addendum.',
+    'ask us to restrict how it is used.',
+    'Your rightsUnder UK data protection law you can ask for a copy of information held about you, ask for it to be corrected or deleted, or ask us to restrict how it is used. Email admin@wherelivesstand.com.You also have the right to object',
+    'We acknowledge every complaint within 30 days, keep you told of progress and tell you the outcome. You can also complain to the Information Commission (the ICO).',
+  ]) assert.ok(text(privacy).includes(words), words);
+  assert.ok(privacy.includes('<a href="https://www.cloudflare.com/cloudflare-customer-dpa/">data processing addendum</a>'));
+  assert.equal(privacy.split('https://ico.org.uk/make-a-complaint/').length, 2, 'the ICO once');
+  assert.doesNotMatch(text(privacy), /Commissioner|Hostkey|Anthropic|Backblaze|backup/);
+  assert.ok(text(read('terms.html')).includes('To the extent the law allows, Where They Stand is not liable for any loss arising from use of, or reliance on, the site.'));
+  const about = text(read('about.html'));
+  assert.ok(about.includes('Running the siteWhere Lives Stand is a Where They Stand project. Where They Stand is applying to register as a charity in England and Wales (wheretheystand.uk). Until it is registered, the site is run by its founder, Rob Mitchell; once it is registered, the charity will run it.'));
+  const notFound = read('404.html');
+  assert.ok(text(notFound).includes('There is no page at this address. It may have been mistyped, or the page may have moved.'));
+  assert.ok(notFound.includes('<a href="/corrections#report">If a link on this site brought you here, please tell us.</a>'));
+  // Page text has curly apostrophes and quotation marks; straight ones are for code
+  for (const page of [...TEXT_PAGES, 'index', '404', 'country/GBR']) {
+    const body = read(`${page}.html`).match(/<div id="root"[\s\S]*$/)![0].replace(/<code>[\s\S]*?<\/code>/g, '');
+    assert.doesNotMatch(text(body).replace(/<script[\s\S]*$/, ''), /\w['"]\w|\w' /, page);
+  }
 });

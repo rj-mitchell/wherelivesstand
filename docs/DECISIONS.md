@@ -151,3 +151,174 @@ apart (decision 17) but that the UN's record does not treat as speakers (Hong Ko
 and the Cook Islands and Niue, have no page there and so no link; before, every page linked to a search there for its
 name, which on those pages promised statements that do not exist. Neither site's choice implies a view on any place's
 status (22 November 2026).
+
+### 21. The family's header and menu
+
+The six sites of the family share one header from kit 2.4.0: the same band, name, endorsement, menu and beta strip,
+drawn by the kit's classes (`wts-masthead`, `wts-nav`, `wts-phase`) rather than by each site's own styles, with at
+most five links in the menu, the site's main tasks first and About last, and Methodology in the footer rather than
+the header (the family glossary, "Header links"). Here the menu is Rankings, Compare, Behind the rankings, About:
+"Map and rankings" became "Rankings", and Methodology left the header; it stays in the footer of every page, second
+of the family's six links (decision 18), and About and each country's page still link to it. The search, "Find a
+country", has left the header too (the owner, 1 December 2026: "bring Where Lives Stand into parity as well,
+removing the 'find a country'"), so the band holds what the other sites' do. A place is still found on the map, or by
+name with the table's "Filter by name", which now covers the unranked places as well as the ranked, so that one too
+small to pick out on the map, such as Macao, is found there. Before, the menu was one row that scrolled sideways on a
+phone, with its last items off the right-hand edge; now it is one line down to 360 pixels wide, wraps "About" to a
+second line on a narrower phone, and never runs off the edge. The beta banner is the kit's grey strip, still one line so that the map comes
+first (decision 6) ([DESIGN.md](DESIGN.md#the-family-kit)) (1 December 2026).
+
+### 22. The family's words
+
+The owner reviewed where the six sites' wording had drifted apart and agreed one set of words (1 December 2026); the
+standard is the charity's family glossary (`family/GLOSSARY.md`) as revised that day, and where the site and the
+glossary disagreed the site changed. Here:
+
+- The beta banner says "Beta", a space, "This site is still being improved." (on a phone "Still being improved."),
+  then "Report a problem". Before, it added "so figures and methods may change", and the tag ran into the sentence.
+- The site is served by Cloudflare alone and has no server to take a report form, so, as the glossary allows for
+  it, the Corrections page's "Reporting a problem" section (`/corrections#report`) gives the email address and what
+  to put in the email. The banner's link and the 404 page's "please tell us" lead there.
+- A page reached from the footer has the link's word as its title and heading: "About" (was "About Where Lives
+  Stand"), "Corrections" (was "Corrections and problems"), "Accessibility" (was "Accessibility statement") and
+  "Privacy" (was "Privacy notice"). "Press and citing" became "Press", the name About links to it by.
+- Corrections: the log is headed "Corrections log" (was "Corrections made"); after the response times comes the
+  family's sentence on what comes first; and the words that were linked as "impartiality policy" now say where the
+  link goes, Where They Stand's corrections page, which summarises the policy.
+- About: "Running the site" (was "Who runs it") in the glossary's words, which end "a Where They Stand project"
+  rather than "a project of Where They Stand"; "More about the site" (was "Other pages").
+- Privacy follows the family's skeleton: the first sentence "This site uses no cookies, advertising or tracking, and
+  needs no account.", "Last updated" under it, "Data controller", what is kept, "Your rights", and a link to the
+  Information Commissioner's Office's complaints page. The measurement version (decision 19) has the same headings.
+- Accessibility: "We reply within 5 working days, and decide within 20 working days." (was "We aim to reply within
+  five working days"), the sections named as on the other sites ("Standard and testing", "Known limitations",
+  "Reporting a problem"), and a link to the Equality Advisory and Support Service. Its line on JavaScript was wrong
+  since the pages were prerendered, and now says what a reader without it sees: the figures under the balanced
+  weights.
+- The skip link is "Skip to main content"; the 404 page has the family's sentence, the site's three main links and
+  the request to report a broken link; the footer's licence sentence is "The code is under AGPL-3.0 and the site's
+  own text under CC BY 4.0; each figure is under its publisher's terms."
+- Page text has curly apostrophes and quotation marks, in the pages, the dataset's names and descriptions
+  (`scripts/build_dataset.py`, `SOURCES.md`, "Côte d’Ivoire") and the page descriptions; the two filters match a
+  straight apostrophe typed by a reader. Straight ones stay in code.
+
+The site still writes as "we". `test/build/pages.test.ts` pins these words in the built pages (1 December 2026).
+
+### 23. The family's page, type, buttons and fields (kit 2.5.0)
+
+The owner agreed to bring the six sites into line wherever they had drifted apart (1 December 2026), and the family
+kit 2.5.0 now holds the parts each site had built for itself. Where the kit's value and the site's differed, the
+kit's was taken ([DESIGN.md](DESIGN.md#the-family-kit)):
+
+- The column is the family's: 72rem with the kit's gutter (16px on a phone, 48px on a computer), for the header,
+  the beta banner, the map view, the text pages and the footer alike; the owner agreed the move to 72rem with the
+  rest of the kit. It was 84rem with a 32px gutter, so on a computer the name, the text and the footer start further
+  in, at the same place as on the other sites. The map view takes the same column, with no wider one of its own,
+  since every part of a page lines up with the header (the family glossary, Design). From about 1200 pixels wide the
+  map is 664 pixels across rather than 808 (at 1280) or 856 (at 1440); at 1024 it is the same size as before. So that
+  nothing else is lost in the narrower column, on a computer the region tabs wrap onto a second line beside the zoom
+  buttons rather than scrolling, so every region shows, and the rankings table runs under both the weights and the
+  map, across the whole column, so every column of it shows from 1024 pixels wide. The weights no longer stay in
+  view beside the table as it scrolls; they stay beside the map.
+- Running text is held to the kit's reading measure, 46rem (was 52rem), and a page's first paragraph is the kit's
+  lede. Body text is 17px on a phone and 18px on a computer (was 17px everywhere); headings take the kit's sizes
+  (a text page's title 32 to 44px, a section 24 to 30px).
+- Links are heather and underlined, and no longer turn ink under the pointer; the underline thickens instead. Focus
+  is the kit's heather ring.
+- Buttons and fields are the kit's: 44px tall, with a 1px edge that meets 3:1 contrast (the site's fields were
+  40px with a grey fill and a 1.6:1 edge). The zoom buttons, the dialogs' Close and Swap and the country page's
+  Compare are the kit's buttons; the region tabs are 44px tall (36px with a mouse on a computer, as before),
+  and the presets and Reset reach 44px on a touch screen.
+- The skip link, visually hidden text, the footer's links and notices (now under the family's "About this site",
+  starting with the family's short independence line), the web manifest, the font preloads, the sharing tags and
+  the description of who publishes the site are the kit's, and the site's own copies are gone.
+
+`test/build/pages.test.ts` pins the kit's head, publisher and skip link in the built pages (2 December 2026).
+
+Kit 2.5.1 (2 December 2026) keeps the space between list items for plain lists only, so the footer's shelf sits a
+few pixels tighter and the site's own lists in the map, the table and the dialogs no longer need `li` in their
+`.app-ui` margin rule.
+
+### 24. The owner's decisions of 2 December 2026
+
+The owner settled the points the family glossary had left open (the owner, 2 December 2026), and they are rows in
+the charity's `family/GLOSSARY.md`; family kit 2.5.2 came with them, changing nothing this site shows. Here:
+
+- "The legal basis, on the privacy page": Privacy has a "Legal basis" section, before "Your rights", saying the site
+  relies on legitimate interests for what it handles to run itself: the emails people send, with their reports of
+  problems and corrections, and Cloudflare's handling of each request to deliver the site and keep it secure. The
+  measurement version (decision 19) has the same section; it already said that the legal basis for measurement is
+  your consent, so that is not said twice. Both dates are 2 December 2026.
+- "Liability, in the Terms": already the glossary's sentence for a site that writes no briefings, "To the extent the
+  law allows, Where They Stand is not liable for any loss arising from use of, or reliance on, the site."; unchanged.
+- Already so, and checked: "Home page title" ("Where Lives Stand: quality of life, country by country", in the
+  title, `og:title` and the title the app sets); "The mark in the header" (a link home, out of the tab order and
+  hidden from screen readers, beside the name); "The About page's opening" (the `wts-lede` paragraph); "The press
+  page" ("Press" as About's link, the title and the heading, decision 22).
+- Not applicable: "Impartiality" (the site has no section on staying fair to parties; Corrections' link to the
+  charity's impartiality policy goes to Where They Stand's corrections page, which summarises it); "Menu groups"
+  (the menu has no groups); "The kinds of briefing" (the site has no question box).
+
+`test/build/pages.test.ts` pins the legal basis and the liability sentence in the built pages, and
+`test/measure.test.ts` the measurement version's "Legal basis".
+
+### 25. The privacy notices after the owner's privacy audit (the owner, 2 December 2026)
+
+The owner had the family's privacy notices audited and asked for the changes to be made at once. Both notices, the
+live one and the draft for when measurement is on (decision 19), are dated 2 December 2026 and now:
+
+- Say that Cloudflare, Inc. hosts the site on its network, as our processor; that its analytics and visitor
+  tracking are turned off; and that if it has to check that a visitor isn't an automated program it may set a
+  short-lived security cookie for that purpose only. The first sentence still says the site uses no cookies, as the
+  glossary has it; the security cookie is the exception the notice explains. The site is a Cloudflare Worker serving
+  static files, so there is no server, AI or backup to describe.
+- Say that email to admin@wherelivesstand.com passes through Cloudflare's email routing to the charity's email
+  account at Google (Gmail).
+- Have an "Outside the UK" section, before "Legal basis" (the site has no "Other organisations" section): Cloudflare
+  in the United States, certified under the UK Extension to the EU–US Data Privacy Framework, with the EU standard
+  contractual clauses and the UK Addendum in its data processing addendum (linked); email kept by Google, also
+  certified under the UK Extension; and that people can ask for a copy of these safeguards. The draft adds that what
+  the Google tag sends goes to Google LLC, in the United States.
+- Name the rights to a copy, correction, deletion and restriction in "Your rights", with the right to object to
+  what rests on legitimate interests in its own paragraph; the draft also says consent to measurement can be
+  withdrawn at any time without affecting measurement made before.
+- Have a "Complaints" section after "Your rights": complain to us first, we acknowledge within 30 days, keep people
+  told and tell them the outcome, and they can complain to the Information Commission (the ICO), which now appears
+  once.
+
+In the draft, Google is named as Google LLC where it is said to receive the measurement, and "no cookie is set"
+became "Google sets no cookie", since Cloudflare's security cookie is possible either way. The draft already said
+that the choice is kept in the reader's own browser storage, that the "_gcl_" cookies last 90 days, and how to
+withdraw. No code changed: the site sets no cookie or storage itself, and the only storage code is the kit's
+measure.js consent record, which is off.
+
+`test/build/pages.test.ts` pins the new parts of the live notice, and `test/measure.test.ts` those of the draft.
+
+### 26. The UX audit of December 2026 (the owner, 3 December 2026)
+
+The owner had the family's sites audited for usability and asked for its points to be taken up unless there was a
+compelling reason not to. Here:
+
+- On the map and rankings view the weights now come before the table in the page: the map, then the weights, then
+  the 186 rows of rankings. On a phone a reader met the presets and sliders only after scrolling past the whole table;
+  now they sit straight under the map, as decision 6 says. On a computer nothing moves: the weights stay beside the
+  map and the table under both (decision 23). The map's first skip link goes to the weights, the second to the
+  table. `test/build/pages.test.ts` and `scripts/a11y.mjs` check the order.
+- Copy slips on the methodology and Behind the rankings, fixed where they are written: the method page's link to
+  WHO's road deaths lost the closing parenthesis of its address, which left a stray ")" after the indicator's name
+  (`src/lib/markdown.tsx` now keeps parentheses that come in pairs); the climate indicator's publisher read "Derived
+  from WorldClim 2.1 normals + GeoNames city populations", so Behind the rankings said "from Derived from"; the
+  units wrote ranges with hyphens and "=" ("Score 1-5 (lower = more peaceful)", "per 100k") where the site writes "1
+  to 5", "lower is" and "per 100,000", and negative numbers with a hyphen rather than a minus sign; the Gini's
+  description said "(0 = equal)"; and "The rest are composite indices" counted climate comfort, which is derived
+  from measurements. `scripts/build_dataset.py` also wrote a straight apostrophe that had been corrected by hand in
+  `SOURCES.md`, so a rebuild had undone it.
+- A country's dossier listed seven of its indicators' figures twice: in the table of every indicator and again under
+  "Selected figures". That section now holds only what the table does not, the climate figures behind the climate
+  comfort score, under the heading "Climate where people live", with temperatures below freezing written with a
+  minus sign; the sentence on how many indicators cover the country moved under the table, so it shows for every
+  country, Palau included, which has no climate figures. `test/build/pages.test.ts` checks that no indicator's
+  figure is repeated there. The heading was the implementer's suggestion; the owner approved it on 4 December 2026.
+- Family kit 2.6.0: the footer's shelf now has a third group, "Games", holding Understudy: Lumaya, which the shelf had
+  drawn under "International". The family glossary names three shelves (United Kingdom; International; Games). CI's
+  kit job is raised to 2.6.0.

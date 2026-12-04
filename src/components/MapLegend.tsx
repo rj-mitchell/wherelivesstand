@@ -37,7 +37,7 @@ export const MapLegend: React.FC<Props> = ({ scale, mode, regionName, hoverScore
             </span>
           ))}
         </div>
-        <p className="visually-hidden">
+        <p className="wts-visually-hidden">
           Pale is a lower score, dark a higher one{scale.relative ? `, from ${lo.toFixed(1)} to ${hi.toFixed(1)}` : ', from 20 or less to 90 or more'}.
         </p>
       </div>

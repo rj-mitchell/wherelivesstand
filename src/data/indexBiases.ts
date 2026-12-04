@@ -52,7 +52,7 @@ export const MACRO_THEMES: MacroCritiqueTheme[] = [
     id: 'experts',
     title: 'Measured counts and expert judgement',
     points: [
-      '15 of the 34 indicators are measured counts or rates, such as homicides, road deaths or broadband speed. Ten are expert assessments, including corruption, rule of law, organised crime, press freedom and democracy. The rest are composite indices.',
+      '15 of the 34 indicators are measured counts or rates, such as homicides, road deaths or broadband speed. Ten are expert assessments, including corruption, rule of law, organised crime, press freedom and democracy. Eight are composite indices, and one, climate comfort, is derived from weather measurements.',
       'Expert scores share sources and reputations. Corruption Perceptions and WGI Rule of Law correlate at 0.93, so weighting both mostly counts the same opinion twice. The “kind of data” line on each index below shows how much rests on judgement.'
     ]
   },
@@ -110,7 +110,7 @@ export const INDICATOR_CRITIQUES: IndicatorCritique[] = [
   {
     id: 'world_risk_index',
     whatItMeasures: 'Exposure to earthquakes, floods, storms, drought and sea-level rise, multiplied by social vulnerability.',
-    pros: ['Combines the hazard with a country\'s ability to cope; open, peer-reviewed method.'],
+    pros: ['Combines the hazard with a country’s ability to cope; open, peer-reviewed method.'],
     cons: ['Exposure dominates, so well-prepared but hazard-prone countries still score badly (Japan 166th of 184).'],
     blindSpot: 'Measures the risk of catastrophe; day-to-day safety is left to the other indicators.',
     biasRisk: 'Low'
@@ -161,13 +161,13 @@ export const INDICATOR_CRITIQUES: IndicatorCritique[] = [
     id: 'gdp_per_capita_ppp',
     whatItMeasures: 'Economic output per person, adjusted for local prices.',
     pros: ['The best single measure of average material living standards.'],
-    cons: ['An average, which a few very high incomes pull above what a typical person earns.', 'Inflated where output doesn\'t reach residents: Ireland\'s multinational profits, Luxembourg\'s cross-border commuters.'],
+    cons: ['An average, which a few very high incomes pull above what a typical person earns.', 'Inflated where output doesn’t reach residents: Ireland’s multinational profits, Luxembourg’s cross-border commuters.'],
     blindSpot: 'Ignores unpaid work, leisure and environmental cost.',
     biasRisk: 'Low'
   },
   {
     id: 'gini_inequality',
-    whatItMeasures: 'How unevenly household income or consumption is shared (0 = equal).',
+    whatItMeasures: 'How unevenly household income or consumption is shared (0 is perfectly equal).',
     pros: ['Measured in household surveys of income and spending.'],
     cons: ['Survey years vary (2015 to 2025); some countries measure consumption, which looks more equal.', 'Surveys under-sample the very rich.'],
     blindSpot: 'Little conceptual bias; data quality varies.',
@@ -177,7 +177,7 @@ export const INDICATOR_CRITIQUES: IndicatorCritique[] = [
     id: 'ilo_unemployment',
     whatItMeasures: 'Share of the labour force without work and looking for it (ILO definition).',
     pros: ['One consistent definition, with ILO modelling filling survey gaps.'],
-    cons: ['Low unemployment can mean people can\'t afford not to work and take any informal job.', 'Ignores underemployment and job quality.'],
+    cons: ['Low unemployment can mean people can’t afford not to work and take any informal job.', 'Ignores underemployment and job quality.'],
     blindSpot: 'Fits formal wage economies best.',
     biasRisk: 'Medium'
   },
@@ -191,7 +191,7 @@ export const INDICATOR_CRITIQUES: IndicatorCritique[] = [
   },
   {
     id: 'atlas_economic_complexity',
-    whatItMeasures: 'How diverse and sophisticated a country\'s goods exports are.',
+    whatItMeasures: 'How diverse and sophisticated a country’s goods exports are.',
     pros: ['Built from trade data, and a good predictor of future growth.'],
     cons: ['Goods only: service economies (tourism, finance, software) are understated.', 'Covers just 144 countries.'],
     blindSpot: 'Measures productive know-how, which says little about how people live.',
@@ -208,7 +208,7 @@ export const INDICATOR_CRITIQUES: IndicatorCritique[] = [
   },
   {
     id: 'who_uhc_coverage',
-    whatItMeasures: 'Whether essential health services reach people: maternal and child care, vaccination, and treatment for infectious and chronic disease (the UN\'s Universal Health Coverage service index).',
+    whatItMeasures: 'Whether essential health services reach people: maternal and child care, vaccination, and treatment for infectious and chronic disease (the UN’s Universal Health Coverage service index).',
     pros: ['Measures access to care rather than spending.'],
     cons: ['Leaves out insurance and affordability: the US scores 88, level with the UK, despite its gaps in insurance and high costs.', 'Uses basic services, so rich countries bunch near the top.'],
     blindSpot: 'Low.',
@@ -235,7 +235,7 @@ export const INDICATOR_CRITIQUES: IndicatorCritique[] = [
     id: 'rsf_press_freedom',
     whatItMeasures: 'Political, economic, legal, social and safety conditions for journalists.',
     pros: ['Annual, covers 180 countries, and counts violence against journalists.'],
-    cons: ['Mostly a questionnaire answered by journalists and experts.', 'Method changed in 2022, so older scores aren\'t comparable.'],
+    cons: ['Mostly a questionnaire answered by journalists and experts.', 'Method changed in 2022, so older scores aren’t comparable.'],
     blindSpot: 'Assumes an adversarial, Western-style press as the ideal.',
     biasRisk: 'Medium'
   },
@@ -265,7 +265,7 @@ export const INDICATOR_CRITIQUES: IndicatorCritique[] = [
   },
   {
     id: 'georgetown_wps',
-    whatItMeasures: "Women's inclusion (education, jobs, politics), justice (legal equality) and security (violence, safety).",
+    whatItMeasures: "Women’s inclusion (education, jobs, politics), justice (legal equality) and security (violence, safety).",
     pros: ['Combines legal rights, outcomes and safety in one index.'],
     cons: ['Mixes data from different years and sources; some inputs are small-sample surveys.'],
     blindSpot: 'Uses a liberal model of gender equality.',
@@ -316,7 +316,7 @@ export const INDICATOR_CRITIQUES: IndicatorCritique[] = [
   {
     id: 'climate_comfort',
     whatItMeasures: 'How pleasant the weather is in the cities where people live, from WorldClim climate normals.',
-    pros: ['Weighted by population, so empty deserts and tundra don\'t skew it.', 'Every threshold is published.'],
+    pros: ['Weighted by population, so empty deserts and tundra don’t skew it.', 'Every threshold is published.'],
     cons: ['“Pleasant” is a judgement: 20 to 28°C days, dew point under 16°C, under 100 mm of rain a month.', 'Uses 1970 to 2000 normals, before recent warming.'],
     blindSpot: 'Reflects one temperate-climate taste; people acclimatise.',
     biasRisk: 'High'
@@ -374,8 +374,8 @@ export const COUNTRY_ANOMALIES: CountryAnomalyCaseStudy[] = [
     iso3: 'USA',
     headline: '9th for income, 142nd for road safety',
     rankText: 'GDP per capita: 9th of 181. Road deaths: 142nd of 183.',
-    whyItLooksWrong: 'The world\'s largest economy, with broadband among the fastest anywhere (6th).',
-    theRealExplanation: 'Income doesn\'t buy everything: 18.4 road deaths and 5.8 homicides per 100,000, and healthy life expectancy of 64.6 years (81st). The Peace Index adds political instability (132nd of 161).',
+    whyItLooksWrong: 'The world’s largest economy, with broadband among the fastest anywhere (6th).',
+    theRealExplanation: 'Income doesn’t buy everything: 18.4 road deaths and 5.8 homicides per 100,000, and healthy life expectancy of 64.6 years (81st). The Peace Index adds political instability (132nd of 161).',
     whereItBalancesOut: '35th overall at 50%. Weighting economy and infrastructure lifts it; safety and health pull it down.',
     relatedIndicatorId: 'gdp_per_capita_ppp'
   },
@@ -385,7 +385,7 @@ export const COUNTRY_ANOMALIES: CountryAnomalyCaseStudy[] = [
     iso3: 'NOR',
     headline: 'top five overall, 177th for weather',
     rankText: 'Press freedom: 1st. Rule of law: 3rd. Climate comfort: 177th of 184.',
-    whyItLooksWrong: 'Long dark winters and cool summers aren\'t everyone\'s idea of the best place to live.',
+    whyItLooksWrong: 'Long dark winters and cool summers aren’t everyone’s idea of the best place to live.',
     theRealExplanation: 'Most league tables leave the weather out. Norway is near the top of almost every institutional index, so it ranks 4th at 50%.',
     whereItBalancesOut: 'Turn weather and climate up to 100% and Australia, New Zealand, Spain and Portugal move ahead of it.',
     relatedIndicatorId: 'climate_comfort'
@@ -408,7 +408,7 @@ export const COUNTRY_ANOMALIES: CountryAnomalyCaseStudy[] = [
     headline: '2nd for healthy lifespan, 166th for disaster risk',
     rankText: 'Healthy life expectancy: 2nd, at 72.2 years. WorldRiskIndex: 166th of 184.',
     whyItLooksWrong: 'Japan has some of the best building codes and emergency services in the world.',
-    theRealExplanation: 'The WorldRiskIndex multiplies exposure by vulnerability. Japan\'s vulnerability is low, but its exposure to earthquakes, tsunamis and typhoons is among the highest on Earth.',
+    theRealExplanation: 'The WorldRiskIndex multiplies exposure by vulnerability. Japan’s vulnerability is low, but its exposure to earthquakes, tsunamis and typhoons is among the highest on Earth.',
     whereItBalancesOut: 'It is one of five safety indicators, so Japan still ranks 14th overall.',
     relatedIndicatorId: 'world_risk_index'
   }

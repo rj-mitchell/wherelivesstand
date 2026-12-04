@@ -81,12 +81,12 @@ export const Dialog: React.FC<Props> = ({ labelledBy, onClose, closeHref, varian
       ? `fixed inset-y-0 right-0 w-full sm:w-[36rem] lg:w-[40rem] border-l border-rule${slideIn ? ' sheet-in' : ''}`
       : 'fixed inset-0 sm:inset-x-4 sm:inset-y-6 md:inset-y-10 mx-auto max-w-5xl sm:border border-rule';
 
-  const closeClass = 'absolute top-3 right-3 z-10 btn w-11 min-h-[44px] px-0';
+  const closeClass = 'absolute top-3 right-3 z-10 wts-button wts-button--secondary px-0';
 
   return (
     <div ref={outer} className="fixed inset-0 z-50">
       <div className="absolute inset-0 backdrop" onClick={onClose} aria-hidden="true" />
-      <div ref={panel} role="dialog" aria-modal="true" aria-labelledby={labelledBy} tabIndex={-1} className={`${frame} bg-page flex flex-col outline-hidden`}>
+      <div ref={panel} role="dialog" aria-modal="true" aria-labelledby={labelledBy} tabIndex={-1} className={`${frame} app-ui bg-page flex flex-col outline-hidden`}>
         {prerendering ? (
           <a href={closeHref} className={closeClass} aria-label={closeLabel} title={closeLabel}>
             <Icon name="close" className="w-5 h-5" />

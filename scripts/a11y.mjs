@@ -11,8 +11,8 @@
 // - fails on a console error, an uncaught exception, a content-security-policy violation or a request to any
 //   other host;
 // - checks a few things axe cannot: an open dialog leaves the rest of the page inert; on the map, no country
-//   too small to see (under 2 pixels each way) is a Tab stop, and the map comes before the weights in the page (in
-//   the app only).
+//   too small to see (under 2 pixels each way) is a Tab stop, and the map comes before the weights in the page and
+//   the weights before the table (in the app only).
 //
 //   npm run check:a11y                    (after npm run build; needs `npx playwright install chromium`)
 //   CHROME_PATH=/usr/bin/google-chrome node scripts/a11y.mjs     to use an installed Chrome instead
@@ -40,6 +40,7 @@ const PAGES = [
   { name: 'behind-the-rankings', path: '/behind-the-rankings', ready: '#page-title' },
   { name: 'about', path: '/about', ready: '#page-title' },
   { name: 'press', path: '/press', ready: '#page-title' },
+  { name: 'corrections', path: '/corrections', ready: '#page-title' },
 ];
 const SIZES = [
   { name: '1280', viewport: { width: 1280, height: 900 } },
@@ -164,6 +165,8 @@ for (const size of SIZES) {
               if (tiny.length) found.push(`Tab stops too small to see on the map: ${tiny.map(el => el.getAttribute('aria-label')?.split(':')[0]).join(', ')}`);
               const weights = document.getElementById('weights');
               if (weights && !(frame.compareDocumentPosition(weights) & Node.DOCUMENT_POSITION_FOLLOWING)) found.push('the weights come before the map in the page');
+              const rankings = document.getElementById('rankings');
+              if (weights && rankings && !(weights.compareDocumentPosition(rankings) & Node.DOCUMENT_POSITION_FOLLOWING)) found.push('the table comes before the weights in the page');
             }
             return found;
           })),

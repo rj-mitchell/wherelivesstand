@@ -4,25 +4,29 @@ What CI checks, what the maintainer checks before merging, and how the site reac
 
 ## Continuous integration
 
-GitHub Actions (`.github/workflows/ci.yml`) runs on every push and pull request. It runs `npm ci`, the type-check,
-the tests, `npm run check:family` and the build, checks that the build wrote every page, runs `npm run test:build`
-and then `npm run check:a11y`. It does not deploy anything.
+GitHub Actions (`.github/workflows/ci.yml`) runs on every push and pull request. Its `kit` job is the family's own
+check, shared by every family site (`kit.yml` in `rj-mitchell/wts-core`): that `public/family/VERSION` names the kit
+version the job gives (`version:`) and this site. Its `check` job runs `npm ci`, the type-check, the tests,
+`npm run check:family` and the build, checks that the build wrote every page, runs `npm run test:build` and then
+`npm run check:a11y`. It does not deploy anything.
 
 `npm run test:build` (`test/build/`) checks `dist/`: that each country's page carries its name as its one h1 and
 the score, rank, standouts, neighbours and indicator values the app works out for the balanced weights; that the home
-page links to every country; that no page has an inline style, which the content security policy would block; and
-the preloads, the sitemap's dates, the redirects and the structured data.
+page links to every country; that no page has an inline style, which the content security policy would block; that
+every page's header has the family's menu and its footer the family's six links; and the preloads, the sitemap's
+dates, the redirects and the structured data.
 
 `npm run check:a11y` (`scripts/a11y.mjs`) serves `dist/` as the Worker does, with its 404 page and the headers in
-`public/_headers`. It opens the home page, Norway's page, the comparison, Behind the rankings, About and Press in
-Chromium, at 1280 and 390 pixels wide, in light and dark mode, both as the app and as the static HTML
+`public/_headers`. It opens the home page, Norway's page, the comparison, Behind the rankings, About, Press and
+Corrections in Chromium, at 1280 and 390 pixels wide, in light and dark mode, both as the app and as the static HTML
 each page carries until the app has loaded (with the app's script left out). It runs axe-core against WCAG 2.2 A and AA and fails on any serious
 or critical finding, and on any console error, content security policy violation or request to another host.
 `--shots <dir>` also saves a screenshot of each page.
 
 `npm run check:family` checks the family kit copy in `public/family/` on its own: that `VERSION` is present, built
-for this site, from the kit version the build expects (`KIT` in `scripts/check-family.mjs`), and that no file has been
-edited since it was synced. Checking the copy against the kit itself needs the charity's repository, which is
+for this site, from the kit version CI's `kit` job names (`version:` in `.github/workflows/ci.yml`, which
+`scripts/check-family.mjs` reads), that every file the build reads is there, and that no file has been edited
+since it was synced. Checking the copy against the kit itself needs the charity's repository, which is
 private, so CI cannot do it.
 
 ## Before merging
@@ -36,8 +40,8 @@ npm run typecheck && npm test && npm run check:family && npm run build && npm ru
 npx wrangler dev   # serves dist/ as Cloudflare does; look at the changed pages, light and dark, desktop and phone
 ```
 
-If the kit check fails, sync the kit ([DESIGN.md](DESIGN.md#the-family-kit)), commit the copies, and update `KIT` in
-`scripts/check-family.mjs` if the kit's version has changed.
+If the kit check fails, sync the kit ([DESIGN.md](DESIGN.md#the-family-kit)), commit the copies, and raise `version:` in the
+`kit` job of `.github/workflows/ci.yml` if the kit's version has changed; that is the one place it is pinned.
 
 ## Measurement
 

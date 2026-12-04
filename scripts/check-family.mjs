@@ -1,7 +1,10 @@
-// Checks the family kit copied into public/family/ (docs/DESIGN.md), without the charity's repository:
+// Checks the family kit copied into public/family/ (docs/DESIGN.md), without the charity's repository. CI's "kit"
+// job checks the VERSION stamp as every family site does (wts-core's kit.yml: the kit version and the site); this
+// checks the same stamp locally, reading the version from that job so that there is one number to raise, and then
+// what only this site's build needs:
 //
-// - VERSION is there, for this site ("site lives") and served at /family/, from the kit version the build
-//   expects (KIT below; change it when the kit is synced to a new version);
+// - VERSION is there, for this site ("site lives") and served at /family/, from the kit version the "kit" job in
+//   .github/workflows/ci.yml names;
 // - every file the build reads is there (vite.config.ts and scripts/postbuild.mjs);
 // - the files hash to the sha256 that VERSION records, as the kit's sync.mjs computes it, so a copy edited
 //   by hand, or a sync left half done, fails.
@@ -16,10 +19,19 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const KIT = '2.3.0';
+// The version the "kit" job in CI checks (wts-core's kit.yml, `version:`)
+const ci = readFileSync(fileURLToPath(new URL('../.github/workflows/ci.yml', import.meta.url)), 'utf8');
+const KIT = ci.match(/uses: rj-mitchell\/wts-core\/\.github\/workflows\/kit\.yml@\S+\s+with:\s+version: "([^"]+)"/)?.[1];
+if (!KIT) {
+  console.error('Family kit check failed: .github/workflows/ci.yml has no "kit" job naming the kit version.');
+  process.exit(1);
+}
 const SITE = 'lives';
 const BASE = '/family/';
-const NEEDED = ['head.html', 'endorsement.html', 'shelf.html', 'favicon.ico', 'family.css', 'fonts.css'];
+const NEEDED = [
+  'head.html', 'endorsement.html', 'shelf.html', 'footer.html', 'publisher.html', 'favicon.ico', 'family.css', 'fonts.css',
+  'site.webmanifest', 'fonts/source-sans-3-normal-latin.woff2', 'fonts/source-serif-4-normal-latin.woff2',
+];
 
 const dir = fileURLToPath(new URL('../public/family/', import.meta.url));
 const problems = [];
@@ -35,7 +47,7 @@ if (!existsSync(versionPath)) {
       .filter(Boolean)
       .map(m => [m[1], m[2].trim()]),
   );
-  if (fields.kit !== KIT) problems.push(`the kit in public/family is ${fields.kit ?? 'of no version'}; the build expects ${KIT} (scripts/check-family.mjs).`);
+  if (fields.kit !== KIT) problems.push(`the kit in public/family is ${fields.kit ?? 'of no version'}; CI's kit job expects ${KIT} (.github/workflows/ci.yml).`);
   if (fields.site !== SITE) problems.push(`public/family was synced for "${fields.site}", not "${SITE}".`);
   if (fields.base !== BASE) problems.push(`public/family was synced for ${fields.base}, not ${BASE}.`);
 

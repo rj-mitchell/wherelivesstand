@@ -47,8 +47,8 @@ const WIDTH = 960;
 const HEIGHT = 520;
 
 // A country drawn smaller than this, in pixels each way, at the current zoom and width (Vatican City on the
-// whole world) is left out of the tab order: focus there would show nothing. It is still in the search and the
-// table, and zooming in brings it back.
+// whole world) is left out of the tab order: focus there would show nothing. It is still in the table (which its
+// filter finds by name), and zooming in brings it back.
 const MIN_FOCUS_PX = 2;
 
 export function describeCountry(c: ComputedCountry, rankedCount: number, parentName?: string): string {
@@ -122,18 +122,18 @@ export const WorldMap: React.FC<Props> = ({ byIso, rankedCount, scale, region, r
   return (
     // Positioned, so that the skip link below shows over the map when it is focused rather than at the top of the page
     <figure className="relative m-0" aria-labelledby="map-caption">
-      {/* One row: the region tabs scroll sideways on a phone, with a faded edge where more lie off the row; the
-          zoom buttons stay at the end */}
-      <div className="flex items-center justify-between gap-2 mb-2 no-print">
+      {/* One row: the region tabs scroll sideways on a phone, with a faded edge where more lie off the row; on a
+          computer they wrap, so that every region shows. The zoom buttons stay at the end */}
+      <div className="flex items-center lg:items-start justify-between gap-2 mb-2 no-print">
         <RegionTabs region={region} onRegion={onRegion} />
         <div role="group" aria-label="Zoom" className="flex gap-1 shrink-0">
-          <button type="button" className="btn w-9 px-0 min-h-[36px]" onClick={() => zoomBy(1.5)} aria-label="Zoom in">
+          <button type="button" className="wts-button wts-button--secondary px-0" onClick={() => zoomBy(1.5)} aria-label="Zoom in">
             <Icon name="plus" />
           </button>
-          <button type="button" className="btn w-9 px-0 min-h-[36px]" onClick={() => zoomBy(1 / 1.5)} aria-label="Zoom out">
+          <button type="button" className="wts-button wts-button--secondary px-0" onClick={() => zoomBy(1 / 1.5)} aria-label="Zoom out">
             <Icon name="minus" />
           </button>
-          <button type="button" className="btn w-9 px-0 min-h-[36px]" onClick={() => setPosition({ coordinates: regionDef.center, zoom: regionDef.zoom })} aria-label={`Reset the view to ${regionDef.name}`}>
+          <button type="button" className="wts-button wts-button--secondary px-0" onClick={() => setPosition({ coordinates: regionDef.center, zoom: regionDef.zoom })} aria-label={`Reset the view to ${regionDef.name}`}>
             <Icon name="reset" />
           </button>
         </div>
@@ -142,23 +142,24 @@ export const WorldMap: React.FC<Props> = ({ byIso, rankedCount, scale, region, r
       {region !== 'global' && (
         <div className="mb-2 text-sm flex flex-wrap items-center gap-x-4 gap-y-1 no-print" role="group" aria-label="Colour scale">
           <span className="text-muted">Colour countries</span>
-          <label className="inline-flex items-center gap-1.5 cursor-pointer">
-            <input type="radio" name="scale" checked={relative} onChange={() => onRelative(true)} className="accent-[rgb(var(--heather))]" />
+          <label className="wts-choice">
+            <input type="radio" name="scale" checked={relative} onChange={() => onRelative(true)} />
             within {regionDef.name}
           </label>
-          <label className="inline-flex items-center gap-1.5 cursor-pointer">
-            <input type="radio" name="scale" checked={!relative} onChange={() => onRelative(false)} className="accent-[rgb(var(--heather))]" />
+          <label className="wts-choice">
+            <input type="radio" name="scale" checked={!relative} onChange={() => onRelative(false)} />
             on the world scale
           </label>
         </div>
       )}
 
-      <a href="#rankings" className="skip-link">
-        Skip the map: go to the table of rankings
-      </a>
-      {/* The weights come after the map and the table in the page (they sit beside the map at desktop widths) */}
-      <a href="#weights" className="skip-link">
+      {/* The weights come after the map in the page, and the table after them (the weights sit beside the map at
+          desktop widths) */}
+      <a href="#weights" className="wts-skip skip-in-page">
         Skip the map: go to your weights
+      </a>
+      <a href="#rankings" className="wts-skip skip-in-page">
+        Skip the map: go to the table of rankings
       </a>
       <div id="map-frame" ref={frameRef} className="relative border border-rule bg-panel" onMouseLeave={() => setHover(null)}>
         <ComposableMap

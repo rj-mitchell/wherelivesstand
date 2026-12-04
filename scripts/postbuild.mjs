@@ -46,12 +46,7 @@ const MAP_PRELOADS = ['countries-', 'world-50m-']
   .filter(Boolean)
   .map(f => `<link rel="preload" href="/assets/${f}" as="fetch" crossorigin fetchpriority="low">`)
   .join('\n    ');
-// The two typefaces every page's text is set in (the family kit's upright Latin files), so that they arrive with
-// the stylesheets rather than after them and the static HTML isn't redrawn, and shifted, when they do
-const FONT_PRELOADS = [...read('family/fonts.css').matchAll(/url\((fonts\/source-(?:serif-4|sans-3)-normal-latin\.woff2)\)/g)]
-  .map(m => `<link rel="preload" href="/family/${m[1]}" as="font" type="font/woff2" crossorigin>`)
-  .join('\n    ');
-if (!FONT_PRELOADS.includes('serif') || !FONT_PRELOADS.includes('sans')) throw new Error('postbuild: the typefaces were not found in family/fonts.css');
+// The two typefaces every page's text is set in are preloaded by the family kit's head.html.
 
 // The served copy of the figures, minified and without the raw values. Its file name keeps the hash of the source
 // file, which this always turns into the same output.
@@ -63,7 +58,7 @@ const jsonLd = value => `<script type="application/ld+json">${JSON.stringify(val
 
 // What readers without JavaScript are told, above the page's static HTML
 const NOSCRIPT =
-  '<noscript><p class="boot__inner boot__status">Without JavaScript, this page shows the figures under the balanced weights, every dimension at 50%. Choosing your own weights, the map and the search need JavaScript.</p></noscript>';
+  '<noscript><p class="wts-wrap boot__status">Without JavaScript, this page shows the figures under the balanced weights, every dimension at 50%. Choosing your own weights, the map and the table’s filter need JavaScript.</p></noscript>';
 
 function page({ path, title, description, noindex = false, map = false, lean = false, head = '' }) {
   let html = index;
@@ -88,8 +83,8 @@ function page({ path, title, description, noindex = false, map = false, lean = f
     /<div id="root">[\s\S]*<!-- \/app -->\s*<\/div>/,
     `<div id="root" data-prerendered><p id="boot-status" class="boot-status" role="status"></p>${NOSCRIPT}${render(path, { lean })}</div>`,
   );
-  // The preloads early in the head, before the stylesheets, so the browser asks for them at once
-  set(/(<meta name="viewport"[^>]*>)/, `$1\n    ${[FONT_PRELOADS, map ? MAP_PRELOADS : ''].filter(Boolean).join('\n    ')}`);
+  // The map's preloads early in the head, before the stylesheets, so the browser asks for them at once
+  if (map) set(/(<meta name="viewport"[^>]*>)/, `$1\n    ${MAP_PRELOADS}`);
   if (head) html = html.replace('</head>', `  ${head}\n  </head>`);
   return MEASURE_TAG ? withMeasure(html, MEASURE_TAG, MEASURES) : html;
 }
@@ -103,11 +98,11 @@ const pages = [
   { path: '/behind-the-rankings', file: 'behind-the-rankings.html', title: `Behind the rankings | ${SITE}`, description: `What each of the ${indicators.length} indices behind ${SITE} measures, where it falls short, and the traps in combining them.` },
   { path: '/about', file: 'about.html', title: `About | ${SITE}`, description: `What ${SITE} is, who runs it and how to contact us.` },
   { path: '/method', file: 'method.html', title: `Methodology | ${SITE}`, description: `How ${SITE} scores and combines ${indicators.length} published indicators, and the publisher, year and coverage of each.` },
-  { path: '/privacy', file: 'privacy.html', title: `Privacy notice | ${SITE}`, description: MEASURE_TAG ? `${SITE} sets no cookies and measures nothing unless you agree, and never shows advertising.` : `${SITE} uses no cookies, analytics or advertising.` },
-  { path: '/terms', file: 'terms.html', title: `Terms of use | ${SITE}`, description: `The terms for using ${SITE} and reusing its work: the code, the site's own text and the publishers' figures.` },
-  { path: '/accessibility', file: 'accessibility.html', title: `Accessibility statement | ${SITE}`, description: `The accessibility of ${SITE}: what works, the testing done, and its known limits.` },
-  { path: '/press', file: 'press.html', title: `Press and citing | ${SITE}`, description: `Contact, how to cite ${SITE} and its figures, the site in brief, and its logo files.` },
-  { path: '/corrections', file: 'corrections.html', title: `Corrections and problems | ${SITE}`, description: `How to report a problem with ${SITE}, and the corrections made.` },
+  { path: '/privacy', file: 'privacy.html', title: `Privacy | ${SITE}`, description: MEASURE_TAG ? `${SITE} sets no cookies and measures nothing unless you agree, and never shows advertising.` : `${SITE} uses no cookies, advertising or tracking, and needs no account.` },
+  { path: '/terms', file: 'terms.html', title: `Terms of use | ${SITE}`, description: `The terms for using ${SITE} and reusing its work: the code, the site’s own text and the publishers’ figures.` },
+  { path: '/accessibility', file: 'accessibility.html', title: `Accessibility | ${SITE}`, description: `The accessibility of ${SITE}: what works, the testing done, and its known limitations.` },
+  { path: '/press', file: 'press.html', title: `Press | ${SITE}`, description: `Contact, how to cite ${SITE} and its figures, the site in brief, and its logo files.` },
+  { path: '/corrections', file: 'corrections.html', title: `Corrections | ${SITE}`, description: `How to report a problem with ${SITE}, and the corrections log.` },
 ];
 for (const p of pages) write(p.file, page(p));
 if (MEASURE_TAG) {
@@ -142,7 +137,7 @@ for (const c of countryPages) {
   write(`country/${c.iso3}.html`, page({ path, title: `${c.name} | ${SITE}`, description: countryDescription(c), map: true, lean: true, head: breadcrumbs }));
 }
 
-write('404.html', page({ path: '/404', title: `Page not found | ${SITE}`, description: defaultDescription, noindex: true }));
+write('404.html', page({ path: '/404', title: `Page not found | ${SITE}`, description: 'There is no page at this address.', noindex: true }));
 
 // When each address last changed. The country pages, the map and the comparison show the figures, so they carry
 // the date the data was rebuilt (DATA_UPDATED in src/config.ts). The text pages carry the date of the last commit

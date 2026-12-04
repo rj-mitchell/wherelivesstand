@@ -31,8 +31,10 @@ export const BehindTheRankings: React.FC<Props> = ({ categories, indicators, hre
   const shown = critiques.filter(c => {
     if (cat !== 'all' && c.meta.category !== cat) return false;
     if (risk !== 'all' && c.biasRisk !== risk) return false;
-    const needle = q.trim().toLowerCase();
-    return !needle || [c.meta.name, c.meta.source, c.whatItMeasures, c.blindSpot].some(t => t.toLowerCase().includes(needle));
+    // The page's text has curly apostrophes; a reader may type either kind
+    const fold = (t: string) => t.replace(/’/g, "'").toLowerCase();
+    const needle = fold(q.trim());
+    return !needle || [c.meta.name, c.meta.source, c.whatItMeasures, c.blindSpot].some(t => fold(t).includes(needle));
   });
 
   const query = q.trim();
@@ -41,7 +43,7 @@ export const BehindTheRankings: React.FC<Props> = ({ categories, indicators, hre
   return (
     <Page title="Behind the rankings">
       <div className={`${twoCol} items-start`}>
-        <p className="text-lg lg:col-span-2 !mt-0">
+        <p className="wts-lede lg:col-span-2 !mt-0">
           No country is simply the best. Every ranking depends on what is counted and how much each thing is made to
           matter, and each of the {critiques.length} indices behind the map has its own strengths and blind spots.
         </p>
@@ -101,11 +103,11 @@ export const BehindTheRankings: React.FC<Props> = ({ categories, indicators, hre
 
       <section id="every-index" aria-labelledby="every-title" className="scroll-mt-4">
         <h2 id="every-title">Every index</h2>
-        <p>Each index's strengths, weaknesses and blind spot, with a judgement of how much its design could tilt the results.</p>
+        <p>Each index’s strengths, weaknesses and blind spot, with a judgement of how much its design could tilt the results.</p>
         <div className="mt-4 flex flex-wrap gap-3 font-sans text-sm items-end">
           <div>
-            <label htmlFor="bias-cat" className="block font-semibold">Dimension</label>
-            <select id="bias-cat" value={cat} onChange={e => setCat(e.target.value)} className="field w-72">
+            <label htmlFor="bias-cat" className="wts-label">Dimension</label>
+            <select id="bias-cat" value={cat} onChange={e => setCat(e.target.value)} className="wts-field w-72">
               <option value="all">All dimensions</option>
               {categories.map(c => (
                 <option key={c.id} value={c.id}>{c.name}</option>
@@ -113,8 +115,8 @@ export const BehindTheRankings: React.FC<Props> = ({ categories, indicators, hre
             </select>
           </div>
           <div>
-            <label htmlFor="bias-risk" className="block font-semibold">Risk of bias</label>
-            <select id="bias-risk" value={risk} onChange={e => setRisk(e.target.value)} className="field w-36">
+            <label htmlFor="bias-risk" className="wts-label">Risk of bias</label>
+            <select id="bias-risk" value={risk} onChange={e => setRisk(e.target.value)} className="wts-field w-36">
               <option value="all">Any</option>
               <option value="Low">Low</option>
               <option value="Medium">Medium</option>
@@ -122,8 +124,8 @@ export const BehindTheRankings: React.FC<Props> = ({ categories, indicators, hre
             </select>
           </div>
           <div>
-            <label htmlFor="bias-q" className="block font-semibold">Search</label>
-            <input id="bias-q" type="search" value={q} onChange={e => setQ(e.target.value)} className="field w-56" />
+            <label htmlFor="bias-q" className="wts-label">Search</label>
+            <input id="bias-q" type="search" value={q} onChange={e => setQ(e.target.value)} className="wts-field w-56" />
           </div>
           <p className="text-muted !my-0" aria-live="polite">
             {shown.length} of {critiques.length} shown
@@ -155,7 +157,7 @@ export const BehindTheRankings: React.FC<Props> = ({ categories, indicators, hre
                     <>
                       {' '}
                       <a href={c.meta.sourceUrl} data-wts-conversion="source_opened">
-                        The publisher's page
+                        The publisher’s page
                       </a>
                     </>
                   )}

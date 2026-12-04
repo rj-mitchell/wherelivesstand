@@ -69,7 +69,7 @@ export const CountryDossier: React.FC<Props> = ({
         <div className="px-5 sm:px-7 pt-6 pb-5 bg-panel">
           <h1 id="dossier-title" tabIndex={-1} className="text-3xl pr-12 outline-hidden">
             {c.name}
-            <span className="visually-hidden">: </span>
+            <span className="wts-visually-hidden">: </span>
             <span className="block mt-1 font-sans text-lg font-normal text-muted">Quality of life</span>
           </h1>
           <p className="text-sm text-muted mt-1">
@@ -99,7 +99,7 @@ export const CountryDossier: React.FC<Props> = ({
             </p>
           )}
           <div className="mt-4 flex flex-wrap gap-2 no-print">
-            <Link href={compareHref} className="btn">
+            <Link href={compareHref} className="wts-button">
               Compare with another country
             </Link>
           </div>
@@ -149,11 +149,11 @@ export const CountryDossier: React.FC<Props> = ({
                 Dimensions
               </h2>
               <table className="mt-3 w-full text-sm border-collapse">
-                <caption className="visually-hidden">Dimension scores, ranks and your weights for {c.name}</caption>
+                <caption className="wts-visually-hidden">Dimension scores, ranks and your weights for {c.name}</caption>
                 <thead>
                   <tr className="border-b border-ink text-left">
                     <th scope="col" className="py-1.5 pr-2 font-semibold">Dimension</th>
-                    <th scope="col" className="py-1.5 px-2 font-semibold w-[38%]"><span className="visually-hidden">Bar</span></th>
+                    <th scope="col" className="py-1.5 px-2 font-semibold w-[38%]"><span className="wts-visually-hidden">Bar</span></th>
                     <th scope="col" className="py-1.5 px-2 font-semibold text-right">Score</th>
                     <th scope="col" className="py-1.5 px-2 font-semibold text-right">Rank</th>
                     <th scope="col" className="py-1.5 pl-2 font-semibold text-right">Weight</th>
@@ -182,7 +182,7 @@ export const CountryDossier: React.FC<Props> = ({
                 </tbody>
               </table>
               {categories.some(cat => c.dimensions[cat.id] == null) && (
-                <p className="text-sm text-muted mt-2">n/a: fewer than half of that dimension's indicators cover {c.name}, so it is left out of the overall score.</p>
+                <p className="text-sm text-muted mt-2">n/a: fewer than half of that dimension’s indicators cover {c.name}, so it is left out of the overall score.</p>
               )}
             </section>
           )}
@@ -193,10 +193,10 @@ export const CountryDossier: React.FC<Props> = ({
                 Every indicator
               </h2>
               <div className="no-print">
-                <label htmlFor="ind-kind" className="block text-sm font-semibold">
+                <label htmlFor="ind-kind" className="wts-label text-sm">
                   Show
                 </label>
-                <select id="ind-kind" value={kind} onChange={e => setKind(e.target.value === 'all' ? 'all' : Number(e.target.value))} className="field w-60">
+                <select id="ind-kind" value={kind} onChange={e => setKind(e.target.value === 'all' ? 'all' : Number(e.target.value))} className="wts-field w-60">
                   <option value="all">Every kind ({indicators.length})</option>
                   {[1, 2, 3, 4].map(t => (
                     <option key={t} value={t}>
@@ -209,7 +209,7 @@ export const CountryDossier: React.FC<Props> = ({
             {/* The rows' styles are set once on the table rather than on every cell, which keeps each country's static
                 page (prerender.tsx) small */}
             <table className="mt-3 w-full text-sm border-collapse [&_tbody_tr+tr]:border-b [&_tbody_tr+tr]:border-faint [&_tbody_tr+tr]:align-top [&_tbody_tr+tr>*]:py-2 [&_tbody_th[scope=row]]:pr-2 [&_tbody_th[scope=row]]:text-left [&_tbody_th[scope=row]]:font-normal [&_tbody_td]:pl-2 [&_tbody_td:not(:last-child)]:pr-2 [&_tbody_td]:text-right [&_tbody_td]:tabular-nums [&_tbody_td:last-child]:whitespace-nowrap">
-              <caption className="visually-hidden">Each indicator for {c.name}: its published value and year, its score out of 100, and its world rank</caption>
+              <caption className="wts-visually-hidden">Each indicator for {c.name}: its published value and year, its score out of 100, and its world rank</caption>
               <thead>
                 <tr className="border-b border-ink text-left">
                   <th scope="col" className="py-1.5 pr-2 font-semibold">Indicator and publisher</th>
@@ -258,13 +258,15 @@ export const CountryDossier: React.FC<Props> = ({
               Score: the published value rescaled from 0 (2.5th percentile of countries) to 100 (97.5th), flipped where
               lower is better. Ranks are among the ranked countries each publisher covers
               {ranked ? '' : `; ${c.name} is not ranked, so its figures have no world rank`}. See the <Link href="/method">methodology</Link>.
+              {c.coverage && <> {c.name} is covered by {c.coverage.replace('/', ' of ')} indicators.</>}
             </p>
           </section>
 
           {c.rawFacts?.keyFacts && c.rawFacts.keyFacts.length > 0 && (
             <section aria-labelledby="facts-title">
+              {/* The climate behind the climate comfort score; the indicators' own figures are in the table above */}
               <h2 id="facts-title" className="text-xl">
-                Selected figures
+                Climate where people live
               </h2>
               <dl className="mt-3 grid grid-cols-2 gap-x-6 text-sm">
                 {c.rawFacts.keyFacts.map(f => (
@@ -275,8 +277,7 @@ export const CountryDossier: React.FC<Props> = ({
                 ))}
               </dl>
               <p className="text-sm text-muted mt-2">
-                Climate figures are 1970 to 2000 WorldClim normals for the country's cities, weighted by population.
-                {c.coverage && <> {c.name} is covered by {c.coverage.replace('/', ' of ')} indicators.</>}
+                1970 to 2000 WorldClim normals for the country’s cities, weighted by population.
               </p>
             </section>
           )}
