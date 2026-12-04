@@ -130,7 +130,7 @@ test('no page has an inline style, which the content security policy would block
 });
 
 test('only the map views preload the figures and the map; every page preloads the typefaces', () => {
-  const json = /<link rel="preload" href="\/assets\/(countries|world-50m)-[^"]+\.json"/g;
+  const json = /<link rel="preload" href="\/assets\/(countries|world-paths)-[^"]+\.json"/g;
   for (const page of ['index', 'compare', 'country/GBR']) assert.equal(read(`${page}.html`).match(json)?.length, 2, page);
   for (const page of [...TEXT_PAGES, '404']) {
     const html = read(`${page}.html`);
@@ -221,7 +221,7 @@ test("every page's footer has the family's six links, and Corrections and About 
     assert.equal(links(read(`${page}.html`))[5][1], 'Source code', page);
     // the family kit's footer (public/family/footer.html) under the shelf, with the site's notices in its slot
     const html = read(`${page}.html`);
-    assert.match(html, /<nav class="wts-shelf"[\s\S]*<\/nav>\s*(<\/div>)?\s*<div>\s*<!-- Where They Stand family kit 2\.6\.1: footer/, page);
+    assert.match(html, /<nav class="wts-shelf"[\s\S]*<\/nav>\s*(<\/div>)?\s*<div>\s*<!-- Where They Stand family kit 2\.7\.0: footer/, page);
     assert.match(html, /<p class="wts-foot__notices">Independent\. Not affiliated with any of the publishers whose figures it uses\. Data last updated [^<]+\. The code is under AGPL-3\.0/, page);
     assert.ok(!html.includes('wts:notices'), page);
   }

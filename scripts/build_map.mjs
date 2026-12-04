@@ -12,7 +12,8 @@
 //   node scripts/build_map.mjs
 //
 // Needs the npm registry, for world-atlas, mapshaper and topojson-server (all pinned below), and nothing else.
-// Running it again gives the same file. Then run npm test: test/map.test.ts checks the result.
+// Running it again gives the same file. Then run node scripts/map_paths.mjs, which makes the paths the map draws from
+// it, and npm test: test/map.test.ts checks both.
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, writeFileSync, rmSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';

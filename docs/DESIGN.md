@@ -38,7 +38,7 @@ node ../wheretheystand-charity/family/kit/sync.mjs --site lives --out public/fam
   glossary's ("Beta", a space, "This site is still being improved.", on a phone "Still being improved.", then
   "Report a problem", which leads to `/corrections#report`; [DECISIONS.md](DECISIONS.md), 22). The kit sets the sizes, the gaps,
   the current page's underline, the hover and the phone layout, so `src/index.css` adds nothing to the header.
-- `<body class="wts-base wts-headings wts-cloth--lives">` takes the kit's page (kit 2.5.0, its lists 2.5.1, now 2.6.1;
+- `<body class="wts-base wts-headings wts-cloth--lives">` takes the kit's page (kit 2.5.0, its lists 2.5.1, now 2.7.0;
   [DECISIONS.md](DECISIONS.md), 23): its text and heading sizes, links, lists, focus ring and the page as a column
   with the footer at its foot (`#root`, which holds the header, the main content and the footer, carries the column
   on); `wts-cloth--lives` gives the band, links and focus ring the site's heather. The kit's base has no weight, so
@@ -159,7 +159,9 @@ focus returns to where it was.
   far-northern Arctic islands are left out of the geometry, `src/data/world-50m.json`. These are Svalbard, Jan Mayen,
   every Russian island lying wholly north of 67°N and every Canadian one wholly north of 60°N, such as Novaya Zemlya,
   the New Siberian Islands and Canada's Arctic archipelago; `test/map.test.ts` checks they stay out. The world view is
-  960 by 520, scale 150, rotated 10.6° so that the land is centred; the regional views are in `src/data/regions.ts`.
+  960 by 520, scale 150, rotated 10.6° so that the land is centred (`src/lib/mapProjection.ts`); the regional views
+  are in `src/data/regions.ts`. The countries' paths in that projection are made ahead of time,
+  `src/data/world-paths.json` (`scripts/map_paths.mjs`), so the browser only draws them.
   St Lawrence Island, which the map's edge at 169.4°W would cut, is moved 2.82° east to lie beside Alaska.
 - Boundaries: Natural Earth's de facto lines, with Crimea, Western Sahara and the Golan Heights as in its point of
   view for the UK ([DECISIONS.md](DECISIONS.md#16-boundaries-on-the-map)); `scripts/build_map.mjs` builds the file
