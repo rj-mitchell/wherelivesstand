@@ -341,3 +341,10 @@ the file is the same size to download as the geometry was (163 KB compressed). E
 whether it is too small to be a Tab stop, is taken from the rounded path, so the rule goes by what is drawn. The app
 also now replaces the static HTML as a transition (`src/main.tsx`), so the browser can answer taps and scrolling while
 it works. On a phone-speed test the longest pause fell from about 1.1 seconds to about half a second.
+
+### 29. Family kit 2.7.0 (the owner, 4 December 2026)
+
+After Google's PageSpeed Insights checks of the family's sites, the owner asked for the fixes. Kit 2.7.0 puts the
+kit's stylesheets into one, `/family/kit.css`, which the kit's head links, so every page waits for one small file
+where it had two (`fonts.css` and `family.css`); and it gives each font stand-ins sized to it, so a page keeps its
+lines when the fonts arrive instead of rewrapping and moving. CI's kit job and the footer test name 2.7.0.

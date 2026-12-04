@@ -29,7 +29,7 @@ if (!KIT) {
 const SITE = 'lives';
 const BASE = '/family/';
 const NEEDED = [
-  'head.html', 'endorsement.html', 'shelf.html', 'footer.html', 'publisher.html', 'favicon.ico', 'family.css', 'fonts.css',
+  'head.html', 'endorsement.html', 'shelf.html', 'footer.html', 'publisher.html', 'favicon.ico', 'kit.css', 'family.css', 'fonts.css',
   'site.webmanifest', 'fonts/source-sans-3-normal-latin.woff2', 'fonts/source-serif-4-normal-latin.woff2',
 ];
 
