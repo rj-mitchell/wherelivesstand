@@ -213,8 +213,8 @@ export default function App({ countries, location, lean = false }: Props) {
             <MapTitle id="map-title" tabIndex={-1} className="wts-visually-hidden">
               {TAGLINE}: the map and rankings
             </MapTitle>
-            {/* The map comes first in the page, as on screen on a phone; at desktop widths the grid puts the weights to
-                its left (docs/DECISIONS.md) */}
+            {/* The map comes first in the page, then the weights, then the rankings, as on screen on a phone; at
+                desktop widths the grid puts the weights to the map's left (docs/DECISIONS.md) */}
             <div className="grid lg:grid-cols-[minmax(17rem,22rem)_1fr] gap-x-10 gap-y-8 items-start">
               <div className="lg:col-start-2 lg:row-start-1 min-w-0">
                 <h2 className="wts-visually-hidden">Map</h2>
@@ -241,21 +241,8 @@ export default function App({ countries, location, lean = false }: Props) {
                   <span role="status" className="text-ink">{copied ? 'Link copied.' : ''}</span>
                 </p>
               </div>
-              {/* The rankings come next in the source, as on a phone's screen; on a computer they run under both the
-                  weights and the map, across the whole column, so that every column of the table shows */}
-              {!lean && (
-                <div className="mt-4 lg:col-span-2 lg:row-start-2 min-w-0">
-                  <RankingsTable
-                    list={list}
-                    categories={categories}
-                    region={s.region}
-                    onRegion={setRegion}
-                    hrefFor={hrefFor}
-                    selectedIso={country?.iso3 ?? null}
-                    balanced={balanced}
-                  />
-                </div>
-              )}
+              {/* The weights come next in the source, under the map on a phone (docs/DECISIONS.md, 6 and 26); on a
+                  computer the grid puts them to the map's left */}
               <div
                 ref={panelRef}
                 style={panelHeight ? { minHeight: panelHeight } : undefined}
@@ -276,6 +263,22 @@ export default function App({ countries, location, lean = false }: Props) {
                   />
                 )}
               </div>
+              {/* The rankings come last, after the weights, so that on a phone the weights are met before the long
+                  table; on a computer they run under both the weights and the map, across the whole column, so that
+                  every column of the table shows */}
+              {!lean && (
+                <div className="mt-4 lg:col-span-2 lg:row-start-2 min-w-0">
+                  <RankingsTable
+                    list={list}
+                    categories={categories}
+                    region={s.region}
+                    onRegion={setRegion}
+                    hrefFor={hrefFor}
+                    selectedIso={country?.iso3 ?? null}
+                    balanced={balanced}
+                  />
+                </div>
+              )}
             </div>
           </div>
         )}

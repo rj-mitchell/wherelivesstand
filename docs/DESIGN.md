@@ -38,7 +38,7 @@ node ../wheretheystand-charity/family/kit/sync.mjs --site lives --out public/fam
   glossary's ("Beta", a space, "This site is still being improved.", on a phone "Still being improved.", then
   "Report a problem", which leads to `/corrections#report`; [DECISIONS.md](DECISIONS.md), 22). The kit sets the sizes, the gaps,
   the current page's underline, the hover and the phone layout, so `src/index.css` adds nothing to the header.
-- `<body class="wts-base wts-headings wts-cloth--lives">` takes the kit's page (kit 2.5.0, its lists 2.5.1, now 2.5.2;
+- `<body class="wts-base wts-headings wts-cloth--lives">` takes the kit's page (kit 2.5.0, its lists 2.5.1, now 2.6.0;
   [DECISIONS.md](DECISIONS.md), 23): its text and heading sizes, links, lists, focus ring and the page as a column
   with the footer at its foot (`#root`, which holds the header, the main content and the footer, carries the column
   on); `wts-cloth--lives` gives the band, links and focus ring the site's heather. The kit's base has no weight, so
@@ -133,10 +133,11 @@ The count of countries, the data date and "Copy a link to this view" sit under t
   out under an arrow that scrolls the row along when tapped, and the chosen region's tab is always scrolled into
   view. On a computer (1024 pixels and up) the tabs wrap onto a second line beside the zoom buttons instead, so
   every region shows.
-- In the page's source order the map and the table come first and the weights after them, as on a phone's screen.
-  From 1024 pixels wide the grid places the weights in the left-hand column beside the map, as tall as the map's
-  foot (`App.tsx` measures it), and the rankings under both, across the whole column.
-- The map has two skip links, shown when focused: to the table and to the weights.
+- In the page's source order the map comes first, then the weights, then the table, as on a phone's screen, so a
+  reader meets the presets and sliders before the long table rather than after it (decision 26). From 1024 pixels
+  wide the grid places the weights in the left-hand column beside the map, as tall as the map's foot (`App.tsx`
+  measures it), and the rankings under both, across the whole column.
+- The map has two skip links, shown when focused: to the weights and to the table.
 - The map's hover card is as wide as its longest line, so no line wraps.
 
 The weights panel has no introduction. Reset sits beside its heading, and the presets sit three to a row, each with

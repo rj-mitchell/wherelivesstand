@@ -65,12 +65,15 @@ test('expert scores overlap: CPI and WGI', () => {
   quoted('correlates 0.93 with both');
 });
 
-test('kinds of indicator: 15 measured, 10 expert, of 34', () => {
+test('kinds of indicator: 15 measured, 10 expert, 8 composite and 1 derived, of 34', () => {
   assert.equal(indicators.length, 34);
   assert.equal(indicators.filter(i => i.tier === 1).length, 15);
   assert.equal(indicators.filter(i => i.tier === 3).length, 10);
   quoted('15 of the 34 indicators are measured counts or rates');
   quoted('Ten are expert assessments');
+  assert.equal(indicators.filter(i => i.tier === 2).length, 8);
+  assert.deepEqual(indicators.filter(i => i.tier === 4).map(i => i.id), ['climate_comfort']);
+  quoted('Eight are composite indices, and one, climate comfort, is derived from weather measurements');
 });
 
 test('a country needs 20 of 34 indicators to be ranked', () => {

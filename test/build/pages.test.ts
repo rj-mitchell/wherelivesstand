@@ -71,6 +71,40 @@ test('the home page links to every country page, ranked in the table and the res
   assert.ok(text(html).includes(`1${first.name}${first.compositeScore!.toFixed(1)}`));
 });
 
+test('the methodology and Behind the rankings have no copy slips the audit of December 2026 found', () => {
+  const method = read('method.html');
+  // a link whose address holds parentheses keeps them all, and leaves no stray one in the text
+  assert.ok(method.includes('href="https://www.who.int/data/gho/data/indicators/indicator-details/GHO/estimated-road-traffic-death-rate-(per-100-000-population)"'));
+  assert.ok(!text(method).includes('Road traffic death rate)'));
+  for (const page of ['method', 'behind-the-rankings']) {
+    const t = text(read(`${page}.html`));
+    assert.ok(!/from Derived from|\+ GeoNames|\b100k\b/.test(t), page);
+    assert.ok(!/\b(?:lower|higher|0) = /.test(t), `${page}: "=" in running text`);
+    assert.ok(!/\b(?:Score|Index|Gini) \d+-\d+\b/.test(t), `${page}: a range written with a hyphen`);
+  }
+});
+
+test("a country's climate figures do not repeat the figures in its table of indicators", () => {
+  for (const iso of ['NOR', 'GBR', 'SGP']) {
+    const html = read(`country/${iso}.html`);
+    const facts = text(html.match(/<section aria-labelledby="facts-title">([\s\S]*?)<\/section>/)?.[1] ?? '');
+    assert.ok(facts.includes('Climate where people live') && facts.includes('Mean temperature'), iso);
+    for (const v of Object.values(countries[iso].indicators)) {
+      if (v) assert.ok(!facts.includes(v.formatted), `${iso}: ${v.formatted} is in the table and again under the climate`);
+    }
+    assert.ok(!text(html).includes('Selected figures'), iso);
+    assert.match(text(html), new RegExp(`${countries[iso].name} is covered by \\d+ of 34 indicators`), iso);
+  }
+});
+
+test('on the home page the weights come before the table, so a phone meets the presets first (decision 26)', () => {
+  const html = read('index.html');
+  const [map, weights, table] = ['id="map-frame"', 'id="weights"', 'id="rankings"'].map((id) => html.indexOf(id));
+  assert.ok(map >= 0 && weights >= 0 && table >= 0, 'the map, the weights and the table are all in the page');
+  assert.ok(map < weights && weights < table, 'the map, then the weights, then the table');
+  assert.ok(html.indexOf('href="#weights"') < html.indexOf('href="#rankings"'), 'the skip link to the weights comes first');
+});
+
 test('the text pages and the comparison carry their own text', () => {
   assert.deepEqual(h1s(read('about.html')), ['About']);
   // A page reached from the footer has the link's word as its title and heading (the family glossary, "Page names")
@@ -187,7 +221,7 @@ test("every page's footer has the family's six links, and Corrections and About 
     assert.equal(links(read(`${page}.html`))[5][1], 'Source code', page);
     // the family kit's footer (public/family/footer.html) under the shelf, with the site's notices in its slot
     const html = read(`${page}.html`);
-    assert.match(html, /<nav class="wts-shelf"[\s\S]*<\/nav>\s*(<\/div>)?\s*<div>\s*<!-- Where They Stand family kit 2\.5\.2: footer/, page);
+    assert.match(html, /<nav class="wts-shelf"[\s\S]*<\/nav>\s*(<\/div>)?\s*<div>\s*<!-- Where They Stand family kit 2\.6\.0: footer/, page);
     assert.match(html, /<p class="wts-foot__notices">Independent\. Not affiliated with any of the publishers whose figures it uses\. Data last updated [^<]+\. The code is under AGPL-3\.0/, page);
     assert.ok(!html.includes('wts:notices'), page);
   }

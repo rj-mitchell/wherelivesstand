@@ -293,3 +293,32 @@ withdraw. No code changed: the site sets no cookie or storage itself, and the on
 measure.js consent record, which is off.
 
 `test/build/pages.test.ts` pins the new parts of the live notice, and `test/measure.test.ts` those of the draft.
+
+### 26. The UX audit of December 2026 (the owner, 3 December 2026)
+
+The owner had the family's sites audited for usability and asked for its points to be taken up unless there was a
+compelling reason not to. Here:
+
+- On the map and rankings view the weights now come before the table in the page: the map, then the weights, then
+  the 186 rows of rankings. On a phone a reader met the presets and sliders only after scrolling past the whole table;
+  now they sit straight under the map, as decision 6 says. On a computer nothing moves: the weights stay beside the
+  map and the table under both (decision 23). The map's first skip link goes to the weights, the second to the
+  table. `test/build/pages.test.ts` and `scripts/a11y.mjs` check the order.
+- Copy slips on the methodology and Behind the rankings, fixed where they are written: the method page's link to
+  WHO's road deaths lost the closing parenthesis of its address, which left a stray ")" after the indicator's name
+  (`src/lib/markdown.tsx` now keeps parentheses that come in pairs); the climate indicator's publisher read "Derived
+  from WorldClim 2.1 normals + GeoNames city populations", so Behind the rankings said "from Derived from"; the
+  units wrote ranges with hyphens and "=" ("Score 1-5 (lower = more peaceful)", "per 100k") where the site writes "1
+  to 5", "lower is" and "per 100,000", and negative numbers with a hyphen rather than a minus sign; the Gini's
+  description said "(0 = equal)"; and "The rest are composite indices" counted climate comfort, which is derived
+  from measurements. `scripts/build_dataset.py` also wrote a straight apostrophe that had been corrected by hand in
+  `SOURCES.md`, so a rebuild had undone it.
+- A country's dossier listed seven of its indicators' figures twice: in the table of every indicator and again under
+  "Selected figures". That section now holds only what the table does not, the climate figures behind the climate
+  comfort score, under the heading "Climate where people live", with temperatures below freezing written with a
+  minus sign; the sentence on how many indicators cover the country moved under the table, so it shows for every
+  country, Palau included, which has no climate figures. `test/build/pages.test.ts` checks that no indicator's
+  figure is repeated there. The heading was the implementer's suggestion; the owner approved it on 4 December 2026.
+- Family kit 2.6.0: the footer's shelf now has a third group, "Games", holding Understudy: Lumaya, which the shelf had
+  drawn under "International". The family glossary names three shelves (United Kingdom; International; Games). CI's
+  kit job is raised to 2.6.0.

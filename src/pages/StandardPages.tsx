@@ -402,7 +402,7 @@ export const Accessibility: React.FC = () => (
     </p>
     <h2>Using the site</h2>
     <ul>
-      <li>Use the whole site with a keyboard. On the map, each country is a stop with its name and score; Enter opens its dossier. Links before the map skip straight to the table or to your weights.</li>
+      <li>Use the whole site with a keyboard. On the map, each country is a stop with its name and score; Enter opens its dossier. Links before the map skip straight to your weights or to the table.</li>
       <li>Read every figure on the map in the table of rankings below it, which you can sort by any column. On a phone the table scrolls sideways, and the rank and country stay in view.</li>
       <li>Close a dossier or the comparison with Escape; focus returns to where you were. While one is open, the rest of the page is out of reach, so a screen reader stays inside it.</li>
       <li>Read the map whatever your colour vision: the scale runs from pale to dark in one hue.</li>

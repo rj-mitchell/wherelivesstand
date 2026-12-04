@@ -153,12 +153,13 @@ export const WorldMap: React.FC<Props> = ({ byIso, rankedCount, scale, region, r
         </div>
       )}
 
-      <a href="#rankings" className="wts-skip skip-in-page">
-        Skip the map: go to the table of rankings
-      </a>
-      {/* The weights come after the map and the table in the page (they sit beside the map at desktop widths) */}
+      {/* The weights come after the map in the page, and the table after them (the weights sit beside the map at
+          desktop widths) */}
       <a href="#weights" className="wts-skip skip-in-page">
         Skip the map: go to your weights
+      </a>
+      <a href="#rankings" className="wts-skip skip-in-page">
+        Skip the map: go to the table of rankings
       </a>
       <div id="map-frame" ref={frameRef} className="relative border border-rule bg-panel" onMouseLeave={() => setHover(null)}>
         <ComposableMap
