@@ -49,11 +49,11 @@ test('correlations of GDP per capita with the dimensions', () => {
   const corr = (cat: 'health' | 'infrastructure' | 'governance' | 'climate') =>
     r2(correlation(ranked.map(c => [gdp(c), c.dimensions[cat]])));
   assert.equal(corr('health'), '0.92');
-  assert.equal(corr('infrastructure'), '0.88');
+  assert.equal(corr('infrastructure'), '0.90');
   assert.equal(corr('governance'), '0.78');
-  assert.equal(corr('climate'), '−0.16');
-  quoted('health dimension is 0.92, infrastructure 0.88 and governance 0.78');
-  quoted('Weather is the exception (−0.16)');
+  assert.equal(corr('climate'), '−0.15');
+  quoted('health dimension is 0.92, infrastructure 0.90 and governance 0.78');
+  quoted('Weather is the exception (−0.15)');
 });
 
 test('expert scores overlap: CPI and WGI', () => {
@@ -85,15 +85,15 @@ test('a country needs 20 of 34 indicators to be ranked', () => {
 
 test('coverage counts quoted for single indicators', () => {
   const covered = (id: string) => ranked.filter(c => c.indicators[id]?.score != null).length;
-  assert.equal(covered('unodc_homicide'), 148);
-  quoted('only 148 ranked countries have a figure from 2015 or later');
-  assert.equal(covered('safe_drinking_water'), 134);
-  quoted('Only 134 ranked countries report it');
+  assert.equal(covered('unodc_homicide'), 147);
+  quoted('only 147 ranked countries have a figure from 2015 or later');
+  assert.equal(covered('safe_drinking_water'), 133);
+  quoted('Only 133 ranked countries report it');
   const coverage = (id: string) => indicators.find(i => i.id === id)?.coverage;
   assert.equal(coverage('atlas_economic_complexity'), 144);
   quoted('Covers just 144 countries');
-  assert.equal(coverage('academic_freedom'), 174);
-  quoted('Covers 174 countries');
+  assert.equal(coverage('academic_freedom'), 173);
+  quoted('Covers 173 countries');
   assert.equal(coverage('lgbtq_equality'), 184);
   quoted('covers 184 countries');
   assert.equal(coverage('nd_gain_resilience'), 183);
@@ -101,8 +101,8 @@ test('coverage counts quoted for single indicators', () => {
 });
 
 test('single-indicator ranks quoted in the index notes', () => {
-  assert.equal(indRank('USA', 'global_peace_index'), '132nd of 161');
-  quoted('the US ranks 132nd of 161');
+  assert.equal(indRank('USA', 'global_peace_index'), '132nd of 160');
+  quoted('the US ranks 132nd of 160');
   assert.equal(indRank('GBR', 'organized_crime_index'), '124th of 184');
   quoted('the UK ranks 124th of 184');
   assert.equal(indRank('JPN', 'world_risk_index'), '166th of 184');
@@ -115,22 +115,22 @@ test('single-indicator ranks quoted in the index notes', () => {
 });
 
 test('Singapore', () => {
-  assert.equal(indRank('SGP', 'wgi_gov_effectiveness'), '1st of 186');
-  assert.equal(indRank('SGP', 'rsf_press_freedom'), '118th of 175');
-  quoted('Government effectiveness: 1st of 186. Press freedom: 118th of 175.');
+  assert.equal(indRank('SGP', 'wgi_gov_effectiveness'), '1st of 185');
+  assert.equal(indRank('SGP', 'rsf_press_freedom'), '118th of 174');
+  quoted('Government effectiveness: 1st of 185. Press freedom: 118th of 174.');
   assert.equal(ind('SGP', 'unodc_homicide').rank, 1);
   assert.equal(r1(ind('SGP', 'unodc_homicide').raw), 0.1);
   quoted('the lowest homicide rate in the data (0.1 per 100,000)');
   assert.equal(base.byIso.SGP.rank, 19);
   quoted('It ranks 19th overall at 50%');
-  assert.equal(dimRank('SGP', 'climate'), '178th of 184');
-  quoted('178th of 184 for weather');
+  assert.equal(dimRank('SGP', 'climate'), '177th of 183');
+  quoted('177th of 183 for weather');
 });
 
 test('United States', () => {
-  assert.equal(indRank('USA', 'gdp_per_capita_ppp'), '9th of 181');
-  assert.equal(indRank('USA', 'who_traffic_safety'), '142nd of 183');
-  quoted('GDP per capita: 9th of 181. Road deaths: 142nd of 183.');
+  assert.equal(indRank('USA', 'gdp_per_capita_ppp'), '9th of 180');
+  assert.equal(indRank('USA', 'who_traffic_safety'), '141st of 182');
+  quoted('GDP per capita: 9th of 180. Road deaths: 141st of 182.');
   assert.equal(ind('USA', 'ookla_broadband').rank, 6);
   quoted('broadband among the fastest anywhere (6th)');
   assert.equal(r1(ind('USA', 'who_traffic_safety').raw), 18.4);
@@ -145,8 +145,8 @@ test('United States', () => {
 test('Norway', () => {
   assert.equal(ind('NOR', 'rsf_press_freedom').rank, 1);
   assert.equal(ind('NOR', 'wgi_rule_of_law').rank, 3);
-  assert.equal(indRank('NOR', 'climate_comfort'), '177th of 184');
-  quoted('Press freedom: 1st. Rule of law: 3rd. Climate comfort: 177th of 184.');
+  assert.equal(indRank('NOR', 'climate_comfort'), '176th of 183');
+  quoted('Press freedom: 1st. Rule of law: 3rd. Climate comfort: 176th of 183.');
   assert.equal(base.byIso.NOR.rank, 4);
   quoted('so it ranks 4th at 50%');
   const w = rank({ climate: 100 });
@@ -158,12 +158,12 @@ test('Norway', () => {
 });
 
 test('Mexico', () => {
-  assert.equal(indRank('MEX', 'climate_comfort'), '7th of 184');
+  assert.equal(indRank('MEX', 'climate_comfort'), '7th of 183');
   assert.equal(indRank('MEX', 'organized_crime_index'), '182nd of 184');
-  quoted('Climate comfort: 7th of 184. Organised crime: 182nd of 184.');
-  assert.equal(dimRank('MEX', 'climate'), '7th of 184');
-  assert.equal(dimRank('MEX', 'safety'), '179th of 185');
-  quoted('7th of 184 on the weather and climate dimension and 179th of 185 on safety and peace');
+  quoted('Climate comfort: 7th of 183. Organised crime: 182nd of 184.');
+  assert.equal(dimRank('MEX', 'climate'), '7th of 183');
+  assert.equal(dimRank('MEX', 'safety'), '178th of 184');
+  quoted('7th of 183 on the weather and climate dimension and 178th of 184 on safety and peace');
 });
 
 test('Japan', () => {

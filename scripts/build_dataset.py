@@ -23,6 +23,14 @@ from country_names import CODE_ALIAS, to_iso3
 MIN_INDICATORS = 20  # countries with fewer indicator values are shown as "insufficient data"
 MIN_YEAR = 2015      # older observations are treated as missing
 MIN_DIM_SHARE = 0.5  # a dimension needs at least this share of its indicators, otherwise it is n/a
+# Places whose figures from before a war count as missing (docs/DECISIONS.md, decision 30), with the first year whose
+# figures are used and the sentence their page shows. The figures are annual, so for Palestine, where the war began on
+# 7 October 2023, every figure for 2023 or earlier is left out. Climate comfort has no year and is kept.
+MISSING_BEFORE = {
+    'PSE': (2024, 'Figures for Palestine from before the war that began on 7 October 2023 are left out, because they '
+                  'don’t describe life there now. Most figures are published by year, so this leaves out every figure '
+                  'for 2023 or earlier.'),
+}
 # Sanity checks on the governance figures (check_governance): the build stops if a country's average WGI score is
 # further than this from its Corruption Perceptions Index score (the widest gap in the 2025 data is 27 points; Syria's
 # was 84 when the World Bank's API gave it Taiwan's figures), or if a WGI value is more than a year older than the
@@ -400,7 +408,7 @@ def main():
                 raise SystemExit(f"{d['id']}: two values for {iso}")
             data[iso] = v
         raw[d['id']] = {k: v for k, v in data.items() if k in meta and v[0] is not None and not (isinstance(v[0], float) and math.isnan(v[0]))
-                        and (v[1] is None or v[1] >= MIN_YEAR)}
+                        and (v[1] is None or v[1] >= max(MIN_YEAR, MISSING_BEFORE.get(k, (0,))[0]))}
 
     eligible = {k for k, m in meta.items() if not m.get('isDependency')
                 and sum(1 for d in I if k in raw[d['id']]) >= MIN_INDICATORS}
@@ -488,6 +496,10 @@ def main():
         if not c['hasData']:
             if c.get('isDependency'):
                 c['rawFacts'] = {'note': f"Territory of {c['parentName']}. Most source indices report it under its parent state, so it is not ranked separately."}
+            elif k in MISSING_BEFORE:
+                c['rawFacts'] = {'note': f"With the figures from before the war left out, {len([d for d in I if k in raw[d['id']]])} of "
+                                         f"the {len(I)} indicators cover {c['name']}, too few to rank it fairly.",
+                                 'dataNote': MISSING_BEFORE[k][1]}
             else:
                 c['rawFacts'] = {'note': f"Only {len([d for d in I if k in raw[d['id']]])} of {len(I)} indices cover {c['name']}, too few to rank it fairly."}
             continue
@@ -504,7 +516,7 @@ def main():
                 {'label': 'Peak dew point (mugginess)', 'value': deg(cl['maxDewPoint'])},
                 {'label': 'Solar radiation', 'value': f"{cl['solarKwh']} kWh/m²/day"},
             ]
-        c['rawFacts'] = {'keyFacts': facts}
+        c['rawFacts'] = {'keyFacts': facts} | ({'dataNote': MISSING_BEFORE[k][1]} if k in MISSING_BEFORE else {})
 
     indicators_out = [{k: v for k, v in d.items() if not k.startswith('_')} | {'coverage': len(scores[d['id']])} for d in I]
     categories_out = [c | {'indicators': cat_inds[c['id']]} for c in CATEGORIES]
@@ -539,6 +551,9 @@ def write_sources_md(inds, cats, n_ranked):
              f'{n_ranked} countries are ranked. A country needs at least {MIN_INDICATORS} of the {len(inds)} indicators '
              f'to be ranked. Figures from before {MIN_YEAR} are left out, and nothing is imputed: a country a source '
              'does not cover has no value for it.', '',
+             'For Palestine, figures from before the war that began on 7 October 2023 are left out too, because they '
+             'don’t describe life there now. Most figures are published by year, so every figure for 2023 or earlier '
+             'counts as missing.', '',
              '## Scoring each indicator', '',
              'Each indicator is rescaled to a score from 0 to 100 between two goalposts, set at the 2.5th and 97.5th '
              'percentiles of the countries’ values (on a log scale for skewed figures such as income), and turned '

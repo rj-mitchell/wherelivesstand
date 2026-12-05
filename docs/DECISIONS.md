@@ -348,3 +348,27 @@ After Google's PageSpeed Insights checks of the family's sites, the owner asked 
 kit's stylesheets into one, `/family/kit.css`, which the kit's head links, so every page waits for one small file
 where it had two (`fonts.css` and `family.css`); and it gives each font stand-ins sized to it, so a page keeps its
 lines when the fonts arrive instead of rewrapping and moving. CI's kit job and the footer test name 2.7.0.
+
+### 30. Palestine’s figures from before the war count as missing (the owner, 5 December 2026)
+
+For Palestine, figures from before the war that began on 7 October 2023 count as missing (the owner, 5 December
+2026). Palestine’s safety and infrastructure scores had rested on figures that no longer describe life there: a
+homicide rate for 2022, road deaths for 2023 and internet use for 2023. How it is carried out is the implementer’s
+choice, not the owner’s:
+
+- The figures are annual, so every figure for 2023 or earlier counts as missing, and those for 2024 on are kept.
+  Some of the later ones may still rest on surveys from before the war, such as access to electricity, 100% for
+  2024; they are kept because their year is after the war began.
+- Climate comfort, from 1970 to 2000 climate averages, has no year and is kept, since the war does not change the
+  climate.
+- Otherwise the usual rules apply. Nine figures are left out (homicide, road deaths, income inequality,
+  unemployment, healthy life expectancy, essential health services, education, internet use and air pollution), which
+  leaves 16 of the 34 indicators, fewer than the 20 a place needs to be ranked (decision 12). So Palestine is no
+  longer ranked, and 185 countries are: its page shows its 16 figures with no world rank or dimension scores, as for
+  Taiwan or Kosovo. Before, it was 106th, with a score of 52.9.
+- Palestine’s page says why, in a sentence of its own: “Figures for Palestine from before the war that began on
+  7 October 2023 are left out, because they don’t describe life there now. Most figures are published by year, so this
+  leaves out every figure for 2023 or earlier.” Its “not ranked” line says that too few figures are left once those are
+  left out, and the methodology says the same.
+
+`MISSING_BEFORE` in `scripts/build_dataset.py` holds the rule, and `test/places.test.ts` checks it.

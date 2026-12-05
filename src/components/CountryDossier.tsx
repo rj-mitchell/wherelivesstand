@@ -98,6 +98,7 @@ export const CountryDossier: React.FC<Props> = ({
               Not ranked. {c.rawFacts?.note ?? 'Too few of the indices cover it.'}
             </p>
           )}
+          {c.rawFacts?.dataNote && <p className="mt-4">{c.rawFacts.dataNote}</p>}
           <div className="mt-4 flex flex-wrap gap-2 no-print">
             <Link href={compareHref} className="wts-button">
               Compare with another country

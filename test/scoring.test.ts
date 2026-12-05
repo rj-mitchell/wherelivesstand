@@ -6,13 +6,13 @@ import { CATEGORY_ORDER, indicatorShares, defaultWeights } from '../src/lib/scor
 const catOf = (id: string) => indicators.find(i => i.id === id)!.category;
 const ids = (facts: { indicatorId: string }[]) => facts.map(f => f.indicatorId);
 
-test('186 countries are ranked, best first, and unranked ones follow', () => {
+test('185 countries are ranked, best first, and unranked ones follow', () => {
   const r = rank();
-  assert.equal(r.rankedCount, 186);
+  assert.equal(r.rankedCount, 185);
   assert.equal(r.list[0].rank, 1);
   const scores = r.list.filter(c => c.rank != null).map(c => c.compositeScore!);
   assert.deepEqual(scores, [...scores].sort((a, b) => b - a));
-  assert.ok(r.list.slice(186).every(c => c.rank == null));
+  assert.ok(r.list.slice(185).every(c => c.rank == null));
   assert.ok(r.list.every(c => !c.isDependency));
 });
 

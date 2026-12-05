@@ -12,10 +12,10 @@
     "tierLabel": "Technocratic / Empirical",
     "inverted": true,
     "goalposts": [
-      0.218,
-      41.97
+      0.217,
+      42.033
     ],
-    "coverage": 148
+    "coverage": 147
   },
   {
     "id": "who_traffic_safety",
@@ -30,10 +30,10 @@
     "tierLabel": "Technocratic / Empirical",
     "inverted": true,
     "goalposts": [
-      2.36,
-      34.055
+      2.353,
+      34.097
     ],
-    "coverage": 183
+    "coverage": 182
   },
   {
     "id": "global_peace_index",
@@ -49,9 +49,9 @@
     "inverted": true,
     "goalposts": [
       1.371,
-      3.124
+      3.126
     ],
-    "coverage": 161
+    "coverage": 160
   },
   {
     "id": "organized_crime_index",
@@ -121,9 +121,9 @@
     "inverted": false,
     "goalposts": [
       -1.853,
-      1.719
+      1.72
     ],
-    "coverage": 186
+    "coverage": 185
   },
   {
     "id": "wgi_gov_effectiveness",
@@ -138,10 +138,10 @@
     "tierLabel": "Expert / Institutional",
     "inverted": false,
     "goalposts": [
-      -1.885,
+      -1.886,
       1.948
     ],
-    "coverage": 186
+    "coverage": 185
   },
   {
     "id": "wgi_regulatory_quality",
@@ -156,10 +156,10 @@
     "tierLabel": "Expert / Institutional",
     "inverted": false,
     "goalposts": [
-      -1.837,
+      -1.838,
       1.653
     ],
-    "coverage": 186
+    "coverage": 185
   },
   {
     "id": "organized_crime_resilience",
@@ -192,10 +192,10 @@
     "tierLabel": "Technocratic / Empirical",
     "inverted": false,
     "goalposts": [
-      1795.797,
-      103275.672
+      1790.772,
+      103313.937
     ],
-    "coverage": 181
+    "coverage": 180
   },
   {
     "id": "gini_inequality",
@@ -211,9 +211,9 @@
     "inverted": true,
     "goalposts": [
       24.7,
-      54.19
+      54.197
     ],
-    "coverage": 149
+    "coverage": 148
   },
   {
     "id": "ilo_unemployment",
@@ -228,10 +228,10 @@
     "tierLabel": "Technocratic / Empirical",
     "inverted": true,
     "goalposts": [
-      0.986,
-      22.394
+      0.983,
+      20.029
     ],
-    "coverage": 180
+    "coverage": 179
   },
   {
     "id": "ilo_working_hours",
@@ -249,7 +249,7 @@
       35,
       50
     ],
-    "coverage": 136
+    "coverage": 135
   },
   {
     "id": "atlas_economic_complexity",
@@ -282,10 +282,10 @@
     "tierLabel": "Technocratic / Empirical",
     "inverted": false,
     "goalposts": [
-      52.555,
+      52.553,
       71.2
     ],
-    "coverage": 183
+    "coverage": 182
   },
   {
     "id": "who_uhc_coverage",
@@ -300,10 +300,10 @@
     "tierLabel": "Normative Consensus",
     "inverted": false,
     "goalposts": [
-      36.0,
-      88.4
+      35.875,
+      88.425
     ],
-    "coverage": 185
+    "coverage": 184
   },
   {
     "id": "under5_mortality",
@@ -319,9 +319,9 @@
     "inverted": true,
     "goalposts": [
       2.4,
-      93.913
+      94.028
     ],
-    "coverage": 185
+    "coverage": 184
   },
   {
     "id": "undp_education",
@@ -339,7 +339,7 @@
       0.315,
       0.933
     ],
-    "coverage": 185
+    "coverage": 184
   },
   {
     "id": "rsf_press_freedom",
@@ -354,10 +354,10 @@
     "tierLabel": "Expert Rights",
     "inverted": false,
     "goalposts": [
-      19.25,
-      87.124
+      19.24,
+      87.158
     ],
-    "coverage": 175
+    "coverage": 174
   },
   {
     "id": "vdem_liberal_democracy",
@@ -372,10 +372,10 @@
     "tierLabel": "Expert Academic",
     "inverted": false,
     "goalposts": [
-      0.024,
+      0.023,
       0.832
     ],
-    "coverage": 174
+    "coverage": 173
   },
   {
     "id": "academic_freedom",
@@ -393,7 +393,7 @@
       0.056,
       0.936
     ],
-    "coverage": 174
+    "coverage": 173
   },
   {
     "id": "vdem_religious_freedom",
@@ -408,10 +408,10 @@
     "tierLabel": "Expert Academic",
     "inverted": false,
     "goalposts": [
-      -2.522,
-      2.486
+      -2.523,
+      2.487
     ],
-    "coverage": 174
+    "coverage": 173
   },
   {
     "id": "georgetown_wps",
@@ -429,7 +429,7 @@
       0.398,
       0.92
     ],
-    "coverage": 176
+    "coverage": 175
   },
   {
     "id": "lgbtq_equality",
@@ -462,10 +462,10 @@
     "tierLabel": "Technocratic / Empirical",
     "inverted": false,
     "goalposts": [
-      23.63,
-      412.626
+      23.587,
+      412.917
     ],
-    "coverage": 164
+    "coverage": 163
   },
   {
     "id": "itu_internet_penetration",
@@ -480,10 +480,10 @@
     "tierLabel": "Technocratic / Empirical",
     "inverted": false,
     "goalposts": [
-      14.108,
-      99.401
+      14.094,
+      99.417
     ],
-    "coverage": 184
+    "coverage": 183
   },
   {
     "id": "electricity_access",
@@ -498,10 +498,10 @@
     "tierLabel": "Technocratic / Empirical",
     "inverted": false,
     "goalposts": [
-      20.85,
+      20.82,
       100.0
     ],
-    "coverage": 186
+    "coverage": 185
   },
   {
     "id": "wb_lpi_infrastructure",
@@ -537,7 +537,7 @@
       0,
       100
     ],
-    "coverage": 184
+    "coverage": 183
   },
   {
     "id": "who_pm25",
@@ -552,10 +552,10 @@
     "tierLabel": "Technocratic / Empirical",
     "inverted": true,
     "goalposts": [
-      5.483,
-      49.887
+      5.473,
+      49.921
     ],
-    "coverage": 185
+    "coverage": 184
   },
   {
     "id": "safe_drinking_water",
@@ -570,10 +570,10 @@
     "tierLabel": "Technocratic / Empirical",
     "inverted": false,
     "goalposts": [
-      12.417,
+      12.375,
       100.0
     ],
-    "coverage": 134
+    "coverage": 133
   },
   {
     "id": "yale_epi",

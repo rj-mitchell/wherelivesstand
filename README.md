@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/rj-mitchell/wherelivesstand/actions/workflows/ci.yml/badge.svg)](https://github.com/rj-mitchell/wherelivesstand/actions/workflows/ci.yml)
 
-Where Lives Stand ranks 186 countries on quality of life, using 34 indicators published by the World Bank, WHO,
+Where Lives Stand ranks 185 countries on quality of life, using 34 indicators published by the World Bank, WHO,
 UNDP, Transparency International, Reporters Without Borders, V-Dem, the Institute for Economics and Peace, Yale,
 Notre Dame, Ookla and others. Readers choose how much each of eight dimensions counts, and the map, the rankings and
 each country's page follow. Every value links to its publisher and gives its year.

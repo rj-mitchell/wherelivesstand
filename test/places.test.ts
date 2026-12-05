@@ -19,13 +19,26 @@ test('Taiwan, Kosovo and Macao have their own figures, though too few to be rank
   assert.equal(countries.XKX.indicators.ilo_working_hours.raw, 42.25);
 });
 
-test('Hong Kong and Palestine are ranked', () => {
+test('Hong Kong is ranked', () => {
   const r = rank();
-  for (const iso of ['HKG', 'PSE']) {
-    assert.equal(countries[iso].hasData, true, iso);
-    assert.ok(Object.keys(countries[iso].indicators).length >= 20, iso);
-    assert.equal(typeof r.byIso[iso].rank, 'number', iso);
+  assert.equal(countries.HKG.hasData, true);
+  assert.ok(Object.keys(countries.HKG.indicators).length >= 20);
+  assert.equal(typeof r.byIso.HKG.rank, 'number');
+});
+
+// Palestine's figures from before the war that began on 7 October 2023 count as missing (decision 30)
+test('Palestine shows no figure for 2023 or earlier, and says why', () => {
+  const c = countries.PSE;
+  for (const [id, v] of Object.entries(c.indicators)) {
+    const year = v.formatted.match(/\((\d{4})\)$/)?.[1];
+    assert.ok(year == null ? id === 'climate_comfort' : Number(year) >= 2024, `${id}: ${v.formatted}`);
   }
+  assert.ok(!('unodc_homicide' in c.indicators) && !('itu_internet_penetration' in c.indicators));
+  assert.match(c.rawFacts.dataNote ?? '', /before the war that began on 7 October 2023/);
+  // 16 of the 34 indicators are left, too few to rank it (decision 12)
+  assert.equal(c.coverage, '16/34');
+  assert.equal(rank().byIso.PSE.rank, null);
+  assert.match(c.rawFacts.note ?? '', /figures from before the war left out/);
 });
 
 test("every place's coverage counts the figures it shows", () => {

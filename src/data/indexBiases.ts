@@ -44,8 +44,8 @@ export const MACRO_THEMES: MacroCritiqueTheme[] = [
     id: 'income',
     title: 'Almost everything tracks income',
     points: [
-      'Money buys hospitals, courts, broadband and clean water, so most indicators move with GDP per capita: its correlation with the health dimension is 0.92, infrastructure 0.88 and governance 0.78.',
-      'Weather is the exception (−0.16). Raise any other single dial to 100% and Switzerland or Denmark still comes first.'
+      'Money buys hospitals, courts, broadband and clean water, so most indicators move with GDP per capita: its correlation with the health dimension is 0.92, infrastructure 0.90 and governance 0.78.',
+      'Weather is the exception (−0.15). Raise any other single dial to 100% and Switzerland or Denmark still comes first.'
     ]
   },
   {
@@ -79,7 +79,7 @@ export const INDICATOR_CRITIQUES: IndicatorCritique[] = [
     id: 'unodc_homicide',
     whatItMeasures: 'Intentional killings per 100,000 people.',
     pros: ['The hardest crime statistic to hide or redefine, so the most comparable across countries.'],
-    cons: ['Misses non-lethal violence, domestic abuse and fear of crime.', 'Weak death registration can undercount, and only 148 ranked countries have a figure from 2015 or later.'],
+    cons: ['Misses non-lethal violence, domestic abuse and fear of crime.', 'Weak death registration can undercount, and only 147 ranked countries have a figure from 2015 or later.'],
     blindSpot: 'Little cultural bias, but data quality follows state capacity.',
     biasRisk: 'Low'
   },
@@ -95,7 +95,7 @@ export const INDICATOR_CRITIQUES: IndicatorCritique[] = [
     id: 'global_peace_index',
     whatItMeasures: '23 indicators of conflict, safety and security, and militarisation.',
     pros: ['War, political instability and crime in one annual score.'],
-    cons: ['Military spending, arms exports and wars abroad count against a country even if it is safe at home (the US ranks 132nd of 161).', 'Several inputs are analyst ratings.'],
+    cons: ['Military spending, arms exports and wars abroad count against a country even if it is safe at home (the US ranks 132nd of 160).', 'Several inputs are analyst ratings.'],
     blindSpot: 'Treats any military strength as a negative, whatever its purpose.',
     biasRisk: 'Medium'
   },
@@ -250,7 +250,7 @@ export const INDICATOR_CRITIQUES: IndicatorCritique[] = [
   {
     id: 'academic_freedom',
     whatItMeasures: 'Freedom to research and teach, university autonomy, and freedom of academic expression.',
-    pros: ['Covers 174 countries with the same expert-coding method as V-Dem.'],
+    pros: ['Covers 173 countries with the same expert-coding method as V-Dem.'],
     cons: ['Expert judgement; matters directly to a minority of residents.'],
     blindSpot: 'Modelled on the Western research university.',
     biasRisk: 'Medium'
@@ -334,7 +334,7 @@ export const INDICATOR_CRITIQUES: IndicatorCritique[] = [
     id: 'safe_drinking_water',
     whatItMeasures: 'Share of people with clean water on premises, available when needed.',
     pros: ['The strictest international standard, including water-quality testing.'],
-    cons: ['Only 134 ranked countries report it.', 'National averages hide gaps between town and country.'],
+    cons: ['Only 133 ranked countries report it.', 'National averages hide gaps between town and country.'],
     blindSpot: 'Assumes piped, regulated utilities.',
     biasRisk: 'Low'
   },
@@ -362,10 +362,10 @@ export const COUNTRY_ANOMALIES: CountryAnomalyCaseStudy[] = [
     countryName: 'Singapore',
     iso3: 'SGP',
     headline: '1st for government effectiveness, 118th for press freedom',
-    rankText: 'Government effectiveness: 1st of 186. Press freedom: 118th of 175.',
+    rankText: 'Government effectiveness: 1st of 185. Press freedom: 118th of 174.',
     whyItLooksWrong: 'Singapore is clean, efficient and has the lowest homicide rate in the data (0.1 per 100,000).',
     theRealExplanation: 'Governance indices reward effective administration; rights indices reward a free press and political competition. Singapore leads on the first and trades away some of the second.',
-    whereItBalancesOut: 'It ranks 19th overall at 50%. Its humid climate also costs it: 178th of 184 for weather.',
+    whereItBalancesOut: 'It ranks 19th overall at 50%. Its humid climate also costs it: 177th of 183 for weather.',
     relatedIndicatorId: 'rsf_press_freedom'
   },
   {
@@ -373,7 +373,7 @@ export const COUNTRY_ANOMALIES: CountryAnomalyCaseStudy[] = [
     countryName: 'United States',
     iso3: 'USA',
     headline: '9th for income, 142nd for road safety',
-    rankText: 'GDP per capita: 9th of 181. Road deaths: 142nd of 183.',
+    rankText: 'GDP per capita: 9th of 180. Road deaths: 141st of 182.',
     whyItLooksWrong: 'The world’s largest economy, with broadband among the fastest anywhere (6th).',
     theRealExplanation: 'Income doesn’t buy everything: 18.4 road deaths and 5.8 homicides per 100,000, and healthy life expectancy of 64.6 years (81st). The Peace Index adds political instability (132nd of 161).',
     whereItBalancesOut: '35th overall at 50%. Weighting economy and infrastructure lifts it; safety and health pull it down.',
@@ -384,7 +384,7 @@ export const COUNTRY_ANOMALIES: CountryAnomalyCaseStudy[] = [
     countryName: 'Norway',
     iso3: 'NOR',
     headline: 'top five overall, 177th for weather',
-    rankText: 'Press freedom: 1st. Rule of law: 3rd. Climate comfort: 177th of 184.',
+    rankText: 'Press freedom: 1st. Rule of law: 3rd. Climate comfort: 176th of 183.',
     whyItLooksWrong: 'Long dark winters and cool summers aren’t everyone’s idea of the best place to live.',
     theRealExplanation: 'Most league tables leave the weather out. Norway is near the top of almost every institutional index, so it ranks 4th at 50%.',
     whereItBalancesOut: 'Turn weather and climate up to 100% and Australia, New Zealand, Spain and Portugal move ahead of it.',
@@ -395,10 +395,10 @@ export const COUNTRY_ANOMALIES: CountryAnomalyCaseStudy[] = [
     countryName: 'Mexico',
     iso3: 'MEX',
     headline: '7th for weather, 182nd for organised crime',
-    rankText: 'Climate comfort: 7th of 184. Organised crime: 182nd of 184.',
+    rankText: 'Climate comfort: 7th of 183. Organised crime: 182nd of 184.',
     whyItLooksWrong: 'One country appears to be both among the most pleasant and among the most dangerous.',
     theRealExplanation: 'Most Mexicans live on the central plateau, where Mexico City and Guadalajara are mild all year. Cartel violence is concentrated in particular states. National averages hide both.',
-    whereItBalancesOut: 'It ranks 7th of 184 on the weather and climate dimension and 179th of 185 on safety and peace, so the dials you raise decide where it lands.',
+    whereItBalancesOut: 'It ranks 7th of 183 on the weather and climate dimension and 178th of 184 on safety and peace, so the dials you raise decide where it lands.',
     relatedIndicatorId: 'organized_crime_index'
   },
   {
