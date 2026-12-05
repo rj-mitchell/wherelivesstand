@@ -30238,9 +30238,9 @@
     "score": 13.7
    },
    "ookla_broadband": {
-    "raw": 261.2,
-    "formatted": "261 Mbps (2026)",
-    "score": 84.0
+    "raw": 161.7,
+    "formatted": "162 Mbps (2026)",
+    "score": 67.2
    },
    "electricity_access": {
     "raw": 100,
@@ -30272,7 +30272,7 @@
   "coverage": "16/34",
   "rawFacts": {
    "note": "With the figures from before the war left out, 16 of the 34 indicators cover Palestine, too few to rank it fairly.",
-   "dataNote": "Figures for Palestine from before the war that began on 7 October 2023 are left out, because they don’t describe life there now. Most figures are published by year, so this leaves out every figure for 2023 or earlier."
+   "dataNote": "Figures for Palestine from before the war that began on 7 October 2023 are left out, because they don’t describe life there now. Most figures are published by year, so this leaves out every figure for 2023 or earlier. Tests from Israeli settlements are left out of Palestine’s broadband speed."
   }
  },
  "IRL": {

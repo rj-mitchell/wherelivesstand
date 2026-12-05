@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Re-download every source from its publisher and rebuild the snapshots in data/sources/.
 # Then run:  python3 scripts/build_dataset.py
-# Needs: curl, unzip, pdftotext (poppler), python3 with pandas, python-calamine, pyreadr, pycountry,
+# Needs: curl, unzip, 7z (p7zip), pdftotext (poppler), python3 with pandas, python-calamine, pyreadr, pycountry,
 #        rasterio, geopandas, pyarrow (pip install pandas python-calamine pyreadr pycountry rasterio geopandas pyarrow)
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -57,6 +57,23 @@ done
 get "$RAW/cities15000.zip" https://download.geonames.org/export/dump/cities15000.zip && unzip -o -q "$RAW/cities15000.zip" -d "$RAW"
 get "$RAW/countryInfo.txt" https://download.geonames.org/export/dump/countryInfo.txt
 python3 scripts/derive_climate.py "$RAW" "$OUT/climate.json"
+
+# Palestine's broadband speed leaves out Israeli settlements (docs/DECISIONS.md, decision 32): OCHA's boundary of
+# the West Bank and Gaza (COD-AB, CC BY-IGO) and Peace Now's GIS layers (an ArcGIS map package, a 7-Zip archive)
+get "$RAW/pse_admin_boundaries.geojson.zip" https://data.humdata.org/dataset/2caf8373-816f-458c-9913-71bddb9cab7c/resource/ca372385-4c79-4378-abf1-cb506fb98023/download/pse_admin_boundaries.geojson.zip
+unzip -o -q "$RAW/pse_admin_boundaries.geojson.zip" -d "$RAW/pse" && cp "$RAW/pse/pse_admin0.geojson" "$OUT/ocha_pse_admin0.geojson"
+get "$RAW/Peace_Now_Layers.mpk" "https://www.arcgis.com/sharing/rest/content/items/e3848dc0a04c44cc9ad9f7db228cd3a3/data"
+7z x -y -o"$RAW/peacenow" "$RAW/Peace_Now_Layers.mpk" > /dev/null
+python3 - "$RAW/peacenow/commondata" "$OUT/peacenow_settlements_2024.geojson" <<'PY'
+import sys, geopandas as gpd, pandas as pd
+d, out = sys.argv[1], sys.argv[2]
+a = gpd.read_file(f'{d}/settlements/Settlements_and_outposts_14112024.shp')
+a = a.assign(name=a.NameEng.fillna(a.Name), type=a.Type, layer='Settlements_and_outposts_14112024')[['name', 'type', 'layer', 'geometry']]
+b = gpd.read_file(f'{d}/general_layers_to_share/Settlements in East Jerusalem.shp')
+b = b.assign(name=b.Name, type='Settlement in East Jerusalem', layer='Settlements in East Jerusalem')[['name', 'type', 'layer', 'geometry']]
+g = gpd.GeoDataFrame(pd.concat([a, b], ignore_index=True), crs=a.crs).to_crs(4326)
+g[g.geometry.notna() & ~g.geometry.is_empty].to_file(out, driver='GeoJSON', COORDINATE_PRECISION=6)
+PY
 
 # Broadband: Ookla Open Data fixed tiles (Q3 2026) joined to Natural Earth country polygons
 get "$RAW/ookla/2026q3_fixed.parquet" "https://ookla-open-data.s3.amazonaws.com/parquet/performance/type=fixed/year=2026/quarter=3/2026-07-01_performance_fixed_tiles.parquet"

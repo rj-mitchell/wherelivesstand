@@ -16,8 +16,10 @@ test('the changes are newest first, dated, and lead to a page of the site', () =
 test('what the latest changes say of the figures is what the data says', () => {
   const r = rank();
   assert.equal(countries.SYR.dimensions.governance, 2.9, 'Syria’s governance score is 2.9');
-  assert.ok(CHANGES[0].line.includes('2.9'));
+  assert.ok(CHANGES.some(c => c.line.includes('Syria’s score is 2.9')));
   assert.equal(r.byIso.PSE.rank, null, 'Palestine isn’t ranked');
+  assert.equal(countries.PSE.indicators.ookla_broadband.formatted, '162 Mbps (2026)', 'Palestine’s broadband speed is 162 Mbps');
+  assert.ok(CHANGES.some(c => c.line.includes('162 Mbps, not 261')));
   assert.equal(r.byIso.XKX.rank, null, 'Kosovo isn’t ranked');
   assert.ok(countries.XKX.indicators.ti_cpi && countries.XKX.indicators.ilo_working_hours, 'Kosovo’s CPI and working hours are in');
 });

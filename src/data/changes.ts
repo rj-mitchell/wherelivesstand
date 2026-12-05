@@ -16,6 +16,11 @@ export interface Change {
 export const CHANGES: Change[] = [
   {
     date: '2026-12-05',
+    line: 'Palestine’s broadband speed leaves out Israeli settlements: 162 Mbps, not 261',
+    href: '/country/PSE',
+  },
+  {
+    date: '2026-12-05',
     line: 'Syria’s and the Netherlands’ governance figures corrected: Syria’s score is 2.9, not 53.2',
     href: '/corrections#log',
   },
@@ -33,6 +38,15 @@ export const CHANGES: Change[] = [
 
 /** The corrections log: what we got wrong and put right, newest first, as on the Corrections page. */
 export const CORRECTIONS: { date: string; text: string }[] = [
+  {
+    date: '2026-12-05',
+    text:
+      'Palestine’s broadband speed was too high. Speedtest results were counted as Palestine’s by a coarse ' +
+      'outline, which took in tests from Israeli settlements in the West Bank and from Israeli towns along its edge, ' +
+      'on Israeli networks. With those left out, using Peace Now’s map of the settlements and OCHA’s boundary of the ' +
+      'West Bank and Gaza, its speed is 162 Mbps, not 261. There were no tests from Gaza in the quarter, so the ' +
+      'figure is the West Bank’s. Palestine isn’t ranked, so no other country’s figures moved.',
+  },
   {
     date: '2026-12-05',
     text:

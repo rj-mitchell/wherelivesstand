@@ -31,6 +31,11 @@ MISSING_BEFORE = {
                   'don’t describe life there now. Most figures are published by year, so this leaves out every figure '
                   'for 2023 or earlier.'),
 }
+# How one place's figures are made differently, said on its page after any note on figures left out. Palestine's
+# broadband speed leaves out tests from Israeli settlements (decision 32, scripts/derive_broadband.py).
+FIGURE_NOTES = {
+    'PSE': 'Tests from Israeli settlements are left out of Palestine’s broadband speed.',
+}
 # Sanity checks on the governance figures (check_governance): the build stops if a country's average WGI score is
 # further than this from its Corruption Perceptions Index score (the widest gap in the 2025 data is 27 points; Syria's
 # was 84 when the World Bank's API gave it Taiwan's figures), or if a WGI value is more than a year older than the
@@ -168,8 +173,12 @@ def climate():
     return {k: (v['score'], None) for k, v in CLIMATE.items() if v['popCovered'] >= 15000}
 
 
+OOKLA = json.load(open(src('ookla_fixed.json')))
+SETTLEMENT_MARGIN_M = OOKLA['PSE']['detail']['settlementMarginM']  # scripts/derive_broadband.py
+
+
 def ookla():
-    d = json.load(open(src('ookla_fixed.json')))
+    d = OOKLA
     return {k: (v['v'], 2026) for k, v in d.items() if v['tests'] >= 2000}
 
 
@@ -392,6 +401,10 @@ def check_governance(raw, scores):
 NOT_SEPARATE = {'CYN'}  # Northern Cyprus, counted with Cyprus as Somaliland is with Somalia
 
 
+def data_note(k):
+    return ' '.join(n for n in (MISSING_BEFORE.get(k, (None, None))[1], FIGURE_NOTES.get(k)) if n)
+
+
 def main():
     base = json.load(open(os.path.join(OUT, 'countries.json')))  # geography metadata only (names, regions, map ids)
     base = {k: v for k, v in base.items() if k not in NOT_SEPARATE}
@@ -499,7 +512,7 @@ def main():
             elif k in MISSING_BEFORE:
                 c['rawFacts'] = {'note': f"With the figures from before the war left out, {len([d for d in I if k in raw[d['id']]])} of "
                                          f"the {len(I)} indicators cover {c['name']}, too few to rank it fairly.",
-                                 'dataNote': MISSING_BEFORE[k][1]}
+                                 'dataNote': data_note(k)}
             else:
                 c['rawFacts'] = {'note': f"Only {len([d for d in I if k in raw[d['id']]])} of {len(I)} indices cover {c['name']}, too few to rank it fairly."}
             continue
@@ -516,7 +529,7 @@ def main():
                 {'label': 'Peak dew point (mugginess)', 'value': deg(cl['maxDewPoint'])},
                 {'label': 'Solar radiation', 'value': f"{cl['solarKwh']} kWh/m²/day"},
             ]
-        c['rawFacts'] = {'keyFacts': facts} | ({'dataNote': MISSING_BEFORE[k][1]} if k in MISSING_BEFORE else {})
+        c['rawFacts'] = {'keyFacts': facts} | ({'dataNote': data_note(k)} if data_note(k) else {})
 
     indicators_out = [{k: v for k, v in d.items() if not k.startswith('_')} | {'coverage': len(scores[d['id']])} for d in I]
     categories_out = [c | {'indicators': cat_inds[c['id']]} for c in CATEGORIES]
@@ -554,6 +567,12 @@ def write_sources_md(inds, cats, n_ranked):
              'For Palestine, figures from before the war that began on 7 October 2023 are left out too, because they '
              'don’t describe life there now. Most figures are published by year, so every figure for 2023 or earlier '
              'counts as missing.', '',
+             'Palestine’s broadband speed leaves out tests from Israeli settlements, outposts and settler farms in the '
+             f'West Bank: every Speedtest tile within {SETTLEMENT_MARGIN_M} m of one of their built-up areas on '
+             '[Peace Now’s map](https://peacenow.org.il/en/maps-and-gis-layers) (November 2024). It also leaves out '
+             'every tile outside or straddling [OCHA’s boundary of the West Bank and Gaza]'
+             '(https://data.humdata.org/dataset/cod-ab-pse), whose tests could come from Israel. Copies of both '
+             'maps are in `data/sources/`.', '',
              '## Scoring each indicator', '',
              'Each indicator is rescaled to a score from 0 to 100 between two goalposts, set at the 2.5th and 97.5th '
              'percentiles of the countries’ values (on a log scale for skewed figures such as income), and turned '

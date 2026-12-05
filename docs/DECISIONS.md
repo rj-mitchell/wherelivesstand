@@ -438,3 +438,39 @@ The implementer's choices in carrying these out, which the owner may change:
   redraws it.
 - The small print adds today's automated check to the accessibility testing record, and the terms' date moves to
   5 December 2026, since their wording changed (nothing in them was dropped).
+
+### 32. Palestine's broadband speed leaves out Israeli settlements (the owner, 5 December 2026)
+
+Palestine's fixed-broadband speed (Ookla's tests for July to September 2026) was 261 Mbps, faster than Jordan's or
+Turkey's, because tests from Israeli settlements in the West Bank and from Israeli towns on the edge of Natural
+Earth's coarse outline counted as Palestine's. The owner decided that tests from settlements are left out. Palestine
+stays unranked (decision 30), so only its own page changes. Its page says so in one sentence after the note on figures
+from before the war: "Tests from Israeli settlements are left out of Palestine’s broadband speed."
+
+The implementer's choices in carrying it out, which the owner may change:
+
+- The settlements are Peace Now's published map (its GIS layers, settlements, outposts, settler farms and settlement
+  industrial areas as of 14 November 2024, and its settlements in East Jerusalem): built-up outlines, not points, so
+  a large settlement such as Ariel or Ma'ale Adumim is covered whole. The one planned settlement on the map (E1),
+  with nobody living there yet, is not counted. Peace Now's 2018 map on OCHA's data portal was the alternative; it
+  has 201 built-up areas to the newer map's 426, missing most outposts and farms.
+- A tile (a square about 520 m across there) is left out if any part of it comes within 250 m of a built-up area.
+  The margin covers building since November 2024 and the error in a phone's location. The result hardly depends on
+  it: 162.4 Mbps with no margin, 161.7 at 250 m, 163.4 at 500 m and 161.5 at 1 km; a wider margin starts to take in
+  Palestinian towns next to settlements.
+- The boundary: a tile counts for Palestine only if its centre is inside both Natural Earth's outline, which the map
+  draws, and OCHA's boundary of the West Bank and Gaza (COD-AB, from the Palestinian Ministry of Planning), and it
+  doesn't straddle OCHA's line, since its tests could come from either side. This leaves out 175 tiles along the
+  Green Line (5,533 tests, averaging 394 Mbps) without a blanket rule for every border; a rule dropping tiles within
+  1 km of any land border was considered and set aside, because it would move only Palestine and Myanmar. Leaving
+  out tiles within 1 km of OCHA's line instead would give 164.7 Mbps.
+- East Jerusalem stays where the map puts it. Natural Earth's de facto outline, which the site's map follows
+  (decision 16), counts East Jerusalem with Israel, so its tests, Palestinian neighbourhoods and Israeli settlements
+  alike, count in Israel's figure, as before; OCHA's boundary would add them to Palestine's. Whether East Jerusalem's
+  Palestinian neighbourhoods should count for Palestine is a question for the owner.
+- No other country changes: the tiles taken out of Palestine's figure are not added to Israel's.
+- Before: 261.2 Mbps from 32,533 tests in 1,091 tiles. After: 161.7 Mbps from 16,376 tests in 353 tiles. Tests near
+  settlements averaged 345 Mbps (10,624 tests). Ookla has no tests from Gaza for the quarter, so the figure is the
+  West Bank's.
+
+`scripts/derive_broadband.py` holds the rule, and copies of both maps are in `data/sources/`.

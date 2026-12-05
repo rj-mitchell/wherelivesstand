@@ -35,6 +35,9 @@ test('Palestine shows no figure for 2023 or earlier, and says why', () => {
   }
   assert.ok(!('unodc_homicide' in c.indicators) && !('itu_internet_penetration' in c.indicators));
   assert.match(c.rawFacts.dataNote ?? '', /before the war that began on 7 October 2023/);
+  // Its broadband speed leaves out tests from Israeli settlements (decision 32), and says so
+  assert.match(c.rawFacts.dataNote ?? '', /Tests from Israeli settlements are left out of Palestine’s broadband speed\./);
+  assert.ok(c.indicators.ookla_broadband.raw < 200, `${c.indicators.ookla_broadband.raw}`);
   // 16 of the 34 indicators are left, too few to rank it (decision 12)
   assert.equal(c.coverage, '16/34');
   assert.equal(rank().byIso.PSE.rank, null);

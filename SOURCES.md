@@ -8,6 +8,8 @@ Written by `scripts/build_dataset.py` from the same build as the figures, so the
 
 For Palestine, figures from before the war that began on 7 October 2023 are left out too, because they don’t describe life there now. Most figures are published by year, so every figure for 2023 or earlier counts as missing.
 
+Palestine’s broadband speed leaves out tests from Israeli settlements, outposts and settler farms in the West Bank: every Speedtest tile within 250 m of one of their built-up areas on [Peace Now’s map](https://peacenow.org.il/en/maps-and-gis-layers) (November 2024). It also leaves out every tile outside or straddling [OCHA’s boundary of the West Bank and Gaza](https://data.humdata.org/dataset/cod-ab-pse), whose tests could come from Israel. Copies of both maps are in `data/sources/`.
+
 ## Scoring each indicator
 
 Each indicator is rescaled to a score from 0 to 100 between two goalposts, set at the 2.5th and 97.5th percentiles of the countries’ values (on a log scale for skewed figures such as income), and turned round where a lower value is better. A value beyond a goalpost scores 0 or 100. A country’s world rank on an indicator comes from its value, so values beyond the goalposts still rank in order. A dimension’s score is the average of the indicator scores a country has in it; if the country has fewer than half of them, the dimension is n/a and the overall score is the average of the other dimensions.

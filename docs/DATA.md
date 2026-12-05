@@ -50,6 +50,11 @@ Climate comfort is the one derived indicator. It is computed from WorldClim 2.1 
 city of 15,000 or more people (GeoNames), weighted by population, so that it reflects the climate where people live.
 The comfort thresholds are in `scripts/derive_climate.py`.
 
+Broadband speed is derived too: the test-weighted mean of Ookla's tile averages, each tile counted in the country
+whose Natural Earth outline holds its centre. Palestine's leaves out tests from Israeli settlements and from tiles on
+or outside OCHA's boundary of the West Bank and Gaza ([decision 32](DECISIONS.md#32-palestines-broadband-speed-leaves-out-israeli-settlements-the-owner-5-december-2026));
+`scripts/derive_broadband.py` reads Peace Now's map of settlements and OCHA's boundary from `data/sources/`.
+
 ## The map
 
 `src/data/world-50m.json` is Natural Earth's 1:50m countries (version 4.1, public domain) as packaged by
@@ -74,6 +79,7 @@ view (`ne_10m_admin_0_countries_gbr`), which is not needed to rebuild.
 | `scripts/fetch_sources.sh` | Downloads every source from its publisher |
 | `scripts/build_dataset.py` | The indicator catalogue, normalisation and ranking; writes `src/data/*.json` and `SOURCES.md` |
 | `scripts/derive_climate.py`, `scripts/derive_broadband.py` | Turn WorldClim/GeoNames and Ookla tile data into country values |
+| `data/sources/peacenow_settlements_2024.geojson`, `data/sources/ocha_pse_admin0.geojson` | Peace Now's built-up areas of Israeli settlements (November 2024) and OCHA's boundary of the West Bank and Gaza, for Palestine's broadband speed |
 | `src/data/indexBiases.ts` | The commentary on Behind the rankings |
 | `src/lib/scoring.ts` | The scoring in the browser: overall scores, ranks, and each country's strengths and weaknesses |
 | `scripts/build_map.mjs` | Builds the map's geometry, `src/data/world-50m.json` |

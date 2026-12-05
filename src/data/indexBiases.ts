@@ -284,7 +284,7 @@ export const INDICATOR_CRITIQUES: IndicatorCritique[] = [
     id: 'ookla_broadband',
     whatItMeasures: 'Average fixed-broadband download speed across all Speedtest results, Q3 2026.',
     pros: ['About 100 million real speed tests in a single quarter, run by users themselves.'],
-    cons: ['People choose when to test, and the average is pulled up by fast connections.', 'Says nothing about price or rural coverage.'],
+    cons: ['People choose when to test, and the average is pulled up by fast connections.', 'Says nothing about price or rural coverage.', 'Tests are placed in a country by its outline. Palestine’s leave out Israeli settlements and the edge of the West Bank, whose tests are on Israeli networks.'],
     blindSpot: 'Equates faster with better beyond the point where it matters.',
     biasRisk: 'Low'
   },
