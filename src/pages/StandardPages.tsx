@@ -1,9 +1,11 @@
-// The standard pages every Where They Stand site carries: about, methodology, privacy, terms, accessibility,
-// corrections, press, and not found.
+// The standard pages every Where They Stand site carries: About, Methodology, Privacy, The small print (the terms and
+// the accessibility statement, kit 2.8.0), Corrections, Use it, and not found.
 import React from 'react';
 import { Page } from './Page';
 import { Link } from '../lib/nav';
 import { renderMarkdown } from '../lib/markdown';
+import { ordinal } from '../lib/scoring';
+import { CORRECTIONS } from '../data/changes';
 import sourcesMd from '../../SOURCES.md?raw';
 import {
   FEEDBACK_EMAIL,
@@ -23,12 +25,16 @@ const HUB_CORRECTIONS_URL = 'https://wheretheystand.uk/corrections';
 const ICO_COMPLAINT_URL = 'https://ico.org.uk/make-a-complaint/';
 // Cloudflare's data processing addendum, which carries the safeguards for information it handles in the United States
 const CLOUDFLARE_DPA_URL = 'https://www.cloudflare.com/cloudflare-customer-dpa/';
+// Rob Mitchell's note on the hub's About page, which every site's maker's credit links to (the family glossary)
+const ROB_URL = 'https://wheretheystand.uk/about#rob-mitchell';
+const DONATE_URL = 'https://wheretheystand.uk/donate';
 const SISTERS = [
   { name: 'Where MPs Stand', url: 'https://wherempsstand.com' },
   { name: 'Where Councils Stand', url: 'https://wherecouncilsstand.com' },
   { name: 'Where Landlords Stand', url: 'https://wherelandlordsstand.com' },
   { name: 'Where Countries Stand', url: 'https://wherecountriesstand.com' },
 ];
+const LUMAYA_URL = 'https://wheretheystand.uk/understudy-lumaya/';
 
 const Email = () => <a href={feedbackMailto()}>{FEEDBACK_EMAIL}</a>;
 const today = () => formatDate(new Date().toISOString().slice(0, 10));
@@ -43,41 +49,61 @@ const RUNS_THE_SITES_SHORT =
 // request. Where They Stand keeps no record of visits itself.
 const LEGAL_BASIS =
   'We rely on legitimate interests: running a free public website, replying to the people who write to us, including their reports of problems and corrections, and, through Cloudflare, delivering the site and keeping it secure.';
-const TERMS_UPDATED = '2026-11-06';
+const TERMS_UPDATED = '2026-12-05';
+// The day the automated accessibility check (scripts/a11y.mjs) was last run on every page it covers, by hand, for the
+// small print's testing record
+const A11Y_AUTOMATED = '2026-12-05';
 const PRIVACY_UPDATED = '2026-12-02';
 
+// About (the family glossary, "About pages", 5 December 2026): in the site's own words and order, with no shared
+// headings. It says what the site is for, who makes and runs it, the independence line, the family, the open code,
+// and how to report a mistake.
 export const About: React.FC<{ rankedCount: number; indicatorCount: number }> = ({ rankedCount, indicatorCount }) => (
   <Page title="About">
     <p className="wts-lede">
-      Where Lives Stand ranks {rankedCount} countries on quality of life, using {indicatorCount} indicators that
-      others publish: the World Bank, the World Health Organization, the UN Development Programme, Transparency
-      International, Reporters Without Borders, V-Dem, the Institute for Economics and Peace, Yale, Notre Dame, Ookla
-      and others. You choose how much each of eight dimensions counts, and the map and the rankings follow.
+      Where Lives Stand ranks {rankedCount} countries on quality of life, and lets you decide what quality of life
+      means. Turn up what matters to you (safety, rights, health, the weather or any of its eight dimensions) and
+      the map and the rankings follow.
     </p>
     <p>
-      It collects no figures of its own. It rescales each publisher’s figures to a common 0 to 100 scale, averages
-      them within each dimension, and weights the dimensions as you set them. The{' '}
-      <Link href="/method">methodology</Link> gives the method and every source; <Link href="/behind-the-rankings">Behind
-      the rankings</Link> sets out what the indices miss and where they lean.
+      Every figure is somebody else’s: {indicatorCount} indicators published by the World Bank, the World Health
+      Organization, the UN Development Programme, Transparency International, Reporters Without Borders, V-Dem, the
+      Institute for Economics and Peace, Yale, Notre Dame, Ookla and others. We collect none of our own. We put each on
+      a scale of 0 to 100, average them within each dimension and weight the dimensions as you set them, and every
+      figure shows its year and links to its publisher, so you can check it at the source.
     </p>
-    <h2>Running the site</h2>
     <p>
-      Where Lives Stand is a Where They Stand project. Where They Stand is applying to register as a charity in England
-      and Wales (<a href={HUB_URL}>wheretheystand.uk</a>). Until it is registered, the site is run by its founder, Rob
-      Mitchell; once it is registered, the charity will run it.
+      The <Link href="/method">methodology</Link> has the arithmetic and every source. <Link href="/behind-the-rankings">Behind
+      the rankings</Link> is the part to read before you quote a ranking: what each index misses, where it leans, and
+      the traps in adding them up. Or press “Shuffle the weights”, by the presets, and watch how far the order moves.
     </p>
-    <p>Until 6 November 2026 the site was called the Index of Indices.</p>
-    <p>{INDEPENDENCE_LINE}</p>
-    <h2>In the family</h2>
+    <h2>Rob Mitchell and Where They Stand</h2>
     <p>
-      Where Lives Stand is a Where They Stand project. Its sister sites are{' '}
+      Rob Mitchell makes Where Lives Stand and runs it for now, as a Where They Stand project. Where They Stand is
+      applying to register as a charity in England and Wales; once it is registered, the charity will run the site.{' '}
+      <a href={ROB_URL}>Rob’s note on the charity’s site</a> says why he builds these sites.
+    </p>
+    <p>
+      Its sister sites look closer to home and across the world:{' '}
       {SISTERS.map((p, i) => (
         <React.Fragment key={p.url}>
           <a href={p.url}>{p.name}</a>
           {i < SISTERS.length - 2 ? ', ' : i === SISTERS.length - 2 ? ' and ' : ''}
         </React.Fragment>
       ))}
-      ; the charity’s own site is <a href={HUB_URL}>wheretheystand.uk</a>.
+      , and there’s a game, <a href={LUMAYA_URL}>Understudy: Lumaya</a>. <a href={HUB_URL}>wheretheystand.uk</a> has
+      the whole family and what the charity is for. The sites are paid for by the founder and by donations: the{' '}
+      <a href={DONATE_URL}>Donate page</a> says how to give.
+    </p>
+    <p>{INDEPENDENCE_LINE}</p>
+    <p>Until 6 November 2026 the site was called the Index of Indices.</p>
+    <h2 id="licence">Open source</h2>
+    <p>
+      The code is open source, under AGPL-3.0, <a href={REPO_URL}>on GitHub</a>, with a copy of every publisher’s file
+      and the scripts that turn them into the figures you see, so anyone can rebuild the data and check our
+      arithmetic. The sources are listed in <a href={SOURCES_URL}>SOURCES.md</a>. The site’s own text is under CC BY
+      4.0; each figure stays under its publisher’s terms. <Link href="/use-it">Use it</Link> says how to quote and cite
+      the site, and <Link href="/small-print">the small print</Link> has the rest.
     </p>
     <h2>Linking to a country</h2>
     <p>
@@ -85,26 +111,15 @@ export const About: React.FC<{ rankedCount: number; indicatorCount: number }> = 
       such as <a href="/country/GBR">{SITE_URL}/country/GBR</a> for the United Kingdom. Weights, regions and
       comparisons can be shared too: the address bar always holds the current view.
     </p>
-    <h2>Contact</h2>
+    <h2 id="contact">Mistakes and questions</h2>
     <p>
-      For corrections, problems and questions, write to <Email />. See <Link href="/corrections">Corrections</Link>{' '}
-      for what to include.
+      If a figure looks wrong, please tell us: <Link href="/corrections">Corrections</Link> says how, and lists
+      everything we’ve put right. For anything else, write to <Email />.
     </p>
     <p>
       Governments and publishers this site names, and people acting for them, can read{' '}
       <Link href="/corrections#named">If you’re named on this site</Link>.
     </p>
-    <h2>Licence</h2>
-    <p>
-      The code is under AGPL-3.0, at <a href={REPO_URL}>GitHub</a>, and the site’s own text under CC BY 4.0. The
-      figures are not covered by either licence: each belongs to its publisher and is used under the publisher’s terms. See the <Link href="/terms">terms of use</Link>.
-    </p>
-    <h2>More about the site</h2>
-    <ul>
-      <li>The <Link href="/terms">terms of use</Link> cover using the site and reusing its work.</li>
-      <li><Link href="/press">Press</Link> has a contact for journalists, how to cite the figures, and the logo files.</li>
-      <li>Every figure and the scripts that build them are in the <a href={REPO_URL}>repository on GitHub</a>, and the sources are listed in <a href={SOURCES_URL}>SOURCES.md</a>.</li>
-    </ul>
   </Page>
 );
 
@@ -322,109 +337,117 @@ const PrivacyMeasurement: React.FC = () => (
   </Page>
 );
 
-export const Terms: React.FC = () => (
-  <Page title="Terms of use">
+// The small print (the family glossary, "The small print", 5 December 2026): the terms (#terms, with #reuse) and the
+// accessibility statement (#accessibility) on one page, which /terms and /accessibility now 301 to
+// (scripts/postbuild.mjs). Its two promises are the family's exact words: the liability sentence and the response times.
+export const SmallPrint: React.FC = () => (
+  <Page title="The small print">
     <p className="wts-lede">
-      You may use the site freely. If you reuse its work, credit it, and check each figure with its publisher first.
+      The short version: use the site as you like, check a figure with its publisher before you rely on it, and if
+      something doesn’t work for you, tell us and we’ll fix it.
     </p>
-    <p className="text-sm text-muted">Last updated {formatDate(TERMS_UPDATED)}.</p>
-    <h2>About these terms</h2>
+    <ul aria-label="On this page" className="small-print-contents">
+      <li><a href="#terms">Terms</a></li>
+      <li><a href="#accessibility">Accessibility</a></li>
+    </ul>
+    <p>
+      How we handle information about you is in the <Link href="/privacy">privacy notice</Link>, and what we’ve put
+      right is on <Link href="/corrections">Corrections</Link>.
+    </p>
+
+    <h2 id="terms">Terms</h2>
     <p>
       Where Lives Stand (wherelivesstand.com) is a Where They Stand project. Where They Stand is applying to register as
       a charity in England and Wales. Until it is registered, the site is run by its founder, Rob Mitchell; once it is
-      registered, the charity will run it. By using the site you agree to these terms. Contact: <Email />.
+      registered, the charity will run it. By using the site you agree to these terms. Write to us at <Email />.
     </p>
-    <h2>The service</h2>
     <p>
       The site shows figures published by others, such as the World Bank, the World Health Organization and the UN
-      Development Programme, rescales them to a common scale and combines them under the weights you choose. Every
-      figure carries its year and links to its publisher. Always check the source before relying on a figure.
+      Development Programme, puts them on a common scale and combines them under the weights you choose. Every figure
+      carries its year and links to its publisher. The scores and ranks are our own arithmetic on those figures; no
+      publisher has made or endorsed them. They’re general information, not advice on where to live, work, invest or
+      travel. The site is free and provided “as is”, and it may change, be paused or stop.
     </p>
+    <h3 id="reuse">Reusing our work</h3>
     <p>
-      The scores and ranks are this site’s own arithmetic on those figures; no publisher has made or endorsed them. They
-      are general information, and are not advice on where to live, work, invest or travel.
-    </p>
-    <p>{INDEPENDENCE_LINE}</p>
-    <p>The service is free and provided “as is”. It may change, be paused or stop.</p>
-    <h2>Reusing our work</h2>
-    <p>
-      The text the site writes (its pages, the method and Behind the rankings) is licensed under the{' '}
+      Use it freely. The text the site writes (its pages, the methodology and Behind the rankings) is under the{' '}
       <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International licence</a>{' '}
-      (CC BY 4.0). You may copy, share and adapt it for any purpose, including commercially, as long as you credit
-      Where Lives Stand, link to the page, and say if you changed it. For example: “From Where Lives Stand
-      (wherelivesstand.com), CC BY 4.0.”
+      (CC BY 4.0): copy, share and adapt it for any purpose, including commercially, as long as you credit Where Lives
+      Stand, link to the page, and say if you changed it. For example: “From Where Lives Stand (wherelivesstand.com),
+      CC BY 4.0.” <Link href="/use-it">Use it</Link> has more on citing the site.
     </p>
     <p>
       The code is open source under the <a href={`${REPO_URL}/blob/main/LICENSE`}>GNU Affero General Public License
       3.0</a>, at <a href={REPO_URL}>GitHub</a>. Anyone who runs a changed copy as a public website must offer its
       source code to that site’s visitors.
     </p>
-    <p>Other material is under its own terms:</p>
-    <ul>
-      <li>
-        Each indicator’s figures belong to its publisher and are used under that publisher’s terms. The{' '}
-        <Link href="/method">methodology</Link> names the publisher of each indicator and links to its source (the
-        same list is in <a href={SOURCES_URL}>SOURCES.md</a>). The scores and ranks are worked out from those figures,
-        so check the publishers’ terms before reusing them too.
-      </li>
-      <li>The map is drawn from Natural Earth, which is in the public domain.</li>
-      <li>
-        The name Where Lives Stand and its mark are not covered by these licences. Please don’t use them in a way that
-        suggests the site endorses you or your work.
-      </li>
-    </ul>
-    <h2>Fair use of the service</h2>
+    <p>
+      Each indicator’s figures belong to its publisher and are used under that publisher’s terms; the{' '}
+      <Link href="/method">methodology</Link> names the publisher of each and links to its source (as does{' '}
+      <a href={SOURCES_URL}>SOURCES.md</a>). The scores and ranks are worked out from those figures, so check the
+      publishers’ terms before reusing them too. The map is drawn from Natural Earth, which is in the public domain. The
+      name Where Lives Stand and its mark aren’t covered by these licences: please don’t use them in a way that
+      suggests the site endorses you or your work.
+    </p>
+    <h3>Fair use</h3>
     <p>
       Please don’t send automated requests in bulk: every figure is in the <a href={REPO_URL}>repository</a>. Please
       don’t try to break, overload or gain unauthorised access to the site, or present its figures as saying something
-      they do not. Access may be limited or blocked to protect the service.
+      they don’t. Access may be limited or blocked to protect the site.
     </p>
-    <h2>Responsibility</h2>
+    <h3>Responsibility</h3>
     <p>
-      Every effort is made to keep the site accurate and fair, and our mistakes are corrected when found and listed on
-      the <Link href="/corrections">corrections page</Link>. The site makes no promise that the figures are complete,
-      correct or up to date. To the extent the law allows, Where They Stand is not liable for any loss arising from use
-      of, or reliance on, the site. Nothing in these terms limits liability that cannot be limited by law.
+      We work to keep the site accurate and fair, and we correct our mistakes when we find them and list them on{' '}
+      <Link href="/corrections">Corrections</Link>. We can’t promise that the figures are complete, correct or up to
+      date. To the extent the law allows, Where They Stand is not liable for any loss arising from use of, or reliance
+      on, the site. Nothing in these terms limits liability that cannot be limited by law.
     </p>
-    <h2>Changes and law</h2>
     <p>
-      These terms may be updated; the date above shows when. They are governed by the law of England and Wales, and
-      the courts of England and Wales have jurisdiction, without affecting any rights you have where you live.
+      These terms may be updated; the date below shows when. They are governed by the law of England and Wales, and the
+      courts of England and Wales have jurisdiction, without affecting any rights you have where you live.
     </p>
-  </Page>
-);
+    <p className="text-sm text-muted">Terms last updated {formatDate(TERMS_UPDATED)}.</p>
 
-export const Accessibility: React.FC = () => (
-  <Page title="Accessibility">
-    <p className="wts-lede">
-      We want everyone to be able to use Where Lives Stand. We aim to meet the Web Content Accessibility Guidelines
-      (WCAG) 2.2 at level AA.
-    </p>
-    <h2>Using the site</h2>
-    <ul>
-      <li>Use the whole site with a keyboard. On the map, each country is a stop with its name and score; Enter opens its dossier. Links before the map skip straight to your weights or to the table.</li>
-      <li>Read every figure on the map in the table of rankings below it, which you can sort by any column. On a phone the table scrolls sideways, and the rank and country stay in view.</li>
-      <li>Close a dossier or the comparison with Escape; focus returns to where you were. While one is open, the rest of the page is out of reach, so a screen reader stays inside it.</li>
-      <li>Read the map whatever your colour vision: the scale runs from pale to dark in one hue.</li>
-      <li>Zoom the page to 200% and more, and use dark mode, which the site follows from your system.</li>
-      <li>Copy any figure, name or source from the page.</li>
-    </ul>
-    <h2>Standard and testing</h2>
+    <h2 id="accessibility">Accessibility</h2>
     <p>
-      On {formatDate(ACCESSIBILITY_CHECKED)} we checked the site with a keyboard alone, at phone and desktop widths, in
-      light and dark mode, with reduced motion, and against the colour-contrast and colour-vision checks for the map
-      scale. We have not yet tested it with screen-reader users or with an independent audit.
+      The site should work for everyone, including people who use a screen reader, a keyboard, voice control or
+      magnification. We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA.
     </p>
-    <h2>Known limitations</h2>
+    <h3>What works</h3>
     <ul>
-      <li>The map has about two hundred keyboard stops, one per country. Use the skip links or the table, whose “Filter by name” finds a country as you type, to go straight to a country. Countries too small to see at the current zoom, such as Vatican City, are not keyboard stops until you zoom in; they are in the table.</li>
+      <li>You can use the whole site with a keyboard. On the map, each country is a stop with its name and score; Enter opens its dossier. Links before the map skip straight to your weights or to the table.</li>
+      <li>Every figure on the map is also in the table of rankings below it, which you can sort by any column. On a phone the table scrolls sideways, and the rank and country stay in view.</li>
+      <li>Escape closes a dossier or the comparison, and focus goes back to where you were. While one is open, the rest of the page is out of reach, so a screen reader stays inside it.</li>
+      <li>You can read the map whatever your colour vision: the scale runs from pale to dark in one hue.</li>
+      <li>You can zoom the page to 200% and more, and use dark mode, which the site follows from your system.</li>
+      <li>You can copy any figure, name or source from the page.</li>
+    </ul>
+    <h3>Testing</h3>
+    <ul>
+      <li>
+        {formatDate(ACCESSIBILITY_CHECKED)}: the site with a keyboard alone, at phone and desktop widths, in light and
+        dark mode, with reduced motion, and against the colour-contrast and colour-vision checks for the map scale.
+      </li>
+      <li>
+        {formatDate(A11Y_AUTOMATED)}, after the new look: the home page, a country, the comparison, Behind the rankings,
+        About, Use it, Corrections and this page with the axe-core automated checker at 1,280 and 390 pixels wide, in
+        light and dark mode, both as the app and as the page that shows before it loads.
+      </li>
+    </ul>
+    <p>
+      Automated checks find only some problems. We haven’t yet tested the site with screen-reader users or had an
+      independent audit: that’s still to do.
+    </p>
+    <h3>Known limitations</h3>
+    <ul>
+      <li>The map has about two hundred keyboard stops, one per country. Use the skip links or the table, whose “Filter by name” finds a country as you type, to go straight to a country. Countries too small to see at the current zoom, such as Vatican City, aren’t keyboard stops until you zoom in; they are in the table.</li>
       <li>The small territories and islands on the map are hard to hover or tap; they are all in the table, which can be filtered by name.</li>
       <li>Choosing your own weights, the map and the table’s filter need JavaScript. Without it, each page shows the figures under the balanced weights, every dimension at 50%.</li>
     </ul>
-    <h2>Reporting a problem</h2>
+    <h3>Reporting a problem</h3>
     <p>
-      If something does not work for you, email <Email /> and say what you were trying to do. We reply within 5 working
-      days, and decide within 20 working days. If you are not happy with our reply, you can contact the{' '}
+      If something doesn’t work for you, email <Email /> and say what you were trying to do. We reply within 5 working
+      days, and decide within 20 working days. If you’re not happy with our reply, you can contact the{' '}
       <a href="https://www.equalityadvisoryservice.com/">Equality Advisory and Support Service</a> (EASS).
     </p>
   </Page>
@@ -433,20 +456,22 @@ export const Accessibility: React.FC = () => (
 export const Corrections: React.FC = () => (
   <Page title="Corrections">
     <p className="wts-lede">
-      If a figure looks wrong, a source is out of date, or something on the site does not work, tell us at <Email />.
+      If a figure looks wrong, a source is out of date or something doesn’t work, tell us at <Email /> and we’ll look
+      into it.
     </p>
     {/* The family's report form is this section: the site has no server to take a form, so it gives the address
-        and what to put in the email (the family glossary, “The Corrections page”). The beta banner and the 404 page
-        link here. */}
+        and what to put in the email (the family glossary, “The Corrections page”). The phase tag in the header and
+        the 404 page link here. */}
     <h2 id="report">Reporting a problem</h2>
     <p>
-      Email <Email /> and include:
+      This site is still being improved. If something’s wrong or doesn’t work, email <Email /> and include:
     </p>
     <ul>
       <li>the address of the page (it holds your weights and the country, so we see what you saw);</li>
       <li>what looks wrong, and what you expected;</li>
       <li>for a figure, where you found the right one, with a link if you can.</li>
     </ul>
+    <p>Every report is read by a person, and spotting mistakes is how the record stays right.</p>
     <h2>Checking and correcting</h2>
     <p>
       We check every report against the publisher’s own release. Where we got something wrong, we correct it and
@@ -483,35 +508,31 @@ export const Corrections: React.FC = () => (
     <p>
       We never change a publisher’s figure. If you think one is wrong, please tell the publisher too.
     </p>
-    <h2>Corrections log</h2>
-    <p>
-      5 December 2026: Syria’s and the Netherlands’ governance figures were wrong. The World Bank’s data service filed
-      Taiwan’s Worldwide Governance Indicators under Syria’s code, and those of the former Netherlands Antilles (from
-      2017) under the Netherlands’, and we took them as given. So Syria’s rule of law, for example, showed as +1.20,
-      21st of 186 countries, where the World Bank gives Syria −1.81, and its governance score was 53.2 where it is
-      now 2.9. Both countries now show their own figures, and Taiwan’s page shows Taiwan’s. The build now stops when a
-      country’s governance figures disagree this far with Transparency International’s.
-    </p>
-    <p>
-      19 November 2026: Kosovo’s Corruption Perceptions Index score and average working hours were left out, because
-      Transparency International and the ILO give Kosovo a different code from the one the site uses. Both are now
-      included, so 18 of the 34 indicators cover Kosovo, still too few to rank it. The pages of places that are not
-      ranked, such as Taiwan, Kosovo and Macao, also now show the figures that cover them.
-    </p>
+    {/* The log, newest first (src/data/changes.ts, which the home page's live strip reads too) */}
+    <h2 id="log">Corrections log</h2>
+    {CORRECTIONS.length ? (
+      CORRECTIONS.map(c => (
+        <p key={c.date + c.text.slice(0, 20)}>
+          {formatDate(c.date)}: {c.text}
+        </p>
+      ))
+    ) : (
+      <p>Nothing yet. When we put something right, it’s listed here with the date.</p>
+    )}
   </Page>
 );
 
-export const Press: React.FC<{ rankedCount: number; indicatorCount: number }> = ({ rankedCount, indicatorCount }) => (
-  <Page title="Press">
+// Use it (the family glossary, "Use it" and "Use and quote", 5 December 2026): the page for anyone quoting, citing or
+// reusing the site, which /press now 301s to (scripts/postbuild.mjs). It opens with the owner's paragraph.
+export const UseIt: React.FC<{ rankedCount: number; indicatorCount: number }> = ({ rankedCount, indicatorCount }) => (
+  <Page title="Use it">
     <p className="wts-lede">
-      Where Lives Stand ranks {rankedCount} countries on quality of life from {indicatorCount} published indicators,
-      under weights the reader chooses. This page is for journalists, researchers and anyone quoting the site.
+      Use it. Quote it, cite it, screenshot it and share it, in print, on air or online, commercial or not. That’s
+      what it’s for. Just say where it came from: credit Where Lives Stand and link to the page.
     </p>
-    <h2>Contact</h2>
     <p>
-      Email <a href={`mailto:${FEEDBACK_EMAIL}?subject=${encodeURIComponent('Where Lives Stand: press')}`}>{FEEDBACK_EMAIL}</a>{' '}
-      for press, research or anything else. To report a figure that looks wrong, please follow{' '}
-      <Link href="/corrections">Corrections</Link>, so that the correction is checked and recorded.
+      The site’s own text is under CC BY 4.0. The figures stay under their publishers’ terms, so when you reuse a
+      figure, credit its publisher too (<Link href="/small-print#reuse">the small print</Link> has the details).
     </p>
     <h2>Citing the site</h2>
     <p>
@@ -527,19 +548,15 @@ export const Press: React.FC<{ rankedCount: number; indicatorCount: number }> = 
       with your weights, region and the country you have open.
     </p>
     <p>To cite a country’s figures:</p>
-    <blockquote className="cite-template">
+    <blockquote className="cite-template wts-panel">
       Where Lives Stand ({DATA_UPDATED.slice(0, 4)}). “Norway”. Quality-of-life score and rank under the balanced
       weights. {SITE_URL}/country/NOR (data updated {formatDate(DATA_UPDATED)}; accessed {today()}).
     </blockquote>
     <p>With other weights, name them and give the link that holds them:</p>
-    <blockquote className="cite-template">
+    <blockquote className="cite-template wts-panel">
       Where Lives Stand ({DATA_UPDATED.slice(0, 4)}). “Norway”. Quality-of-life score and rank under the Young family
       weights. {SITE_URL}/country/NOR?preset=young-family (data updated {formatDate(DATA_UPDATED)}; accessed {today()}).
     </blockquote>
-    <p>
-      The site’s own text is licensed under CC BY 4.0; the figures stay under their publishers’ terms. See the{' '}
-      <Link href="/terms">terms of use</Link>.
-    </p>
     <h2>The site in brief</h2>
     <ul>
       <li>
@@ -548,7 +565,7 @@ export const Press: React.FC<{ rankedCount: number; indicatorCount: number }> = 
       </li>
       <li>
         A country is ranked only if it has at least 20 of the {indicatorCount} indicators. Nothing is imputed: a
-        country a source does not cover shows “n/a” for it.
+        country a source doesn’t cover shows “n/a” for it.
       </li>
       <li>
         Data last updated {formatDate(DATA_UPDATED)}. Every source, with its publisher, year and coverage, is listed in
@@ -564,10 +581,16 @@ export const Press: React.FC<{ rankedCount: number; indicatorCount: number }> = 
       </li>
       <li>{INDEPENDENCE_LINE}</li>
     </ul>
+    <h2>Contact</h2>
+    <p>
+      Email <a href={`mailto:${FEEDBACK_EMAIL}?subject=${encodeURIComponent('Where Lives Stand: press')}`}>{FEEDBACK_EMAIL}</a>{' '}
+      for press, research or anything else. To report a figure that looks wrong, please follow{' '}
+      <Link href="/corrections">Corrections</Link>, so that the correction is checked and recorded.
+    </p>
     <h2>Logo and images</h2>
     <p>
-      You may use these to refer to the site. Please do not change them or use them in a way that suggests the site
-      endorses you or your work.
+      You’re welcome to use these to refer to the site. Please don’t change them or use them in a way that suggests the
+      site endorses you or your work.
     </p>
     <ul>
       <li>
@@ -604,9 +627,14 @@ export const Press: React.FC<{ rankedCount: number; indicatorCount: number }> = 
   </Page>
 );
 
-export const NotFound: React.FC<{ mapHref: string }> = ({ mapHref }) => (
+// "Page not found" (the family glossary, "404 page"), with one line of its own: the address ranks one place below
+// the last of the ranked countries, worked out from the rankings so that it stays true
+export const NotFound: React.FC<{ mapHref: string; rankedCount: number }> = ({ mapHref, rankedCount }) => (
   <Page title="Page not found">
-    <p className="wts-lede">There is no page at this address. It may have been mistyped, or the page may have moved.</p>
+    <p className="wts-lede">We can’t find a page at this address. It may have been mistyped, or the page may have moved.</p>
+    <p>
+      This page ranks {ordinal(rankedCount + 1)} of {rankedCount}.
+    </p>
     <p>
       Try the <Link href={mapHref}>map and rankings</Link>, <Link href="/compare">compare two countries</Link>, or read{' '}
       <Link href="/behind-the-rankings">Behind the rankings</Link>. To find a country, filter the table under the map by

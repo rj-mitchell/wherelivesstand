@@ -4,7 +4,7 @@
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { CountryData, IndicatorMeta, MacroCategory, MacroCategoryConfig } from './types';
 import { computeRankings, defaultMacroWeights } from './lib/scoring';
-import { matchingPreset } from './data/presets';
+import { matchingPreset, randomWeights } from './data/presets';
 import { parseUrl, buildUrl, type UrlState, type View } from './lib/url';
 import { worldScale, regionScale } from './lib/colour';
 import { isCountryInRegion, type RegionId } from './data/regions';
@@ -14,10 +14,11 @@ import { SiteFooter } from './components/SiteFooter';
 import { WeightsPanel } from './components/WeightsPanel';
 import { WorldMap } from './components/WorldMap';
 import { RankingsTable } from './components/RankingsTable';
+import { LiveStrip } from './components/LiveStrip';
 import { CountryDossier } from './components/CountryDossier';
 import { CompareDialog } from './components/CompareDialog';
 import { BehindTheRankings } from './pages/BehindTheRankings';
-import { About, Method, Privacy, Terms, Accessibility, Corrections, Press, NotFound } from './pages/StandardPages';
+import { About, Method, Privacy, SmallPrint, Corrections, UseIt, NotFound } from './pages/StandardPages';
 import { DATA_UPDATED, formatDate, measureTag, SITE_NAME, TAGLINE } from './config';
 import rawIndicators from './data/indicators.json';
 import rawCategories from './data/categories.json';
@@ -30,10 +31,9 @@ const PAGE_TITLES: Record<Exclude<View, 'map'>, string> = {
   about: 'About',
   method: 'Methodology',
   privacy: 'Privacy',
-  terms: 'Terms of use',
-  accessibility: 'Accessibility',
+  'use-it': 'Use it',
+  'small-print': 'The small print',
   corrections: 'Corrections',
-  press: 'Press',
   'not-found': 'Page not found',
 };
 
@@ -260,6 +260,11 @@ export default function App({ countries, location, lean = false }: Props) {
                     onPreset={macro => update({ macro })}
                     onSub={(id, v) => update({ sub: { ...s.sub, [id]: v }, fine: true })}
                     onReset={() => update({ macro: defaultMacroWeights(), sub: {}, fine: false })}
+                    onShuffle={() => {
+                      const macro = randomWeights();
+                      update({ macro });
+                      return macro;
+                    }}
                   />
                 )}
               </div>
@@ -276,6 +281,7 @@ export default function App({ countries, location, lean = false }: Props) {
                     hrefFor={hrefFor}
                     selectedIso={country?.iso3 ?? null}
                     balanced={balanced}
+                    aside={<LiveStrip />}
                   />
                 </div>
               )}
@@ -286,11 +292,10 @@ export default function App({ countries, location, lean = false }: Props) {
         {s.view === 'about' && <About rankedCount={rankedCount} indicatorCount={indicators.length} />}
         {s.view === 'method' && <Method />}
         {s.view === 'privacy' && <Privacy />}
-        {s.view === 'terms' && <Terms />}
-        {s.view === 'accessibility' && <Accessibility />}
+        {s.view === 'small-print' && <SmallPrint />}
         {s.view === 'corrections' && <Corrections />}
-        {s.view === 'press' && <Press rankedCount={rankedCount} indicatorCount={indicators.length} />}
-        {s.view === 'not-found' && <NotFound mapHref={mapHref} />}
+        {s.view === 'use-it' && <UseIt rankedCount={rankedCount} indicatorCount={indicators.length} />}
+        {s.view === 'not-found' && <NotFound mapHref={mapHref} rankedCount={rankedCount} />}
       </main>
       <SiteFooter />
 

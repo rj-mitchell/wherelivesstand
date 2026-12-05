@@ -5,7 +5,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { countries, indicators, rank } from '../helpers.ts';
-import { DATA_UPDATED } from '../../src/config.ts';
+import { DATA_UPDATED, formatDate } from '../../src/config.ts';
+import { CHANGES } from '../../src/data/changes.ts';
 import { ordinal } from '../../src/lib/scoring.ts';
 
 const dist = new URL('../../dist/', import.meta.url);
@@ -23,7 +24,7 @@ const jsonLd = (html: string) => [...html.matchAll(/<script type="application\/l
 
 const balanced = rank();
 const withPages = Object.values(countries).filter(c => !c.isDependency);
-const TEXT_PAGES = ['about', 'method', 'privacy', 'terms', 'accessibility', 'corrections', 'press', 'behind-the-rankings'];
+const TEXT_PAGES = ['about', 'method', 'privacy', 'small-print', 'corrections', 'use-it', 'behind-the-rankings'];
 
 test('every country page has its name as its one h1, and the score and rank the app gives it', () => {
   assert.ok(withPages.length > 190);
@@ -108,7 +109,7 @@ test('on the home page the weights come before the table, so a phone meets the p
 test('the text pages and the comparison carry their own text', () => {
   assert.deepEqual(h1s(read('about.html')), ['About']);
   // A page reached from the footer has the link's word as its title and heading (the family glossary, "Page names")
-  for (const [page, name] of [['about', 'About'], ['method', 'Methodology'], ['corrections', 'Corrections'], ['accessibility', 'Accessibility'], ['privacy', 'Privacy']]) {
+  for (const [page, name] of [['about', 'About'], ['method', 'Methodology'], ['use-it', 'Use it'], ['corrections', 'Corrections'], ['privacy', 'Privacy'], ['small-print', 'The small print']]) {
     assert.deepEqual(h1s(read(`${page}.html`)), [name], page);
     assert.match(read(`${page}.html`), new RegExp(`<title>${name} \\| Where Lives Stand</title>`), page);
   }
@@ -149,7 +150,8 @@ test('the figures the browser loads are the dataset without its raw values', () 
 test('the sitemap dates the country pages by the data, and no page by the build', () => {
   const sitemap = read('sitemap.xml');
   const entries = [...sitemap.matchAll(/<url><loc>([^<]+)<\/loc>(?:<lastmod>([^<]+)<\/lastmod>)?<\/url>/g)].map(m => [m[1], m[2]]);
-  assert.equal(entries.length, withPages.length + 10);
+  assert.equal(entries.length, withPages.length + 9);
+  for (const old of ['press', 'terms', 'accessibility']) assert.ok(!sitemap.includes(`${ORIGIN}/${old}<`), old);
   for (const [loc, date] of entries) {
     if (loc.includes('/country/') || loc === `${ORIGIN}/` || loc === `${ORIGIN}/compare`) assert.equal(date, DATA_UPDATED, loc);
     else if (date) assert.match(date, /^\d{4}-\d{2}-\d{2}$/, loc);
@@ -166,6 +168,18 @@ test('the redirects: lower-case codes and trailing slashes are permanent, territ
   for (const c of withPages) assert.ok(!lines.has(`/country/${c.iso3} /country/${c.parentIso} 302`), c.iso3);
 });
 
+test('the pages that moved with family kit 2.8.0 are sent on permanently, in every form they had, and are gone', () => {
+  const lines = new Set(read('_redirects').split('\n'));
+  for (const end of ['', '/', '.html']) {
+    assert.ok(lines.has(`/press${end} /use-it 301`), `press${end}`);
+    assert.ok(lines.has(`/terms${end} /small-print#terms 301`), `terms${end}`);
+    assert.ok(lines.has(`/accessibility${end} /small-print#accessibility 301`), `accessibility${end}`);
+  }
+  for (const old of ['press', 'terms', 'accessibility']) assert.ok(!existsSync(new URL(`${old}.html`, dist)), old);
+  const small = read('small-print.html');
+  for (const id of ['terms', 'reuse', 'accessibility']) assert.match(small, new RegExp(`<h[23] id="${id}">`), id);
+});
+
 test('the site is described as published by Where They Stand, under no other name, in the family kit\'s words', () => {
   // public/family/publisher.html, once in every page's head
   for (const page of ['index', 'about', '404', 'country/GBR']) {
@@ -173,7 +187,11 @@ test('the site is described as published by Where They Stand, under no other nam
     assert.equal(graphs.length, 1, page);
     const org = graphs[0]['@graph'].find((d: { '@type': string }) => d['@type'] === 'Organization');
     const site = graphs[0]['@graph'].find((d: { '@type': string }) => d['@type'] === 'WebSite');
-    assert.deepEqual(org, { '@type': 'Organization', '@id': 'https://wheretheystand.uk/#org', name: 'Where They Stand', url: 'https://wheretheystand.uk/' }, page);
+    assert.deepEqual(org, { '@type': 'Organization', '@id': 'https://wheretheystand.uk/#org', name: 'Where They Stand', url: 'https://wheretheystand.uk/', founder: { '@id': 'https://wheretheystand.uk/about#rob-mitchell' } }, page);
+    // kit 2.8.0: the founder as a Person, and the site's creator
+    const person = graphs[0]['@graph'].find((d: { '@type': string }) => d['@type'] === 'Person');
+    assert.equal(person.name, 'Rob Mitchell', page);
+    assert.deepEqual(site.creator, { '@id': 'https://wheretheystand.uk/about#rob-mitchell' }, page);
     assert.equal(site.name, 'Where Lives Stand', page);
     assert.equal(site.alternateName, undefined, page);
     assert.deepEqual(site.publisher, { '@id': 'https://wheretheystand.uk/#org' }, page);
@@ -194,9 +212,11 @@ test('the head is the family kit\'s: one manifest, one of each sharing tag, the 
 test("every page's header is the family kit's, with the four links of its menu, and Methodology is not among them", () => {
   for (const page of [...TEXT_PAGES, 'index', 'compare', '404', ...withPages.map(c => `country/${c.iso3}`)]) {
     const header = read(`${page}.html`).match(/<header[\s\S]*?<\/header>/)![0];
-    for (const cls of ['wts-masthead', 'wts-masthead__inner', 'wts-masthead__brand', 'wts-masthead__mark', 'wts-masthead__name', 'wts-phase', 'wts-phase__tag']) {
+    for (const cls of ['wts-masthead', 'wts-masthead__inner', 'wts-masthead__brand', 'wts-masthead__mark', 'wts-masthead__name', 'wts-phase-tag']) {
       assert.match(header, new RegExp(`class="[^"]*\\b${cls}\\b[^_-]`), `${page}: ${cls}`);
     }
+    // the kit's phase tag beside the name, not the grey strip under the band it replaced (kit 2.8.0)
+    assert.doesNotMatch(header, /class="wts-phase"|wts-phase__tag/, page);
     const menu = header.match(/<nav aria-label="Main"[^>]*><ul class="wts-nav">([\s\S]*?)<\/ul><\/nav>/)![1];
     const links = [...menu.matchAll(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map(m => [m[1].replace(/\?.*$/, ''), m[2]]);
     assert.deepEqual(links, [['/', 'Rankings'], ['/compare', 'Compare'], ['/behind-the-rankings', 'Behind the rankings'], ['/about', 'About']], page);
@@ -210,19 +230,19 @@ test("every page's header is the family kit's, with the four links of its menu, 
   }
 });
 
-test("every page's footer has the family's six links, and Corrections and About lead to \"If you're named\"", () => {
+test("every page's footer has the family's links and the maker's credit, and Corrections and About lead to \"If you're named\"", () => {
   const links = (html: string) =>
     [...html.match(/<nav aria-label="About this site">([\s\S]*?)<\/nav>/)![1].matchAll(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map(m => [m[1], m[2]]);
   for (const page of [...TEXT_PAGES, 'index', 'compare', '404', ...withPages.map(c => `country/${c.iso3}`)]) {
-    assert.deepEqual(links(read(`${page}.html`)).slice(0, 5), [
-      ['/about', 'About'], ['/method', 'Methodology'], ['/corrections', 'Corrections'],
-      ['/accessibility', 'Accessibility'], ['/privacy', 'Privacy'],
+    assert.deepEqual(links(read(`${page}.html`)), [
+      ['/about', 'About'], ['/method', 'Methodology'], ['/use-it', 'Use it'], ['/corrections', 'Corrections'],
+      ['/privacy', 'Privacy'], ['/small-print', 'The small print'], ['https://github.com/rj-mitchell/wherelivesstand', 'Source code'],
     ], page);
-    assert.equal(links(read(`${page}.html`))[5][1], 'Source code', page);
     // the family kit's footer (public/family/footer.html) under the shelf, with the site's notices in its slot
     const html = read(`${page}.html`);
-    assert.match(html, /<nav class="wts-shelf"[\s\S]*<\/nav>\s*(<\/div>)?\s*<div>\s*<!-- Where They Stand family kit 2\.7\.0: footer/, page);
-    assert.match(html, /<p class="wts-foot__notices">Independent\. Not affiliated with any of the publishers whose figures it uses\. Data last updated [^<]+\. The code is under AGPL-3\.0/, page);
+    assert.match(html, /<nav class="wts-shelf"[\s\S]*<\/nav>\s*(<\/div>)?\s*<div>\s*<!-- Where They Stand family kit 2\.8\.1: footer/, page);
+    assert.match(html, /<p class="wts-foot__notices">Independent\. Not affiliated with any of the publishers whose figures it uses\. Quote it, share it, use it: just say where it came from\. The code is under AGPL-3\.0 and the site’s own text under CC BY 4\.0; each figure is under its publisher’s terms\. Data last updated [^<]+\./, page);
+    assert.match(html, /<p class="wts-foot__maker">Made by <a href="https:\/\/wheretheystand\.uk\/about#rob-mitchell">Rob Mitchell<\/a><\/p>/, page);
     assert.ok(!html.includes('wts:notices'), page);
   }
   // The site names no people, so "If you're named" is a section of Corrections (docs/DECISIONS.md, 18)
@@ -247,23 +267,25 @@ test('with measurement off, as it ships, no page loads measure.js or anything fr
   assert.match(read('about.html'), /data-wts-conversion="donate_click">Donate<\/a>/);
 });
 
-test("the family's words: the banner, the skip link, the report section, the log, the promise, the privacy skeleton and the 404 page", () => {
+test("the family's words: the phase tag, the skip link, the report section, the log, the promise, the privacy skeleton and the 404 page", () => {
   // The charity's family/GLOSSARY.md as revised on 1 December 2026 (docs/DECISIONS.md, 22)
   for (const page of [...TEXT_PAGES, 'index', 'compare', '404', 'country/GBR']) {
     const html = read(`${page}.html`);
     assert.match(html, /<a href="#main" class="wts-skip">Skip to main content<\/a>/, page);
-    const banner = html.match(/<div class="wts-phase">[\s\S]*?<\/div>/)![0];
-    // the tag, a space, the sentence (short on a phone), then the link to the report section
-    assert.match(banner, /<strong class="wts-phase__tag">Beta<\/strong> <span[^>]*>Still being improved\.<\/span><span[^>]*>This site is still being improved\.<\/span> <a href="\/corrections#report"[^>]*>Report a problem<\/a>/, page);
+    // the kit's phase tag (kit 2.8.0): the word for the eye, the glossary's whole banner for a screen reader
+    assert.ok(html.includes('<a class="wts-phase-tag" href="/corrections#report"><span class="wts-phase-tag__word">Beta</span><span class="wts-visually-hidden">. This site is still being improved. Report a problem</span></a>'), page);
     assert.ok(text(html).includes('The code is under AGPL-3.0 and the site’s own text under CC BY 4.0; each figure is under its publisher’s terms.'), page);
     assert.ok(text(html).includes('Independent. Not affiliated with any of the publishers whose figures it uses.'), page);
   }
   const corrections = read('corrections.html');
   assert.match(corrections, /<h2 id="report">Reporting a problem<\/h2>/);
-  assert.match(corrections, /<h2>Corrections log<\/h2>/);
+  assert.match(corrections, /<h2 id="log">Corrections log<\/h2>/);
+  // the report section's introduction starts with the phase banner's sentence (the family glossary, "Phase banner")
+  assert.match(text(corrections), /Reporting a problemThis site is still being improved\./);
+  assert.ok(text(corrections).includes('Every report is read by a person, and spotting mistakes is how the record stays right.'));
   const promise = 'We reply within 5 working days, and decide within 20 working days.';
   assert.ok(text(corrections).includes(`${promise} Anything that may be unlawful or harmful is dealt with sooner, and requests to remove a private person’s details come first.`));
-  assert.ok(text(read('accessibility.html')).includes(promise));
+  assert.ok(text(read('small-print.html')).includes(promise));
   const privacy = read('privacy.html');
   for (const h of ['Data controller', 'Your rights']) assert.ok(privacy.includes(`<h2>${h}</h2>`), h);
   assert.match(text(privacy), /needs no account\.Last updated \d+ [A-Z][a-z]+ 20\d\d\.Data controllerWhere Lives Stand is a Where They Stand project\. Where They Stand is applying to register as a charity in England and Wales\. Until it is registered, the sites are run by its founder, Rob Mitchell, who is the data controller/);
@@ -286,15 +308,54 @@ test("the family's words: the banner, the skip link, the report section, the log
   assert.ok(privacy.includes('<a href="https://www.cloudflare.com/cloudflare-customer-dpa/">data processing addendum</a>'));
   assert.equal(privacy.split('https://ico.org.uk/make-a-complaint/').length, 2, 'the ICO once');
   assert.doesNotMatch(text(privacy), /Commissioner|Hostkey|Anthropic|Backblaze|backup/);
-  assert.ok(text(read('terms.html')).includes('To the extent the law allows, Where They Stand is not liable for any loss arising from use of, or reliance on, the site.'));
-  const about = text(read('about.html'));
-  assert.ok(about.includes('Running the siteWhere Lives Stand is a Where They Stand project. Where They Stand is applying to register as a charity in England and Wales (wheretheystand.uk). Until it is registered, the site is run by its founder, Rob Mitchell; once it is registered, the charity will run it.'));
+  assert.ok(text(read('small-print.html')).includes('To the extent the law allows, Where They Stand is not liable for any loss arising from use of, or reliance on, the site.'));
+  // About (the family glossary, "About pages", 5 December 2026): its own words, none of the old shared headings
+  const aboutHtml = read('about.html');
+  const about = text(aboutHtml);
+  assert.ok(about.includes('Rob Mitchell makes Where Lives Stand and runs it for now, as a Where They Stand project. Where They Stand is applying to register as a charity in England and Wales; once it is registered, the charity will run the site.'));
+  assert.ok(about.includes('Where Lives Stand is independent. It is not affiliated with or endorsed by any of the publishers whose figures it uses.'));
+  assert.ok(aboutHtml.includes('<a href="https://wheretheystand.uk/about#rob-mitchell">'));
+  for (const link of ['https://wheretheystand.uk/', 'https://wheretheystand.uk/donate', 'https://github.com/rj-mitchell/wherelivesstand']) assert.ok(aboutHtml.includes(`href="${link}"`), link);
+  for (const old of ['Running the site', 'In the family', 'More about the site']) assert.ok(!aboutHtml.includes(`>${old}</h2>`), old);
+  assert.match(aboutHtml, /<p class="wts-lede">/);
+  // Use it opens with the owner's paragraph (the family glossary, "Use and quote")
+  assert.match(text(read('use-it.html')), /Use itUse it\. Quote it, cite it, screenshot it and share it, in print, on air or online, commercial or not\. That’s what it’s for\. Just say where it came from: credit Where Lives Stand and link to the page\./);
+  // The small print opens with its short version
+  assert.match(text(read('small-print.html')), /The small printThe short version: /);
   const notFound = read('404.html');
-  assert.ok(text(notFound).includes('There is no page at this address. It may have been mistyped, or the page may have moved.'));
+  assert.ok(text(notFound).includes('We can’t find a page at this address. It may have been mistyped, or the page may have moved.'));
+  // and one line of its own, worked out from the count of countries ranked
+  assert.ok(text(notFound).includes(`This page ranks ${ordinal(balanced.rankedCount + 1)} of ${balanced.rankedCount}.`));
   assert.ok(notFound.includes('<a href="/corrections#report">If a link on this site brought you here, please tell us.</a>'));
   // Page text has curly apostrophes and quotation marks; straight ones are for code
   for (const page of [...TEXT_PAGES, 'index', '404', 'country/GBR']) {
     const body = read(`${page}.html`).match(/<div id="root"[\s\S]*$/)![0].replace(/<code>[\s\S]*?<\/code>/g, '');
     assert.doesNotMatch(text(body).replace(/<script[\s\S]*$/, ''), /\w['"]\w|\w' /, page);
   }
+});
+
+test('the home page has the live strip beside the rankings, with the latest changes and their dates', () => {
+  const html = read('index.html');
+  const strip = html.match(/<aside class="wts-live"[\s\S]*?<\/aside>/)?.[0];
+  assert.ok(strip, 'the live strip is in the static HTML');
+  assert.ok(html.indexOf('<div class="wts-ask-live">') < html.indexOf('<aside class="wts-live"'));
+  assert.ok(html.indexOf('id="table-filter"') < html.indexOf('<aside class="wts-live"'), 'the filter, then the strip');
+  for (const c of CHANGES.slice(0, 2)) {
+    assert.ok(unescape(strip).includes(`<span class="wts-live__meta">${formatDate(c.date)}</span><a href="${c.href}">${c.line}</a>`), c.line);
+  }
+  assert.ok(strip.includes('href="/corrections#log"'));
+  assert.ok(html.includes('placeholder="For example, Norway"'));
+});
+
+test('the source says hello, humans.txt says who made it, and the kit\'s description gives the count this build ranks', () => {
+  for (const page of ['index', 'about', '404', 'country/GBR']) {
+    const html = read(`${page}.html`);
+    assert.ok(html.startsWith('<!doctype html>\n<!-- Hello. You’re reading the source of Where Lives Stand. All of it is at https://github.com/rj-mitchell/wherelivesstand (AGPL-3.0). Made by Rob Mitchell: https://wheretheystand.uk/about#rob-mitchell. Found a bug, or want to help? admin@wheretheystand.uk -->'), page);
+    assert.ok(html.includes(`${balanced.rankedCount} countries ranked on ${indicators.length} published indicators`), page);
+    assert.doesNotMatch(html, new RegExp(`\\b(?!${balanced.rankedCount}\\b)\\d+ countries ranked`), page);
+  }
+  assert.ok(read('family/site.webmanifest').includes(`${balanced.rankedCount} countries ranked on ${indicators.length} published indicators`));
+  const humans = read('humans.txt');
+  assert.ok(humans.includes('Maker: Rob Mitchell'));
+  assert.ok(humans.includes(`Data: ${indicators.length} published indicators`));
 });

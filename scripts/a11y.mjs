@@ -39,7 +39,8 @@ const PAGES = [
   { name: 'compare', path: '/compare?a=ESP&b=NOR', ready: '[role="dialog"]' },
   { name: 'behind-the-rankings', path: '/behind-the-rankings', ready: '#page-title' },
   { name: 'about', path: '/about', ready: '#page-title' },
-  { name: 'press', path: '/press', ready: '#page-title' },
+  { name: 'use-it', path: '/use-it', ready: '#page-title' },
+  { name: 'small-print', path: '/small-print', ready: '#page-title' },
   { name: 'corrections', path: '/corrections', ready: '#page-title' },
 ];
 const SIZES = [

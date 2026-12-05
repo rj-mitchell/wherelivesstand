@@ -14,6 +14,7 @@ const PATHS = {
   sort: 'M8 9l4-4 4 4M8 15l4 4 4-4',
   up: 'M8 14l4-4 4 4',
   down: 'M8 10l4 4 4-4',
+  shuffle: 'M4 7h3c4.5 0 5.5 10 10 10h3M17.5 14l2.5 3-2.5 3M4 17h3c1.7 0 2.8-1.4 3.8-3.3M13.2 10.3C14.2 8.4 15.3 7 17 7h3M17.5 4l2.5 3-2.5 3',
 } as const;
 
 export type IconName = keyof typeof PATHS;

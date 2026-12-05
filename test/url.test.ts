@@ -100,10 +100,18 @@ test('the comparison', () => {
 });
 
 test('pages, and everything else is not found', () => {
-  for (const p of ['behind-the-rankings', 'about', 'method', 'privacy', 'terms', 'accessibility', 'corrections', 'press']) {
+  for (const p of ['behind-the-rankings', 'about', 'method', 'privacy', 'use-it', 'small-print', 'corrections']) {
     assert.equal(parse(`/${p}`).view, p);
+    assert.equal(parse(`/${p}`).canonical, null, p);
     assert.equal(buildUrl({ ...defaultUrlState(), view: p as never }), `/${p}`);
   }
+  // The pages that moved with family kit 2.8.0: the server sends them on (dist/_redirects), and the app reads them
+  // as their new page and rewrites the address
+  for (const [old, page] of [['press', 'use-it'], ['terms', 'small-print'], ['accessibility', 'small-print']]) {
+    assert.equal(parse(`/${old}`).view, page, old);
+    assert.equal(parse(`/${old}`).canonical, `/${page}`, old);
+  }
+  assert.equal(parse('/constructor').view, 'not-found');
   for (const p of ['/robots.txt.bak', '/country', '/country/NOR/extra', '/wp-admin', '/About']) {
     assert.equal(parse(p).view, 'not-found', p);
   }

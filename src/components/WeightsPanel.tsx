@@ -13,6 +13,8 @@ interface Props {
   onPreset: (weights: Record<MacroCategory, number>) => void;
   onSub: (id: string, value: number) => void;
   onReset: () => void;
+  /** Sets the dials at random ("Shuffle the weights"), and returns the weights it set. */
+  onShuffle: () => Record<MacroCategory, number>;
 }
 
 const Dial: React.FC<{
@@ -54,9 +56,13 @@ const Dial: React.FC<{
 // dimension is open (docs/DECISIONS.md): no introduction, the presets three to a row, and each
 // dimension's indicators behind a small button beside its name. Beside the map it is as tall as the map, its
 // dimensions spread evenly (App.tsx gives it the height), so its foot lines up with the map's.
-export const WeightsPanel: React.FC<Props> = ({ categories, indicators, macro, sub, onMacro, onPreset, onSub, onReset }) => {
+export const WeightsPanel: React.FC<Props> = ({ categories, indicators, macro, sub, onMacro, onPreset, onSub, onReset, onShuffle }) => {
   const [open, setOpen] = useState<MacroCategory | null>(null);
   const preset = matchingPreset(macro);
+  // The weights the last shuffle set: its note stays while the dials are as it left them
+  const [shuffled, setShuffled] = useState<string | null>(null);
+  const key = (m: Record<MacroCategory, number>) => categories.map(c => m[c.id]).join('-');
+  const showShuffled = shuffled !== null && shuffled === key(macro);
 
   return (
     <section id="weights" aria-labelledby="weights-title" tabIndex={-1} className="font-sans flex-1 flex flex-col scroll-mt-4 outline-hidden">
@@ -82,7 +88,7 @@ export const WeightsPanel: React.FC<Props> = ({ categories, indicators, macro, s
                 aria-pressed={on}
                 title={p.summary}
                 onClick={() => onPreset({ ...p.weights })}
-                className={`press min-h-7 pointer-coarse:min-h-(--wts-target) px-1.5 py-0.5 text-[0.8125rem] leading-tight [text-wrap:balance] border cursor-pointer ${on ? 'bg-heather text-on-heather border-heather font-semibold' : 'bg-panel border-rule hover:border-heather'}`}
+                className={`press min-h-7 pointer-coarse:min-h-(--wts-target) px-1.5 py-0.5 text-[0.8125rem] leading-tight [text-wrap:balance] border cursor-pointer ${on ? 'bg-heather text-on-heather border-heather font-semibold' : 'bg-page border-rule hover:border-heather'}`}
               >
                 {p.label}
               </button>
@@ -90,9 +96,29 @@ export const WeightsPanel: React.FC<Props> = ({ categories, indicators, macro, s
           })}
         </div>
         <p className="wts-visually-hidden" aria-live="polite">
-          {preset ? `${preset.label}. ${preset.summary}` : 'Your own weights. No preset matches the dials.'}
+          {preset ? `${preset.label}. ${preset.summary}` : showShuffled ? '' : 'Your own weights. No preset matches the dials.'}
         </p>
       </fieldset>
+
+      {/* Weights at random, to show how much the order depends on them. Nothing moves but the dials, and the address
+          holds the weights as for any other (src/lib/url.ts) */}
+      <div className="mt-1.5">
+        <button
+          type="button"
+          onClick={() => setShuffled(key(onShuffle()))}
+          className="press inline-flex items-center gap-1.5 text-sm text-heather hover:text-ink active:text-ink cursor-pointer min-h-(--wts-target-min) pointer-coarse:min-h-(--wts-target)"
+        >
+          <Icon name="shuffle" className="w-4 h-4" />
+          Shuffle the weights
+        </button>
+        <p role="status" className="text-sm text-muted">
+          {showShuffled ? (
+            <>
+              Random weights, not a recommendation. <a href="#rankings">See how far the order moves.</a>
+            </>
+          ) : null}
+        </p>
+      </div>
 
       <div className="mt-2 border-t border-rule flex-1 flex flex-col justify-around">
         {categories.map(cat => {

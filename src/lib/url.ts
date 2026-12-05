@@ -6,7 +6,7 @@
 //   /country/NOR               the same, with Norway's dossier open (ISO 3166-1 alpha-3, upper case)
 //   /compare?a=ESP&b=NOR       the same, with the comparison open
 //   /behind-the-rankings       the page on the limits of the indices
-//   /about /method /privacy /terms /accessibility /corrections /press
+//   /about /method /privacy /use-it /small-print /corrections
 //
 // Any page may carry the weights and region as query parameters:
 //   ?preset=young-family       a preset's weights, or
@@ -17,6 +17,8 @@
 //
 // Old and short forms that are read but rewritten to the canonical form:
 //   /?country=NOR -> /country/NOR, lower-case codes -> upper case, ?preset=balanced -> no parameter.
+//   /press -> /use-it, and /terms and /accessibility -> /small-print (kit 2.8.0; the server sends them on with a 301,
+//   scripts/postbuild.mjs, so the browser meets these only on an address it was given some other way).
 // A territory's code is not known: its link goes to the country it belongs to (dist/_redirects).
 
 import type { MacroCategory } from '../types/index.ts';
@@ -24,7 +26,13 @@ import { CATEGORY_ORDER, DEFAULT_WEIGHT, defaultMacroWeights } from './scoring.t
 import { presetById, matchingPreset } from '../data/presets.ts';
 import { regionById, type RegionId } from '../data/regions.ts';
 
-export const PAGES = ['behind-the-rankings', 'about', 'method', 'privacy', 'terms', 'accessibility', 'corrections', 'press'] as const;
+export const PAGES = ['behind-the-rankings', 'about', 'method', 'privacy', 'use-it', 'small-print', 'corrections'] as const;
+/** Pages that moved, and where they went: the old address, the new page and the section in it. */
+export const MOVED: Record<string, { page: Page; hash: string }> = {
+  press: { page: 'use-it', hash: '' },
+  terms: { page: 'small-print', hash: '#terms' },
+  accessibility: { page: 'small-print', hash: '#accessibility' },
+};
 export type Page = (typeof PAGES)[number];
 export type View = 'map' | Page | 'not-found';
 
@@ -117,6 +125,8 @@ export function parseUrl(pathname: string, search: string, opts: ParseOptions = 
     state.compare = [a ?? 'GBR', b && b !== (a ?? 'GBR') ? b : a === 'FRA' ? 'DEU' : 'FRA'];
   } else if (segments.length === 1 && (PAGES as readonly string[]).includes(segments[0])) {
     state.view = segments[0] as Page;
+  } else if (segments.length === 1 && Object.prototype.hasOwnProperty.call(MOVED, segments[0])) {
+    state.view = MOVED[segments[0]].page;
   } else {
     state.view = 'not-found';
   }
