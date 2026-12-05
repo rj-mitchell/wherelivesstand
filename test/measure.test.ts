@@ -23,7 +23,7 @@ test('the switch ships off, with no tag', () => {
 
 test('off: the policy in public/_headers has no Google host, and no source file names measure.js but the build', () => {
   const headers = read('public/_headers');
-  assert.match(headers, /Content-Security-Policy: default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'\n/);
+  assert.match(headers, /Content-Security-Policy: default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'\n/);
   assert.doesNotMatch(headers, /google|doubleclick/i);
   assert.doesNotMatch(read('index.html'), /measure\.js|googletagmanager/);
 });
@@ -48,7 +48,7 @@ test('on: the policy adds exactly the kit’s hosts for the Google tag, and noth
   assert.deepEqual(directives['img-src'], ["'self'", 'data:', ...KIT_CSP['img-src']]);
   assert.deepEqual(directives['connect-src'], ["'self'", ...KIT_CSP['connect-src']]);
   assert.deepEqual(directives['frame-src'], ["'self'", ...KIT_CSP['frame-src']]);
-  for (const d of ['default-src', 'base-uri', 'form-action', 'frame-ancestors']) assert.equal(directives[d].join(' '), headers.match(new RegExp(`${d} ([^;\\n]+)`))![1]);
+  for (const d of ['default-src', 'object-src', 'base-uri', 'form-action', 'frame-ancestors']) assert.equal(directives[d].join(' '), headers.match(new RegExp(`${d} ([^;\\n]+)`))![1]);
   assert.doesNotMatch(policy, /unsafe|\*/);
   // every other line of the file is as it was
   assert.deepEqual(on.split('\n').filter(l => !l.includes('Content-Security-Policy')), headers.split('\n').filter(l => !l.includes('Content-Security-Policy')));

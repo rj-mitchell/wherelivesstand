@@ -348,3 +348,26 @@ After Google's PageSpeed Insights checks of the family's sites, the owner asked 
 kit's stylesheets into one, `/family/kit.css`, which the kit's head links, so every page waits for one small file
 where it had two (`fonts.css` and `family.css`); and it gives each font stand-ins sized to it, so a page keeps its
 lines when the fonts arrive instead of rewrapping and moving. CI's kit job and the footer test name 2.7.0.
+
+### 30. Complaints, security headers, security.txt, the secret scan and the measurement test (the privacy plan of December 2026)
+
+The charity's privacy plan (Part C, items 4 to 9; 5 December 2026), as far as it applies to a static site.
+
+- Complaints. The law asks for an electronic way to complain about how personal information is handled (Data
+  Protection Act 2018, section 164A). The sister sites add a choice to their report forms; this site has no server
+  to take a form, so Corrections says to write to the same address and say that it is a complaint, with the
+  family's promise: acknowledged within 30 days, kept told of progress, told the outcome.
+- Headers. `public/_headers` already sent the family's set. Its policy gains `object-src 'none'`, and keeps
+  `base-uri 'none'`, stricter than the family's `'self'`. HSTS stays a year with no `preload`.
+- security.txt. `public/.well-known/security.txt` (RFC 9116): Contact, Expires a year ahead, Preferred-Languages,
+  Canonical and a link to `SECURITY.md`. `npm run test:build` fails once it has expired, and the charity's nightly
+  check warns 60 days before.
+- Secrets and fixtures. CI's "secrets" job runs gitleaks 8.21.2, pinned by its checksum, over the repository and its
+  history, and `scripts/check_fixtures.py`, the family's check that the tests hold no email address that could be a
+  real person's. It found none here.
+- Restores. Nothing to do: the site keeps nothing, so there is no backup to restore.
+- Measurement. `scripts/measure-check.mjs` is the family's browser test, copied from the charity's `family/tools/`.
+  The switch is a line of `src/config.ts`, so `scripts/measure-ci.mjs` builds a copy of the source with the switch
+  on and the draft notice finished, serves it with its own headers, and runs the test on two pages (CI's
+  "measurement" job; `npm run check:measure`): no request to a Google host before "Accept", the two buttons the
+  same, "Reject" stores only the choice, withdrawing deletes the `_gcl_` cookies. Nothing in the repository changes.

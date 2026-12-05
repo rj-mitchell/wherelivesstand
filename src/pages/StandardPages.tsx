@@ -436,8 +436,8 @@ export const Corrections: React.FC = () => (
       If a figure looks wrong, a source is out of date, or something on the site does not work, tell us at <Email />.
     </p>
     {/* The family's report form is this section: the site has no server to take a form, so it gives the address
-        and what to put in the email (the family glossary, “The Corrections page”). The beta banner and the 404 page
-        link here. */}
+        and what to put in the email (the family glossary, “The Corrections page”), a complaint about how we
+        handle someone’s information among them. The beta banner and the 404 page link here. */}
     <h2 id="report">Reporting a problem</h2>
     <p>
       Email <Email /> and include:
@@ -447,6 +447,10 @@ export const Corrections: React.FC = () => (
       <li>what looks wrong, and what you expected;</li>
       <li>for a figure, where you found the right one, with a link if you can.</li>
     </ul>
+    <p>
+      For a complaint about how we handle your information, write to the same address and say that it is a complaint.
+      We acknowledge every complaint within 30 days, keep you told of progress and tell you the outcome.
+    </p>
     <h2>Checking and correcting</h2>
     <p>
       We check every report against the publisher’s own release. Where we got something wrong, we correct it and
