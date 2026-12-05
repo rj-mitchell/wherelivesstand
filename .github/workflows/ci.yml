@@ -15,7 +15,7 @@ jobs:
   kit:
     uses: rj-mitchell/wts-core/.github/workflows/kit.yml@v0.4.0
     with:
-      version: "2.7.0"
+      version: "2.8.1"
       site: lives
       path: public/family
 
@@ -39,8 +39,8 @@ jobs:
         run: npm run build
       - name: The build wrote a page for each address, the 404 page and the sitemap
         run: |
-          for f in index.html 404.html sitemap.xml _redirects about.html method.html privacy.html terms.html \
-                   accessibility.html corrections.html press.html behind-the-rankings.html country/GBR.html favicon.ico \
+          for f in index.html 404.html sitemap.xml _redirects about.html method.html privacy.html small-print.html \
+                   corrections.html use-it.html behind-the-rankings.html country/GBR.html favicon.ico humans.txt \
                    family/VERSION; do
             test -s "dist/$f" || { echo "dist/$f is missing"; exit 1; }
           done
@@ -49,6 +49,6 @@ jobs:
       - name: Install Chromium for the accessibility check
         run: npx playwright install --with-deps chromium
       - name: Accessibility (axe-core, WCAG 2.2 AA) and smoke check of the build
-        # Home, a dossier, the comparison, Behind the rankings, About, Press and Corrections, at 1280 and 390 pixels, light
+        # Home, a dossier, the comparison, Behind the rankings, About, Use it, The small print and Corrections, at 1280 and 390 pixels, light
         # and dark. Fails on serious or critical axe findings, console errors, CSP violations or other hosts.
         run: npm run check:a11y

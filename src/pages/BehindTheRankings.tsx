@@ -47,7 +47,7 @@ export const BehindTheRankings: React.FC<Props> = ({ categories, indicators, hre
           No country is simply the best. Every ranking depends on what is counted and how much each thing is made to
           matter, and each of the {critiques.length} indices behind the map has its own strengths and blind spots.
         </p>
-        <nav aria-label="On this page" className="bg-panel px-5 py-4 mt-4 lg:mt-0 font-sans text-[0.9375rem]">
+        <nav aria-label="On this page" className="wts-panel mt-4 lg:mt-0 font-sans text-[0.9375rem]">
           <p className="!my-0 font-semibold">On this page</p>
           <ul className="!my-1 !pl-0 !list-none grid gap-1 [&_a]:inline-flex [&_a]:items-center [&_a]:min-h-6">
             <li className="!my-0"><a href="#traps">Traps in country rankings</a></li>

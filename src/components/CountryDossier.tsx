@@ -66,7 +66,7 @@ export const CountryDossier: React.FC<Props> = ({
       {/* data-scroll: the static HTML's scroll position is carried over when the app takes over (main.tsx) */}
       <div className="flex-1 overflow-y-auto" data-scroll="dossier">
         {/* A div: inside the dialog a header element would be read as a second banner landmark */}
-        <div className="px-5 sm:px-7 pt-6 pb-5 bg-panel">
+        <div className="px-5 sm:px-7 pt-6 pb-5 border-b border-rule">
           <h1 id="dossier-title" tabIndex={-1} className="text-3xl pr-12 outline-hidden">
             {c.name}
             <span className="wts-visually-hidden">: </span>
