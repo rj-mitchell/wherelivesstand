@@ -4,7 +4,7 @@ The product decisions behind Where Lives Stand: what was decided, why, and when.
 [DESIGN.md](DESIGN.md), [DATA.md](DATA.md) and [URLS.md](URLS.md). Add new decisions at the end with the next number,
 and keep the numbers, since other documents refer to them.
 
-All of them are confirmed by the project's owner.
+Each says who decided: the owner, with the date, or the implementer, where the owner left the how to them.
 
 ### 1. Design
 
@@ -372,3 +372,69 @@ choice, not the owner’s:
   left out, and the methodology says the same.
 
 `MISSING_BEFORE` in `scripts/build_dataset.py` holds the rule, and `test/places.test.ts` checks it.
+
+### 31. Family kit 2.8.1 and the owner's new direction (the owner, 5 December 2026)
+
+The owner wants the family to feel like a talented developer doing interesting things, not like a government service,
+a think tank or a charity built from a template, and approved the playful touches below; accuracy about the figures
+and their sources comes first, and nothing makes fun of real people. What the owner decided on 5 December 2026:
+
+- Family kit 2.8.0 (now 2.8.1, which changes only the hub's link card): a lighter, larger look with no grey boxes.
+  The "Beta" tag sits beside the site's name and links to the report section of Corrections, in place of the strip
+  under the header; the report section's introduction starts "This site is still being improved." The footer's
+  links are About, Methodology, Use it, Corrections, Privacy, The small print and Source code, its licence paragraph
+  starts "Quote it, share it, use it: just say where it came from.", and it ends "Made by Rob Mitchell". CI's kit
+  job names 2.8.1.
+- Press is "Use it", at `/use-it`, opening with the family's paragraph ("Use it. Quote it, cite it, screenshot it
+  and share it …"). Terms and Accessibility are one short page, "The small print", at `/small-print`, with sections
+  `#terms` (and `#reuse`) and `#accessibility`. The old addresses, with or without a trailing slash or `.html`, are
+  sent there by a 301, keeping the query, which Cloudflare's own redirect handling was checked to do.
+- About is rewritten in the site's own words, without the headings every site shared, and credits Rob Mitchell with
+  a link to his note on the hub's About page.
+- The voice: warmer and plainer on the home page, About, Use it, The small print, Corrections, the 404 page and the
+  table's empty filter.
+- Something live on the home page, from figures the site already has: beside the rankings' heading and filter, the
+  newest changes to the figures with their dates, and a link to the corrections log.
+- The 404 page's own line, "This page ranks 186th of 185.", made from the count of ranked countries so it stays
+  true.
+- The table's filter: "UK", "Britain" and "Great Britain" find the United Kingdom (it had found Ukraine), "Holland"
+  the Netherlands, and England, Scotland, Wales and Northern Ireland the United Kingdom with the note "England isn’t
+  ranked on its own: the figures are for the United Kingdom." (for each nation). Its box says "For example, Norway",
+  and typing "Lumaya" says "Lumaya is fictional, so it isn’t ranked. You can run it, though: Understudy: Lumaya",
+  linking to the game.
+- "Shuffle the weights", by the presets: random weights, with the note "Random weights, not a recommendation. See how
+  far the order moves."
+- Presets: "Physical" is renamed and "Institutional" becomes "Rule of law", keeping their ids (`physical`,
+  `institutional`), so `?preset=` links still work; Institutional and Rights and liberties had nearly the same
+  weights and summaries, and are to be made genuinely different.
+- A hello for developers in every page's source, and `/humans.txt`, naming Rob Mitchell.
+- Where Countries Stand's country pages are linked without `.html` (its decision 46).
+
+The implementer's choices in carrying these out, which the owner may change:
+
+- "Physical" is "Fresh air and good weather" rather than "Fresh air and sunshine": the climate dimension measures
+  more than sunshine (mild days and nights, low mugginess, moderate rain, and sunshine), and the owner is
+  reconsidering the climate measure, so the name shouldn't promise one part of it.
+- Rule of law and Rights and liberties are now different starting points. Rule of law puts governance first, with
+  safety close behind ("Clean government, courts that work and safe streets first."; governance 100, safety 80,
+  economy 60, rights 45). Rights and liberties puts civil liberties first ("A free press, free elections and equal
+  rights first."; rights 100, governance 60, health 55, safety 45, economy 40). Before, both put rights (100) and
+  governance (95) first and the economy third, and their summaries differed by one word.
+- The live strip shows the newest two entries of `src/data/changes.ts` (Syria's and the Netherlands' corrected
+  governance figures, and Palestine's figures from before the war), which the Corrections log also reads; a "biggest
+  mover" needs an earlier copy of the figures that the site doesn't keep. `test/changes.test.ts` checks what each
+  entry says of the figures against the data. The strip sits beside the rankings, under the map and the weights,
+  because the map comes first (decision 6).
+- The filter also finds "US" and "USA" as the United States (which "us" in Russia and Australia had hidden), and its
+  empty state says what happened and what to try: "We can’t find a ranked country called “…”. Try part of the name,
+  or its three-letter code, such as NZL.", or that the place is under "Not ranked".
+- The shuffle sets each dial from 0 to 100 in steps of 5, never all at zero and never exactly a preset; the note
+  stays until the dials change. Nothing animates.
+- The Corrections page has no form (the site has no server), so the owner's thank-you line, "Every report is read by
+  a person, and spotting mistakes is how the record stays right.", follows the instructions for the email.
+- The family kit's description of the site says "186 countries" (its `projects.json`, in `head.html`'s link-card alt
+  text and in `site.webmanifest`). The kit's copy is kept unedited, so `scripts/postbuild.mjs` writes the count this
+  build ranks into the served pages and manifest. The link card's picture, `card.png`, still says 186 until the kit
+  redraws it.
+- The small print adds today's automated check to the accessibility testing record, and the terms' date moves to
+  5 December 2026, since their wording changed (nothing in them was dropped).
