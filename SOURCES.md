@@ -33,9 +33,9 @@ Grouped by dimension. “Lower is better” marks an indicator turned round for 
 | Indicator | Publisher | Data years | Countries | Lower is better | Goalposts (score 0 to 100) |
 |---|---|---|---|---|---|
 | [Corruption Perceptions Index 2025](https://www.transparency.org/en/cpi/2025) | Transparency International | 2025 | 179 |  | 13 to 80.55 Score 0 to 100 (higher is cleaner) |
-| [Rule of law (WGI)](https://www.worldbank.org/en/publication/worldwide-governance-indicators) | World Bank Worldwide Governance Indicators | 2017 to 2025 | 186 |  | −1.853 to 1.719 Estimate −2.5 to +2.5 |
-| [Government effectiveness (WGI)](https://www.worldbank.org/en/publication/worldwide-governance-indicators) | World Bank Worldwide Governance Indicators | 2017 to 2025 | 186 |  | −1.885 to 1.948 Estimate −2.5 to +2.5 |
-| [Regulatory quality (WGI)](https://www.worldbank.org/en/publication/worldwide-governance-indicators) | World Bank Worldwide Governance Indicators | 2017 to 2025 | 186 |  | −1.795 to 1.653 Estimate −2.5 to +2.5 |
+| [Rule of law (WGI)](https://www.worldbank.org/en/publication/worldwide-governance-indicators) | World Bank Worldwide Governance Indicators | 2025 | 186 |  | −1.853 to 1.719 Estimate −2.5 to +2.5 |
+| [Government effectiveness (WGI)](https://www.worldbank.org/en/publication/worldwide-governance-indicators) | World Bank Worldwide Governance Indicators | 2025 | 186 |  | −1.885 to 1.948 Estimate −2.5 to +2.5 |
+| [Regulatory quality (WGI)](https://www.worldbank.org/en/publication/worldwide-governance-indicators) | World Bank Worldwide Governance Indicators | 2025 | 186 |  | −1.837 to 1.653 Estimate −2.5 to +2.5 |
 | [Organised crime: resilience score](https://ocindex.net/) | Global Initiative Against Transnational Organized Crime | 2025 | 184 |  | 1.88 to 8 Score 1 to 10 (higher is more resilient) |
 
 ### Civil liberties and inclusion

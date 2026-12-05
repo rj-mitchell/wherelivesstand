@@ -485,6 +485,14 @@ export const Corrections: React.FC = () => (
     </p>
     <h2>Corrections log</h2>
     <p>
+      5 December 2026: Syria’s and the Netherlands’ governance figures were wrong. The World Bank’s data service filed
+      Taiwan’s Worldwide Governance Indicators under Syria’s code, and those of the former Netherlands Antilles (from
+      2017) under the Netherlands’, and we took them as given. So Syria’s rule of law, for example, showed as +1.20,
+      21st of 186 countries, where the World Bank gives Syria −1.81, and its governance score was 53.2 where it is
+      now 2.9. Both countries now show their own figures, and Taiwan’s page shows Taiwan’s. The build now stops when a
+      country’s governance figures disagree this far with Transparency International’s.
+    </p>
+    <p>
       19 November 2026: Kosovo’s Corruption Perceptions Index score and average working hours were left out, because
       Transparency International and the ILO give Kosovo a different code from the one the site uses. Both are now
       included, so 18 of the 34 indicators cover Kosovo, still too few to rank it. The pages of places that are not

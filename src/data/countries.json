@@ -51,21 +51,21 @@
     "raw": -1.2176,
     "formatted": "-1.22 WGI (2025)",
     "score": 17.8,
-    "rank": 161,
+    "rank": 160,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -0.8862,
     "formatted": "-0.89 WGI (2025)",
     "score": 26.1,
-    "rank": 157,
+    "rank": 156,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -1.2751,
     "formatted": "-1.28 WGI (2025)",
-    "score": 15.1,
-    "rank": 169,
+    "score": 16.1,
+    "rank": 168,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -247,7 +247,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 42.1,
-   "governance": 18.3,
+   "governance": 18.5,
    "rights": 32.8,
    "economy": 32.6,
    "health": 25.2,
@@ -341,21 +341,21 @@
     "raw": -0.4925,
     "formatted": "-0.49 WGI (2025)",
     "score": 38.1,
-    "rank": 115,
+    "rank": 114,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -0.3897,
     "formatted": "-0.39 WGI (2025)",
     "score": 39.0,
-    "rank": 120,
+    "rank": 119,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.4536,
     "formatted": "-0.45 WGI (2025)",
-    "score": 38.9,
-    "rank": 117,
+    "score": 39.6,
+    "rank": 116,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -530,7 +530,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 50.7,
-   "governance": 39.4,
+   "governance": 39.6,
    "rights": 53.6,
    "economy": 40.1,
    "health": 31.4,
@@ -630,8 +630,8 @@
    "wgi_regulatory_quality": {
     "raw": -1.4707,
     "formatted": "-1.47 WGI (2025)",
-    "score": 9.4,
-    "rank": 175,
+    "score": 10.5,
+    "rank": 174,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -778,7 +778,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 9.1,
-   "governance": 2.1,
+   "governance": 2.3,
    "rights": 6.3,
    "economy": null,
    "health": 19.8,
@@ -865,21 +865,21 @@
     "raw": -0.1749,
     "formatted": "-0.17 WGI (2025)",
     "score": 47.0,
-    "rank": 90,
+    "rank": 89,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": 0.1762,
     "formatted": "+0.18 WGI (2025)",
     "score": 53.8,
-    "rank": 82,
+    "rank": 81,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.1402,
     "formatted": "-0.14 WGI (2025)",
-    "score": 48.0,
-    "rank": 93,
+    "score": 48.6,
+    "rank": 92,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -1061,7 +1061,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 36.4,
-   "governance": 47.6,
+   "governance": 47.7,
    "rights": 27.8,
    "economy": 70.1,
    "health": 62.3,
@@ -1162,7 +1162,7 @@
     "raw": -1.3932,
     "formatted": "-1.39 WGI (2025)",
     "score": 12.8,
-    "rank": 174,
+    "rank": 173,
     "total": 186
    },
    "wgi_regulatory_quality": {
@@ -1425,21 +1425,21 @@
     "raw": 0.5287,
     "formatted": "+0.53 WGI (2025)",
     "score": 66.7,
-    "rank": 55,
+    "rank": 54,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -0.7485,
     "formatted": "-0.75 WGI (2025)",
     "score": 29.6,
-    "rank": 141,
+    "rank": 140,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.3399,
     "formatted": "-0.34 WGI (2025)",
-    "score": 42.2,
-    "rank": 108,
+    "score": 42.9,
+    "rank": 107,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -1593,7 +1593,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 67.2,
-   "governance": 47.6,
+   "governance": 47.7,
    "rights": 70.5,
    "economy": 69.5,
    "health": 38.2,
@@ -1687,21 +1687,21 @@
     "raw": -0.6414,
     "formatted": "-0.64 WGI (2025)",
     "score": 33.9,
-    "rank": 124,
+    "rank": 123,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -0.196,
     "formatted": "-0.20 WGI (2025)",
     "score": 44.1,
-    "rank": 109,
+    "rank": 108,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.5201,
     "formatted": "-0.52 WGI (2025)",
-    "score": 37.0,
-    "rank": 122,
+    "score": 37.7,
+    "rank": 121,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -1876,7 +1876,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 66.4,
-   "governance": 34.7,
+   "governance": 34.8,
    "rights": 28.0,
    "economy": 68.6,
    "health": 67.3,
@@ -1983,8 +1983,8 @@
    "wgi_regulatory_quality": {
     "raw": 0.5522,
     "formatted": "+0.55 WGI (2025)",
-    "score": 68.1,
-    "rank": 46,
+    "score": 68.5,
+    "rank": 45,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -2159,7 +2159,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 55.7,
-   "governance": 79.6,
+   "governance": 79.7,
    "rights": 88.9,
    "economy": 70.3,
    "health": 80.1,
@@ -2240,7 +2240,7 @@
    "wgi_regulatory_quality": {
     "raw": -0.7768,
     "formatted": "-0.78 WGI (2025)",
-    "score": 29.5
+    "score": 30.4
    },
    "organized_crime_resilience": {
     "raw": 5.54,
@@ -2348,7 +2348,7 @@
    "wgi_regulatory_quality": {
     "raw": -0.7313,
     "formatted": "-0.73 WGI (2025)",
-    "score": 30.8
+    "score": 31.7
    },
    "organized_crime_resilience": {
     "raw": 5.67,
@@ -2614,7 +2614,7 @@
     "raw": 0.7914,
     "formatted": "+0.79 WGI (2025)",
     "score": 74.0,
-    "rank": 35,
+    "rank": 34,
     "total": 186
    },
    "wgi_gov_effectiveness": {
@@ -2627,7 +2627,7 @@
    "wgi_regulatory_quality": {
     "raw": 1.006,
     "formatted": "+1.01 WGI (2025)",
-    "score": 81.2,
+    "score": 81.5,
     "rank": 26,
     "total": 186
    },
@@ -2810,7 +2810,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 28.0,
-   "governance": 78.8,
+   "governance": 78.9,
    "rights": 70.6,
    "economy": 79.7,
    "health": 83.0,
@@ -3229,7 +3229,7 @@
     "raw": 1.2681,
     "formatted": "+1.27 WGI (2025)",
     "score": 87.4,
-    "rank": 19,
+    "rank": 20,
     "total": 186
    },
    "wgi_gov_effectiveness": {
@@ -3242,7 +3242,7 @@
    "wgi_regulatory_quality": {
     "raw": 1.4606,
     "formatted": "+1.46 WGI (2025)",
-    "score": 94.4,
+    "score": 94.5,
     "rank": 12,
     "total": 186
    },
@@ -3519,7 +3519,7 @@
     "raw": 0.5434,
     "formatted": "+0.54 WGI (2025)",
     "score": 67.1,
-    "rank": 54,
+    "rank": 53,
     "total": 186
    },
    "wgi_gov_effectiveness": {
@@ -3532,7 +3532,7 @@
    "wgi_regulatory_quality": {
     "raw": 1.1743,
     "formatted": "+1.17 WGI (2025)",
-    "score": 86.1,
+    "score": 86.3,
     "rank": 20,
     "total": 186
    },
@@ -3809,21 +3809,21 @@
     "raw": -0.7884,
     "formatted": "-0.79 WGI (2025)",
     "score": 29.8,
-    "rank": 131,
+    "rank": 130,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -0.5959,
     "formatted": "-0.60 WGI (2025)",
     "score": 33.6,
-    "rank": 132,
+    "rank": 131,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.2817,
     "formatted": "-0.28 WGI (2025)",
-    "score": 43.9,
-    "rank": 104,
+    "score": 44.6,
+    "rank": 103,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -3998,7 +3998,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 33.2,
-   "governance": 37.0,
+   "governance": 37.1,
    "rights": 44.2,
    "economy": 71.4,
    "health": 67.2,
@@ -4092,21 +4092,21 @@
     "raw": -0.6705,
     "formatted": "-0.67 WGI (2025)",
     "score": 33.1,
-    "rank": 127,
+    "rank": 126,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -0.3112,
     "formatted": "-0.31 WGI (2025)",
     "score": 41.1,
-    "rank": 118,
+    "rank": 117,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.5935,
     "formatted": "-0.59 WGI (2025)",
-    "score": 34.8,
-    "rank": 127,
+    "score": 35.6,
+    "rank": 126,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -4288,7 +4288,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 35.6,
-   "governance": 31.2,
+   "governance": 31.4,
    "rights": 27.3,
    "economy": 49.7,
    "health": 29.3,
@@ -4382,14 +4382,14 @@
     "raw": -1.4173,
     "formatted": "-1.42 WGI (2025)",
     "score": 12.2,
-    "rank": 170,
+    "rank": 169,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -1.1548,
     "formatted": "-1.15 WGI (2025)",
     "score": 19.1,
-    "rank": 166,
+    "rank": 165,
     "total": 186
    },
    "wgi_regulatory_quality": {
@@ -4658,21 +4658,21 @@
     "raw": -0.8121,
     "formatted": "-0.81 WGI (2025)",
     "score": 29.1,
-    "rank": 133,
+    "rank": 132,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": 0.0289,
     "formatted": "+0.03 WGI (2025)",
     "score": 49.9,
-    "rank": 93,
+    "rank": 92,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.1719,
     "formatted": "-0.17 WGI (2025)",
-    "score": 47.1,
-    "rank": 97,
+    "score": 47.7,
+    "rank": 96,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -4847,7 +4847,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 32.7,
-   "governance": 37.3,
+   "governance": 37.5,
    "rights": 24.6,
    "economy": 62.8,
    "health": 71.5,
@@ -4941,21 +4941,21 @@
     "raw": -0.3911,
     "formatted": "-0.39 WGI (2025)",
     "score": 40.9,
-    "rank": 104,
+    "rank": 103,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -0.2846,
     "formatted": "-0.28 WGI (2025)",
     "score": 41.8,
-    "rank": 117,
+    "rank": 116,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.525,
     "formatted": "-0.52 WGI (2025)",
-    "score": 36.8,
-    "rank": 123,
+    "score": 37.6,
+    "rank": 122,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -5137,7 +5137,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 49.1,
-   "governance": 39.6,
+   "governance": 39.8,
    "rights": 38.9,
    "economy": 55.7,
    "health": 65.3,
@@ -5231,21 +5231,21 @@
     "raw": -0.3489,
     "formatted": "-0.35 WGI (2025)",
     "score": 42.1,
-    "rank": 102,
+    "rank": 101,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": 0.2342,
     "formatted": "+0.23 WGI (2025)",
     "score": 55.3,
-    "rank": 73,
+    "rank": 72,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.1776,
     "formatted": "-0.18 WGI (2025)",
-    "score": 46.9,
-    "rank": 98,
+    "score": 47.5,
+    "rank": 97,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -5413,7 +5413,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 50.1,
-   "governance": 47.6,
+   "governance": 47.7,
    "rights": 72.0,
    "economy": 76.0,
    "health": 57.1,
@@ -5493,21 +5493,21 @@
     "raw": 0.7743,
     "formatted": "+0.77 WGI (2025)",
     "score": 73.6,
-    "rank": 36,
+    "rank": 35,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -0.059,
     "formatted": "-0.06 WGI (2025)",
     "score": 47.6,
-    "rank": 99,
+    "rank": 98,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.2553,
     "formatted": "-0.26 WGI (2025)",
-    "score": 44.7,
-    "rank": 102,
+    "score": 45.3,
+    "rank": 101,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -5647,7 +5647,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 64.3,
-   "governance": 54.9,
+   "governance": 55.1,
    "rights": 44.0,
    "economy": 81.5,
    "health": 68.7,
@@ -5734,21 +5734,21 @@
     "raw": -0.6275,
     "formatted": "-0.63 WGI (2025)",
     "score": 34.3,
-    "rank": 119,
+    "rank": 118,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -0.8366,
     "formatted": "-0.84 WGI (2025)",
     "score": 27.4,
-    "rank": 150,
+    "rank": 149,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.4756,
     "formatted": "-0.48 WGI (2025)",
-    "score": 38.3,
-    "rank": 119,
+    "score": 39.0,
+    "rank": 118,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -5923,7 +5923,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 45.0,
-   "governance": 33.9,
+   "governance": 34.1,
    "rights": 39.9,
    "economy": 54.1,
    "health": 20.6,
@@ -6017,21 +6017,21 @@
     "raw": -0.6412,
     "formatted": "-0.64 WGI (2025)",
     "score": 33.9,
-    "rank": 123,
+    "rank": 122,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -0.5414,
     "formatted": "-0.54 WGI (2025)",
     "score": 35.1,
-    "rank": 128,
+    "rank": 127,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.7324,
     "formatted": "-0.73 WGI (2025)",
-    "score": 30.8,
-    "rank": 140,
+    "score": 31.6,
+    "rank": 139,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -6185,7 +6185,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 52.3,
-   "governance": 35.7,
+   "governance": 35.8,
    "rights": 68.0,
    "economy": 73.8,
    "health": 32.0,
@@ -6272,21 +6272,21 @@
     "raw": -0.1223,
     "formatted": "-0.12 WGI (2025)",
     "score": 48.5,
-    "rank": 84,
+    "rank": 83,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": 0.2623,
     "formatted": "+0.26 WGI (2025)",
     "score": 56.0,
-    "rank": 69,
+    "rank": 68,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": 0.1244,
     "formatted": "+0.12 WGI (2025)",
-    "score": 55.7,
-    "rank": 71,
+    "score": 56.2,
+    "rank": 70,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -6461,7 +6461,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 28.6,
-   "governance": 48.0,
+   "governance": 48.1,
    "rights": 55.7,
    "economy": 74.3,
    "health": 75.1,
@@ -6555,21 +6555,21 @@
     "raw": -0.5712,
     "formatted": "-0.57 WGI (2025)",
     "score": 35.9,
-    "rank": 117,
+    "rank": 116,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -0.2555,
     "formatted": "-0.26 WGI (2025)",
     "score": 42.5,
-    "rank": 116,
+    "rank": 115,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.4937,
     "formatted": "-0.49 WGI (2025)",
-    "score": 37.7,
-    "rank": 121,
+    "score": 38.5,
+    "rank": 120,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -6751,7 +6751,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 40.4,
-   "governance": 38.7,
+   "governance": 38.9,
    "rights": 41.7,
    "economy": 51.6,
    "health": 26.6,
@@ -6845,21 +6845,21 @@
     "raw": -1.2229,
     "formatted": "-1.22 WGI (2025)",
     "score": 17.6,
-    "rank": 162,
+    "rank": 161,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -0.6865,
     "formatted": "-0.69 WGI (2025)",
     "score": 31.3,
-    "rank": 138,
+    "rank": 137,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.8038,
     "formatted": "-0.80 WGI (2025)",
-    "score": 28.7,
-    "rank": 147,
+    "score": 29.6,
+    "rank": 146,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -7034,7 +7034,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 60.6,
-   "governance": 19.5,
+   "governance": 19.6,
    "rights": 21.1,
    "economy": 47.2,
    "health": 56.2,
@@ -7091,6 +7091,21 @@
     "raw": 68.0,
     "formatted": "68 / 100 (2025)",
     "score": 81.4
+   },
+   "wgi_rule_of_law": {
+    "raw": 1.201,
+    "formatted": "+1.20 WGI (2025)",
+    "score": 85.5
+   },
+   "wgi_gov_effectiveness": {
+    "raw": 1.5112,
+    "formatted": "+1.51 WGI (2025)",
+    "score": 88.6
+   },
+   "wgi_regulatory_quality": {
+    "raw": 1.1955,
+    "formatted": "+1.20 WGI (2025)",
+    "score": 86.9
    },
    "atlas_economic_complexity": {
     "raw": 1.621,
@@ -7154,9 +7169,9 @@
    "climate": null,
    "environment": null
   },
-  "coverage": "12/34",
+  "coverage": "15/34",
   "rawFacts": {
-   "note": "Only 12 of 34 indices cover Taiwan, too few to rank it fairly."
+   "note": "Only 15 of 34 indices cover Taiwan, too few to rank it fairly."
   }
  },
  "SYR": {
@@ -7201,24 +7216,24 @@
     "total": 179
    },
    "wgi_rule_of_law": {
-    "raw": 1.201,
-    "formatted": "+1.20 WGI (2025)",
-    "score": 85.5,
-    "rank": 21,
+    "raw": -1.8144,
+    "formatted": "-1.81 WGI (2025)",
+    "score": 1.1,
+    "rank": 180,
     "total": 186
    },
    "wgi_gov_effectiveness": {
-    "raw": 1.5112,
-    "formatted": "+1.51 WGI (2025)",
-    "score": 88.6,
-    "rank": 16,
+    "raw": -1.5862,
+    "formatted": "-1.59 WGI (2025)",
+    "score": 7.8,
+    "rank": 177,
     "total": 186
    },
    "wgi_regulatory_quality": {
-    "raw": 1.1955,
-    "formatted": "+1.20 WGI (2025)",
-    "score": 86.7,
-    "rank": 19,
+    "raw": -1.8105,
+    "formatted": "-1.81 WGI (2025)",
+    "score": 0.7,
+    "rank": 181,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -7365,7 +7380,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 11.9,
-   "governance": 53.2,
+   "governance": 2.9,
    "rights": 13.5,
    "economy": 53.4,
    "health": 42.7,
@@ -8039,21 +8054,21 @@
     "raw": -0.7794,
     "formatted": "-0.78 WGI (2025)",
     "score": 30.1,
-    "rank": 130,
+    "rank": 129,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -0.8396,
     "formatted": "-0.84 WGI (2025)",
     "score": 27.3,
-    "rank": 151,
+    "rank": 150,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.6761,
     "formatted": "-0.68 WGI (2025)",
-    "score": 32.5,
-    "rank": 135,
+    "score": 33.3,
+    "rank": 134,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -8228,7 +8243,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 48.4,
-   "governance": 25.3,
+   "governance": 25.4,
    "rights": 32.0,
    "economy": 37.4,
    "health": 38.3,
@@ -8315,21 +8330,21 @@
     "raw": -0.2174,
     "formatted": "-0.22 WGI (2025)",
     "score": 45.8,
-    "rank": 93,
+    "rank": 92,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -0.0116,
     "formatted": "-0.01 WGI (2025)",
     "score": 48.9,
-    "rank": 95,
+    "rank": 94,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.7955,
     "formatted": "-0.80 WGI (2025)",
-    "score": 29.0,
-    "rank": 146,
+    "score": 29.8,
+    "rank": 145,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -8490,7 +8505,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 41.4,
-   "governance": 36.4,
+   "governance": 36.5,
    "rights": 78.5,
    "economy": 60.5,
    "health": 52.8,
@@ -8831,8 +8846,8 @@
    "wgi_regulatory_quality": {
     "raw": -1.7438,
     "formatted": "-1.74 WGI (2025)",
-    "score": 1.5,
-    "rank": 181,
+    "score": 2.7,
+    "rank": 180,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -9000,7 +9015,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 20.8,
-   "governance": 1.8,
+   "governance": 2.0,
    "rights": 11.5,
    "economy": 20.6,
    "health": 17.9,
@@ -9094,21 +9109,21 @@
     "raw": -0.2073,
     "formatted": "-0.21 WGI (2025)",
     "score": 46.1,
-    "rank": 92,
+    "rank": 91,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -0.1286,
     "formatted": "-0.13 WGI (2025)",
     "score": 45.8,
-    "rank": 103,
+    "rank": 102,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.3037,
     "formatted": "-0.30 WGI (2025)",
-    "score": 43.3,
-    "rank": 106,
+    "score": 43.9,
+    "rank": 105,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -9290,7 +9305,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 50.0,
-   "governance": 39.5,
+   "governance": 39.7,
    "rights": 57.1,
    "economy": 61.1,
    "health": 71.4,
@@ -9397,8 +9412,8 @@
    "wgi_regulatory_quality": {
     "raw": 0.4193,
     "formatted": "+0.42 WGI (2025)",
-    "score": 64.2,
-    "rank": 51,
+    "score": 64.7,
+    "rank": 50,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -9580,7 +9595,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 61.8,
-   "governance": 71.9,
+   "governance": 72.0,
    "rights": 89.5,
    "economy": 77.9,
    "health": 92.8,
@@ -9687,7 +9702,7 @@
    "wgi_regulatory_quality": {
     "raw": 1.0028,
     "formatted": "+1.00 WGI (2025)",
-    "score": 81.1,
+    "score": 81.4,
     "rank": 27,
     "total": 186
    },
@@ -9964,21 +9979,21 @@
     "raw": 0.0408,
     "formatted": "+0.04 WGI (2025)",
     "score": 53.0,
-    "rank": 76,
+    "rank": 75,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -0.023,
     "formatted": "-0.02 WGI (2025)",
     "score": 48.6,
-    "rank": 96,
+    "rank": 95,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.0682,
     "formatted": "-0.07 WGI (2025)",
-    "score": 50.1,
-    "rank": 86,
+    "score": 50.7,
+    "rank": 85,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -10160,7 +10175,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 17.6,
-   "governance": 51.0,
+   "governance": 51.1,
    "rights": 79.2,
    "economy": 35.4,
    "health": 48.1,
@@ -10260,8 +10275,8 @@
    "wgi_regulatory_quality": {
     "raw": -1.7048,
     "formatted": "-1.70 WGI (2025)",
-    "score": 2.6,
-    "rank": 180,
+    "score": 3.8,
+    "rank": 179,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -10415,7 +10430,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 16.4,
-   "governance": 0.5,
+   "governance": 0.8,
    "rights": 22.1,
    "economy": 38.7,
    "health": 0.0,
@@ -10495,21 +10510,21 @@
     "raw": 0.1793,
     "formatted": "+0.18 WGI (2025)",
     "score": 56.9,
-    "rank": 73,
+    "rank": 72,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -0.845,
     "formatted": "-0.85 WGI (2025)",
     "score": 27.1,
-    "rank": 152,
+    "rank": 151,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.9512,
     "formatted": "-0.95 WGI (2025)",
-    "score": 24.5,
-    "rank": 158,
+    "score": 25.4,
+    "rank": 157,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -10649,7 +10664,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 45.0,
-   "governance": 40.1,
+   "governance": 40.3,
    "rights": 63.6,
    "economy": null,
    "health": 30.2,
@@ -10743,21 +10758,21 @@
     "raw": 0.4505,
     "formatted": "+0.45 WGI (2025)",
     "score": 64.5,
-    "rank": 58,
+    "rank": 57,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": 0.5819,
     "formatted": "+0.58 WGI (2025)",
     "score": 64.4,
-    "rank": 51,
+    "rank": 50,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": 0.38,
     "formatted": "+0.38 WGI (2025)",
-    "score": 63.1,
-    "rank": 55,
+    "score": 63.5,
+    "rank": 54,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -11046,8 +11061,8 @@
    "wgi_regulatory_quality": {
     "raw": 0.6605,
     "formatted": "+0.66 WGI (2025)",
-    "score": 71.2,
-    "rank": 40,
+    "score": 71.6,
+    "rank": 39,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -11323,7 +11338,7 @@
     "raw": 1.4892,
     "formatted": "+1.49 WGI (2025)",
     "score": 93.6,
-    "rank": 14,
+    "rank": 15,
     "total": 186
    },
    "wgi_gov_effectiveness": {
@@ -11599,21 +11614,21 @@
     "raw": -0.8428,
     "formatted": "-0.84 WGI (2025)",
     "score": 28.3,
-    "rank": 134,
+    "rank": 133,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -0.9305,
     "formatted": "-0.93 WGI (2025)",
     "score": 24.9,
-    "rank": 161,
+    "rank": 160,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -1.1035,
     "formatted": "-1.10 WGI (2025)",
-    "score": 20.1,
-    "rank": 161,
+    "score": 21.0,
+    "rank": 160,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -11788,7 +11803,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 48.4,
-   "governance": 27.9,
+   "governance": 28.1,
    "rights": 55.2,
    "economy": 57.4,
    "health": 9.6,
@@ -11875,7 +11890,7 @@
     "raw": 0.5779,
     "formatted": "+0.58 WGI (2025)",
     "score": 68.1,
-    "rank": 48,
+    "rank": 47,
     "total": 186
    },
    "wgi_gov_effectiveness": {
@@ -11888,8 +11903,8 @@
    "wgi_regulatory_quality": {
     "raw": 0.3148,
     "formatted": "+0.31 WGI (2025)",
-    "score": 61.2,
-    "rank": 60,
+    "score": 61.7,
+    "rank": 59,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -12050,7 +12065,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 62.6,
-   "governance": 67.4,
+   "governance": 67.5,
    "rights": 81.5,
    "economy": 70.4,
    "health": 74.7,
@@ -12144,21 +12159,21 @@
     "raw": -0.3213,
     "formatted": "-0.32 WGI (2025)",
     "score": 42.9,
-    "rank": 99,
+    "rank": 98,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": 0.0328,
     "formatted": "+0.03 WGI (2025)",
     "score": 50.0,
-    "rank": 92,
+    "rank": 91,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": 0.0572,
     "formatted": "+0.06 WGI (2025)",
-    "score": 53.7,
-    "rank": 75,
+    "score": 54.3,
+    "rank": 74,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -12340,7 +12355,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 59.2,
-   "governance": 45.2,
+   "governance": 45.3,
    "rights": 61.3,
    "economy": 72.6,
    "health": 75.0,
@@ -12434,21 +12449,21 @@
     "raw": -0.1927,
     "formatted": "-0.19 WGI (2025)",
     "score": 46.5,
-    "rank": 91,
+    "rank": 90,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": 0.2506,
     "formatted": "+0.25 WGI (2025)",
     "score": 55.7,
-    "rank": 72,
+    "rank": 71,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.2631,
     "formatted": "-0.26 WGI (2025)",
-    "score": 44.4,
-    "rank": 103,
+    "score": 45.1,
+    "rank": 102,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -12630,7 +12645,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 55.2,
-   "governance": 52.2,
+   "governance": 52.3,
    "rights": 54.0,
    "economy": 49.5,
    "health": 22.9,
@@ -12724,21 +12739,21 @@
     "raw": 0.2737,
     "formatted": "+0.27 WGI (2025)",
     "score": 59.5,
-    "rank": 66,
+    "rank": 65,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": 0.7395,
     "formatted": "+0.74 WGI (2025)",
     "score": 68.5,
-    "rank": 46,
+    "rank": 45,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": 0.6695,
     "formatted": "+0.67 WGI (2025)",
-    "score": 71.5,
-    "rank": 39,
+    "score": 71.8,
+    "rank": 38,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -12979,21 +12994,21 @@
     "raw": -0.4536,
     "formatted": "-0.45 WGI (2025)",
     "score": 39.2,
-    "rank": 108,
+    "rank": 107,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -0.7661,
     "formatted": "-0.77 WGI (2025)",
     "score": 29.2,
-    "rank": 143,
+    "rank": 142,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.939,
     "formatted": "-0.94 WGI (2025)",
-    "score": 24.8,
-    "rank": 156,
+    "score": 25.7,
+    "rank": 155,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -13147,7 +13162,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 81.5,
-   "governance": 37.6,
+   "governance": 37.8,
    "rights": 61.8,
    "economy": 46.3,
    "health": 48.8,
@@ -13218,7 +13233,7 @@
    "wgi_regulatory_quality": {
     "raw": 0.8501,
     "formatted": "+0.85 WGI (2025)",
-    "score": 76.7
+    "score": 77.0
    },
    "organized_crime_resilience": {
     "raw": 5.29,
@@ -13332,14 +13347,14 @@
     "raw": 0.2026,
     "formatted": "+0.20 WGI (2025)",
     "score": 54.5,
-    "rank": 77,
+    "rank": 76,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.0756,
     "formatted": "-0.08 WGI (2025)",
-    "score": 49.9,
-    "rank": 87,
+    "score": 50.5,
+    "rank": 86,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -13465,7 +13480,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 59.0,
-   "governance": 62.9,
+   "governance": 63.0,
    "rights": 50.2,
    "economy": 63.3,
    "health": 56.5,
@@ -13552,21 +13567,21 @@
     "raw": 0.5779,
     "formatted": "+0.58 WGI (2025)",
     "score": 68.1,
-    "rank": 49,
+    "rank": 48,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": 0.2222,
     "formatted": "+0.22 WGI (2025)",
     "score": 55.0,
-    "rank": 74,
+    "rank": 73,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": 0.1245,
     "formatted": "+0.12 WGI (2025)",
-    "score": 55.7,
-    "rank": 70,
+    "score": 56.2,
+    "rank": 69,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -13671,7 +13686,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 55.7,
-   "governance": 62.1,
+   "governance": 62.2,
    "rights": null,
    "economy": null,
    "health": 68.0,
@@ -13758,21 +13773,21 @@
     "raw": 0.5678,
     "formatted": "+0.57 WGI (2025)",
     "score": 67.8,
-    "rank": 52,
+    "rank": 51,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": 0.32,
     "formatted": "+0.32 WGI (2025)",
     "score": 57.5,
-    "rank": 67,
+    "rank": 66,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": 0.221,
     "formatted": "+0.22 WGI (2025)",
-    "score": 58.5,
-    "rank": 65,
+    "score": 59.0,
+    "rank": 64,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -13898,7 +13913,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 50.4,
-   "governance": 62.3,
+   "governance": 62.4,
    "rights": null,
    "economy": 58.2,
    "health": 55.9,
@@ -13974,7 +13989,7 @@
    "wgi_regulatory_quality": {
     "raw": 0.5832,
     "formatted": "+0.58 WGI (2025)",
-    "score": 69.0
+    "score": 69.3
    },
    "organized_crime_resilience": {
     "raw": 5.38,
@@ -14105,21 +14120,21 @@
     "raw": 0.0981,
     "formatted": "+0.10 WGI (2025)",
     "score": 54.6,
-    "rank": 74,
+    "rank": 73,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": 0.3615,
     "formatted": "+0.36 WGI (2025)",
     "score": 58.6,
-    "rank": 64,
+    "rank": 63,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": 0.2546,
     "formatted": "+0.25 WGI (2025)",
-    "score": 59.4,
-    "rank": 64,
+    "score": 59.9,
+    "rank": 63,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -14294,7 +14309,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 58.2,
-   "governance": 58.0,
+   "governance": 58.1,
    "rights": 30.5,
    "economy": 51.3,
    "health": 35.2,
@@ -14388,21 +14403,21 @@
     "raw": -1.2725,
     "formatted": "-1.27 WGI (2025)",
     "score": 16.3,
-    "rank": 166,
+    "rank": 165,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -0.5007,
     "formatted": "-0.50 WGI (2025)",
     "score": 36.1,
-    "rank": 126,
+    "rank": 125,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -1.1954,
     "formatted": "-1.20 WGI (2025)",
-    "score": 17.4,
-    "rank": 164,
+    "score": 18.4,
+    "rank": 163,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -14577,7 +14592,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 21.2,
-   "governance": 21.7,
+   "governance": 21.9,
    "rights": 27.0,
    "economy": 78.2,
    "health": 72.9,
@@ -14671,21 +14686,21 @@
     "raw": 0.2971,
     "formatted": "+0.30 WGI (2025)",
     "score": 60.2,
-    "rank": 63,
+    "rank": 62,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": 0.3709,
     "formatted": "+0.37 WGI (2025)",
     "score": 58.9,
-    "rank": 63,
+    "rank": 62,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": 0.2687,
     "formatted": "+0.27 WGI (2025)",
-    "score": 59.9,
-    "rank": 62,
+    "score": 60.3,
+    "rank": 61,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -14961,7 +14976,7 @@
     "raw": 0.5631,
     "formatted": "+0.56 WGI (2025)",
     "score": 67.6,
-    "rank": 53,
+    "rank": 52,
     "total": 186
    },
    "wgi_gov_effectiveness": {
@@ -14974,7 +14989,7 @@
    "wgi_regulatory_quality": {
     "raw": 0.9978,
     "formatted": "+1.00 WGI (2025)",
-    "score": 81.0,
+    "score": 81.2,
     "rank": 29,
     "total": 186
    },
@@ -15257,8 +15272,8 @@
    "wgi_regulatory_quality": {
     "raw": 0.5608,
     "formatted": "+0.56 WGI (2025)",
-    "score": 68.3,
-    "rank": 45,
+    "score": 68.7,
+    "rank": 44,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -15534,7 +15549,7 @@
     "raw": 0.5689,
     "formatted": "+0.57 WGI (2025)",
     "score": 67.8,
-    "rank": 51,
+    "rank": 50,
     "total": 186
    },
    "wgi_gov_effectiveness": {
@@ -15547,8 +15562,8 @@
    "wgi_regulatory_quality": {
     "raw": 0.7887,
     "formatted": "+0.79 WGI (2025)",
-    "score": 74.9,
-    "rank": 36,
+    "score": 75.2,
+    "rank": 35,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -15730,7 +15745,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 65.6,
-   "governance": 68.1,
+   "governance": 68.2,
    "rights": 81.6,
    "economy": 85.2,
    "health": 86.2,
@@ -15824,21 +15839,21 @@
     "raw": -0.4709,
     "formatted": "-0.47 WGI (2025)",
     "score": 38.7,
-    "rank": 112,
+    "rank": 111,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": 0.1947,
     "formatted": "+0.19 WGI (2025)",
     "score": 54.3,
-    "rank": 79,
+    "rank": 78,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": 0.172,
     "formatted": "+0.17 WGI (2025)",
-    "score": 57.1,
-    "rank": 69,
+    "score": 57.6,
+    "rank": 68,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -16020,7 +16035,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 34.8,
-   "governance": 44.1,
+   "governance": 44.2,
    "rights": 51.5,
    "economy": 67.1,
    "health": 52.1,
@@ -16114,21 +16129,21 @@
     "raw": -0.6585,
     "formatted": "-0.66 WGI (2025)",
     "score": 33.4,
-    "rank": 126,
+    "rank": 125,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -0.1436,
     "formatted": "-0.14 WGI (2025)",
     "score": 45.4,
-    "rank": 104,
+    "rank": 103,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": 0.1193,
     "formatted": "+0.12 WGI (2025)",
-    "score": 55.5,
-    "rank": 72,
+    "score": 56.1,
+    "rank": 71,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -16310,7 +16325,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 32.9,
-   "governance": 40.3,
+   "governance": 40.5,
    "rights": 66.0,
    "economy": 60.5,
    "health": 66.0,
@@ -16404,21 +16419,21 @@
     "raw": -0.6311,
     "formatted": "-0.63 WGI (2025)",
     "score": 34.2,
-    "rank": 121,
+    "rank": 120,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -0.2278,
     "formatted": "-0.23 WGI (2025)",
     "score": 43.2,
-    "rank": 111,
+    "rank": 110,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.0295,
     "formatted": "-0.03 WGI (2025)",
-    "score": 51.2,
-    "rank": 83,
+    "score": 51.8,
+    "rank": 82,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -16600,7 +16615,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 40.3,
-   "governance": 33.6,
+   "governance": 33.7,
    "rights": 62.2,
    "economy": 57.2,
    "health": 60.8,
@@ -16687,21 +16702,21 @@
     "raw": -0.5726,
     "formatted": "-0.57 WGI (2025)",
     "score": 35.8,
-    "rank": 118,
+    "rank": 117,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -0.7104,
     "formatted": "-0.71 WGI (2025)",
     "score": 30.6,
-    "rank": 140,
+    "rank": 139,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.6137,
     "formatted": "-0.61 WGI (2025)",
-    "score": 34.3,
-    "rank": 128,
+    "score": 35.0,
+    "rank": 127,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -16862,7 +16877,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 35.5,
-   "governance": 28.3,
+   "governance": 28.5,
    "rights": 53.8,
    "economy": 41.8,
    "health": 21.4,
@@ -16956,21 +16971,21 @@
     "raw": -0.3031,
     "formatted": "-0.30 WGI (2025)",
     "score": 43.4,
-    "rank": 96,
+    "rank": 95,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": 0.2168,
     "formatted": "+0.22 WGI (2025)",
     "score": 54.8,
-    "rank": 75,
+    "rank": 74,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.1213,
     "formatted": "-0.12 WGI (2025)",
-    "score": 48.5,
-    "rank": 92,
+    "score": 49.2,
+    "rank": 91,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -17145,7 +17160,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 38.5,
-   "governance": 44.5,
+   "governance": 44.6,
    "rights": 70.4,
    "economy": 64.5,
    "health": 70.9,
@@ -17225,14 +17240,14 @@
     "raw": 0.1036,
     "formatted": "+0.10 WGI (2025)",
     "score": 51.9,
-    "rank": 88,
+    "rank": 87,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": 0.445,
     "formatted": "+0.45 WGI (2025)",
-    "score": 65.0,
-    "rank": 49,
+    "score": 65.4,
+    "rank": 48,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -17337,7 +17352,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 65.8,
-   "governance": 63.5,
+   "governance": 63.6,
    "rights": null,
    "economy": null,
    "health": 66.2,
@@ -17402,21 +17417,21 @@
     "raw": -1.0666,
     "formatted": "-1.07 WGI (2025)",
     "score": 22.0,
-    "rank": 150,
+    "rank": 149,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -0.606,
     "formatted": "-0.61 WGI (2025)",
     "score": 33.4,
-    "rank": 134,
+    "rank": 133,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.9179,
     "formatted": "-0.92 WGI (2025)",
-    "score": 25.4,
-    "rank": 154,
+    "score": 26.3,
+    "rank": 153,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -17598,7 +17613,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 25.9,
-   "governance": 27.4,
+   "governance": 27.6,
    "rights": 23.3,
    "economy": 51.9,
    "health": 22.9,
@@ -17692,21 +17707,21 @@
     "raw": 0.5019,
     "formatted": "+0.50 WGI (2025)",
     "score": 65.9,
-    "rank": 56,
+    "rank": 55,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": 0.3805,
     "formatted": "+0.38 WGI (2025)",
     "score": 59.1,
-    "rank": 62,
+    "rank": 61,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": 0.6927,
     "formatted": "+0.69 WGI (2025)",
-    "score": 72.2,
-    "rank": 37,
+    "score": 72.5,
+    "rank": 36,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -17981,7 +17996,7 @@
    "wgi_regulatory_quality": {
     "raw": 1.5855,
     "formatted": "+1.59 WGI (2025)",
-    "score": 98.0,
+    "score": 98.1,
     "rank": 10,
     "total": 186
    },
@@ -18251,14 +18266,14 @@
     "raw": -1.4863,
     "formatted": "-1.49 WGI (2025)",
     "score": 10.3,
-    "rank": 172,
+    "rank": 171,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -1.3241,
     "formatted": "-1.32 WGI (2025)",
     "score": 14.6,
-    "rank": 172,
+    "rank": 171,
     "total": 186
    },
    "wgi_regulatory_quality": {
@@ -18471,21 +18486,21 @@
     "raw": -0.9515,
     "formatted": "-0.95 WGI (2025)",
     "score": 25.2,
-    "rank": 141,
+    "rank": 140,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -0.9134,
     "formatted": "-0.91 WGI (2025)",
     "score": 25.3,
-    "rank": 160,
+    "rank": 159,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.6455,
     "formatted": "-0.65 WGI (2025)",
-    "score": 33.3,
-    "rank": 132,
+    "score": 34.1,
+    "rank": 131,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -18667,7 +18682,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 21.3,
-   "governance": 32.3,
+   "governance": 32.5,
    "rights": 45.6,
    "economy": 60.6,
    "health": 16.6,
@@ -18754,21 +18769,21 @@
     "raw": -1.1271,
     "formatted": "-1.13 WGI (2025)",
     "score": 20.3,
-    "rank": 153,
+    "rank": 152,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -0.8645,
     "formatted": "-0.86 WGI (2025)",
     "score": 26.6,
-    "rank": 155,
+    "rank": 154,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.7658,
     "formatted": "-0.77 WGI (2025)",
-    "score": 29.8,
-    "rank": 143,
+    "score": 30.7,
+    "rank": 142,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -18936,7 +18951,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 33.0,
-   "governance": 24.2,
+   "governance": 24.4,
    "rights": 44.2,
    "economy": 54.4,
    "health": 2.1,
@@ -19030,21 +19045,21 @@
     "raw": -1.5862,
     "formatted": "-1.59 WGI (2025)",
     "score": 7.5,
-    "rank": 174,
+    "rank": 173,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -0.8939,
     "formatted": "-0.89 WGI (2025)",
     "score": 25.9,
-    "rank": 158,
+    "rank": 157,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.943,
     "formatted": "-0.94 WGI (2025)",
-    "score": 24.7,
-    "rank": 157,
+    "score": 25.6,
+    "rank": 156,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -19205,7 +19220,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 33.9,
-   "governance": 12.3,
+   "governance": 12.5,
    "rights": 21.3,
    "economy": 53.6,
    "health": 61.5,
@@ -19299,7 +19314,7 @@
     "raw": 1.656,
     "formatted": "+1.66 WGI (2025)",
     "score": 98.2,
-    "rank": 7,
+    "rank": 8,
     "total": 186
    },
    "wgi_gov_effectiveness": {
@@ -19622,24 +19637,24 @@
     "total": 179
    },
    "wgi_rule_of_law": {
-    "raw": 0.8054,
-    "formatted": "+0.81 WGI (2017)",
-    "score": 74.4,
-    "rank": 34,
+    "raw": 1.6733,
+    "formatted": "+1.67 WGI (2025)",
+    "score": 98.7,
+    "rank": 7,
     "total": 186
    },
    "wgi_gov_effectiveness": {
-    "raw": 0.7529,
-    "formatted": "+0.75 WGI (2017)",
-    "score": 68.8,
-    "rank": 45,
+    "raw": 1.7402,
+    "formatted": "+1.74 WGI (2025)",
+    "score": 94.6,
+    "rank": 12,
     "total": 186
    },
    "wgi_regulatory_quality": {
-    "raw": 0.9241,
-    "formatted": "+0.92 WGI (2017)",
-    "score": 78.9,
-    "rank": 33,
+    "raw": 1.4373,
+    "formatted": "+1.44 WGI (2025)",
+    "score": 93.8,
+    "rank": 14,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -19821,7 +19836,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 71.1,
-   "governance": 81.8,
+   "governance": 94.8,
    "rights": 93.0,
    "economy": 93.3,
    "health": 91.4,
@@ -19965,21 +19980,21 @@
     "raw": -0.3063,
     "formatted": "-0.31 WGI (2025)",
     "score": 43.3,
-    "rank": 97,
+    "rank": 96,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -0.7696,
     "formatted": "-0.77 WGI (2025)",
     "score": 29.1,
-    "rank": 144,
+    "rank": 143,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.6534,
     "formatted": "-0.65 WGI (2025)",
-    "score": 33.1,
-    "rank": 133,
+    "score": 33.9,
+    "rank": 132,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -20154,7 +20169,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 40.4,
-   "governance": 33.9,
+   "governance": 34.0,
    "rights": 62.5,
    "economy": 57.0,
    "health": 41.1,
@@ -20225,7 +20240,7 @@
    "wgi_regulatory_quality": {
     "raw": -0.5761,
     "formatted": "-0.58 WGI (2025)",
-    "score": 35.4
+    "score": 36.1
    },
    "organized_crime_resilience": {
     "raw": 4.83,
@@ -20356,21 +20371,21 @@
     "raw": 0.3763,
     "formatted": "+0.38 WGI (2025)",
     "score": 62.4,
-    "rank": 62,
+    "rank": 61,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": 0.1006,
     "formatted": "+0.10 WGI (2025)",
     "score": 51.8,
-    "rank": 90,
+    "rank": 89,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": 0.0723,
     "formatted": "+0.07 WGI (2025)",
-    "score": 54.2,
-    "rank": 74,
+    "score": 54.7,
+    "rank": 73,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -20545,7 +20560,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 45.8,
-   "governance": 52.3,
+   "governance": 52.4,
    "rights": 68.2,
    "economy": 28.8,
    "health": 36.4,
@@ -20632,21 +20647,21 @@
     "raw": -1.1777,
     "formatted": "-1.18 WGI (2025)",
     "score": 18.9,
-    "rank": 156,
+    "rank": 155,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -0.8084,
     "formatted": "-0.81 WGI (2025)",
     "score": 28.1,
-    "rank": 149,
+    "rank": 148,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.7604,
     "formatted": "-0.76 WGI (2025)",
-    "score": 30.0,
-    "rank": 142,
+    "score": 30.8,
+    "rank": 141,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -20828,7 +20843,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 22.7,
-   "governance": 22.2,
+   "governance": 22.4,
    "rights": 44.2,
    "economy": 41.0,
    "health": 15.7,
@@ -20922,21 +20937,21 @@
     "raw": -0.341,
     "formatted": "-0.34 WGI (2025)",
     "score": 42.3,
-    "rank": 101,
+    "rank": 100,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": 0.1765,
     "formatted": "+0.18 WGI (2025)",
     "score": 53.8,
-    "rank": 81,
+    "rank": 80,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.0179,
     "formatted": "-0.02 WGI (2025)",
-    "score": 51.5,
-    "rank": 81,
+    "score": 52.1,
+    "rank": 80,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -21104,7 +21119,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 46.5,
-   "governance": 46.3,
+   "governance": 46.5,
    "rights": 34.7,
    "economy": 56.3,
    "health": 54.7,
@@ -21226,21 +21241,21 @@
     "raw": 0.2082,
     "formatted": "+0.21 WGI (2025)",
     "score": 57.7,
-    "rank": 69,
+    "rank": 68,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": 0.471,
     "formatted": "+0.47 WGI (2025)",
     "score": 61.5,
-    "rank": 55,
+    "rank": 54,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": 0.2093,
     "formatted": "+0.21 WGI (2025)",
-    "score": 58.1,
-    "rank": 67,
+    "score": 58.6,
+    "rank": 66,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -21415,7 +21430,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 59.7,
-   "governance": 54.9,
+   "governance": 55.0,
    "rights": 73.1,
    "economy": 57.5,
    "health": 79.8,
@@ -21509,21 +21524,21 @@
     "raw": -0.1159,
     "formatted": "-0.12 WGI (2025)",
     "score": 48.6,
-    "rank": 83,
+    "rank": 82,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -0.2056,
     "formatted": "-0.21 WGI (2025)",
     "score": 43.8,
-    "rank": 110,
+    "rank": 109,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.0493,
     "formatted": "-0.05 WGI (2025)",
-    "score": 50.6,
-    "rank": 84,
+    "score": 51.2,
+    "rank": 83,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -21705,7 +21720,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 62.6,
-   "governance": 45.1,
+   "governance": 45.2,
    "rights": 65.0,
    "economy": 52.0,
    "health": 60.2,
@@ -21799,21 +21814,21 @@
     "raw": -0.1527,
     "formatted": "-0.15 WGI (2025)",
     "score": 47.6,
-    "rank": 89,
+    "rank": 88,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": 0.2142,
     "formatted": "+0.21 WGI (2025)",
     "score": 54.8,
-    "rank": 76,
+    "rank": 75,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.0529,
     "formatted": "-0.05 WGI (2025)",
-    "score": 50.5,
-    "rank": 85,
+    "score": 51.1,
+    "rank": 84,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -21995,7 +22010,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 62.5,
-   "governance": 46.3,
+   "governance": 46.5,
    "rights": 73.1,
    "economy": 77.7,
    "health": 61.3,
@@ -22192,21 +22207,21 @@
     "raw": -1.1682,
     "formatted": "-1.17 WGI (2025)",
     "score": 19.2,
-    "rank": 155,
+    "rank": 154,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -0.1807,
     "formatted": "-0.18 WGI (2025)",
     "score": 44.5,
-    "rank": 106,
+    "rank": 105,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.2337,
     "formatted": "-0.23 WGI (2025)",
-    "score": 45.3,
-    "rank": 101,
+    "score": 45.9,
+    "rank": 100,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -22388,7 +22403,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 15.7,
-   "governance": 34.5,
+   "governance": 34.6,
    "rights": 55.2,
    "economy": 67.4,
    "health": 64.2,
@@ -22482,7 +22497,7 @@
     "raw": 0.676,
     "formatted": "+0.68 WGI (2025)",
     "score": 70.8,
-    "rank": 42,
+    "rank": 41,
     "total": 186
    },
    "wgi_gov_effectiveness": {
@@ -22495,7 +22510,7 @@
    "wgi_regulatory_quality": {
     "raw": 0.9321,
     "formatted": "+0.93 WGI (2025)",
-    "score": 79.1,
+    "score": 79.3,
     "rank": 32,
     "total": 186
    },
@@ -22765,21 +22780,21 @@
     "raw": -0.8084,
     "formatted": "-0.81 WGI (2025)",
     "score": 29.3,
-    "rank": 132,
+    "rank": 131,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -0.7567,
     "formatted": "-0.76 WGI (2025)",
     "score": 29.4,
-    "rank": 142,
+    "rank": 141,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.7227,
     "formatted": "-0.72 WGI (2025)",
-    "score": 31.1,
-    "rank": 137,
+    "score": 31.9,
+    "rank": 136,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -22954,7 +22969,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 59.0,
-   "governance": 27.5,
+   "governance": 27.6,
    "rights": 23.5,
    "economy": 42.8,
    "health": 22.9,
@@ -23041,7 +23056,7 @@
     "raw": 0.6662,
     "formatted": "+0.67 WGI (2025)",
     "score": 70.5,
-    "rank": 44,
+    "rank": 43,
     "total": 186
    },
    "wgi_gov_effectiveness": {
@@ -23054,8 +23069,8 @@
    "wgi_regulatory_quality": {
     "raw": 0.4084,
     "formatted": "+0.41 WGI (2025)",
-    "score": 63.9,
-    "rank": 53,
+    "score": 64.3,
+    "rank": 52,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -23230,7 +23245,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 80.9,
-   "governance": 61.8,
+   "governance": 61.9,
    "rights": 83.7,
    "economy": 86.0,
    "health": 87.9,
@@ -23317,21 +23332,21 @@
     "raw": -1.1863,
     "formatted": "-1.19 WGI (2025)",
     "score": 18.7,
-    "rank": 157,
+    "rank": 156,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -1.3685,
     "formatted": "-1.37 WGI (2025)",
     "score": 13.5,
-    "rank": 173,
+    "rank": 172,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.8083,
     "formatted": "-0.81 WGI (2025)",
-    "score": 28.6,
-    "rank": 148,
+    "score": 29.5,
+    "rank": 147,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -23506,7 +23521,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 32.3,
-   "governance": 17.3,
+   "governance": 17.4,
    "rights": 28.1,
    "economy": 51.9,
    "health": 7.7,
@@ -23593,21 +23608,21 @@
     "raw": -0.011,
     "formatted": "-0.01 WGI (2025)",
     "score": 51.6,
-    "rank": 78,
+    "rank": 77,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -0.241,
     "formatted": "-0.24 WGI (2025)",
     "score": 42.9,
-    "rank": 114,
+    "rank": 113,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.3971,
     "formatted": "-0.40 WGI (2025)",
-    "score": 40.5,
-    "rank": 111,
+    "score": 41.3,
+    "rank": 110,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -23775,7 +23790,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 82.2,
-   "governance": 41.5,
+   "governance": 41.7,
    "rights": 35.1,
    "economy": 64.9,
    "health": 70.6,
@@ -23869,7 +23884,7 @@
     "raw": 0.4082,
     "formatted": "+0.41 WGI (2025)",
     "score": 63.3,
-    "rank": 61,
+    "rank": 60,
     "total": 186
    },
    "wgi_gov_effectiveness": {
@@ -23882,8 +23897,8 @@
    "wgi_regulatory_quality": {
     "raw": 0.6842,
     "formatted": "+0.68 WGI (2025)",
-    "score": 71.9,
-    "rank": 38,
+    "score": 72.2,
+    "rank": 37,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -24058,7 +24073,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 52.3,
-   "governance": 65.9,
+   "governance": 66.0,
    "rights": 39.1,
    "economy": 73.8,
    "health": 71.3,
@@ -24145,21 +24160,21 @@
     "raw": -0.1358,
     "formatted": "-0.14 WGI (2025)",
     "score": 48.1,
-    "rank": 87,
+    "rank": 86,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -0.6029,
     "formatted": "-0.60 WGI (2025)",
     "score": 33.4,
-    "rank": 133,
+    "rank": 132,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.589,
     "formatted": "-0.59 WGI (2025)",
-    "score": 35.0,
-    "rank": 126,
+    "score": 35.8,
+    "rank": 125,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -24334,7 +24349,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 53.1,
-   "governance": 37.8,
+   "governance": 38.0,
    "rights": 53.6,
    "economy": 54.3,
    "health": 22.2,
@@ -24421,21 +24436,21 @@
     "raw": -0.9455,
     "formatted": "-0.95 WGI (2025)",
     "score": 25.4,
-    "rank": 140,
+    "rank": 139,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -0.8734,
     "formatted": "-0.87 WGI (2025)",
     "score": 26.4,
-    "rank": 156,
+    "rank": 155,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.8333,
     "formatted": "-0.83 WGI (2025)",
-    "score": 27.9,
-    "rank": 149,
+    "score": 28.8,
+    "rank": 148,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -24617,7 +24632,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 33.1,
-   "governance": 24.0,
+   "governance": 24.2,
    "rights": 44.1,
    "economy": 57.4,
    "health": 11.6,
@@ -24711,21 +24726,21 @@
     "raw": -0.1417,
     "formatted": "-0.14 WGI (2025)",
     "score": 47.9,
-    "rank": 88,
+    "rank": 87,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": 0.1967,
     "formatted": "+0.20 WGI (2025)",
     "score": 54.3,
-    "rank": 78,
+    "rank": 77,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": 0.4543,
     "formatted": "+0.45 WGI (2025)",
-    "score": 65.2,
-    "rank": 48,
+    "score": 65.7,
+    "rank": 47,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -24907,7 +24922,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 67.3,
-   "governance": 52.6,
+   "governance": 52.7,
    "rights": 67.9,
    "economy": 65.9,
    "health": 76.0,
@@ -25277,7 +25292,7 @@
     "raw": 1.3714,
     "formatted": "+1.37 WGI (2025)",
     "score": 90.3,
-    "rank": 18,
+    "rank": 19,
     "total": 186
    },
    "wgi_gov_effectiveness": {
@@ -25290,8 +25305,8 @@
    "wgi_regulatory_quality": {
     "raw": 1.2705,
     "formatted": "+1.27 WGI (2025)",
-    "score": 88.9,
-    "rank": 15,
+    "score": 89.0,
+    "rank": 16,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -25473,7 +25488,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 69.3,
-   "governance": 85.5,
+   "governance": 85.6,
    "rights": 84.4,
    "economy": 77.0,
    "health": 84.9,
@@ -25658,21 +25673,21 @@
     "raw": -1.6491,
     "formatted": "-1.65 WGI (2025)",
     "score": 5.7,
-    "rank": 176,
+    "rank": 175,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -1.4894,
     "formatted": "-1.49 WGI (2025)",
     "score": 10.3,
-    "rank": 176,
+    "rank": 175,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -1.6636,
     "formatted": "-1.66 WGI (2025)",
-    "score": 3.8,
-    "rank": 179,
+    "score": 5.0,
+    "rank": 178,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -25826,7 +25841,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 19.4,
-   "governance": 4.0,
+   "governance": 4.2,
    "rights": 22.4,
    "economy": 30.1,
    "health": 52.9,
@@ -25913,21 +25928,21 @@
     "raw": -0.8494,
     "formatted": "-0.85 WGI (2025)",
     "score": 28.1,
-    "rank": 135,
+    "rank": 134,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -1.1716,
     "formatted": "-1.17 WGI (2025)",
     "score": 18.6,
-    "rank": 168,
+    "rank": 167,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.8653,
     "formatted": "-0.87 WGI (2025)",
-    "score": 27.0,
-    "rank": 151,
+    "score": 27.8,
+    "rank": 150,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -26095,7 +26110,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 47.0,
-   "governance": 24.1,
+   "governance": 24.2,
    "rights": 49.2,
    "economy": 40.1,
    "health": 16.3,
@@ -26182,21 +26197,21 @@
     "raw": -0.4652,
     "formatted": "-0.47 WGI (2025)",
     "score": 38.9,
-    "rank": 111,
+    "rank": 110,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -0.6398,
     "formatted": "-0.64 WGI (2025)",
     "score": 32.5,
-    "rank": 137,
+    "rank": 136,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.4885,
     "formatted": "-0.49 WGI (2025)",
-    "score": 37.9,
-    "rank": 120,
+    "score": 38.6,
+    "rank": 119,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -26364,7 +26379,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 58.9,
-   "governance": 35.6,
+   "governance": 35.8,
    "rights": 60.6,
    "economy": 19.7,
    "health": 22.1,
@@ -26458,21 +26473,21 @@
     "raw": -1.0555,
     "formatted": "-1.06 WGI (2025)",
     "score": 22.3,
-    "rank": 149,
+    "rank": 148,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -1.0963,
     "formatted": "-1.10 WGI (2025)",
     "score": 20.6,
-    "rank": 164,
+    "rank": 163,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.8532,
     "formatted": "-0.85 WGI (2025)",
-    "score": 27.3,
-    "rank": 150,
+    "score": 28.2,
+    "rank": 149,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -26654,7 +26669,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 42.0,
-   "governance": 20.9,
+   "governance": 21.1,
    "rights": 43.3,
    "economy": 50.4,
    "health": 58.6,
@@ -26761,7 +26776,7 @@
    "wgi_regulatory_quality": {
     "raw": 1.0225,
     "formatted": "+1.02 WGI (2025)",
-    "score": 81.7,
+    "score": 81.9,
     "rank": 25,
     "total": 186
    },
@@ -27031,21 +27046,21 @@
     "raw": -0.6402,
     "formatted": "-0.64 WGI (2025)",
     "score": 34.0,
-    "rank": 122,
+    "rank": 121,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -0.593,
     "formatted": "-0.59 WGI (2025)",
     "score": 33.7,
-    "rank": 131,
+    "rank": 130,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.6596,
     "formatted": "-0.66 WGI (2025)",
-    "score": 32.9,
-    "rank": 134,
+    "score": 33.7,
+    "rank": 133,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -27227,7 +27242,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 51.0,
-   "governance": 31.2,
+   "governance": 31.4,
    "rights": 29.3,
    "economy": 61.8,
    "health": 39.9,
@@ -27321,21 +27336,21 @@
     "raw": -0.9314,
     "formatted": "-0.93 WGI (2025)",
     "score": 25.8,
-    "rank": 138,
+    "rank": 137,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -0.8504,
     "formatted": "-0.85 WGI (2025)",
     "score": 27.0,
-    "rank": 153,
+    "rank": 152,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.3968,
     "formatted": "-0.40 WGI (2025)",
-    "score": 40.6,
-    "rank": 110,
+    "score": 41.3,
+    "rank": 109,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -27517,7 +27532,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 56.1,
-   "governance": 28.8,
+   "governance": 28.9,
    "rights": 40.6,
    "economy": 72.6,
    "health": 64.5,
@@ -27611,21 +27626,21 @@
     "raw": 0.1967,
     "formatted": "+0.20 WGI (2025)",
     "score": 57.4,
-    "rank": 70,
+    "rank": 69,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": 0.2561,
     "formatted": "+0.26 WGI (2025)",
     "score": 55.9,
-    "rank": 70,
+    "rank": 69,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": 0.3581,
     "formatted": "+0.36 WGI (2025)",
-    "score": 62.4,
-    "rank": 56,
+    "score": 62.9,
+    "rank": 55,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -27793,7 +27808,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 70.0,
-   "governance": 56.5,
+   "governance": 56.6,
    "rights": 32.0,
    "economy": 83.5,
    "health": 77.7,
@@ -27869,7 +27884,7 @@
    "wgi_regulatory_quality": {
     "raw": -0.2,
     "formatted": "-0.20 WGI (2025)",
-    "score": 46.3
+    "score": 46.9
    },
    "gdp_per_capita_ppp": {
     "raw": 19263.3269,
@@ -27986,14 +28001,14 @@
     "raw": -0.3649,
     "formatted": "-0.36 WGI (2025)",
     "score": 39.7,
-    "rank": 119,
+    "rank": 118,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.4186,
     "formatted": "-0.42 WGI (2025)",
-    "score": 39.9,
-    "rank": 115,
+    "score": 40.6,
+    "rank": 114,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -28119,7 +28134,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 79.1,
-   "governance": 49.5,
+   "governance": 49.7,
    "rights": null,
    "economy": 73.1,
    "health": 26.5,
@@ -28213,21 +28228,21 @@
     "raw": -0.4744,
     "formatted": "-0.47 WGI (2025)",
     "score": 38.6,
-    "rank": 113,
+    "rank": 112,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -0.0894,
     "formatted": "-0.09 WGI (2025)",
     "score": 46.8,
-    "rank": 100,
+    "rank": 99,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.3733,
     "formatted": "-0.37 WGI (2025)",
-    "score": 41.2,
-    "rank": 109,
+    "score": 41.9,
+    "rank": 108,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -28402,7 +28417,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 22.7,
-   "governance": 41.1,
+   "governance": 41.3,
    "rights": 54.9,
    "economy": 58.9,
    "health": 36.3,
@@ -28496,21 +28511,21 @@
     "raw": -0.4087,
     "formatted": "-0.41 WGI (2025)",
     "score": 40.4,
-    "rank": 106,
+    "rank": 105,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": 0.1029,
     "formatted": "+0.10 WGI (2025)",
     "score": 51.9,
-    "rank": 89,
+    "rank": 88,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": 0.0222,
     "formatted": "+0.02 WGI (2025)",
-    "score": 52.7,
-    "rank": 78,
+    "score": 53.3,
+    "rank": 77,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -28685,7 +28700,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 60.8,
-   "governance": 45.5,
+   "governance": 45.6,
    "rights": 34.9,
    "economy": 79.5,
    "health": 74.2,
@@ -28779,21 +28794,21 @@
     "raw": 0.1917,
     "formatted": "+0.19 WGI (2025)",
     "score": 57.2,
-    "rank": 71,
+    "rank": 70,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": 0.1113,
     "formatted": "+0.11 WGI (2025)",
     "score": 52.1,
-    "rank": 87,
+    "rank": 86,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": 0.3314,
     "formatted": "+0.33 WGI (2025)",
-    "score": 61.7,
-    "rank": 59,
+    "score": 62.1,
+    "rank": 58,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -28968,7 +28983,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 56.5,
-   "governance": 57.4,
+   "governance": 57.5,
    "rights": 34.6,
    "economy": 38.2,
    "health": 69.0,
@@ -29062,7 +29077,7 @@
     "raw": 1.5423,
     "formatted": "+1.54 WGI (2025)",
     "score": 95.1,
-    "rank": 13,
+    "rank": 14,
     "total": 186
    },
    "wgi_gov_effectiveness": {
@@ -29075,8 +29090,8 @@
    "wgi_regulatory_quality": {
     "raw": 1.2213,
     "formatted": "+1.22 WGI (2025)",
-    "score": 87.5,
-    "rank": 16,
+    "score": 87.6,
+    "rank": 17,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -29345,21 +29360,21 @@
     "raw": -0.0301,
     "formatted": "-0.03 WGI (2025)",
     "score": 51.0,
-    "rank": 79,
+    "rank": 78,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": 0.189,
     "formatted": "+0.19 WGI (2025)",
     "score": 54.1,
-    "rank": 80,
+    "rank": 79,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": 0.0155,
     "formatted": "+0.02 WGI (2025)",
-    "score": 52.5,
-    "rank": 79,
+    "score": 53.1,
+    "rank": 78,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -29534,7 +29549,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 35.8,
-   "governance": 52.0,
+   "governance": 52.1,
    "rights": 73.3,
    "economy": 62.4,
    "health": 57.7,
@@ -29628,7 +29643,7 @@
     "raw": 0.5853,
     "formatted": "+0.59 WGI (2025)",
     "score": 68.3,
-    "rank": 46,
+    "rank": 45,
     "total": 186
    },
    "wgi_gov_effectiveness": {
@@ -29641,8 +29656,8 @@
    "wgi_regulatory_quality": {
     "raw": 0.598,
     "formatted": "+0.60 WGI (2025)",
-    "score": 69.4,
-    "rank": 44,
+    "score": 69.8,
+    "rank": 43,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -29824,7 +29839,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 57.6,
-   "governance": 68.7,
+   "governance": 68.8,
    "rights": 79.8,
    "economy": 83.1,
    "health": 91.8,
@@ -29918,7 +29933,7 @@
     "raw": 0.6765,
     "formatted": "+0.68 WGI (2025)",
     "score": 70.8,
-    "rank": 41,
+    "rank": 40,
     "total": 186
    },
    "wgi_gov_effectiveness": {
@@ -29931,7 +29946,7 @@
    "wgi_regulatory_quality": {
     "raw": 1.1257,
     "formatted": "+1.13 WGI (2025)",
-    "score": 84.7,
+    "score": 84.9,
     "rank": 21,
     "total": 186
    },
@@ -30114,7 +30129,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 49.8,
-   "governance": 73.6,
+   "governance": 73.7,
    "rights": 67.7,
    "economy": 81.6,
    "health": 93.2,
@@ -30187,21 +30202,21 @@
     "raw": -0.9613,
     "formatted": "-0.96 WGI (2025)",
     "score": 25.0,
-    "rank": 143,
+    "rank": 142,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -1.3173,
     "formatted": "-1.32 WGI (2025)",
     "score": 14.8,
-    "rank": 171,
+    "rank": 170,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.4065,
     "formatted": "-0.41 WGI (2025)",
-    "score": 40.3,
-    "rank": 113,
+    "score": 41.0,
+    "rank": 112,
     "total": 186
    },
    "gdp_per_capita_ppp": {
@@ -30341,7 +30356,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 58.1,
-   "governance": 26.7,
+   "governance": 26.9,
    "rights": 27.8,
    "economy": 34.9,
    "health": 37.9,
@@ -30435,14 +30450,14 @@
     "raw": 1.5488,
     "formatted": "+1.55 WGI (2025)",
     "score": 95.2,
-    "rank": 12,
+    "rank": 13,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": 1.6306,
     "formatted": "+1.63 WGI (2025)",
     "score": 91.7,
-    "rank": 12,
+    "rank": 13,
     "total": 186
    },
    "wgi_regulatory_quality": {
@@ -30718,21 +30733,21 @@
     "raw": -1.3902,
     "formatted": "-1.39 WGI (2025)",
     "score": 13.0,
-    "rank": 168,
+    "rank": 167,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -1.0161,
     "formatted": "-1.02 WGI (2025)",
     "score": 22.7,
-    "rank": 162,
+    "rank": 161,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -1.0139,
     "formatted": "-1.01 WGI (2025)",
-    "score": 22.7,
-    "rank": 160,
+    "score": 23.6,
+    "rank": 159,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -30914,7 +30929,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 22.3,
-   "governance": 20.9,
+   "governance": 21.0,
    "rights": 31.8,
    "economy": 58.1,
    "health": 46.8,
@@ -31001,21 +31016,21 @@
     "raw": -1.2174,
     "formatted": "-1.22 WGI (2025)",
     "score": 17.8,
-    "rank": 160,
+    "rank": 159,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -0.857,
     "formatted": "-0.86 WGI (2025)",
     "score": 26.8,
-    "rank": 154,
+    "rank": 153,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -1.5255,
     "formatted": "-1.53 WGI (2025)",
-    "score": 7.8,
-    "rank": 177,
+    "score": 8.9,
+    "rank": 176,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -31190,7 +31205,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 18.2,
-   "governance": 17.4,
+   "governance": 17.6,
    "rights": 12.2,
    "economy": 53.8,
    "health": 71.0,
@@ -31284,21 +31299,21 @@
     "raw": -0.2546,
     "formatted": "-0.25 WGI (2025)",
     "score": 44.8,
-    "rank": 94,
+    "rank": 93,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": 0.255,
     "formatted": "+0.26 WGI (2025)",
     "score": 55.8,
-    "rank": 71,
+    "rank": 70,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": 0.1063,
     "formatted": "+0.11 WGI (2025)",
-    "score": 55.1,
-    "rank": 73,
+    "score": 55.7,
+    "rank": 72,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -31480,7 +31495,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 43.3,
-   "governance": 45.2,
+   "governance": 45.4,
    "rights": 39.4,
    "economy": 71.8,
    "health": 55.1,
@@ -31574,21 +31589,21 @@
     "raw": -0.1287,
     "formatted": "-0.13 WGI (2025)",
     "score": 48.3,
-    "rank": 86,
+    "rank": 85,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": 0.5021,
     "formatted": "+0.50 WGI (2025)",
     "score": 62.3,
-    "rank": 54,
+    "rank": 53,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.1696,
     "formatted": "-0.17 WGI (2025)",
-    "score": 47.1,
-    "rank": 96,
+    "score": 47.8,
+    "rank": 95,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -31770,7 +31785,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 30.6,
-   "governance": 50.9,
+   "governance": 51.1,
    "rights": 32.1,
    "economy": 68.5,
    "health": 46.2,
@@ -31864,20 +31879,20 @@
     "raw": 1.6111,
     "formatted": "+1.61 WGI (2025)",
     "score": 97.0,
-    "rank": 9,
+    "rank": 10,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": 1.5455,
     "formatted": "+1.55 WGI (2025)",
     "score": 89.5,
-    "rank": 13,
+    "rank": 14,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": 1.0655,
     "formatted": "+1.07 WGI (2025)",
-    "score": 83.0,
+    "score": 83.2,
     "rank": 24,
     "total": 186
    },
@@ -32053,7 +32068,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 86.5,
-   "governance": 92.8,
+   "governance": 92.9,
    "rights": 92.0,
    "economy": 93.7,
    "health": 97.1,
@@ -32147,21 +32162,21 @@
     "raw": 0.2156,
     "formatted": "+0.22 WGI (2025)",
     "score": 57.9,
-    "rank": 68,
+    "rank": 67,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": 0.4699,
     "formatted": "+0.47 WGI (2025)",
     "score": 61.4,
-    "rank": 57,
+    "rank": 56,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": 0.2638,
     "formatted": "+0.26 WGI (2025)",
-    "score": 59.7,
-    "rank": 63,
+    "score": 60.2,
+    "rank": 62,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -32343,7 +32358,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 78.3,
-   "governance": 53.3,
+   "governance": 53.4,
    "rights": 56.4,
    "economy": 84.8,
    "health": 82.3,
@@ -32437,21 +32452,21 @@
     "raw": -1.1535,
     "formatted": "-1.15 WGI (2025)",
     "score": 19.6,
-    "rank": 154,
+    "rank": 153,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -0.5852,
     "formatted": "-0.59 WGI (2025)",
     "score": 33.9,
-    "rank": 130,
+    "rank": 129,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.6348,
     "formatted": "-0.63 WGI (2025)",
-    "score": 33.7,
-    "rank": 130,
+    "score": 34.4,
+    "rank": 129,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -32633,7 +32648,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 21.1,
-   "governance": 26.8,
+   "governance": 26.9,
    "rights": 58.5,
    "economy": 48.8,
    "health": 47.2,
@@ -32727,7 +32742,7 @@
     "raw": -1.6172,
     "formatted": "-1.62 WGI (2025)",
     "score": 6.6,
-    "rank": 175,
+    "rank": 174,
     "total": 186
    },
    "wgi_gov_effectiveness": {
@@ -32740,8 +32755,8 @@
    "wgi_regulatory_quality": {
     "raw": -1.5103,
     "formatted": "-1.51 WGI (2025)",
-    "score": 8.3,
-    "rank": 176,
+    "score": 9.4,
+    "rank": 175,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -32902,7 +32917,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 12.2,
-   "governance": 4.9,
+   "governance": 5.2,
    "rights": 42.4,
    "economy": 32.2,
    "health": 18.1,
@@ -32996,21 +33011,21 @@
     "raw": -0.3124,
     "formatted": "-0.31 WGI (2025)",
     "score": 43.1,
-    "rank": 98,
+    "rank": 97,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": 0.1475,
     "formatted": "+0.15 WGI (2025)",
     "score": 53.0,
-    "rank": 83,
+    "rank": 82,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.4066,
     "formatted": "-0.41 WGI (2025)",
-    "score": 40.3,
-    "rank": 114,
+    "score": 41.0,
+    "rank": 113,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -33178,7 +33193,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 37.1,
-   "governance": 43.0,
+   "governance": 43.2,
    "rights": 58.2,
    "economy": 58.4,
    "health": 40.3,
@@ -33272,21 +33287,21 @@
     "raw": -1.2684,
     "formatted": "-1.27 WGI (2025)",
     "score": 16.4,
-    "rank": 165,
+    "rank": 164,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -1.4703,
     "formatted": "-1.47 WGI (2025)",
     "score": 10.8,
-    "rank": 175,
+    "rank": 174,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -1.2328,
     "formatted": "-1.23 WGI (2025)",
-    "score": 16.3,
-    "rank": 167,
+    "score": 17.3,
+    "rank": 166,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -33454,7 +33469,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 51.0,
-   "governance": 13.6,
+   "governance": 13.8,
    "rights": 44.1,
    "economy": 56.1,
    "health": 10.1,
@@ -33541,21 +33556,21 @@
     "raw": -1.208,
     "formatted": "-1.21 WGI (2025)",
     "score": 18.1,
-    "rank": 159,
+    "rank": 158,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -0.8988,
     "formatted": "-0.90 WGI (2025)",
     "score": 25.7,
-    "rank": 159,
+    "rank": 158,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.9513,
     "formatted": "-0.95 WGI (2025)",
-    "score": 24.5,
-    "rank": 159,
+    "score": 25.4,
+    "rank": 158,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -33723,7 +33738,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 40.5,
-   "governance": 21.0,
+   "governance": 21.2,
    "rights": 32.3,
    "economy": 51.1,
    "health": 8.0,
@@ -33817,21 +33832,21 @@
     "raw": -1.0316,
     "formatted": "-1.03 WGI (2025)",
     "score": 23.0,
-    "rank": 146,
+    "rank": 145,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -0.7759,
     "formatted": "-0.78 WGI (2025)",
     "score": 28.9,
-    "rank": 145,
+    "rank": 144,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.3365,
     "formatted": "-0.34 WGI (2025)",
-    "score": 42.3,
-    "rank": 107,
+    "score": 43.0,
+    "rank": 106,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -34013,7 +34028,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 28.3,
-   "governance": 29.6,
+   "governance": 29.7,
    "rights": 54.0,
    "economy": 57.5,
    "health": 38.7,
@@ -34100,21 +34115,21 @@
     "raw": 0.581,
     "formatted": "+0.58 WGI (2025)",
     "score": 68.1,
-    "rank": 47,
+    "rank": 46,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": 0.0054,
     "formatted": "+0.01 WGI (2025)",
     "score": 49.3,
-    "rank": 94,
+    "rank": 93,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.0262,
     "formatted": "-0.03 WGI (2025)",
-    "score": 51.3,
-    "rank": 82,
+    "score": 51.9,
+    "rank": 81,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -34240,7 +34255,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 63.8,
-   "governance": 57.2,
+   "governance": 57.4,
    "rights": null,
    "economy": 48.9,
    "health": 63.5,
@@ -34334,21 +34349,21 @@
     "raw": 0.2854,
     "formatted": "+0.29 WGI (2025)",
     "score": 59.9,
-    "rank": 64,
+    "rank": 63,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": 0.3218,
     "formatted": "+0.32 WGI (2025)",
     "score": 57.6,
-    "rank": 66,
+    "rank": 65,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": 0.416,
     "formatted": "+0.42 WGI (2025)",
-    "score": 64.1,
-    "rank": 52,
+    "score": 64.6,
+    "rank": 51,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -34530,7 +34545,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 57.2,
-   "governance": 57.9,
+   "governance": 58.0,
    "rights": 69.7,
    "economy": 72.2,
    "health": 87.6,
@@ -34624,21 +34639,21 @@
     "raw": -0.0012,
     "formatted": "-0.00 WGI (2025)",
     "score": 51.8,
-    "rank": 77,
+    "rank": 76,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": 0.1345,
     "formatted": "+0.13 WGI (2025)",
     "score": 52.7,
-    "rank": 84,
+    "rank": 83,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.1842,
     "formatted": "-0.18 WGI (2025)",
-    "score": 46.7,
-    "rank": 99,
+    "score": 47.4,
+    "rank": 98,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -34820,7 +34835,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 45.4,
-   "governance": 50.4,
+   "governance": 50.5,
    "rights": 62.8,
    "economy": 59.0,
    "health": 34.0,
@@ -34914,7 +34929,7 @@
     "raw": 1.6043,
     "formatted": "+1.60 WGI (2025)",
     "score": 96.8,
-    "rank": 10,
+    "rank": 11,
     "total": 186
    },
    "wgi_gov_effectiveness": {
@@ -34927,8 +34942,8 @@
    "wgi_regulatory_quality": {
     "raw": 1.216,
     "formatted": "+1.22 WGI (2025)",
-    "score": 87.3,
-    "rank": 17,
+    "score": 87.5,
+    "rank": 18,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -35204,21 +35219,21 @@
     "raw": 0.0953,
     "formatted": "+0.10 WGI (2025)",
     "score": 54.5,
-    "rank": 75,
+    "rank": 74,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": 0.3513,
     "formatted": "+0.35 WGI (2025)",
     "score": 58.3,
-    "rank": 65,
+    "rank": 64,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": 0.6234,
     "formatted": "+0.62 WGI (2025)",
-    "score": 70.1,
-    "rank": 42,
+    "score": 70.5,
+    "rank": 41,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -35400,7 +35415,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 58.4,
-   "governance": 57.7,
+   "governance": 57.8,
    "rights": 50.9,
    "economy": 64.4,
    "health": 72.3,
@@ -35487,21 +35502,21 @@
     "raw": -0.3953,
     "formatted": "-0.40 WGI (2025)",
     "score": 40.8,
-    "rank": 105,
+    "rank": 104,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -0.4322,
     "formatted": "-0.43 WGI (2025)",
     "score": 37.9,
-    "rank": 123,
+    "rank": 122,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.6445,
     "formatted": "-0.64 WGI (2025)",
-    "score": 33.4,
-    "rank": 131,
+    "score": 34.2,
+    "rank": 130,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -35676,7 +35691,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 52.9,
-   "governance": 40.1,
+   "governance": 40.3,
    "rights": 55.6,
    "economy": 46.8,
    "health": 23.9,
@@ -35763,21 +35778,21 @@
     "raw": -1.0233,
     "formatted": "-1.02 WGI (2025)",
     "score": 23.2,
-    "rank": 145,
+    "rank": 144,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -0.5514,
     "formatted": "-0.55 WGI (2025)",
     "score": 34.8,
-    "rank": 129,
+    "rank": 128,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.7298,
     "formatted": "-0.73 WGI (2025)",
-    "score": 30.9,
-    "rank": 138,
+    "score": 31.7,
+    "rank": 137,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -35952,7 +35967,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 51.4,
-   "governance": 27.8,
+   "governance": 28.0,
    "rights": 50.6,
    "economy": 33.5,
    "health": 34.2,
@@ -36059,7 +36074,7 @@
    "wgi_regulatory_quality": {
     "raw": 0.9887,
     "formatted": "+0.99 WGI (2025)",
-    "score": 80.7,
+    "score": 81.0,
     "rank": 30,
     "total": 186
    },
@@ -36794,21 +36809,21 @@
     "raw": 0.4195,
     "formatted": "+0.42 WGI (2025)",
     "score": 63.6,
-    "rank": 60,
+    "rank": 59,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": 0.5287,
     "formatted": "+0.53 WGI (2025)",
     "score": 63.0,
-    "rank": 52,
+    "rank": 51,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": 0.0323,
     "formatted": "+0.03 WGI (2025)",
-    "score": 53.0,
-    "rank": 77,
+    "score": 53.6,
+    "rank": 76,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -36983,7 +36998,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 61.6,
-   "governance": 59.8,
+   "governance": 59.9,
    "rights": 65.2,
    "economy": 74.6,
    "health": 49.6,
@@ -37070,21 +37085,21 @@
     "raw": -0.9379,
     "formatted": "-0.94 WGI (2025)",
     "score": 25.6,
-    "rank": 139,
+    "rank": 138,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -0.6158,
     "formatted": "-0.62 WGI (2025)",
     "score": 33.1,
-    "rank": 135,
+    "rank": 134,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.7299,
     "formatted": "-0.73 WGI (2025)",
-    "score": 30.9,
-    "rank": 139,
+    "score": 31.7,
+    "rank": 138,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -37266,7 +37281,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 34.9,
-   "governance": 33.9,
+   "governance": 34.0,
    "rights": 24.1,
    "economy": 63.7,
    "health": 15.4,
@@ -37360,7 +37375,7 @@
     "raw": 1.4336,
     "formatted": "+1.43 WGI (2025)",
     "score": 92.0,
-    "rank": 17,
+    "rank": 18,
     "total": 186
    },
    "wgi_gov_effectiveness": {
@@ -37373,8 +37388,8 @@
    "wgi_regulatory_quality": {
     "raw": 1.3705,
     "formatted": "+1.37 WGI (2025)",
-    "score": 91.8,
-    "rank": 14,
+    "score": 91.9,
+    "rank": 15,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -37643,14 +37658,14 @@
     "raw": -1.7692,
     "formatted": "-1.77 WGI (2025)",
     "score": 2.4,
-    "rank": 180,
+    "rank": 179,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -1.5257,
     "formatted": "-1.53 WGI (2025)",
     "score": 9.4,
-    "rank": 177,
+    "rank": 176,
     "total": 186
    },
    "wgi_regulatory_quality": {
@@ -37870,21 +37885,21 @@
     "raw": -1.5408,
     "formatted": "-1.54 WGI (2025)",
     "score": 8.7,
-    "rank": 173,
+    "rank": 172,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -1.2247,
     "formatted": "-1.22 WGI (2025)",
     "score": 17.2,
-    "rank": 169,
+    "rank": 168,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -1.4335,
     "formatted": "-1.43 WGI (2025)",
-    "score": 10.5,
-    "rank": 172,
+    "score": 11.6,
+    "rank": 171,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -38045,7 +38060,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 64.8,
-   "governance": 8.5,
+   "governance": 8.8,
    "rights": 30.3,
    "economy": 41.1,
    "health": 24.1,
@@ -38139,21 +38154,21 @@
     "raw": -0.7062,
     "formatted": "-0.71 WGI (2025)",
     "score": 32.1,
-    "rank": 129,
+    "rank": 128,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -0.2354,
     "formatted": "-0.24 WGI (2025)",
     "score": 43.0,
-    "rank": 112,
+    "rank": 111,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.1415,
     "formatted": "-0.14 WGI (2025)",
-    "score": 48.0,
-    "rank": 94,
+    "score": 48.6,
+    "rank": 93,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -38328,7 +38343,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 32.7,
-   "governance": 34.7,
+   "governance": 34.8,
    "rights": 41.5,
    "economy": 62.3,
    "health": 59.0,
@@ -38422,21 +38437,21 @@
     "raw": -0.6884,
     "formatted": "-0.69 WGI (2025)",
     "score": 32.6,
-    "rank": 128,
+    "rank": 127,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -0.1058,
     "formatted": "-0.11 WGI (2025)",
     "score": 46.4,
-    "rank": 102,
+    "rank": 101,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.4592,
     "formatted": "-0.46 WGI (2025)",
-    "score": 38.7,
-    "rank": 118,
+    "score": 39.5,
+    "rank": 117,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -38618,7 +38633,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 48.0,
-   "governance": 34.7,
+   "governance": 34.9,
    "rights": 16.2,
    "economy": 63.3,
    "health": 54.3,
@@ -38712,21 +38727,21 @@
     "raw": -1.0336,
     "formatted": "-1.03 WGI (2025)",
     "score": 22.9,
-    "rank": 147,
+    "rank": 146,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -0.0311,
     "formatted": "-0.03 WGI (2025)",
     "score": 48.4,
-    "rank": 97,
+    "rank": 96,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.7138,
     "formatted": "-0.71 WGI (2025)",
-    "score": 31.4,
-    "rank": 136,
+    "score": 32.2,
+    "rank": 135,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -38908,7 +38923,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 13.9,
-   "governance": 34.9,
+   "governance": 35.1,
    "rights": 58.0,
    "economy": 62.6,
    "health": 68.3,
@@ -39002,21 +39017,21 @@
     "raw": -0.1235,
     "formatted": "-0.12 WGI (2025)",
     "score": 48.4,
-    "rank": 85,
+    "rank": 84,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": 0.043,
     "formatted": "+0.04 WGI (2025)",
     "score": 50.3,
-    "rank": 91,
+    "rank": 90,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": 0.1836,
     "formatted": "+0.18 WGI (2025)",
-    "score": 57.4,
-    "rank": 68,
+    "score": 57.9,
+    "rank": 67,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -39198,7 +39213,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 33.4,
-   "governance": 48.3,
+   "governance": 48.4,
    "rights": 67.4,
    "economy": 65.6,
    "health": 56.0,
@@ -39279,7 +39294,7 @@
    "wgi_regulatory_quality": {
     "raw": 0.0675,
     "formatted": "+0.07 WGI (2025)",
-    "score": 54.0
+    "score": 54.6
    },
    "organized_crime_resilience": {
     "raw": 5.29,
@@ -39403,21 +39418,21 @@
     "raw": -1.0218,
     "formatted": "-1.02 WGI (2025)",
     "score": 23.3,
-    "rank": 144,
+    "rank": 143,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -0.5285,
     "formatted": "-0.53 WGI (2025)",
     "score": 35.4,
-    "rank": 127,
+    "rank": 126,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.8712,
     "formatted": "-0.87 WGI (2025)",
-    "score": 26.8,
-    "rank": 153,
+    "score": 27.7,
+    "rank": 152,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -39585,7 +39600,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 44.1,
-   "governance": 29.6,
+   "governance": 29.8,
    "rights": 27.1,
    "economy": 29.4,
    "health": 17.5,
@@ -40007,7 +40022,7 @@
    "wgi_regulatory_quality": {
     "raw": 1.0729,
     "formatted": "+1.07 WGI (2025)",
-    "score": 83.2,
+    "score": 83.4,
     "rank": 22,
     "total": 186
    },
@@ -40284,7 +40299,7 @@
     "raw": 0.7387,
     "formatted": "+0.74 WGI (2025)",
     "score": 72.6,
-    "rank": 37,
+    "rank": 36,
     "total": 186
    },
    "wgi_gov_effectiveness": {
@@ -40297,8 +40312,8 @@
    "wgi_regulatory_quality": {
     "raw": 0.8525,
     "formatted": "+0.85 WGI (2025)",
-    "score": 76.8,
-    "rank": 34,
+    "score": 77.1,
+    "rank": 33,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -40574,21 +40589,21 @@
     "raw": -1.0805,
     "formatted": "-1.08 WGI (2025)",
     "score": 21.6,
-    "rank": 151,
+    "rank": 150,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -0.3992,
     "formatted": "-0.40 WGI (2025)",
     "score": 38.8,
-    "rank": 121,
+    "rank": 120,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -1.5775,
     "formatted": "-1.58 WGI (2025)",
-    "score": 6.3,
-    "rank": 178,
+    "score": 7.4,
+    "rank": 177,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -40721,7 +40736,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 62.1,
-   "governance": 31.4,
+   "governance": 31.6,
    "rights": 29.8,
    "economy": null,
    "health": 75.6,
@@ -40815,7 +40830,7 @@
     "raw": 0.4206,
     "formatted": "+0.42 WGI (2025)",
     "score": 63.7,
-    "rank": 59,
+    "rank": 58,
     "total": 186
    },
    "wgi_gov_effectiveness": {
@@ -40828,8 +40843,8 @@
    "wgi_regulatory_quality": {
     "raw": 0.435,
     "formatted": "+0.44 WGI (2025)",
-    "score": 64.7,
-    "rank": 50,
+    "score": 65.1,
+    "rank": 49,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -41011,7 +41026,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 65.7,
-   "governance": 62.8,
+   "governance": 62.9,
    "rights": 77.3,
    "economy": 82.5,
    "health": 80.0,
@@ -41098,21 +41113,21 @@
     "raw": -0.5216,
     "formatted": "-0.52 WGI (2025)",
     "score": 37.3,
-    "rank": 116,
+    "rank": 115,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -0.2542,
     "formatted": "-0.25 WGI (2025)",
     "score": 42.5,
-    "rank": 115,
+    "rank": 114,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.167,
     "formatted": "-0.17 WGI (2025)",
-    "score": 47.2,
-    "rank": 95,
+    "score": 47.8,
+    "rank": 94,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -41294,7 +41309,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 44.9,
-   "governance": 44.9,
+   "governance": 45.0,
    "rights": 49.6,
    "economy": 56.4,
    "health": 19.1,
@@ -41388,21 +41403,21 @@
     "raw": 0.6028,
     "formatted": "+0.60 WGI (2025)",
     "score": 68.8,
-    "rank": 45,
+    "rank": 44,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": 0.4111,
     "formatted": "+0.41 WGI (2025)",
     "score": 59.9,
-    "rank": 61,
+    "rank": 60,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": 0.5381,
     "formatted": "+0.54 WGI (2025)",
-    "score": 67.7,
-    "rank": 47,
+    "score": 68.1,
+    "rank": 46,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -41584,7 +41599,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 35.1,
-   "governance": 64.3,
+   "governance": 64.4,
    "rights": 88.4,
    "economy": 58.7,
    "health": 75.0,
@@ -41671,7 +41686,7 @@
     "raw": -1.664,
     "formatted": "-1.66 WGI (2025)",
     "score": 5.3,
-    "rank": 177,
+    "rank": 176,
     "total": 186
    },
    "wgi_gov_effectiveness": {
@@ -41684,8 +41699,8 @@
    "wgi_regulatory_quality": {
     "raw": -1.3099,
     "formatted": "-1.31 WGI (2025)",
-    "score": 14.1,
-    "rank": 171,
+    "score": 15.1,
+    "rank": 170,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -41867,7 +41882,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 14.5,
-   "governance": 8.1,
+   "governance": 8.3,
    "rights": 30.8,
    "economy": 43.5,
    "health": 12.9,
@@ -41954,21 +41969,21 @@
     "raw": -1.2468,
     "formatted": "-1.25 WGI (2025)",
     "score": 17.0,
-    "rank": 164,
+    "rank": 163,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -1.1714,
     "formatted": "-1.17 WGI (2025)",
     "score": 18.6,
-    "rank": 167,
+    "rank": 166,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -1.1968,
     "formatted": "-1.20 WGI (2025)",
-    "score": 17.4,
-    "rank": 165,
+    "score": 18.3,
+    "rank": 164,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -42136,7 +42151,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 57.3,
-   "governance": 17.5,
+   "governance": 17.7,
    "rights": 39.6,
    "economy": 15.4,
    "health": 27.5,
@@ -42216,21 +42231,21 @@
     "raw": -0.9551,
     "formatted": "-0.96 WGI (2025)",
     "score": 25.1,
-    "rank": 142,
+    "rank": 141,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -1.1434,
     "formatted": "-1.14 WGI (2025)",
     "score": 19.3,
-    "rank": 165,
+    "rank": 164,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -1.1442,
     "formatted": "-1.14 WGI (2025)",
-    "score": 18.9,
-    "rank": 163,
+    "score": 19.8,
+    "rank": 162,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -42391,7 +42406,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 46.4,
-   "governance": 17.2,
+   "governance": 17.4,
    "rights": 32.7,
    "economy": 67.7,
    "health": 34.9,
@@ -42485,21 +42500,21 @@
     "raw": -0.6283,
     "formatted": "-0.63 WGI (2025)",
     "score": 34.3,
-    "rank": 120,
+    "rank": 119,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -0.0935,
     "formatted": "-0.09 WGI (2025)",
     "score": 46.7,
-    "rank": 101,
+    "rank": 100,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.1974,
     "formatted": "-0.20 WGI (2025)",
-    "score": 46.3,
-    "rank": 100,
+    "score": 47.0,
+    "rank": 99,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -42681,7 +42696,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 12.0,
-   "governance": 44.3,
+   "governance": 44.4,
    "rights": 64.5,
    "economy": 49.1,
    "health": 70.7,
@@ -42775,21 +42790,21 @@
     "raw": -0.4292,
     "formatted": "-0.43 WGI (2025)",
     "score": 39.9,
-    "rank": 107,
+    "rank": 106,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": 0.6238,
     "formatted": "+0.62 WGI (2025)",
     "score": 65.5,
-    "rank": 49,
+    "rank": 48,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.1108,
     "formatted": "-0.11 WGI (2025)",
-    "score": 48.8,
-    "rank": 91,
+    "score": 49.5,
+    "rank": 90,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -42957,7 +42972,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 38.2,
-   "governance": 51.7,
+   "governance": 51.8,
    "rights": 16.2,
    "economy": 77.4,
    "health": 78.7,
@@ -43023,7 +43038,7 @@
    "wgi_regulatory_quality": {
     "raw": 1.3816,
     "formatted": "+1.38 WGI (2025)",
-    "score": 92.1
+    "score": 92.2
    },
    "gdp_per_capita_ppp": {
     "raw": 137030.6791,
@@ -43108,7 +43123,7 @@
     "raw": 1.5387,
     "formatted": "+1.54 WGI (2025)",
     "score": 89.3,
-    "rank": 15,
+    "rank": 16,
     "total": 186
    },
    "wgi_regulatory_quality": {
@@ -43321,7 +43336,7 @@
     "raw": 0.6805,
     "formatted": "+0.68 WGI (2025)",
     "score": 70.9,
-    "rank": 40,
+    "rank": 39,
     "total": 186
    },
    "wgi_gov_effectiveness": {
@@ -43334,8 +43349,8 @@
    "wgi_regulatory_quality": {
     "raw": 0.6359,
     "formatted": "+0.64 WGI (2025)",
-    "score": 70.5,
-    "rank": 41,
+    "score": 70.9,
+    "rank": 40,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -43517,7 +43532,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 44.3,
-   "governance": 72.4,
+   "governance": 72.5,
    "rights": 85.3,
    "economy": 62.2,
    "health": 84.3,
@@ -43604,21 +43619,21 @@
     "raw": -1.4103,
     "formatted": "-1.41 WGI (2025)",
     "score": 12.4,
-    "rank": 169,
+    "rank": 168,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -1.0549,
     "formatted": "-1.05 WGI (2025)",
     "score": 21.7,
-    "rank": 163,
+    "rank": 162,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -1.1049,
     "formatted": "-1.10 WGI (2025)",
-    "score": 20.0,
-    "rank": 162,
+    "score": 21.0,
+    "rank": 161,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -43793,7 +43808,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 32.5,
-   "governance": 15.0,
+   "governance": 15.2,
    "rights": 25.5,
    "economy": 42.1,
    "health": 0.3,
@@ -43887,7 +43902,7 @@
     "raw": -1.6971,
     "formatted": "-1.70 WGI (2025)",
     "score": 4.4,
-    "rank": 178,
+    "rank": 177,
     "total": 186
    },
    "wgi_gov_effectiveness": {
@@ -43900,8 +43915,8 @@
    "wgi_regulatory_quality": {
     "raw": -1.308,
     "formatted": "-1.31 WGI (2025)",
-    "score": 14.1,
-    "rank": 170,
+    "score": 15.1,
+    "rank": 169,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -44062,7 +44077,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 22.7,
-   "governance": 9.0,
+   "governance": 9.2,
    "rights": 32.4,
    "economy": 37.8,
    "health": 2.8,
@@ -44149,21 +44164,21 @@
     "raw": 0.4548,
     "formatted": "+0.45 WGI (2025)",
     "score": 64.6,
-    "rank": 57,
+    "rank": 56,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": 0.5124,
     "formatted": "+0.51 WGI (2025)",
     "score": 62.5,
-    "rank": 53,
+    "rank": 52,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": 0.0081,
     "formatted": "+0.01 WGI (2025)",
-    "score": 52.3,
-    "rank": 80,
+    "score": 52.9,
+    "rank": 79,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -44317,7 +44332,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 54.9,
-   "governance": 65.6,
+   "governance": 65.7,
    "rights": 76.5,
    "economy": 45.3,
    "health": 57.4,
@@ -44411,7 +44426,7 @@
     "raw": 1.4769,
     "formatted": "+1.48 WGI (2025)",
     "score": 93.2,
-    "rank": 15,
+    "rank": 16,
     "total": 186
    },
    "wgi_gov_effectiveness": {
@@ -44424,7 +44439,7 @@
    "wgi_regulatory_quality": {
     "raw": 1.4406,
     "formatted": "+1.44 WGI (2025)",
-    "score": 93.8,
+    "score": 93.9,
     "rank": 13,
     "total": 186
    },
@@ -44607,7 +44622,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 61.2,
-   "governance": 92.7,
+   "governance": 92.8,
    "rights": 89.2,
    "economy": 84.3,
    "health": 88.8,
@@ -44701,21 +44716,21 @@
     "raw": -1.1934,
     "formatted": "-1.19 WGI (2025)",
     "score": 18.5,
-    "rank": 158,
+    "rank": 157,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -0.795,
     "formatted": "-0.79 WGI (2025)",
     "score": 28.4,
-    "rank": 147,
+    "rank": 146,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.7869,
     "formatted": "-0.79 WGI (2025)",
-    "score": 29.2,
-    "rank": 144,
+    "score": 30.1,
+    "rank": 143,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -44883,7 +44898,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 38.9,
-   "governance": 23.1,
+   "governance": 23.3,
    "rights": 26.2,
    "economy": 44.5,
    "health": 20.8,
@@ -44970,21 +44985,21 @@
     "raw": -1.0491,
     "formatted": "-1.05 WGI (2025)",
     "score": 22.5,
-    "rank": 148,
+    "rank": 147,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -0.4006,
     "formatted": "-0.40 WGI (2025)",
     "score": 38.7,
-    "rank": 122,
+    "rank": 121,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.5866,
     "formatted": "-0.59 WGI (2025)",
-    "score": 35.0,
-    "rank": 125,
+    "score": 35.8,
+    "rank": 124,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -45159,7 +45174,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 36.3,
-   "governance": 26.5,
+   "governance": 26.6,
    "rights": 32.9,
    "economy": 68.0,
    "health": 43.5,
@@ -45253,7 +45268,7 @@
     "raw": -1.7684,
     "formatted": "-1.77 WGI (2025)",
     "score": 2.4,
-    "rank": 179,
+    "rank": 178,
     "total": 186
    },
    "wgi_gov_effectiveness": {
@@ -45266,8 +45281,8 @@
    "wgi_regulatory_quality": {
     "raw": -1.4556,
     "formatted": "-1.46 WGI (2025)",
-    "score": 9.8,
-    "rank": 174,
+    "score": 10.9,
+    "rank": 173,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -45449,7 +45464,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 19.6,
-   "governance": 4.7,
+   "governance": 4.9,
    "rights": 11.3,
    "economy": 54.7,
    "health": 33.6,
@@ -45543,21 +45558,21 @@
     "raw": -1.4332,
     "formatted": "-1.43 WGI (2025)",
     "score": 11.8,
-    "rank": 171,
+    "rank": 170,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -1.253,
     "formatted": "-1.25 WGI (2025)",
     "score": 16.5,
-    "rank": 170,
+    "rank": 169,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.8681,
     "formatted": "-0.87 WGI (2025)",
-    "score": 26.9,
-    "rank": 152,
+    "score": 27.8,
+    "rank": 151,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -45718,7 +45733,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 46.1,
-   "governance": 13.7,
+   "governance": 13.9,
    "rights": 21.4,
    "economy": 52.2,
    "health": 19.1,
@@ -45812,21 +45827,21 @@
     "raw": -0.9197,
     "formatted": "-0.92 WGI (2025)",
     "score": 26.1,
-    "rank": 137,
+    "rank": 136,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -0.7911,
     "formatted": "-0.79 WGI (2025)",
     "score": 28.5,
-    "rank": 146,
+    "rank": 145,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.6313,
     "formatted": "-0.63 WGI (2025)",
-    "score": 33.8,
-    "rank": 129,
+    "score": 34.5,
+    "rank": 128,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -46001,7 +46016,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 38.0,
-   "governance": 28.9,
+   "governance": 29.1,
    "rights": 34.6,
    "economy": 42.0,
    "health": 10.9,
@@ -46095,21 +46110,21 @@
     "raw": -0.0458,
     "formatted": "-0.05 WGI (2025)",
     "score": 50.6,
-    "rank": 81,
+    "rank": 80,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": 0.1256,
     "formatted": "+0.13 WGI (2025)",
     "score": 52.5,
-    "rank": 85,
+    "rank": 84,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": 0.3392,
     "formatted": "+0.34 WGI (2025)",
-    "score": 61.9,
-    "rank": 58,
+    "score": 62.4,
+    "rank": 57,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -46291,7 +46306,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 64.5,
-   "governance": 52.3,
+   "governance": 52.4,
    "rights": 70.7,
    "economy": 74.8,
    "health": 73.9,
@@ -46371,7 +46386,7 @@
     "raw": 0.6737,
     "formatted": "+0.67 WGI (2025)",
     "score": 70.7,
-    "rank": 43,
+    "rank": 42,
     "total": 186
    },
    "wgi_gov_effectiveness": {
@@ -46384,7 +46399,7 @@
    "wgi_regulatory_quality": {
     "raw": 0.963,
     "formatted": "+0.96 WGI (2025)",
-    "score": 80.0,
+    "score": 80.2,
     "rank": 31,
     "total": 186
    },
@@ -46518,7 +46533,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 88.2,
-   "governance": 68.4,
+   "governance": 68.5,
    "rights": null,
    "economy": 69.8,
    "health": 72.4,
@@ -46612,21 +46627,21 @@
     "raw": -0.4855,
     "formatted": "-0.49 WGI (2025)",
     "score": 38.3,
-    "rank": 114,
+    "rank": 113,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -0.0356,
     "formatted": "-0.04 WGI (2025)",
     "score": 48.3,
-    "rank": 98,
+    "rank": 97,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.4419,
     "formatted": "-0.44 WGI (2025)",
-    "score": 39.2,
-    "rank": 116,
+    "score": 40.0,
+    "rank": 115,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -46808,7 +46823,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 25.3,
-   "governance": 42.0,
+   "governance": 42.2,
    "rights": 79.6,
    "economy": 59.9,
    "health": 67.2,
@@ -46902,21 +46917,21 @@
     "raw": 0.2811,
     "formatted": "+0.28 WGI (2025)",
     "score": 59.8,
-    "rank": 65,
+    "rank": 64,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": 0.4343,
     "formatted": "+0.43 WGI (2025)",
     "score": 60.5,
-    "rank": 59,
+    "rank": 58,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": 0.3543,
     "formatted": "+0.35 WGI (2025)",
-    "score": 62.3,
-    "rank": 57,
+    "score": 62.8,
+    "rank": 56,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -47098,7 +47113,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 57.0,
-   "governance": 61.3,
+   "governance": 61.4,
    "rights": 68.8,
    "economy": 32.4,
    "health": 40.2,
@@ -47192,21 +47207,21 @@
     "raw": -0.3397,
     "formatted": "-0.34 WGI (2025)",
     "score": 42.4,
-    "rank": 100,
+    "rank": 99,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -0.4761,
     "formatted": "-0.48 WGI (2025)",
     "score": 36.8,
-    "rank": 125,
+    "rank": 124,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.4037,
     "formatted": "-0.40 WGI (2025)",
-    "score": 40.4,
-    "rank": 112,
+    "score": 41.1,
+    "rank": 111,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -47388,7 +47403,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 56.2,
-   "governance": 36.7,
+   "governance": 36.8,
    "rights": 62.4,
    "economy": 68.3,
    "health": 67.6,
@@ -47482,21 +47497,21 @@
     "raw": -1.3479,
     "formatted": "-1.35 WGI (2025)",
     "score": 14.1,
-    "rank": 167,
+    "rank": 166,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -0.6166,
     "formatted": "-0.62 WGI (2025)",
     "score": 33.1,
-    "rank": 136,
+    "rank": 135,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -1.2221,
     "formatted": "-1.22 WGI (2025)",
-    "score": 16.6,
-    "rank": 166,
+    "score": 17.6,
+    "rank": 165,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -47671,7 +47686,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 49.8,
-   "governance": 26.2,
+   "governance": 26.4,
    "rights": 65.5,
    "economy": 60.6,
    "health": 59.0,
@@ -47765,21 +47780,21 @@
     "raw": 0.7218,
     "formatted": "+0.72 WGI (2025)",
     "score": 72.1,
-    "rank": 38,
+    "rank": 37,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": 0.7057,
     "formatted": "+0.71 WGI (2025)",
     "score": 67.6,
-    "rank": 47,
+    "rank": 46,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.0934,
     "formatted": "-0.09 WGI (2025)",
-    "score": 49.4,
-    "rank": 90,
+    "score": 50.0,
+    "rank": 89,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -47954,7 +47969,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 68.2,
-   "governance": 64.1,
+   "governance": 64.2,
    "rights": 43.2,
    "economy": 58.9,
    "health": 53.9,
@@ -48048,21 +48063,21 @@
     "raw": -0.4561,
     "formatted": "-0.46 WGI (2025)",
     "score": 39.1,
-    "rank": 109,
+    "rank": 108,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -0.1673,
     "formatted": "-0.17 WGI (2025)",
     "score": 44.8,
-    "rank": 105,
+    "rank": 104,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.2963,
     "formatted": "-0.30 WGI (2025)",
-    "score": 43.5,
-    "rank": 105,
+    "score": 44.1,
+    "rank": 104,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -48237,7 +48252,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 47.1,
-   "governance": 41.1,
+   "governance": 41.2,
    "rights": 52.2,
    "economy": 56.4,
    "health": 10.9,
@@ -48324,21 +48339,21 @@
     "raw": -0.3712,
     "formatted": "-0.37 WGI (2025)",
     "score": 41.5,
-    "rank": 103,
+    "rank": 102,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -0.1849,
     "formatted": "-0.18 WGI (2025)",
     "score": 44.4,
-    "rank": 107,
+    "rank": 106,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.5471,
     "formatted": "-0.55 WGI (2025)",
-    "score": 36.2,
-    "rank": 124,
+    "score": 37.0,
+    "rank": 123,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -48478,7 +48493,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 35.5,
-   "governance": 36.8,
+   "governance": 36.9,
    "rights": 56.9,
    "economy": 59.6,
    "health": 54.7,
@@ -48572,7 +48587,7 @@
     "raw": 1.266,
     "formatted": "+1.27 WGI (2025)",
     "score": 87.3,
-    "rank": 20,
+    "rank": 21,
     "total": 186
    },
    "wgi_gov_effectiveness": {
@@ -48585,8 +48600,8 @@
    "wgi_regulatory_quality": {
     "raw": 1.2106,
     "formatted": "+1.21 WGI (2025)",
-    "score": 87.2,
-    "rank": 18,
+    "score": 87.3,
+    "rank": 19,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -48862,21 +48877,21 @@
     "raw": -1.2274,
     "formatted": "-1.23 WGI (2025)",
     "score": 17.5,
-    "rank": 163,
+    "rank": 162,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -0.7986,
     "formatted": "-0.80 WGI (2025)",
     "score": 28.3,
-    "rank": 148,
+    "rank": 147,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -1.2591,
     "formatted": "-1.26 WGI (2025)",
-    "score": 15.5,
-    "rank": 168,
+    "score": 16.6,
+    "rank": 167,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -49051,7 +49066,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 60.7,
-   "governance": 21.5,
+   "governance": 21.7,
    "rights": 25.1,
    "economy": 88.8,
    "health": 81.5,
@@ -49138,21 +49153,21 @@
     "raw": 0.7196,
     "formatted": "+0.72 WGI (2025)",
     "score": 72.0,
-    "rank": 39,
+    "rank": 38,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": 0.611,
     "formatted": "+0.61 WGI (2025)",
     "score": 65.1,
-    "rank": 50,
+    "rank": 49,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": 0.394,
     "formatted": "+0.39 WGI (2025)",
-    "score": 63.5,
-    "rank": 54,
+    "score": 63.9,
+    "rank": 53,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -49299,7 +49314,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 58.9,
-   "governance": 70.3,
+   "governance": 70.4,
    "rights": 78.5,
    "economy": 69.4,
    "health": 76.6,
@@ -49393,21 +49408,21 @@
     "raw": -0.9097,
     "formatted": "-0.91 WGI (2025)",
     "score": 26.4,
-    "rank": 136,
+    "rank": 135,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -0.4447,
     "formatted": "-0.44 WGI (2025)",
     "score": 37.6,
-    "rank": 124,
+    "rank": 123,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.9379,
     "formatted": "-0.94 WGI (2025)",
-    "score": 24.9,
-    "rank": 155,
+    "score": 25.8,
+    "rank": 154,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -49589,7 +49604,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 36.3,
-   "governance": 28.2,
+   "governance": 28.4,
    "rights": 32.6,
    "economy": 56.3,
    "health": 39.7,
@@ -49683,20 +49698,20 @@
     "raw": 0.1798,
     "formatted": "+0.18 WGI (2025)",
     "score": 56.9,
-    "rank": 72,
+    "rank": 71,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": 0.4206,
     "formatted": "+0.42 WGI (2025)",
     "score": 60.2,
-    "rank": 60,
+    "rank": 59,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": 1.0027,
     "formatted": "+1.00 WGI (2025)",
-    "score": 81.1,
+    "score": 81.4,
     "rank": 28,
     "total": 186
    },
@@ -49952,21 +49967,21 @@
     "raw": 0.2294,
     "formatted": "+0.23 WGI (2025)",
     "score": 58.3,
-    "rank": 67,
+    "rank": 66,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": 0.6491,
     "formatted": "+0.65 WGI (2025)",
     "score": 66.1,
-    "rank": 48,
+    "rank": 47,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.0884,
     "formatted": "-0.09 WGI (2025)",
-    "score": 49.5,
-    "rank": 88,
+    "score": 50.1,
+    "rank": 87,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -50092,7 +50107,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 40.6,
-   "governance": 62.0,
+   "governance": 62.1,
    "rights": null,
    "economy": 70.3,
    "health": 67.8,
@@ -50186,21 +50201,21 @@
     "raw": -0.4572,
     "formatted": "-0.46 WGI (2025)",
     "score": 39.1,
-    "rank": 110,
+    "rank": 109,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": 0.1253,
     "formatted": "+0.13 WGI (2025)",
     "score": 52.4,
-    "rank": 86,
+    "rank": 85,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": 0.0512,
     "formatted": "+0.05 WGI (2025)",
-    "score": 53.5,
-    "rank": 76,
+    "score": 54.1,
+    "rank": 75,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -50361,7 +50376,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 53.6,
-   "governance": 40.8,
+   "governance": 41.0,
    "rights": 22.2,
    "economy": 65.6,
    "health": 59.7,
@@ -50455,20 +50470,20 @@
     "raw": 1.6505,
     "formatted": "+1.65 WGI (2025)",
     "score": 98.1,
-    "rank": 8,
+    "rank": 9,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": 1.5436,
     "formatted": "+1.54 WGI (2025)",
     "score": 89.5,
-    "rank": 14,
+    "rank": 15,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": 1.0671,
     "formatted": "+1.07 WGI (2025)",
-    "score": 83.0,
+    "score": 83.2,
     "rank": 23,
     "total": 186
    },
@@ -50745,7 +50760,7 @@
     "raw": 1.4589,
     "formatted": "+1.46 WGI (2025)",
     "score": 92.7,
-    "rank": 16,
+    "rank": 17,
     "total": 186
    },
    "wgi_gov_effectiveness": {
@@ -51046,21 +51061,21 @@
     "raw": -0.2653,
     "formatted": "-0.27 WGI (2025)",
     "score": 44.5,
-    "rank": 95,
+    "rank": 94,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -0.2372,
     "formatted": "-0.24 WGI (2025)",
     "score": 43.0,
-    "rank": 113,
+    "rank": 112,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": 0.2177,
     "formatted": "+0.22 WGI (2025)",
-    "score": 58.4,
-    "rank": 66,
+    "score": 58.9,
+    "rank": 65,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -51242,7 +51257,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 65.7,
-   "governance": 51.2,
+   "governance": 51.3,
    "rights": 59.1,
    "economy": 70.6,
    "health": 68.6,
@@ -51336,21 +51351,21 @@
     "raw": -0.1024,
     "formatted": "-0.10 WGI (2025)",
     "score": 49.0,
-    "rank": 82,
+    "rank": 81,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": 0.2758,
     "formatted": "+0.28 WGI (2025)",
     "score": 56.4,
-    "rank": 68,
+    "rank": 67,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.0934,
     "formatted": "-0.09 WGI (2025)",
-    "score": 49.4,
-    "rank": 89,
+    "score": 50.0,
+    "rank": 88,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -51525,7 +51540,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 45.2,
-   "governance": 50.1,
+   "governance": 50.3,
    "rights": 70.9,
    "economy": 66.7,
    "health": 77.8,
@@ -51605,21 +51620,21 @@
     "raw": 0.569,
     "formatted": "+0.57 WGI (2025)",
     "score": 67.8,
-    "rank": 50,
+    "rank": 49,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": 0.4405,
     "formatted": "+0.44 WGI (2025)",
     "score": 60.7,
-    "rank": 58,
+    "rank": 57,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": 0.62,
     "formatted": "+0.62 WGI (2025)",
-    "score": 70.0,
-    "rank": 43,
+    "score": 70.4,
+    "rank": 42,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -51738,7 +51753,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 62.9,
-   "governance": 61.0,
+   "governance": 61.1,
    "rights": null,
    "economy": null,
    "health": 76.8,
@@ -51832,21 +51847,21 @@
     "raw": -1.1245,
     "formatted": "-1.12 WGI (2025)",
     "score": 20.4,
-    "rank": 152,
+    "rank": 151,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -0.7086,
     "formatted": "-0.71 WGI (2025)",
     "score": 30.7,
-    "rank": 139,
+    "rank": 138,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.7439,
     "formatted": "-0.74 WGI (2025)",
-    "score": 30.5,
-    "rank": 141,
+    "score": 31.3,
+    "rank": 140,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -52021,7 +52036,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 43.3,
-   "governance": 29.6,
+   "governance": 29.7,
    "rights": 43.1,
    "economy": 35.5,
    "health": 21.4,
@@ -52094,7 +52109,7 @@
     "raw": 1.5768,
     "formatted": "+1.58 WGI (2025)",
     "score": 96.0,
-    "rank": 11,
+    "rank": 12,
     "total": 186
    },
    "wgi_gov_effectiveness": {
@@ -52107,8 +52122,8 @@
    "wgi_regulatory_quality": {
     "raw": 0.8501,
     "formatted": "+0.85 WGI (2025)",
-    "score": 76.7,
-    "rank": 35,
+    "score": 77.0,
+    "rank": 34,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -52307,21 +52322,21 @@
     "raw": -0.6524,
     "formatted": "-0.65 WGI (2025)",
     "score": 33.6,
-    "rank": 125,
+    "rank": 124,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": -0.1932,
     "formatted": "-0.19 WGI (2025)",
     "score": 44.1,
-    "rank": 108,
+    "rank": 107,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": -0.7891,
     "formatted": "-0.79 WGI (2025)",
-    "score": 29.2,
-    "rank": 145,
+    "score": 30.0,
+    "rank": 144,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -52489,7 +52504,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 50.3,
-   "governance": 35.3,
+   "governance": 35.5,
    "rights": 20.8,
    "economy": 48.3,
    "health": 59.6,
@@ -52583,21 +52598,21 @@
     "raw": -0.0388,
     "formatted": "-0.04 WGI (2025)",
     "score": 50.8,
-    "rank": 80,
+    "rank": 79,
     "total": 186
    },
    "wgi_gov_effectiveness": {
     "raw": 0.4707,
     "formatted": "+0.47 WGI (2025)",
     "score": 61.5,
-    "rank": 56,
+    "rank": 55,
     "total": 186
    },
    "wgi_regulatory_quality": {
     "raw": 0.3003,
     "formatted": "+0.30 WGI (2025)",
-    "score": 60.8,
-    "rank": 61,
+    "score": 61.2,
+    "rank": 60,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -52779,7 +52794,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 57.6,
-   "governance": 53.1,
+   "governance": 53.2,
    "rights": 67.1,
    "economy": 65.4,
    "health": 70.9,
@@ -52886,8 +52901,8 @@
    "wgi_regulatory_quality": {
     "raw": -1.4369,
     "formatted": "-1.44 WGI (2025)",
-    "score": 10.4,
-    "rank": 173,
+    "score": 11.5,
+    "rank": 172,
     "total": 186
    },
    "organized_crime_resilience": {
@@ -53062,7 +53077,7 @@
   "hasData": true,
   "dimensions": {
    "safety": 25.6,
-   "governance": 3.0,
+   "governance": 3.2,
    "rights": 0.6,
    "economy": 39.5,
    "health": 10.6,

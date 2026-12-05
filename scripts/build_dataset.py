@@ -23,6 +23,12 @@ from country_names import CODE_ALIAS, to_iso3
 MIN_INDICATORS = 20  # countries with fewer indicator values are shown as "insufficient data"
 MIN_YEAR = 2015      # older observations are treated as missing
 MIN_DIM_SHARE = 0.5  # a dimension needs at least this share of its indicators, otherwise it is n/a
+# Sanity checks on the governance figures (check_governance): the build stops if a country's average WGI score is
+# further than this from its Corruption Perceptions Index score (the widest gap in the 2025 data is 27 points; Syria's
+# was 84 when the World Bank's API gave it Taiwan's figures), or if a WGI value is more than a year older than the
+# newest. test/data.test.ts checks the published figures in the same way.
+MAX_WGI_CPI_GAP = 40
+WGI = ('wgi_rule_of_law', 'wgi_gov_effectiveness', 'wgi_regulatory_quality')
 
 
 def src(name):
@@ -356,6 +362,23 @@ def percentile(vals, q):
     return s[f] + (s[c] - s[f]) * (k - f)
 
 
+def check_governance(raw, scores):
+    """Stops the build when the WGI figures disagree wildly with Transparency International's, or are stale: the
+    signs of a value filed under the wrong country (see scripts/fetch_worldbank.py)."""
+    problems = []
+    for iid in WGI:
+        newest = max(y for _, y in raw[iid].values())
+        problems += [f'{iid} for {k} is from {y}, the newest is {newest}' for k, (_, y) in raw[iid].items() if y < newest - 1]
+    for k, cpi_score in scores['ti_cpi'].items():
+        w = [scores[i][k] for i in WGI if k in scores[i]]
+        if w and abs(sum(w) / len(w) - cpi_score) > MAX_WGI_CPI_GAP:
+            problems.append(f'{k}: average WGI score {sum(w) / len(w):.1f}, CPI score {cpi_score:.1f}')
+    if problems:
+        raise SystemExit('Governance figures fail the sanity checks (MAX_WGI_CPI_GAP = '
+                         f'{MAX_WGI_CPI_GAP}); check data/sources/worldbank.json against the publisher:\n  '
+                         + '\n  '.join(problems))
+
+
 # Places drawn on the map but counted with the country they belong to, and given no page of their own
 # (docs/DECISIONS.md, decision 16). A source's figures for them alone are not used.
 NOT_SEPARATE = {'CYN'}  # Northern Cyprus, counted with Cyprus as Somaliland is with Somalia
@@ -414,6 +437,8 @@ def main():
                 out[d['id']][k] = round(s * 100, 1)
         inv = (lambda x: 10 ** x) if d['_transform'] == 'log' else (lambda x: x)
         d['goalposts'] = [round(inv(lo), 3), round(inv(hi), 3)]
+
+    check_governance(raw, {i: scores[i] | unranked_scores[i] for i in ('ti_cpi',) + WGI})
 
     # Ranks (1 = best) use the raw values, so countries clipped to the same 0/100 score keep their true order
     ranks = {}

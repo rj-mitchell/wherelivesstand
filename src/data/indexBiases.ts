@@ -53,7 +53,7 @@ export const MACRO_THEMES: MacroCritiqueTheme[] = [
     title: 'Measured counts and expert judgement',
     points: [
       '15 of the 34 indicators are measured counts or rates, such as homicides, road deaths or broadband speed. Ten are expert assessments, including corruption, rule of law, organised crime, press freedom and democracy. Eight are composite indices, and one, climate comfort, is derived from weather measurements.',
-      'Expert scores share sources and reputations. Corruption Perceptions and WGI Rule of Law correlate at 0.93, so weighting both mostly counts the same opinion twice. The “kind of data” line on each index below shows how much rests on judgement.'
+      'Expert scores share sources and reputations. Corruption Perceptions and WGI Rule of Law correlate at 0.95, so weighting both mostly counts the same opinion twice. The “kind of data” line on each index below shows how much rests on judgement.'
     ]
   },
   {
@@ -128,7 +128,7 @@ export const INDICATOR_CRITIQUES: IndicatorCritique[] = [
     id: 'wgi_rule_of_law',
     whatItMeasures: 'Confidence in contracts, property rights, police and courts, combined from about 30 sources.',
     pros: ['Pools many sources and publishes uncertainty for every country.'],
-    cons: ['Shares sources with the CPI and other WGI measures; correlates 0.93 with both.'],
+    cons: ['Shares sources with the CPI and other WGI measures; correlates 0.95 with the CPI and 0.93 with government effectiveness.'],
     blindSpot: 'Weighted towards what investors need from courts.',
     biasRisk: 'Medium'
   },

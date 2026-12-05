@@ -5,7 +5,7 @@ import { countries, rank } from './helpers.ts';
 
 test('Taiwan, Kosovo and Macao have their own figures, though too few to be ranked', () => {
   const r = rank();
-  for (const [iso, n] of [['TWN', 12], ['XKX', 18], ['MAC', 11]] as const) {
+  for (const [iso, n] of [['TWN', 15], ['XKX', 18], ['MAC', 11]] as const) {
     const c = countries[iso];
     assert.ok(!c.isDependency, iso);
     assert.equal(Object.keys(c.indicators).length, n, iso);

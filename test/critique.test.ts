@@ -59,10 +59,10 @@ test('correlations of GDP per capita with the dimensions', () => {
 test('expert scores overlap: CPI and WGI', () => {
   const s = (id: string) => (c: (typeof ranked)[number]) => c.indicators[id]?.score;
   const pair = (a: string, b: string) => r2(correlation(ranked.map(c => [s(a)(c), s(b)(c)])));
-  assert.equal(pair('ti_cpi', 'wgi_rule_of_law'), '0.93');
+  assert.equal(pair('ti_cpi', 'wgi_rule_of_law'), '0.95');
   assert.equal(pair('wgi_gov_effectiveness', 'wgi_rule_of_law'), '0.93');
-  quoted('Corruption Perceptions and WGI Rule of Law correlate at 0.93');
-  quoted('correlates 0.93 with both');
+  quoted('Corruption Perceptions and WGI Rule of Law correlate at 0.95');
+  quoted('correlates 0.95 with the CPI and 0.93 with government effectiveness');
 });
 
 test('kinds of indicator: 15 measured, 10 expert, 8 composite and 1 derived, of 34', () => {

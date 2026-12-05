@@ -26,6 +26,13 @@ python3 scripts/build_dataset.py
 `fetch_sources.sh` downloads each source from its publisher into `data/sources/`. Large intermediate downloads go to
 `data/raw/`, which is not committed.
 
+The World Bank's API does not always file a value under the right country: in September 2026 it gave Taiwan's
+governance figures Syria's code, and the former Netherlands Antilles' the Netherlands'. So `fetch_worldbank.py` trusts
+a row's code only when the World Bank gives the row its own country id, and stops if two rows claim one country; and
+`build_dataset.py` stops if a country's average WGI score is more than 40 points from its Corruption Perceptions Index
+score (the widest gap in the 2025 data is 27), or if a WGI value is more than a year older than the newest
+(`check_governance`). `test/data.test.ts` checks the published figures in the same way.
+
 ## Method
 
 The scoring rules (the goalposts, the minimum number of indicators, how dimensions are averaged and the one averaged
