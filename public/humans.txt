@@ -6,5 +6,5 @@ Contact: admin@wheretheystand.uk
 /* SITE */
 Part of Where They Stand: https://wheretheystand.uk
 Typefaces: Source Serif 4 and Source Sans 3
-Data: 34 published indicators, listed on the methodology page (https://wherelivesstand.com/method)
+Data: 36 published indicators, listed on the methodology page (https://wherelivesstand.com/method)
 Source code: https://github.com/rj-mitchell/wherelivesstand

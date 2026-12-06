@@ -71,6 +71,8 @@ Nothing is imputed: a country a source does not cover shows "n/a" for that indic
 
 A country is ranked only if it has at least 20 of the 34 indicators. A dimension with fewer than half of its
 indicators is left out of that country's score, so that no dimension rests on one value (recorded 6 November 2026).
+Since the weather and climate dimension became three indicators, a country needs 22 of the 36
+([decision 33](#33-the-weather-and-climate-dimension-remade-the-owner-5-december-2026)).
 
 ### 13. V-Dem's religious-freedom score
 
@@ -106,7 +108,7 @@ map ([DATA.md](DATA.md#the-map)) (18 November 2026; confirmed by the owner on 19
 
 Places that the publishers report separately from the state that claims or governs them (Hong Kong, Macao, Taiwan,
 Kosovo and Palestine) are shown as places of their own, with their own page, and are ranked like any country when
-they have at least 20 of the 34 indicators (decision 12). A publisher's figure for one of them is used as the
+they have at least the number of indicators decision 12 sets (22 of the 36 since decision 33). A publisher's figure for one of them is used as the
 publisher gives it, and never taken from the row of the state that claims or governs it. This differs from decision
 8: territories such as the Faroe Islands, Jersey and Puerto Rico are reported by most publishers under the country
 they belong to, so they stay unranked and open that country, while these places are reported apart and so are
@@ -474,3 +476,69 @@ The implementer's choices in carrying it out, which the owner may change:
   West Bank's.
 
 `scripts/derive_broadband.py` holds the rule, and copies of both maps are in `data/sources/`.
+
+### 33. The weather and climate dimension, remade (the owner, 5 December 2026)
+
+The owner decided that the climate measure is remade: climate averages for 1991 to 2020, at the finest resolution that
+is practical and openly downloadable; each place scored before the scores are averaged, weighted by population; heat
+stress (heat and humidity together), cold, rain and daylight counted, and wind if it helps; and the dimension split
+into two or three indicators. The old measure, "Climate comfort", took WorldClim's 1970 to 2000 averages at a
+resolution of 10 minutes (about 18 km) at every city of 15,000 people or more, averaged each country's climate over
+its cities and then scored that average climate, which nobody need live in.
+
+The implementer's choices in carrying it out, which the owner may change:
+
+- Three indicators: "Heat and humidity", "Cold and dark" and "Rain", each "(where people live)", each a comfort score
+  from 0 to 100, averaged over the 12 months. The formulas and thresholds are on the methodology page (SOURCES.md,
+  written from `scripts/climate_score.py`). Heat stress is the Australian Bureau of Meteorology's simplified wet-bulb
+  globe temperature of the average daily high and the vapour pressure (from 26, no penalty, to 36, the full penalty).
+  Cold counts the daytime high (with wind chill at 10°C or less, which is how wind counts), the night's low and the
+  sunlight, so the dark of a northern winter counts. Rain counts the days with rain and the rainfall. Wind on its own
+  is left out: a breeze is welcome in the heat, and monthly averages can't tell a sea breeze from a few gales.
+- The data. TerraClimate's 1991 to 2020 averages (on a 2.5-minute grid) were the first choice, but both its hosts,
+  `climate.northwestknowledge.net` and `thredds.northwestknowledge.net:8080`, refused or dropped the connection. So
+  the climate is WorldClim 2.1's 1970 to 2000 averages on a 2.5-minute grid (about 4.6 km), brought to 1991 to 2020 by
+  the change between the two periods in CRU TS 4.09 (University of East Anglia, 0.5°), month by month: the change in
+  the average high, low and vapour pressure is added, and rainfall is multiplied by the ratio of the two periods'
+  (with 10 mm added to both, and the ratio kept between 0.5 and 2, against small dry-season totals). This is the
+  "change factor" method WorldClim uses for its own monthly series. Days with rain are CRU TS's own 1991 to 2020
+  averages, interpolated to the finer grid. Sunlight and wind stay WorldClim's 1970 to 2000 averages, which CRU TS
+  doesn't give in the same form; Behind the rankings says so.
+- Where people live: the GHS-POP grid of population in 2020 (European Commission JRC, release 2023A, 30 seconds of
+  arc, about 1 km). Each 1 km square goes to the country whose Natural Earth 1:10m outline holds its centre, with
+  Crimea, Western Sahara and the Golan Heights drawn as on the site's map (decision 16); squares on a coast that no
+  outline holds go to the outline they touch, then to one within 0.02° (about 2 km), so that atolls and small islands
+  are covered. A 2.5-minute climate square on a border is split between countries by its 1 km squares, so nobody is
+  counted twice; Northern Cyprus and Somaliland count with Cyprus and Somalia. Of the 7.84 billion people on the grid,
+  0.06% are in no country's outline even then.
+- Guard rails. A country's people on the grid are checked against GeoNames' population for it: under half or over one
+  and a half times, it has no climate scores, and over one and a half times in a country of a million or more the
+  build stops, since something would be counted twice. A place also has no scores if more than 5% of its people have
+  no climate values, or fewer than 1,000 people are on the grid. Eight places have no scores: Western Sahara (555,600
+  people on the grid against GeoNames' 273,000, which is out of date), Gibraltar, Montserrat, Saint-Martin, Saint
+  Helena, the Pitcairn Islands, and Natural Earth's outlines of the Siachen Glacier and the Southern Patagonian Ice
+  Field. No ranked country is among them. `test/climate_score_test.py` tests the formulas and the guard rails, and
+  `test/climate.test.ts` the published scores.
+- The scores are rescaled between goalposts at the 2.5th and 97.5th percentiles, like every other indicator. The old
+  climate score was used as it stood (0 to 100), which left the dimension narrower than the others; rescaled, the
+  climate counts as much as any dimension at the same weight.
+- Decision 12's rule moves from 20 of 34 indicators to 22 of 36, so that the split doesn't change who is ranked by
+  itself. Micronesia, which the old measure didn't cover (no city of 15,000), now has 22 of 36 and is ranked (119th at
+  the balanced weights, and last but one on the weather); 186 countries are ranked. Palestine has 18 of 36 and stays
+  unranked (decision 30): its climate has no year, as before, and is kept.
+- Checked against weather stations' averages (Wikipedia's weather boxes, which cite the national weather services,
+  most for 1991 to 2020; the WMO's own normals could not be reached): hottest-month highs are mostly within 1°C. The
+  exceptions are WorldClim's: Massawa, on Eritrea's Red Sea coast, is about 30°C on the grid against the station's
+  41°C; highland night lows are too warm (Sanaa 8°C against 3°C, Asmara 9°C against 4°C, for 1961 to 1990); and Mexico
+  City's lows are cooler than Tacubaya's, which is in the city's heat island. CRU TS counts a day with 0.1 mm of rain
+  as a day with rain, where most weather services count 1 mm, so its counts are higher (London 150 against 112); the
+  rain thresholds are set on CRU's counts.
+- What moved. On the weather, the dry, sunny subtropics now lead (Morocco, Namibia, Cabo Verde, South Africa, Jordan),
+  where Eritrea, South Africa and Zimbabwe did; humid Central America falls (Costa Rica from 54th to 144th, Guatemala
+  from 21st to 95th), and Kazakhstan and Mongolia rise. At the balanced weights, Finland moves from 6th to 2nd and
+  Iceland from 12th to 8th, since the cold is now one of three indicators, and the Nordic countries' mild summers
+  count in full; Andorra and Canada join the top 20, and Portugal (23rd) and Singapore (21st) leave it. Only Palau
+  (41st to 52nd), Uzbekistan (91st to 80th) and Colombia (86th to 100th) move more than ten places.
+
+`scripts/derive_climate.py` derives the scores into `data/sources/climate.json`, and `scripts/fetch_sources.sh`
+downloads its sources again.
