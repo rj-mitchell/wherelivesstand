@@ -4,9 +4,11 @@ import React from 'react';
 import { Page } from './Page';
 import { Link } from '../lib/nav';
 import { renderMarkdown } from '../lib/markdown';
+import { kitParts } from '../lib/kitText';
 import { MIN_INDICATORS, ordinal } from '../lib/scoring';
 import { CORRECTIONS } from '../data/changes';
 import sourcesMd from '../../SOURCES.md?raw';
+import { blocks, type PrivacyBlockName } from 'virtual:privacy';
 import {
   FEEDBACK_EMAIL,
   feedbackMailto,
@@ -22,9 +24,6 @@ import {
 const HUB_URL = 'https://wheretheystand.uk/';
 // The hub's page that summarises the charity's impartiality policy and how corrections are handled
 const HUB_CORRECTIONS_URL = 'https://wheretheystand.uk/corrections';
-const ICO_COMPLAINT_URL = 'https://ico.org.uk/make-a-complaint/';
-// Cloudflare's data processing addendum, which carries the safeguards for information it handles in the United States
-const CLOUDFLARE_DPA_URL = 'https://www.cloudflare.com/cloudflare-customer-dpa/';
 // Rob Mitchell's note on the hub's About page, which every site's maker's credit links to (the family glossary)
 const ROB_URL = 'https://wheretheystand.uk/about#rob-mitchell';
 const DONATE_URL = 'https://wheretheystand.uk/donate';
@@ -41,9 +40,8 @@ const LUMAYA_URL = 'https://wheretheystand.uk/understudy-lumaya/';
 const Email = () => <a href={feedbackMailto()}>{FEEDBACK_EMAIL}</a>;
 const today = () => formatDate(new Date().toISOString().slice(0, 10));
 
-// Who runs the site until the charity is registered, in the family's words (the family glossary, “Who runs it, until registered”)
-const RUNS_THE_SITES =
-  'Where They Stand is applying to register as a charity in England and Wales. Until it is registered, the sites are run by its founder, Rob Mitchell, who is the data controller for the personal information described here. Once it is registered, the charity will be.';
+// Who runs the site until the charity is registered, in the family's words (the family glossary, “Who runs it, until
+// registered”), in short for Use it. The privacy notice's "Data controller" has them in full, from the family kit.
 const RUNS_THE_SITES_SHORT =
   'Where They Stand is applying to register as a charity in England and Wales; until then the site is run by its founder, Rob Mitchell.';
 // The legal basis for what the site keeps to run itself (the family glossary, “The legal basis, on the privacy
@@ -55,7 +53,7 @@ const TERMS_UPDATED = '2026-12-05';
 // The day the automated accessibility check (scripts/a11y.mjs) was last run on every page it covers, by hand, for the
 // small print's testing record
 const A11Y_AUTOMATED = '2026-12-05';
-const PRIVACY_UPDATED = '2026-12-02';
+const PRIVACY_UPDATED = '2026-12-06';
 
 // About (the family glossary, "About pages", 5 December 2026): in the site's own words and order, with no shared
 // headings. It says what the site is for, who makes and runs it, the independence line, the family, the open code,
@@ -181,6 +179,27 @@ export const Method: React.FC = () => (
   </Page>
 );
 
+// A block of the privacy notice that every family site shares, in the family kit's words: its heading, where it has
+// one, as this page's <h2>, then its paragraphs, with their links. The kit words the six blocks once ("Data
+// controller", the paragraph about Cloudflare, "Outside the UK", "Your rights", "Complaints" and, while measurement
+// is on, "Measuring visits for Google's advertising grant"), and sync.mjs --privacy writes them for this site into
+// src/family-privacy/ (kit 2.9.0; docs/DECISIONS.md, 36). To change one, change the kit and sync again. The sections
+// between them are this site's own.
+const KitBlock: React.FC<{ name: PrivacyBlockName }> = ({ name }) => {
+  const block = blocks[name];
+  if (!block) throw new Error(`The privacy notice has no "${name}" block from the family kit (src/family-privacy/privacy.json)`);
+  return (
+    <>
+      {block.heading && <h2 id={block.id}>{block.heading}</h2>}
+      {block.paragraphs.map((paragraph, i) => (
+        <p key={i}>
+          {kitParts(paragraph).map((part, j) => (typeof part === 'string' ? part : <a key={j} href={part.href}>{part.words}</a>))}
+        </p>
+      ))}
+    </>
+  );
+};
+
 // While measurement is on (src/config.ts, ADS; docs/DECISIONS.md, 19), the privacy notice is the measurement
 // version below, and only then
 export const Privacy: React.FC = () => (measureTag() ? <PrivacyMeasurement /> : <PrivacyToday />);
@@ -189,19 +208,10 @@ const PrivacyToday: React.FC = () => (
   <Page title="Privacy">
     <p className="wts-lede">This site uses no cookies, advertising or tracking, and needs no account.</p>
     <p className="text-sm text-muted">Last updated {formatDate(PRIVACY_UPDATED)}.</p>
-    <h2>Data controller</h2>
-    <p>
-      Where Lives Stand is a Where They Stand project. {RUNS_THE_SITES}
-    </p>
+    <KitBlock name="controller" />
     <h2>Visiting the site</h2>
-    <p>
-      Cloudflare, Inc. hosts the site on its network, as our processor, and handles every request. Like any web server,
-      Cloudflare receives your IP address and the details your browser sends (such as the page asked for and the
-      browser’s name), to deliver the page and to protect the site from attack. Its analytics and visitor tracking are
-      turned off. If it has to check that a visitor isn’t an automated program, it may set a short-lived security
-      cookie for that purpose only. Cloudflare’s privacy policy describes how it treats that information. We do not add
-      analytics, and Where They Stand does not receive or keep a record of visits.
-    </p>
+    <KitBlock name="cloudflare" />
+    <p>We do not add analytics, and Where They Stand does not receive or keep a record of visits.</p>
     <p>
       The typefaces, the map and the figures all come from this site; nothing is loaded from Google or any other
       third party. Your weights and the country you are looking at are held in the page’s address and nowhere else.
@@ -212,39 +222,19 @@ const PrivacyToday: React.FC = () => (
       (Gmail). We keep your message and address only as long as we need them to deal with what you raised, and do not
       pass them on.
     </p>
-    <h2>Outside the UK</h2>
-    <p>
-      Cloudflare is based in the United States, so information it handles for us may be processed there. Cloudflare is
-      certified under the UK Extension to the EU–US Data Privacy Framework, and its{' '}
-      <a href={CLOUDFLARE_DPA_URL}>data processing addendum</a> adds the EU standard contractual clauses with the UK
-      Addendum. Email we receive is kept by Google under its own terms, possibly in the United States, where Google is
-      also certified under the UK Extension. You can ask us for a copy of these safeguards.
-    </p>
+    <KitBlock name="outsideUk" />
     <h2>Legal basis</h2>
     <p>{LEGAL_BASIS}</p>
-    <h2>Your rights</h2>
-    <p>
-      Under UK data protection law you can ask for a copy of information held about you, ask for it to be corrected or
-      deleted, or ask us to restrict how it is used. Email <Email />.
-    </p>
-    <p>
-      You also have the right to object to our using information about you on the basis of legitimate interests (see
-      “Legal basis”). Tell us, and we will stop unless our reasons for carrying on outweigh your interests, rights and
-      freedoms.
-    </p>
-    <h2>Complaints</h2>
-    <p>
-      If you’re unhappy with how we have handled information about you, please tell us first at <Email />. We
-      acknowledge every complaint within 30 days, keep you told of progress and tell you the outcome. You can also
-      complain to the <a href={ICO_COMPLAINT_URL}>Information Commission (the ICO)</a>.
-    </p>
+    <KitBlock name="rights" />
+    <KitBlock name="complaints" />
   </Page>
 );
 
 // The privacy notice for when measurement is on. A draft until the charity is registered: before turning measurement
-// on, put the charity number in place of NNNNNNN and change the date (scripts/postbuild.mjs refuses to build it
-// with either still a placeholder).
-const PRIVACY_MEASUREMENT_UPDATED = 'Last updated 2 December 2026 (draft, for when measurement is turned on).';
+// on, sync a family kit that has the charity's number in place of NNNNNNN (the number is in the kit's "Data
+// controller") and change the date here (scripts/postbuild.mjs refuses to build the notice with either still a
+// placeholder).
+const PRIVACY_MEASUREMENT_UPDATED = 'Last updated 6 December 2026 (draft, for when measurement is turned on).';
 
 const PrivacyMeasurement: React.FC = () => (
   <Page title="Privacy">
@@ -252,96 +242,27 @@ const PrivacyMeasurement: React.FC = () => (
       This site sets no cookies and measures nothing unless you agree, never shows advertising, and needs no account.
     </p>
     <p className="text-sm text-muted">{PRIVACY_MEASUREMENT_UPDATED}</p>
-    <h2>Data controller</h2>
-    <p>
-      Where Lives Stand is a Where They Stand project. Where They Stand, a charitable incorporated organisation
-      registered in England and Wales (charity number NNNNNNN), is the data controller.
-    </p>
+    <KitBlock name="controller" />
     <h2>Visiting the site</h2>
-    <p>
-      Cloudflare, Inc. hosts the site on its network, as our processor, and handles every request. Like any web server,
-      Cloudflare receives your IP address and the details your browser sends (such as the page asked for and the
-      browser’s name), to deliver the page and to protect the site from attack. Its analytics and visitor tracking are
-      turned off. If it has to check that a visitor isn’t an automated program, it may set a short-lived security
-      cookie for that purpose only. Cloudflare’s privacy policy describes how it treats that information. We do not add
-      analytics, and Where They Stand does not receive or keep a record of visits.
-    </p>
+    <KitBlock name="cloudflare" />
+    <p>We do not add analytics, and Where They Stand does not receive or keep a record of visits.</p>
     <p>
       The typefaces, the map and the figures all come from this site. Unless you agree to measurement (below), nothing
       is loaded from Google or any other third party. Your weights and the country you are looking at are held in the
       page’s address and nowhere else.
     </p>
-    <h2 id="measurement">Measuring visits for Google’s advertising grant</h2>
-    <p>
-      Where They Stand advertises its sites on Google Search with Google Ad Grants, free advertising that Google gives
-      charities. To keep the grant, it has to show Google that the ads lead people to use the sites. So, only if you
-      agree, this site uses the Google tag to tell Google when you open a publisher’s source or follow the Donate link.
-      That is all it tells Google about: no list of the pages you read, and nothing about your weights or the countries
-      you look at.
-    </p>
-    <p>
-      Nothing is loaded from Google until you choose. A box at the top of the page asks you, with “Accept” and
-      “Reject”. If you reject, or don’t choose, nothing is loaded from Google and Google sets no cookie. If you accept,
-      your browser loads the Google tag from Google, which sets cookies whose names start “_gcl_” on this site, and
-      sends Google your IP address, details of your browser, the address of the page and the action. Google uses them
-      to count how many visits from its ads led to that action.
-    </p>
-    <p>
-      Google LLC receives this information as an independent controller, for its own purposes, under the{' '}
-      <a href="https://business.safety.google/adscontrollerterms/">Google Ads Controller-Controller Data Protection Terms</a>.
-      How it uses it is set out in <a href="https://policies.google.com/privacy">Google’s privacy policy</a> and on its{' '}
-      <a href="https://business.safety.google/privacy/">Business Data Responsibility</a> page. Google says its “_gcl_”
-      cookies last for 90 days (<a href="https://policies.google.com/technologies/cookies">how Google uses cookies</a>),
-      and explains how long it keeps what it collects in{' '}
-      <a href="https://policies.google.com/technologies/retention">how Google retains data</a>.
-    </p>
-    <p>
-      The legal basis is your consent. We keep only your choice, and the day you made it, in your own browser (in its
-      local storage, not in a cookie), and we never receive it. After a year you are asked again.
-    </p>
-    <p>
-      To change your mind, use “Measurement choices” at the foot of any page. Choosing “Reject” after accepting deletes
-      Google’s cookies on this site and reloads the page with nothing from Google. Clearing this site’s data in your
-      browser also removes them, and your choice.
-    </p>
-    <p>
-      No ads are ever shown on this site or on the charity’s other sites, and nothing on them is personalised. The
-      Google tag is told not to use your visit to personalise ads.
-    </p>
+    <KitBlock name="measurement" />
     <h2>Emails</h2>
     <p>
       Email sent to <Email /> passes through Cloudflare’s email routing to the charity’s email account at Google
       (Gmail). We keep your message and address only as long as we need them to deal with what you raised, and do not
       pass them on.
     </p>
-    <h2>Outside the UK</h2>
-    <p>
-      Cloudflare is based in the United States, so information it handles for us may be processed there. Cloudflare is
-      certified under the UK Extension to the EU–US Data Privacy Framework, and its{' '}
-      <a href={CLOUDFLARE_DPA_URL}>data processing addendum</a> adds the EU standard contractual clauses with the UK
-      Addendum. If you agree to measurement, what the Google tag sends goes to Google LLC, which is based in the United
-      States. Email we receive is kept by Google under its own terms, possibly in the United States. Google is also
-      certified under the UK Extension. You can ask us for a copy of these safeguards.
-    </p>
+    <KitBlock name="outsideUk" />
     <h2>Legal basis</h2>
     <p>{LEGAL_BASIS}</p>
-    <h2>Your rights</h2>
-    <p>
-      Under UK data protection law you can ask for a copy of information held about you, ask for it to be corrected or
-      deleted, or ask us to restrict how it is used. You can withdraw your consent to measurement at any time, as
-      above; this does not affect measurement made before you withdrew it. Email <Email />.
-    </p>
-    <p>
-      You also have the right to object to our using information about you on the basis of legitimate interests (see
-      “Legal basis”). Tell us, and we will stop unless our reasons for carrying on outweigh your interests, rights and
-      freedoms.
-    </p>
-    <h2>Complaints</h2>
-    <p>
-      If you’re unhappy with how we have handled information about you, please tell us first at <Email />. We
-      acknowledge every complaint within 30 days, keep you told of progress and tell you the outcome. You can also
-      complain to the <a href={ICO_COMPLAINT_URL}>Information Commission (the ICO)</a>.
-    </p>
+    <KitBlock name="rights" />
+    <KitBlock name="complaints" />
   </Page>
 );
 

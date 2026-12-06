@@ -17,7 +17,7 @@ jobs:
   kit:
     uses: rj-mitchell/wts-core/.github/workflows/kit.yml@v0.4.0
     with:
-      version: "2.8.3"
+      version: "2.9.0"
       site: lives
       path: public/family
 
@@ -41,7 +41,7 @@ jobs:
           python-version: "3.12"
       - name: The climate scoring's tests
         run: pip install numpy && python -m unittest discover -s test -p '*_test.py'
-      - name: The family kit's files the build reads are present and unedited
+      - name: The family kit's files the build reads, and its blocks of the privacy notice, are present and unedited
         run: npm run check:family
       - name: Build
         run: npm run build

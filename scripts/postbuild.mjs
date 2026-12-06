@@ -113,7 +113,8 @@ const pages = [
 for (const p of pages) write(p.file, page(p));
 if (MEASURE_TAG) {
   const problems = draftProblems(read('privacy.html'));
-  if (problems.length) throw new Error(`postbuild: measurement is on, but the privacy notice isn't ready: ${problems.join('; ')} (src/pages/StandardPages.tsx)`);
+  // the charity number is the family kit's (src/family-privacy/privacy.json, synced); the date is the site's own
+  if (problems.length) throw new Error(`postbuild: measurement is on, but the privacy notice isn't ready: ${problems.join('; ')} (the number comes with the family kit, in src/family-privacy/; the date is in src/pages/StandardPages.tsx)`);
   write('_headers', measuredHeaders(read('_headers'), JSON.parse(read('family/measure-csp.json'))));
 }
 
@@ -151,6 +152,8 @@ write('404.html', page({ path: '/404', title: `Page not found | ${SITE}`, descri
 const PAGE_SOURCES = {
   '/behind-the-rankings': ['src/pages/BehindTheRankings.tsx', 'src/data/indexBiases.ts'],
   '/method': ['src/pages/StandardPages.tsx', 'SOURCES.md'],
+  // the notice's shared blocks are the family kit's (docs/DECISIONS.md, 36)
+  '/privacy': ['src/pages/StandardPages.tsx', 'src/family-privacy/privacy.json'],
 };
 const repo = new URL('..', import.meta.url);
 const git = args => execFileSync('git', args, { cwd: repo, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
