@@ -253,7 +253,8 @@ test("every page's footer has the family's links and the maker's credit, and Cor
   for (const page of [...TEXT_PAGES, 'index', 'compare', '404', ...withPages.map(c => `country/${c.iso3}`)]) {
     assert.deepEqual(links(read(`${page}.html`)), [
       ['/about', 'About'], ['/method', 'Methodology'], ['/use-it', 'Use it'], ['/corrections', 'Corrections'],
-      ['/privacy', 'Privacy'], ['/small-print', 'The small print'], ['https://github.com/rj-mitchell/wherelivesstand', 'Source code'],
+      ['/privacy', 'Privacy'], ['/small-print', 'The small print'], ['/status', 'Status'],
+      ['https://github.com/rj-mitchell/wherelivesstand', 'Source code'],
     ], page);
     // the family kit's footer (public/family/footer.html) under the shelf, with the site's notices in its slot
     const html = read(`${page}.html`);

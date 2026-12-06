@@ -608,6 +608,9 @@ export const Status: React.FC = () => (
       ))}
     </ul>
     <p>
+      The <a href="https://wheretheystand.uk/status">Where They Stand status page</a> lists all of them in one place.
+    </p>
+    <p>
       Something not working? <Link href="/corrections#report">Please tell us</Link>.
     </p>
   </Page>

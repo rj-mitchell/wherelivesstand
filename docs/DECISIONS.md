@@ -719,3 +719,6 @@ On 6 December 2026 the owner had an outside tool audit the six live sites, and t
 `test/build/pages.test.ts` checks the new pages, the files against the figures, the "lower is better" notes and the
 redirects; `test/url.test.ts` the new addresses; `scripts/a11y.mjs` now covers the methodology, Status and Data and
 API.
+- The family's list of projects (`family/projects.json`, kit 2.10.0) now names this site's Status page, so the kit's
+  footer links "Status" after "The small print", as on the sister sites; and Status links the hub's own status page,
+  which lists all six in one place.
