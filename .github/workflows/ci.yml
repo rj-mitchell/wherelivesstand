@@ -33,6 +33,12 @@ jobs:
         run: npm run typecheck
       - name: Tests
         run: npm test
+      # The climate scoring and its guard rails are Python, like the rest of the data build (docs/DATA.md)
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: The climate scoring's tests
+        run: pip install numpy && python -m unittest discover -s test -p '*_test.py'
       - name: The family kit's files the build reads are present and unedited
         run: npm run check:family
       - name: Build

@@ -2,11 +2,12 @@
 # Re-download every source from its publisher and rebuild the snapshots in data/sources/.
 # Then run:  python3 scripts/build_dataset.py
 # Needs: curl, unzip, 7z (p7zip), pdftotext (poppler), python3 with pandas, python-calamine, pyreadr, pycountry,
-#        rasterio, geopandas, pyarrow (pip install pandas python-calamine pyreadr pycountry rasterio geopandas pyarrow)
+#        rasterio (with netCDF), geopandas, pyarrow, numpy
+#        (pip install pandas python-calamine pyreadr pycountry rasterio geopandas pyarrow numpy)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 RAW=data/raw; OUT=data/sources
-mkdir -p "$RAW/worldclim" "$RAW/ne" "$RAW/ookla" "$OUT"
+mkdir -p "$RAW/ne" "$RAW/ookla" "$OUT"
 UA='Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36'
 get() { curl -fsSL -A "$UA" --retry 3 -o "$1" "$2"; }
 
@@ -50,12 +51,22 @@ cols = ['country_name','country_text_id','year','v2x_libdem','v2xca_academ','v2c
 df[df.year >= df.year.max() - 2][[c for c in cols if c in df.columns]].to_csv('$OUT/vdem_v16_2023_2025.csv', index=False)
 PY
 
-# Climate: WorldClim 2.1 normals sampled at GeoNames cities (population-weighted)
-for v in tmax tmin prec srad vapr; do
-  [ -f "$RAW/worldclim/wc2.1_10m_${v}_01.tif" ] || { get "$RAW/worldclim/$v.zip" "https://geodata.ucdavis.edu/climate/worldclim/2_1/base/wc2.1_10m_${v}.zip"; unzip -o -q "$RAW/worldclim/$v.zip" -d "$RAW/worldclim"; }
+# Climate (docs/DECISIONS.md, decision 33): WorldClim 2.1 normals at 2.5 arc-minutes, moved to 1991-2020 by CRU TS 4.09,
+# scored where people live (GHS-POP 2020, 30 arc-seconds). About 3 GB of downloads; the derivation takes 15 minutes.
+mkdir -p "$RAW/worldclim25" "$RAW/cru" "$RAW/ghs"
+for v in tmax tmin prec srad vapr wind; do
+  [ -f "$RAW/worldclim25/wc2.1_2.5m_${v}_01.tif" ] || { get "$RAW/worldclim25/$v.zip" "https://geodata.ucdavis.edu/climate/worldclim/2_1/base/wc2.1_2.5m_${v}.zip"; unzip -o -q "$RAW/worldclim25/$v.zip" -d "$RAW/worldclim25"; }
 done
-get "$RAW/cities15000.zip" https://download.geonames.org/export/dump/cities15000.zip && unzip -o -q "$RAW/cities15000.zip" -d "$RAW"
+CRU=https://crudata.uea.ac.uk/cru/data/hrg/cru_ts_4.09/cruts.2503051245.v4.09
+for v in tmx tmn vap pre wet; do for d in 1961.1970 1971.1980 1981.1990 1991.2000 2001.2010 2011.2020; do
+  [ -f "$RAW/cru/cru_ts4.09.$d.$v.dat.nc.gz" ] || get "$RAW/cru/cru_ts4.09.$d.$v.dat.nc.gz" "$CRU/$v/cru_ts4.09.$d.$v.dat.nc.gz"
+done; done
+GHS=GHS_POP_E2020_GLOBE_R2023A_4326_30ss_V1_0
+[ -f "$RAW/ghs/$GHS.tif" ] || { get "$RAW/ghs/$GHS.zip" "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E2020_GLOBE_R2023A_4326_30ss/V1-0/$GHS.zip"; unzip -o -q "$RAW/ghs/$GHS.zip" -d "$RAW/ghs"; }
 get "$RAW/countryInfo.txt" https://download.geonames.org/export/dump/countryInfo.txt
+get "$RAW/ne/ne10.zip" https://naciscdn.org/naturalearth/10m/cultural/ne_10m_admin_0_countries.zip && unzip -o -q "$RAW/ne/ne10.zip" -d "$RAW/ne"
+# and its point of view for the UK, for Crimea, Western Sahara and the Golan Heights as the map draws them (decision 16)
+get "$RAW/ne/ne10_gbr.zip" https://naciscdn.org/naturalearth/10m/cultural/ne_10m_admin_0_countries_gbr.zip && unzip -o -q "$RAW/ne/ne10_gbr.zip" -d "$RAW/ne"
 python3 scripts/derive_climate.py "$RAW" "$OUT/climate.json"
 
 # Palestine's broadband speed leaves out Israeli settlements (docs/DECISIONS.md, decision 32): OCHA's boundary of
@@ -77,7 +88,6 @@ PY
 
 # Broadband: Ookla Open Data fixed tiles (Q3 2026) joined to Natural Earth country polygons
 get "$RAW/ookla/2026q3_fixed.parquet" "https://ookla-open-data.s3.amazonaws.com/parquet/performance/type=fixed/year=2026/quarter=3/2026-07-01_performance_fixed_tiles.parquet"
-get "$RAW/ne/ne10.zip" https://naciscdn.org/naturalearth/10m/cultural/ne_10m_admin_0_countries.zip && unzip -o -q "$RAW/ne/ne10.zip" -d "$RAW/ne"
 python3 scripts/derive_broadband.py "$RAW" "$OUT/ookla_fixed.json"
 
 echo "Sources refreshed in $OUT. Now run: python3 scripts/build_dataset.py"
