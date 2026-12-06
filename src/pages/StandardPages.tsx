@@ -18,7 +18,6 @@ import {
   formatDate,
   measureTag,
   REPO_URL,
-  SOURCES_URL,
   SITE_URL,
 } from '../config';
 const HUB_URL = 'https://wheretheystand.uk/';
@@ -102,7 +101,7 @@ export const About: React.FC<{ rankedCount: number; indicatorCount: number }> = 
     <p>
       The code is open source, under AGPL-3.0, <a href={REPO_URL}>on GitHub</a>, with a copy of every publisher’s file
       and the scripts that turn them into the figures you see, so anyone can rebuild the data and check our
-      arithmetic. The sources are listed in <a href={SOURCES_URL}>SOURCES.md</a>. The site’s own text is under CC BY
+      arithmetic. Every source, with a link to its publisher, is listed in the <Link href="/method#sources">methodology</Link>. The site’s own text is under CC BY
       4.0; each figure stays under its publisher’s terms. <Link href="/use-it">Use it</Link> says how to quote and cite
       the site, and <Link href="/small-print">the small print</Link> has the rest.
     </p>
@@ -127,9 +126,9 @@ export const About: React.FC<{ rankedCount: number; indicatorCount: number }> = 
 export const Method: React.FC = () => (
   <Page title="Methodology">
     <p className="wts-lede">
-      How the figures are chosen, scored and combined, and where each comes from. The rest of this page is generated
-      with the dataset itself, from the same build that produces the figures (<a href={SOURCES_URL}>SOURCES.md</a>),
-      and was last rebuilt on {formatDate(DATA_UPDATED)}.
+      How the figures are chosen, scored and combined, and where each comes from. The list of sources at the end is
+      made by the same build as the figures, so the two always match; it was last rebuilt on{' '}
+      {formatDate(DATA_UPDATED)}.
     </p>
     <h2>The overall score</h2>
     <p>
@@ -175,7 +174,7 @@ export const Method: React.FC = () => (
       Puerto Rico, are not ranked separately, and selecting one opens that country. A place too few indices cover is
       not ranked, but its page shows every figure that does cover it.
     </p>
-    <div className="method-sources">{renderMarkdown(sourcesMd, { skipTitle: true })}</div>
+    <div className="method-sources" id="sources">{renderMarkdown(sourcesMd, { skipTitle: true })}</div>
   </Page>
 );
 
@@ -312,8 +311,7 @@ export const SmallPrint: React.FC = () => (
     </p>
     <p>
       Each indicator’s figures belong to its publisher and are used under that publisher’s terms; the{' '}
-      <Link href="/method">methodology</Link> names the publisher of each and links to its source (as does{' '}
-      <a href={SOURCES_URL}>SOURCES.md</a>). The scores and ranks are worked out from those figures, so check the
+      <Link href="/method#sources">methodology</Link> names the publisher of each and links to its source. The scores and ranks are worked out from those figures, so check the
       publishers’ terms before reusing them too. The broadband speeds are our analysis of Ookla’s Speedtest data, which
       Ookla publishes under the{' '}
       <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0 licence</a>, so they are under that
@@ -506,7 +504,7 @@ export const UseIt: React.FC<{ rankedCount: number; indicatorCount: number }> = 
       </li>
       <li>
         Data last updated {formatDate(DATA_UPDATED)}. Every source, with its publisher, year and coverage, is listed in
-        the <Link href="/method">methodology</Link> and in <a href={SOURCES_URL}>SOURCES.md</a>.
+        the <Link href="/method#sources">methodology</Link>.
       </li>
       <li>
         Its limits, and the traps in combining indices, are set out in{' '}
@@ -564,12 +562,12 @@ export const UseIt: React.FC<{ rankedCount: number; indicatorCount: number }> = 
   </Page>
 );
 
-// "Page not found" (the family glossary, "404 page"), with one line of its own: the address ranks one place below
-// the last of the ranked countries, worked out from the rankings so that it stays true
+// "Page not found" (the family glossary, "404 page"), opening with the site's own line in place of the standard
+// wording: the address ranks one place below the last of the ranked countries, worked out from the rankings so that
+// it stays true
 export const NotFound: React.FC<{ mapHref: string; rankedCount: number }> = ({ mapHref, rankedCount }) => (
   <Page title="Page not found">
-    <p className="wts-lede">We can’t find a page at this address. It may have been mistyped, or the page may have moved.</p>
-    <p>
+    <p className="wts-lede">
       This page ranks {ordinal(rankedCount + 1)} of {rankedCount}.
     </p>
     <p>

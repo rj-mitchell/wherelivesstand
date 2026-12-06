@@ -10,7 +10,6 @@ export const feedbackMailto = (subject = 'Where Lives Stand: a problem or a corr
   `mailto:${FEEDBACK_EMAIL}?subject=${encodeURIComponent(subject)}`;
 
 export const REPO_URL = 'https://github.com/rj-mitchell/wherelivesstand';
-export const SOURCES_URL = `${REPO_URL}/blob/main/SOURCES.md`;
 
 /** The date src/data was last rebuilt from the publishers' files. Change it with every data refresh. */
 export const DATA_UPDATED = '2026-12-06';

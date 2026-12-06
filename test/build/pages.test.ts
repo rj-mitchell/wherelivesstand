@@ -132,6 +132,14 @@ test('no page has an inline style, which the content security policy would block
   }
 });
 
+test('no page links to a Markdown file or names one: the pages say it in plain English (the owner, 6 December 2026)', () => {
+  for (const page of [...TEXT_PAGES, 'index', 'compare', '404']) {
+    const html = read(`${page}.html`);
+    assert.ok(!/href="[^"]*\.md[#"?]/.test(html), page);
+    assert.ok(!/\b[\w/-]+\.md\b/.test(text(html)), page);
+  }
+});
+
 test('only the map views preload the figures and the map; every page preloads the typefaces', () => {
   const json = /<link rel="preload" href="\/assets\/(countries|world-paths)-[^"]+\.json"/g;
   for (const page of ['index', 'compare', 'country/GBR']) assert.equal(read(`${page}.html`).match(json)?.length, 2, page);
@@ -335,9 +343,9 @@ test("the family's words: the phase tag, the skip link, the report section, the 
   // The small print opens with its short version
   assert.match(text(read('small-print.html')), /The small printThe short version: /);
   const notFound = read('404.html');
-  assert.ok(text(notFound).includes('We can’t find a page at this address. It may have been mistyped, or the page may have moved.'));
-  // and one line of its own, worked out from the count of countries ranked
+  // its own line in place of the standard wording, worked out from the count of countries ranked
   assert.ok(text(notFound).includes(`This page ranks ${ordinal(balanced.rankedCount + 1)} of ${balanced.rankedCount}.`));
+  assert.ok(!text(notFound).includes('We can’t find a page at this address'));
   assert.ok(notFound.includes('<a href="/corrections#report">If a link on this site brought you here, please tell us.</a>'));
   // Page text has curly apostrophes and quotation marks; straight ones are for code
   for (const page of [...TEXT_PAGES, 'index', '404', 'country/GBR']) {

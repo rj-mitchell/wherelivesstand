@@ -402,7 +402,7 @@ and their sources comes first, and nothing makes fun of real people. What the ow
 - Something live on the home page, from figures the site already has: beside the rankings' heading and filter, the
   newest changes to the figures with their dates, and a link to the corrections log.
 - The 404 page's own line, "This page ranks 186th of 185.", made from the count of ranked countries so it stays
-  true.
+  true. Since 6 December 2026 it takes the place of the family's sentence rather than following it (the owner).
 - The table's filter: "UK", "Britain" and "Great Britain" find the United Kingdom (it had found Ukraine), "Holland"
   the Netherlands, and England, Scotland, Wales and Northern Ireland the United Kingdom with the note "England isn’t
   ranked on its own: the figures are for the United Kingdom." (for each nation). Its box says "For example, Norway",
@@ -665,3 +665,14 @@ for Google's advertising grant". The sections between them stay the site's own: 
   test build.
   `test/privacy.test.ts` checks how the app reads a paragraph's links and that both notices take every block.
   CI's kit job names 2.9.0.
+
+### 37. No links to Markdown files on the pages (the owner, 6 December 2026)
+
+- The pages link to no `.md` file and name none: they say it in plain English. About, the methodology, the small
+  print, Behind the rankings and the no-JavaScript notice pointed to `SOURCES.md` on GitHub; they now point to the
+  list of sources on the methodology page (`/method#sources`), which is the same file rendered, so nothing is lost.
+- The list of sources (written by `scripts/build_dataset.py`) no longer names the script, `data/sources/` or
+  `scripts/fetch_sources.sh`: it says the copies are "kept with the site's source code" and that the rebuild downloads
+  the rest. `npm run test:build` checks that no page links to or names a Markdown file.
+- The 404 page's own line now takes the place of the family's sentence (the owner, 6 December 2026; see the
+  decisions on the 404 page above).

@@ -572,7 +572,7 @@ def write_sources_md(inds, cats, n_ranked):
                 years.setdefault(iid, set()).add(int(y.group(1)))
     vdem_years = year_span(VDEM_YEAR - 2, VDEM_YEAR)
     lines = ['# Data sources', '',
-             'Written by `scripts/build_dataset.py` from the same build as the figures, so the two always match.', '',
+             'This list is made by the same build as the figures, so the two always match.', '',
              '## Countries ranked', '',
              f'{n_ranked} countries are ranked. A country needs at least {MIN_INDICATORS} of the {len(inds)} indicators '
              f'to be ranked. Figures from before {MIN_YEAR} are left out, and nothing is imputed: a country a source '
@@ -585,8 +585,8 @@ def write_sources_md(inds, cats, n_ranked):
              '[Peace Now’s map](https://peacenow.org.il/en/maps-and-gis-layers) (November 2024). It also leaves out '
              'every tile outside or straddling [OCHA’s boundary of the West Bank and Gaza]'
              '(https://data.humdata.org/dataset/cod-ab-pse), whose tests could come from Israel. A copy of OCHA’s '
-             'boundary is in `data/sources/`; Peace Now publishes no licence for its map, so it isn’t copied there, '
-             'and `scripts/fetch_sources.sh` downloads it from Peace Now.', '',
+             'boundary is kept with the site’s source code; Peace Now publishes no licence for its map, so we keep no '
+             'copy of it, and download it from Peace Now whenever the figures are rebuilt.', '',
              'The figures count each place with the country that runs it, as Natural Earth’s de facto boundaries do. '
              'So Crimea’s people count with Russia in the climate scores, and its Speedtest results would count with '
              'Russia too (Ookla published none from Crimea for July to September 2026), although the map draws Crimea '
@@ -602,9 +602,10 @@ def write_sources_md(inds, cats, n_ranked):
              f'V-Dem’s freedom-of-religion score is averaged over its last three years ({vdem_years}), because it '
              'rests on a single question rated by a handful of experts per country and moves a lot from year to '
              'year. It is the only averaged value.', '',
-             'The files as downloaded from each publisher are kept in `data/sources/`, except the grids and tiles the '
-             'climate and broadband figures are worked out from, which are too large, and Peace Now’s map; '
-             '`scripts/fetch_sources.sh` downloads them all again.', '',
+             'A copy of every publisher’s file, as downloaded, is kept with the site’s source code, so anyone can '
+             'rebuild the figures and check them. The exceptions are the grids and tiles the climate and broadband '
+             'figures are worked out from, which are too large, and Peace Now’s map; the rebuild downloads those '
+             'again from their publishers.', '',
              '## Weather and climate', '',
              'The three weather and climate indicators are worked out for this site, from climate averages for 1991 '
              'to 2020, where people live:', '',
@@ -682,7 +683,7 @@ def write_sources_md(inds, cats, n_ranked):
               'July to September 2026 (Q3 2026). Ookla trademarks used under license and reprinted with permission. '
               'Ookla’s open data is under the [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 '
               'licence](https://creativecommons.org/licenses/by-nc-sa/4.0/) (CC BY-NC-SA 4.0), so the broadband '
-              'speeds this site works out from it (`data/sources/ookla_fixed.json`, and the figures on the site) are '
+              'speeds this site works out from it (the figures on the site, and the copy kept with its source code) are '
               'under the same licence: they may be reused only for non-commercial purposes, with this credit, and '
               'shared on the same terms.',
               '- Israeli settlements: Peace Now ([www.peacenow.org.il](https://peacenow.org.il/en/maps-and-gis-layers)), '
@@ -690,9 +691,8 @@ def write_sources_md(inds, cats, n_ranked):
               '- The boundary of the West Bank and Gaza: OCHA, from the Palestinian Ministry of Planning, State of '
               'Palestine - Subnational Administrative Boundaries ([COD-AB](https://data.humdata.org/dataset/cod-ab-pse)), '
               'under the [Creative Commons Attribution for Intergovernmental Organisations 3.0 '
-              'licence](https://creativecommons.org/licenses/by/3.0/igo/legalcode) (CC BY-IGO). The copy in '
-              '`data/sources/ocha_pse_admin0.geojson` is OCHA’s outline of the whole territory (admin level 0), '
-              'unchanged. OCHA has not endorsed this site or its use of the boundary.',
+              'licence](https://creativecommons.org/licenses/by/3.0/igo/legalcode) (CC BY-IGO). The copy kept with '
+              'the site’s source code is OCHA’s outline of the whole territory (admin level 0), unchanged. OCHA has not endorsed this site or its use of the boundary.',
               '- Country outlines: Made with Natural Earth. Free vector and raster map data @ '
               '[naturalearthdata.com](https://www.naturalearthdata.com/). Natural Earth is in the public domain.', '']
     lines += ['## Considered and left out', '',
