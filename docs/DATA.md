@@ -62,12 +62,17 @@ python3 -m unittest discover -s test -p '*_test.py'
 The climate is derived again only when the sources change: `fetch_sources.sh` downloads WorldClim, CRU TS, GHS-POP,
 GeoNames' country populations and Natural Earth's 1:10m countries, de facto and from the UK's point of view (about 3 GB) into `data/raw/` and runs
 `python3 scripts/derive_climate.py data/raw data/sources/climate.json`, which needs rasterio built with netCDF,
-geopandas and NumPy, and takes about 15 minutes.
+geopandas and NumPy, and takes about 15 minutes. Each person counts in the country whose de facto outline holds them,
+so Crimea's people count with Russia, which runs it ([decision 34](DECISIONS.md#34-east-jerusalem-micronesia-the-weather-scores-crimea-and-the-sources-terms-the-owner-6-december-2026)); only Western Sahara and the
+Golan Heights are taken from the UK's point of view, as the map draws them.
 
 Broadband speed is derived too: the test-weighted mean of Ookla's tile averages, each tile counted in the country
-whose Natural Earth outline holds its centre. Palestine's leaves out tests from Israeli settlements and from tiles on
-or outside OCHA's boundary of the West Bank and Gaza ([decision 32](DECISIONS.md#32-palestines-broadband-speed-leaves-out-israeli-settlements-the-owner-5-december-2026));
-`scripts/derive_broadband.py` reads Peace Now's map of settlements and OCHA's boundary from `data/sources/`.
+whose Natural Earth de facto outline holds its centre (so Crimea's tiles count with Russia). Palestine's leaves out
+tests from Israeli settlements and from tiles on or outside OCHA's boundary of the West Bank and Gaza ([decision 32](DECISIONS.md#32-palestines-broadband-speed-leaves-out-israeli-settlements-the-owner-5-december-2026));
+`scripts/derive_broadband.py` reads OCHA's boundary from `data/sources/` and Peace Now's map of settlements from
+`data/raw/`. Peace Now publishes no licence for its map, so it is not kept in the repository; `fetch_sources.sh`
+downloads it ([decision 34](DECISIONS.md#34-east-jerusalem-micronesia-the-weather-scores-crimea-and-the-sources-terms-the-owner-6-december-2026)). Ookla's data is under CC BY-NC-SA 4.0, so the derived speeds in
+`data/sources/ookla_fixed.json` are too; SOURCES.md gives Ookla's credit and the other derived figures' credits.
 
 ## The map
 
@@ -85,6 +90,9 @@ npm test                          # test/map.test.ts checks the islands and the 
 The script gives the same file each time. The Golan line in it was traced from Natural Earth's 1:10m UK point of
 view (`ne_10m_admin_0_countries_gbr`), which is not needed to rebuild.
 
+The figures don't follow the map in Crimea: the map draws it as part of Ukraine, but the climate scores and the
+broadband speeds count it with Russia, de facto ([decision 34](DECISIONS.md#34-east-jerusalem-micronesia-the-weather-scores-crimea-and-the-sources-terms-the-owner-6-december-2026)).
+
 ## Files
 
 | Path | Contents |
@@ -94,7 +102,7 @@ view (`ne_10m_admin_0_countries_gbr`), which is not needed to rebuild.
 | `scripts/build_dataset.py` | The indicator catalogue, normalisation and ranking; writes `src/data/*.json` and `SOURCES.md` |
 | `scripts/derive_climate.py`, `scripts/climate_score.py` | Turn WorldClim, CRU TS and GHS-POP grids into the three climate scores (`data/sources/climate.json`) |
 | `scripts/derive_broadband.py` | Turns Ookla tile data into country values |
-| `data/sources/peacenow_settlements_2024.geojson`, `data/sources/ocha_pse_admin0.geojson` | Peace Now's built-up areas of Israeli settlements (November 2024) and OCHA's boundary of the West Bank and Gaza, for Palestine's broadband speed |
+| `data/sources/ocha_pse_admin0.geojson` | OCHA's boundary of the West Bank and Gaza (CC BY-IGO), for Palestine's broadband speed; Peace Now's built-up areas of Israeli settlements (November 2024) are downloaded into `data/raw/` |
 | `src/data/indexBiases.ts` | The commentary on Behind the rankings |
 | `src/lib/scoring.ts` | The scoring in the browser: overall scores, ranks, and each country's strengths and weaknesses |
 | `scripts/build_map.mjs` | Builds the map's geometry, `src/data/world-50m.json` |

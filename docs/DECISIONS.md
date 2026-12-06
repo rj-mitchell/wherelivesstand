@@ -104,6 +104,10 @@ its own (`/country/CYN` goes to `/country/CYP`). The map's caption and the metho
 drawn for illustration and imply no view on the status of any territory or border. `scripts/build_map.mjs` builds the
 map ([DATA.md](DATA.md#the-map)) (18 November 2026; confirmed by the owner on 19 November 2026).
 
+The map draws Crimea that way, but the figures count it with Russia, which runs it, de facto: the broadband speeds
+and the climate scores both put Crimea's people and Speedtest results in Russia's figures (the owner, 6 December
+2026; [decision 34](#34-east-jerusalem-micronesia-the-weather-scores-crimea-and-the-sources-terms-the-owner-6-december-2026)).
+
 ### 17. Places reported separately
 
 Places that the publishers report separately from the state that claims or governs them (Hong Kong, Macao, Taiwan,
@@ -469,7 +473,8 @@ The implementer's choices in carrying it out, which the owner may change:
 - East Jerusalem stays where the map puts it. Natural Earth's de facto outline, which the site's map follows
   (decision 16), counts East Jerusalem with Israel, so its tests, Palestinian neighbourhoods and Israeli settlements
   alike, count in Israel's figure, as before; OCHA's boundary would add them to Palestine's. Whether East Jerusalem's
-  Palestinian neighbourhoods should count for Palestine is a question for the owner.
+  Palestinian neighbourhoods should count for Palestine is a question for the owner (answered in decision 34: they
+  stay with Israel, as the map draws them).
 - No other country changes: the tiles taken out of Palestine's figure are not added to Israel's.
 - Before: 261.2 Mbps from 32,533 tests in 1,091 tiles. After: 161.7 Mbps from 16,376 tests in 353 tiles. Tests near
   settlements averaged 345 Mbps (10,624 tests). Ookla has no tests from Gaza for the quarter, so the figure is the
@@ -506,7 +511,8 @@ The implementer's choices in carrying it out, which the owner may change:
   doesn't give in the same form; Behind the rankings says so.
 - Where people live: the GHS-POP grid of population in 2020 (European Commission JRC, release 2023A, 30 seconds of
   arc, about 1 km). Each 1 km square goes to the country whose Natural Earth 1:10m outline holds its centre, with
-  Crimea, Western Sahara and the Golan Heights drawn as on the site's map (decision 16); squares on a coast that no
+  Crimea, Western Sahara and the Golan Heights drawn as on the site's map (decision 16; since decision 34, Crimea
+  counts with Russia, de facto, and only Western Sahara and the Golan Heights are drawn as on the map); squares on a coast that no
   outline holds go to the outline they touch, then to one within 0.02° (about 2 km), so that atolls and small islands
   are covered. A 2.5-minute climate square on a border is split between countries by its 1 km squares, so nobody is
   counted twice; Northern Cyprus and Somaliland count with Cyprus and Somalia. Of the 7.84 billion people on the grid,
@@ -542,3 +548,48 @@ The implementer's choices in carrying it out, which the owner may change:
 
 `scripts/derive_climate.py` derives the scores into `data/sources/climate.json`, and `scripts/fetch_sources.sh`
 downloads its sources again.
+
+### 34. East Jerusalem, Micronesia, the weather scores, Crimea and the sources' terms (the owner, 6 December 2026)
+
+The owner answered the questions left open by decisions 32 and 33:
+
+- East Jerusalem: its broadband tests count for Israel, as the map draws it. The owner doesn't mind either way, so it
+  stays as decision 32 left it (the owner, 6 December 2026).
+- Micronesia, which now has 22 of the 36 indicators, stays ranked (the owner, 6 December 2026).
+- The weather scores are rescaled between goalposts at the 2.5th and 97.5th percentiles, like every other indicator,
+  which is why Finland and Iceland rose (decision 33). The owner approves (the owner, 6 December 2026).
+- Crimea: "Crimea is and will be de facto Russia" (the owner, 6 December 2026). So every figure counts Crimea with
+  Russia, which runs it. The broadband speeds already did, since they follow Natural Earth's de facto outlines (though Ookla
+  publishes no Speedtest results from Crimea for July to September 2026); the climate scores had put Crimea's people in Ukraine, as the map draws it, and now count them with Russia.
+  `scripts/derive_climate.py` takes only Western Sahara (and the Golan Heights) from Natural Earth's point of view for
+  the UK, and `test/climate_score_test.py` checks it. The map itself doesn't change: it still draws Crimea as part of
+  Ukraine (decision 16), and the methodology's account of the boundaries says that the figures count it with Russia.
+  Western Sahara and the Golan Heights stay as they were. Crimea's 2.3 million people on the population grid move
+  from Ukraine (43.9 million to 41.6 million) to Russia (145.8 million to 148.1 million), and only those two countries' climate scores change, by 0.4 points or less on
+  the comfort scale: Russia's "Cold and dark" from 49.3 to 49.5 and "Rain" from 84.8 to 84.9; Ukraine's "Heat and
+  humidity" from 99.7 to 99.8, "Cold and dark" from 57.3 to 56.9 and "Rain" from 91.5 to 91.4. On the weather
+  dimension Russia goes from 58.6 to 58.8 (140th to 138th, passing Lithuania and the Dominican Republic) and Ukraine
+  from 67.6 to 67.4 (99th, as before). At the balanced weights nobody moves: Ukraine stays 87th (57.6) and Russia
+  108th (52.4).
+- The sources' terms: the owner asked for the terms of every source added in decisions 32 and 33 to be checked, and
+  the site made to comply (the owner, 6 December 2026). What the implementer found on 6 December 2026, and did:
+
+| Source | Licence | Attribution asked for | Copy in the repository |
+|---|---|---|---|
+| Peace Now's GIS layers (ArcGIS item e3848dc0a04c44cc9ad9f7db228cd3a3) | None published: the item's licence field is empty, its credit is "Peace Now (www.peacenow.org.il)", and the site says "© 2026 Peace Now" | None prescribed; credited as "Peace Now (www.peacenow.org.il)" | Not granted, so the copy was taken out of `data/sources/`; `fetch_sources.sh` downloads it into `data/raw/` |
+| OCHA's COD-AB for the State of Palestine (HDX) | CC BY-IGO 3.0 | The licence's: the licensor's notices, the title, the licence's address, and no suggestion of endorsement | Allowed with the licence's address; the outline is kept unchanged, with its credit and licence in SOURCES.md |
+| WorldClim 2.1 | "The data are freely available for academic use and other non-commercial use. Redistribution or commercial use is not allowed without prior permission." | The citation: Fick and Hijmans (2017) | Not allowed; none is kept (only the site's own country averages, in `climate.json`) |
+| CRU TS 4.09 (University of East Anglia, CEDA) | Open Government Licence 3.0 | "Please use the attribution Climatic Research Unit (University of East Anglia) and Met Office", and CEDA's citation | Allowed; none is kept, because of its size |
+| GHS-POP R2023A (European Commission JRC) | "Reuse is authorised, provided the source is acknowledged" (Commission Decision 2011/833/EU, from the GHSL Data Package 2023; the AWS open data registry gives CC BY 4.0, but the JRC's catalogue page refused the request) | The dataset citation, Schiavina et al. (2023), with its DOI | Allowed; none is kept, because of its size |
+| GeoNames `countryInfo.txt` | CC BY 4.0 | Credit to GeoNames | Allowed; none is kept |
+| Natural Earth | Public domain | None needed; "Made with Natural Earth" suggested | Allowed |
+| Ookla's open Speedtest data | CC BY-NC-SA 4.0 | Ookla's suggested wording, now in SOURCES.md | Allowed, non-commercially and on the same terms; `ookla_fixed.json` is the site's analysis, so it is under CC BY-NC-SA 4.0 too |
+
+SOURCES.md, which the methodology page shows, now has a section of credits and licences for the derived figures
+with each source's wording; the CRU credit names the Met Office as CRU asks; and the small print says that the
+broadband speeds are under CC BY-NC-SA 4.0, since ShareAlike carries Ookla's licence to the site's analysis. The
+footer's sentence that each figure is under its publisher's terms stays. Two things are for the owner: WorldClim
+and Ookla both allow only non-commercial use. A charity's free site with no advertising looks non-commercial under
+both, but neither defines it for a charity; WorldClim (info@worldclim.org) could be asked to confirm that, and that
+the site's country averages, in `climate.json` and on its pages, are not a redistribution of its data. And the copy
+of Peace Now's map is still in the repository's history, which only rewriting the history would remove.

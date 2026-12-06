@@ -62,7 +62,8 @@ publishers' files ──► scripts/build_dataset.py ──► src/data/*.json, 
 
 The map is from Natural Earth (public domain), via the world-atlas package (ISC licence), with Crimea, Western
 Sahara and the Golan Heights drawn as in Natural Earth's point of view for the UK
-([docs/DECISIONS.md](docs/DECISIONS.md#16-boundaries-on-the-map)); `scripts/build_map.mjs` builds it, and
+([docs/DECISIONS.md](docs/DECISIONS.md#16-boundaries-on-the-map)), though the figures count Crimea with Russia,
+which runs it; `scripts/build_map.mjs` builds it, and
 `scripts/map_paths.mjs` turns it into the paths the map draws. The typefaces are Source Serif 4 and Source Sans 3
 (SIL Open Font License).
 

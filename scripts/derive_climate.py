@@ -7,8 +7,8 @@
    vapour pressure, times the ratio of rainfall. Days with rain are CRU TS's own 1991 to 2020 average. Solar
    radiation and wind are WorldClim's 1970 to 2000 normals, which CRU TS does not cover.
 2. Where people live: GHS-POP 2020 (the European Commission's Global Human Settlement Layer) at 30 arc-seconds
-   (about 1 km), each cell assigned to the Natural Earth country that holds its centre (with Crimea, Western Sahara and
-   the Golan Heights drawn as on the site's map), and summed into the 2.5-minute
+   (about 1 km), each cell assigned to the Natural Earth country that holds its centre (de facto, so Crimea counts with
+   Russia, which runs it; Western Sahara and the Golan Heights drawn as on the site's map), and summed into the 2.5-minute
    climate cells. A climate cell on a border is split between countries by its 1 km cells, so nobody is counted twice.
 3. Scores: each climate cell is scored month by month (scripts/climate_score.py), and a country's score on each
    indicator is the average over its cells, weighted by the people in them.
@@ -22,7 +22,8 @@ exceed the grid's total.
 Usage: python3 scripts/derive_climate.py <raw dir> <out json> [<cache .npz>]
   <raw dir> holds worldclim25/wc2.1_2.5m_<var>_<mm>.tif, cru/cru_ts4.09.<decade>.<var>.dat.nc.gz,
   ghs/GHS_POP_E2020_GLOBE_R2023A_4326_30ss_V1_0.tif, ne/ne_10m_admin_0_countries.shp,
-  ne/ne_10m_admin_0_countries_gbr.shp (the UK point of view) and countryInfo.txt.
+  ne/ne_10m_admin_0_countries_gbr.shp (the UK point of view, for Western Sahara and the Golan Heights) and
+  countryInfo.txt.
 """
 import gzip, json, os, shutil, sys, tempfile
 import numpy as np, rasterio, geopandas as gpd
@@ -38,9 +39,10 @@ RES = 2.5 / 60  # the climate grid, degrees
 NX, NY = 8640, 4320
 # Natural Earth draws some places apart that the site counts with a country (docs/DECISIONS.md, decision 16)
 COUNTED_WITH = {'SOL': 'SOM', 'CYN': 'CYP', 'KOS': 'XKX'}
-# and three boundaries drawn as in its point of view for the UK: whole place, from the UK view: the country it is
-# cut from in the de facto view (the Golan Heights are cut from Israel in countries())
-UK_VIEW = {'UKR': 'RUS', 'ESH': 'MAR'}
+# and two boundaries drawn as in its point of view for the UK, as on the site's map: whole place, from the UK view: the
+# country it is cut from in the de facto view (the Golan Heights are cut from Israel in countries()). Crimea is not
+# among them: the map draws it as part of Ukraine, but the figures count it with Russia, which runs it (decision 34).
+UK_VIEW = {'ESH': 'MAR'}
 UK_VIEW_A3 = {'ESH': 'SAH'}
 STRIP = 1080  # rows of the population grid read at a time
 COAST_MARGIN = 0.02  # degrees (about 2 km): how far off a country's outline its people are still counted as its own
@@ -49,9 +51,10 @@ RAIN_OFFSET_MM = 10.0    # added to both periods' rainfall before the ratio, for
 
 
 def countries(raw):
-    """Natural Earth's de facto countries, but with the three boundaries the site's map draws as in Natural Earth's
-    point of view for the United Kingdom (decision 16): Crimea is part of Ukraine, Western Sahara is one area apart
-    from Morocco, and the Golan Heights are apart from Israel, an area of their own (GOLAN) that is not ranked."""
+    """Natural Earth's de facto countries, so Crimea is part of Russia, which runs it (decision 34), but with two of the
+    boundaries the site's map draws as in Natural Earth's point of view for the United Kingdom (decision 16): Western
+    Sahara is one area apart from Morocco, and the Golan Heights are apart from Israel, an area of their own (GOLAN)
+    that is not ranked."""
     ne = gpd.read_file(f'{raw}/ne/ne_10m_admin_0_countries.shp')[['ISO_A3', 'ADM0_A3', 'geometry']]
     ne['iso'] = ne['ISO_A3'].where(ne['ISO_A3'] != '-99', ne['ADM0_A3'])
     ne['iso'] = ne['ADM0_A3'].map(COUNTED_WITH).fillna(ne['iso'])

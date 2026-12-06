@@ -8,7 +8,9 @@ Written by `scripts/build_dataset.py` from the same build as the figures, so the
 
 For Palestine, figures from before the war that began on 7 October 2023 are left out too, because they don’t describe life there now. Most figures are published by year, so every figure for 2023 or earlier counts as missing.
 
-Palestine’s broadband speed leaves out tests from Israeli settlements, outposts and settler farms in the West Bank: every Speedtest tile within 250 m of one of their built-up areas on [Peace Now’s map](https://peacenow.org.il/en/maps-and-gis-layers) (November 2024). It also leaves out every tile outside or straddling [OCHA’s boundary of the West Bank and Gaza](https://data.humdata.org/dataset/cod-ab-pse), whose tests could come from Israel. Copies of both maps are in `data/sources/`.
+Palestine’s broadband speed leaves out tests from Israeli settlements, outposts and settler farms in the West Bank: every Speedtest tile within 250 m of one of their built-up areas on [Peace Now’s map](https://peacenow.org.il/en/maps-and-gis-layers) (November 2024). It also leaves out every tile outside or straddling [OCHA’s boundary of the West Bank and Gaza](https://data.humdata.org/dataset/cod-ab-pse), whose tests could come from Israel. A copy of OCHA’s boundary is in `data/sources/`; Peace Now publishes no licence for its map, so it isn’t copied there, and `scripts/fetch_sources.sh` downloads it from Peace Now.
+
+The figures count each place with the country that runs it, as Natural Earth’s de facto boundaries do. So Crimea’s people count with Russia in the climate scores, and its Speedtest results would count with Russia too (Ookla published none from Crimea for July to September 2026), although the map draws Crimea as part of Ukraine. Western Sahara and the Golan Heights count as the map draws them in the climate scores, and as Natural Earth’s de facto boundaries do in the broadband speeds.
 
 ## Scoring each indicator
 
@@ -16,14 +18,14 @@ Each indicator is rescaled to a score from 0 to 100 between two goalposts, set a
 
 V-Dem’s freedom-of-religion score is averaged over its last three years (2023 to 2025), because it rests on a single question rated by a handful of experts per country and moves a lot from year to year. It is the only averaged value.
 
-The files as downloaded from each publisher are kept in `data/sources/`; `scripts/fetch_sources.sh` downloads them again.
+The files as downloaded from each publisher are kept in `data/sources/`, except the grids and tiles the climate and broadband figures are worked out from, which are too large, and Peace Now’s map; `scripts/fetch_sources.sh` downloads them all again.
 
 ## Weather and climate
 
 The three weather and climate indicators are worked out for this site, from climate averages for 1991 to 2020, where people live:
 
-- The climate: monthly averages on a grid of 2.5 minutes of arc (about 4.6 km at the equator) from [WorldClim 2.1](https://www.worldclim.org/data/worldclim21.html) for 1970 to 2000, brought to 1991 to 2020 by the change between the two periods in [CRU TS 4.09](https://crudata.uea.ac.uk/cru/data/hrg/cru_ts_4.09/) (University of East Anglia). Days with rain are CRU TS’s own 1991 to 2020 averages. Sunlight and wind are WorldClim’s 1970 to 2000 averages, which CRU TS doesn’t cover in the same form.
-- The people: the [GHS-POP](https://human-settlement.emergency.copernicus.eu/ghs_pop2023.php) grid of population in 2020 (European Commission, Joint Research Centre), about 1 km across, each square counted in the country whose outline holds it.
+- The climate: monthly averages on a grid of 2.5 minutes of arc (about 4.6 km at the equator) from [WorldClim 2.1](https://www.worldclim.org/data/worldclim21.html) for 1970 to 2000, brought to 1991 to 2020 by the change between the two periods in [CRU TS 4.09](https://crudata.uea.ac.uk/cru/data/hrg/cru_ts_4.09/) (Climatic Research Unit, University of East Anglia, and the Met Office). Days with rain are CRU TS’s own 1991 to 2020 averages. Sunlight and wind are WorldClim’s 1970 to 2000 averages, which CRU TS doesn’t cover in the same form.
+- The people: the [GHS-POP](https://human-settlement.emergency.copernicus.eu/ghs_pop2023.php) grid of population in 2020 (European Commission, Joint Research Centre), about 1 km across, each square counted in the country whose outline holds it: Natural Earth’s de facto outlines, so Crimea counts with Russia, with Western Sahara and the Golan Heights as the map draws them.
 - Each place on the climate grid is scored month by month, its 12 monthly scores are averaged, and a country’s score is the average over its places, weighted by the people living in each. So a country of hot coasts and cool highlands scores as its people find it, not as an average climate that nobody lives in.
 
 Each month scores from 0 to 100 on each indicator, higher being more pleasant:
@@ -113,6 +115,19 @@ Grouped by dimension. “Lower is better” marks an indicator turned round for 
 | [Safely managed drinking water](https://data.worldbank.org/indicator/SH.H2O.SMDW.ZS) | WHO/UNICEF JMP via World Bank WDI | 2017 to 2024 | 133 |  | 12.375 to 100 % of population |
 | [Environmental Performance Index 2026](https://epi.yale.edu/) | Yale & Columbia (EPI) | 2026 | 174 |  | 24.005 to 70.308 Score 0 to 100 |
 | [ND-GAIN Climate Adaptation Index](https://gain.nd.edu/our-work/country-index/) | Notre Dame Global Adaptation Initiative | 2024 | 184 |  | 29.468 to 68.542 Score 0 to 100 |
+
+## Credits and licences for the derived figures
+
+The climate, broadband and boundary data behind the figures this site works out for itself are used under these terms. Each indicator’s other figures are its publisher’s, under the publisher’s terms.
+
+- Climate: WorldClim 2.1, Fick, S.E. and R.J. Hijmans, 2017. WorldClim 2: new 1km spatial resolution climate surfaces for global land areas. International Journal of Climatology 37 (12): 4302-4315. [WorldClim’s licence](https://www.worldclim.org/about.html): “The data are freely available for academic use and other non-commercial use. Redistribution or commercial use is not allowed without prior permission.” No copy of its grids is kept here.
+- Climate: Climatic Research Unit (University of East Anglia) and Met Office. CRU TS 4.09, under the [Open Government Licence](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). University of East Anglia Climatic Research Unit; Harris, I.C.; Jones, P.D.; Osborn, T. (2025): CRU TS4.09: Climatic Research Unit (CRU) Time-Series (TS) version 4.09 of high-resolution gridded data of month-by-month variation in climate (Jan. 1901- Dec. 2024). NERC EDS Centre for Environmental Data Analysis, 6 December 2026. [Catalogue record](https://catalogue.ceda.ac.uk/uuid/9cf07e92afaa405da4f40b6733f362d3).
+- Population: Schiavina, Marcello; Freire, Sergio; Alessandra Carioli; MacManus, Kytt (2023): GHS-POP R2023A - GHS population grid multitemporal (1975-2030). European Commission, Joint Research Centre (JRC) [Dataset] [doi:10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE](https://doi.org/10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE). © European Union, 2023; reuse is authorised, provided the source is acknowledged (Commission Decision 2011/833/EU). The grid was summed into the climate grid’s squares and each country’s people.
+- Reference populations: [GeoNames](https://www.geonames.org/), under the [Creative Commons Attribution 4.0 licence](https://creativecommons.org/licenses/by/4.0/); only its country populations are used, to check the population grid.
+- Broadband: Speedtest® by Ookla® Global Fixed and Mobile Network Performance Maps was accessed on 5 December 2026 from [AWS](https://aws.amazon.com/marketplace/pp/prodview-breawk6ljkovm#resources). Based on Where Lives Stand’s analysis of Speedtest® by Ookla® Global Fixed and Mobile Network Performance Maps for July to September 2026 (Q3 2026). Ookla trademarks used under license and reprinted with permission. Ookla’s open data is under the [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 licence](https://creativecommons.org/licenses/by-nc-sa/4.0/) (CC BY-NC-SA 4.0), so the broadband speeds this site works out from it (`data/sources/ookla_fixed.json`, and the figures on the site) are under the same licence: they may be reused only for non-commercial purposes, with this credit, and shared on the same terms.
+- Israeli settlements: Peace Now ([www.peacenow.org.il](https://peacenow.org.il/en/maps-and-gis-layers)), its GIS layers of November 2024. Peace Now publishes no licence for them, so no copy is kept here.
+- The boundary of the West Bank and Gaza: OCHA, from the Palestinian Ministry of Planning, State of Palestine - Subnational Administrative Boundaries ([COD-AB](https://data.humdata.org/dataset/cod-ab-pse)), under the [Creative Commons Attribution for Intergovernmental Organisations 3.0 licence](https://creativecommons.org/licenses/by/3.0/igo/legalcode) (CC BY-IGO). The copy in `data/sources/ocha_pse_admin0.geojson` is OCHA’s outline of the whole territory (admin level 0), unchanged. OCHA has not endorsed this site or its use of the boundary.
+- Country outlines: Made with Natural Earth. Free vector and raster map data @ [naturalearthdata.com](https://www.naturalearthdata.com/). Natural Earth is in the public domain.
 
 ## Considered and left out
 

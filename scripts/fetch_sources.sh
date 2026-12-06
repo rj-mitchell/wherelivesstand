@@ -70,12 +70,14 @@ get "$RAW/ne/ne10_gbr.zip" https://naciscdn.org/naturalearth/10m/cultural/ne_10m
 python3 scripts/derive_climate.py "$RAW" "$OUT/climate.json"
 
 # Palestine's broadband speed leaves out Israeli settlements (docs/DECISIONS.md, decision 32): OCHA's boundary of
-# the West Bank and Gaza (COD-AB, CC BY-IGO) and Peace Now's GIS layers (an ArcGIS map package, a 7-Zip archive)
+# the West Bank and Gaza (COD-AB, CC BY-IGO, so a copy is kept in data/sources/) and Peace Now's GIS layers (an ArcGIS
+# map package, a 7-Zip archive). Peace Now publishes no licence for its layers, so its map is not kept in the
+# repository (decision 34): it is downloaded into data/raw/ for scripts/derive_broadband.py.
 get "$RAW/pse_admin_boundaries.geojson.zip" https://data.humdata.org/dataset/2caf8373-816f-458c-9913-71bddb9cab7c/resource/ca372385-4c79-4378-abf1-cb506fb98023/download/pse_admin_boundaries.geojson.zip
 unzip -o -q "$RAW/pse_admin_boundaries.geojson.zip" -d "$RAW/pse" && cp "$RAW/pse/pse_admin0.geojson" "$OUT/ocha_pse_admin0.geojson"
 get "$RAW/Peace_Now_Layers.mpk" "https://www.arcgis.com/sharing/rest/content/items/e3848dc0a04c44cc9ad9f7db228cd3a3/data"
 7z x -y -o"$RAW/peacenow" "$RAW/Peace_Now_Layers.mpk" > /dev/null
-python3 - "$RAW/peacenow/commondata" "$OUT/peacenow_settlements_2024.geojson" <<'PY'
+python3 - "$RAW/peacenow/commondata" "$RAW/peacenow_settlements_2024.geojson" <<'PY'
 import sys, geopandas as gpd, pandas as pd
 d, out = sys.argv[1], sys.argv[2]
 a = gpd.read_file(f'{d}/settlements/Settlements_and_outposts_14112024.shp')
@@ -86,7 +88,7 @@ g = gpd.GeoDataFrame(pd.concat([a, b], ignore_index=True), crs=a.crs).to_crs(432
 g[g.geometry.notna() & ~g.geometry.is_empty].to_file(out, driver='GeoJSON', COORDINATE_PRECISION=6)
 PY
 
-# Broadband: Ookla Open Data fixed tiles (Q3 2026) joined to Natural Earth country polygons
+# Broadband: Ookla Open Data fixed tiles (Q3 2026, CC BY-NC-SA 4.0) joined to Natural Earth country polygons
 get "$RAW/ookla/2026q3_fixed.parquet" "https://ookla-open-data.s3.amazonaws.com/parquet/performance/type=fixed/year=2026/quarter=3/2026-07-01_performance_fixed_tiles.parquet"
 python3 scripts/derive_broadband.py "$RAW" "$OUT/ookla_fixed.json"
 

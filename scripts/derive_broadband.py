@@ -11,6 +11,10 @@ from Israeli networks into its figure:
 Every other country's figure is computed as before.
 
 Usage: python3 scripts/derive_broadband.py <raw dir> <out json> [<sources dir>]
+  <raw dir> holds ookla/2026q3_fixed.parquet, ne/ne_10m_admin_0_countries.shp and Peace Now's map,
+  peacenow_settlements_2024.geojson, which scripts/fetch_sources.sh makes there: Peace Now publishes no licence for
+  it, so no copy is kept in the repository (docs/DECISIONS.md, decision 34). <sources dir> (data/sources/ by default)
+  holds OCHA's boundary, ocha_pse_admin0.geojson.
 """
 import sys, json, os
 import numpy as np, pandas as pd, geopandas as gpd, pyarrow.parquet as pq, shapely
@@ -50,7 +54,7 @@ def palestine(d):
     ocha = gpd.read_file(f'{SRC}/ocha_pse_admin0.geojson').to_crs(4326).union_all()
     inside = cent.within(ocha)
     straddles = sq.intersects(gpd.GeoSeries([ocha], crs=4326).to_crs(METRIC_CRS).boundary.iloc[0])
-    s = gpd.read_file(f'{SRC}/peacenow_settlements_2024.geojson')
+    s = gpd.read_file(f'{RAW}/peacenow_settlements_2024.geojson')
     s = s[~s['type'].isin(SETTLEMENT_TYPES_LEFT_OUT)].to_crs(METRIC_CRS)
     built = shapely.union_all(shapely.make_valid(s.geometry.values))
     near = sq.intersects(built.buffer(SETTLEMENT_MARGIN_M))

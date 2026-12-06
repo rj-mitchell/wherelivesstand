@@ -108,5 +108,17 @@ class GuardRails(unittest.TestCase):
             cs.assert_no_duplicates([[1, 5], [2, 5], [1, 5]])
 
 
+class Boundaries(unittest.TestCase):
+    def test_crimea_counts_with_russia(self):
+        # docs/DECISIONS.md, decision 34: the figures count Crimea with Russia, which runs it (Natural Earth's de facto
+        # outline), though the map draws it as part of Ukraine. Only Western Sahara is taken whole from the UK's point
+        # of view (and the Golan Heights cut from Israel). Read from the source, since the script needs rasterio.
+        import ast
+        src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'scripts', 'derive_climate.py')).read()
+        uk_view = next(ast.literal_eval(n.value) for n in ast.parse(src).body
+                       if isinstance(n, ast.Assign) and getattr(n.targets[0], 'id', None) == 'UK_VIEW')
+        self.assertEqual(uk_view, {'ESH': 'MAR'})
+
+
 if __name__ == '__main__':
     unittest.main()

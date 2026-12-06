@@ -187,7 +187,8 @@ focus returns to where it was.
   view for the UK ([DECISIONS.md](DECISIONS.md#16-boundaries-on-the-map)); `scripts/build_map.mjs` builds the file
   ([DATA.md](DATA.md#the-map)) and `test/map.test.ts` checks a town in each. The caption under the map says the
   boundaries imply no view on the status of any territory or border, and links to the methodology's account of
-  them.
+  them. The figures count Crimea with Russia, de facto, although the map draws it as part of Ukraine
+  ([decision 34](DECISIONS.md#34-east-jerusalem-micronesia-the-weather-scores-crimea-and-the-sources-terms-the-owner-6-december-2026)).
 - Scale: one hue, heather, by lightness (`src/lib/colour.ts`). In light mode low scores are pale and high scores
   dark; in dark mode the scale flips. Order reads from lightness alone, so it holds for any colour vision. The seven
   sample steps were checked for even lightness steps and contrast with the surface in both modes. The world scale

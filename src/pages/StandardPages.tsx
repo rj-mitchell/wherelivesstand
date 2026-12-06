@@ -163,6 +163,11 @@ export const Method: React.FC = () => (
       them. Elsewhere the lines are Natural Earth’s: Aksai Chin, for example, is drawn as part of China, as it is in
       the version for the United Kingdom too. Boundaries are drawn for illustration and imply no view on the status of any territory or border.
     </p>
+    <p>
+      The figures count each place with the country that runs it. So although the map draws Crimea as part of Ukraine,
+      Crimea’s people count with Russia in the climate scores, and its Speedtest results would count in Russia’s
+      broadband speed (Ookla published none from Crimea for July to September 2026).
+    </p>
     <h2 id="places">Places and territories</h2>
     <p>
       Places that the publishers report apart from the state that claims or governs them, such as Hong Kong, Macao,
@@ -388,7 +393,11 @@ export const SmallPrint: React.FC = () => (
       Each indicator’s figures belong to its publisher and are used under that publisher’s terms; the{' '}
       <Link href="/method">methodology</Link> names the publisher of each and links to its source (as does{' '}
       <a href={SOURCES_URL}>SOURCES.md</a>). The scores and ranks are worked out from those figures, so check the
-      publishers’ terms before reusing them too. The map is drawn from Natural Earth, which is in the public domain. The
+      publishers’ terms before reusing them too. The broadband speeds are our analysis of Ookla’s Speedtest data, which
+      Ookla publishes under the{' '}
+      <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0 licence</a>, so they are under that
+      licence too: reuse them only for non-commercial purposes, credit Ookla as the methodology does, and share them on
+      the same terms. The map is drawn from Natural Earth, which is in the public domain. The
       name Where Lives Stand and its mark aren’t covered by these licences: please don’t use them in a way that
       suggests the site endorses you or your work.
     </p>
