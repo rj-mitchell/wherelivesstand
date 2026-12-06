@@ -11,7 +11,9 @@
     "preview": "vite preview",
     "typecheck": "tsc -b",
     "check:family": "node scripts/check-family.mjs",
-    "check:a11y": "node scripts/a11y.mjs"
+    "check:a11y": "node scripts/a11y.mjs",
+    "check:measure": "node scripts/measure-ci.mjs",
+    "check:fixtures": "python3 scripts/check_fixtures.py"
   },
   "dependencies": {
     "d3-geo": "^3.1.2",

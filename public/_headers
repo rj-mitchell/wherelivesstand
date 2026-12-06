@@ -1,9 +1,11 @@
-# Response headers, read by Cloudflare Workers static assets
+# Response headers, read by Cloudflare Workers static assets. The family's set (docs/DECISIONS.md, 30): everything
+# from this site alone, no plug-ins, no <base>, forms sent here only, no other site may frame a page; HTTPS only for
+# a year, with no preload; and nothing may ask for the camera, microphone, location, payment or USB.
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
-  Content-Security-Policy: default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
 

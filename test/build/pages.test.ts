@@ -298,3 +298,30 @@ test("the family's words: the banner, the skip link, the report section, the log
     assert.doesNotMatch(text(body).replace(/<script[\s\S]*$/, ''), /\w['"]\w|\w' /, page);
   }
 });
+
+test('the built site carries the family’s security headers, security.txt and the complaint route', () => {
+  // the charity's privacy plan of December 2026, Part C, items 4 to 6 (docs/DECISIONS.md, 30)
+  const headers = read('_headers');
+  const value = (name: string) => headers.match(new RegExp(`^  ${name}: (.+)$`, 'm'))?.[1];
+  assert.equal(value('Content-Security-Policy'), "default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'");
+  assert.equal(value('Strict-Transport-Security'), 'max-age=31536000; includeSubDomains'); // a year, and no preload
+  assert.equal(value('X-Content-Type-Options'), 'nosniff');
+  assert.equal(value('Referrer-Policy'), 'strict-origin-when-cross-origin');
+  assert.equal(value('Permissions-Policy'), 'camera=(), microphone=(), geolocation=(), payment=(), usb=()');
+
+  // RFC 9116: the site's own contact and address, and an Expires that has not passed (the charity's nightly check
+  // warns 60 days before it does)
+  const securityTxt = read('.well-known/security.txt');
+  const fields = Object.fromEntries([...securityTxt.matchAll(/^([A-Za-z-]+): (.+)$/gm)].map(m => [m[1], m[2]]));
+  assert.equal(fields.Contact, 'mailto:admin@wherelivesstand.com');
+  assert.equal(fields.Canonical, `${ORIGIN}/.well-known/security.txt`);
+  assert.equal(fields['Preferred-Languages'], 'en');
+  assert.equal(fields.Policy, 'https://github.com/rj-mitchell/wherelivesstand/blob/main/SECURITY.md');
+  assert.match(fields.Expires, /^\d{4}-\d{2}-\d{2}T00:00:00Z$/);
+  assert.equal(securityTxt.match(/^Expires:/gm)?.length, 1);
+  assert.ok(new Date(fields.Expires) > new Date(), 'security.txt has expired: set Expires a year ahead and publish the site');
+
+  // no server takes a form here, so the Corrections page says how to complain about how information is handled
+  const corrections = text(read('corrections.html'));
+  assert.ok(corrections.includes('For a complaint about how we handle your information, write to the same address and say that it is a complaint. We acknowledge every complaint within 30 days, keep you told of progress and tell you the outcome.'));
+});

@@ -23,6 +23,11 @@ each page carries until the app has loaded (with the app's script left out). It 
 or critical finding, and on any console error, content security policy violation or request to another host.
 `--shots <dir>` also saves a screenshot of each page.
 
+`npm run check:measure` (`scripts/measure-ci.mjs`) builds a copy of the source with the measurement switch on, in a
+temporary folder, and runs the family's browser test on it: the consent banner asks before anything goes to Google.
+CI runs it as a job of its own, "measurement". The "secrets" job scans the repository and its history for secrets,
+and the tests for real email addresses.
+
 `npm run check:family` checks the family kit copy in `public/family/` on its own: that `VERSION` is present, built
 for this site, from the kit version CI's `kit` job names (`version:` in `.github/workflows/ci.yml`, which
 `scripts/check-family.mjs` reads), that every file the build reads is there, and that no file has been edited
