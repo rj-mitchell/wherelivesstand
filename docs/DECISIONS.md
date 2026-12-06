@@ -649,14 +649,12 @@ for Google's advertising grant". The sections between them stay the site's own: 
   "We do not add analytics, and Where They Stand does not receive or keep a record of visits.", stays, as a
   paragraph of its own after it. "Outside the UK", "Your rights" and "Complaints" read as they did; the email address
   in the last two is now a plain link to write to, without the subject line "a problem or a correction".
-- What changed in the draft. The same, and: "nothing is loaded from Google and no cookie is set" for "and Google
-  sets no cookie" (decision 25 chose the second because Cloudflare's security cookie is possible either way; the
-  family's one wording now stands, and the paragraph about Cloudflare still explains that cookie); "Google LLC, in
-  the United States, receives this information"; a last sentence on changing your mind, "Withdrawing your consent
-  does not affect measurement made before you withdrew it."; and in "Outside the UK" the kit's sentence, "If you
-  accept measurement, what the Google tag sends goes to Google LLC in the United States, under the same
-  certification.", after the sentence on email, which again ends "where Google is also certified under the UK
-  Extension".
+- What changed in the draft. The same, and: "Google LLC, in the United States, receives this information" ("and Google
+  sets no cookie" stays: decision 25 chose it because Cloudflare's security cookie is possible either way, and the kit
+  took this site's wording for all six sites); a last sentence on changing your mind, "Withdrawing your consent does
+  not affect measurement made before you withdrew it."; and in "Outside the UK" the kit's sentence, "If you accept
+  measurement, what the Google tag sends goes to Google LLC in the United States, under the same certification.",
+  after the sentence on email, which again ends "where Google is also certified under the UK Extension".
 - Turning measurement on (decision 19) now needs a kit with the charity's number, synced, and the draft's date
   changed in `src/pages/StandardPages.tsx`; the build still refuses the notice while it says "NNNNNNN" or "(draft".
 - Tests. `npm run check:family` checks `src/family-privacy/` as it does `public/family/`: the same kit version,

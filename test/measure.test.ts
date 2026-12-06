@@ -76,9 +76,9 @@ test('on: the privacy notice must be finished before it is built, and says what 
     assert.ok(own.replace(/\s+/g, ' ').includes(phrase), phrase);
   }
   // the kit's blocks, as this site's draft had them, except where the kit's wording differs (the owner's choices of
-  // 6 December 2026): "nothing is loaded from Google and no cookie is set" for "and Google sets no cookie"; "Google
-  // LLC, in the United States, receives"; the kit's sentence on where the Google tag's information goes; and the
-  // address of each link in place of this file's old constants
+  // 6 December 2026): "Google LLC, in the United States, receives"; the kit's sentence on where the Google tag's
+  // information goes; and the address of each link in place of this file's old constants. "Google sets no cookie"
+  // (decision 25) is now the family's wording too
   assert.equal(blocks.measurement.id, 'measurement');
   assert.deepEqual(Object.values(blocks).map(b => b.heading), ['Data controller', undefined, 'Outside the UK', 'Your rights', 'Complaints', 'Measuring visits for Google’s advertising grant']);
   for (const phrase of [
@@ -90,7 +90,7 @@ test('on: the privacy notice must be finished before it is built, and says what 
     // the owner's privacy audit (docs/DECISIONS.md, 25)
     'Google LLC, in the United States, receives this information as an independent controller', 'in your own browser (in its local storage',
     'cookies whose names start “_gcl_”', 'short-lived security cookie', 'Its analytics and visitor tracking are turned off',
-    'If you reject, or don’t choose, nothing is loaded from Google and no cookie is set.',
+    'If you reject, or don’t choose, nothing is loaded from Google and Google sets no cookie.',
     'If you accept measurement, what the Google tag sends goes to Google LLC in the United States, under the same certification.',
     'where Google is also certified under the UK Extension', 'https://www.cloudflare.com/cloudflare-customer-dpa/',
     'You can withdraw your consent to measurement at any time, as above; this does not affect measurement made before you withdrew it.',
