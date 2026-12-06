@@ -24,6 +24,7 @@ over the map. Other forms are accepted and rewritten to it:
 | `/country/ZZZ`, a code the data does not have | "Page not found", status 404 |
 | `/press`, `/press/`, `/press.html` | `/use-it` (301, from the server; family kit 2.8.0) |
 | `/terms` and `/accessibility`, in the same three forms | `/small-print#terms` and `/small-print#accessibility` (301, from the server) |
+| `/methodology`, `/named` and `/developers`, in the same three forms | `/method`, `/corrections#named` and `/data` (301, from the server): the sister sites' addresses for these pages (decision 38) |
 
 ## Links to sister sites
 
@@ -45,6 +46,9 @@ decision 46 dropped it; the old form still works there, with a 301).
 | `/about`, `/method`, `/privacy`, `/corrections` | The standard pages |
 | `/use-it` | Use it: quoting and citing the site, the site in brief, the logo files (Press until 5 December 2026) |
 | `/small-print` | The small print: the terms (`#terms`, with `#reuse`) and the accessibility statement (`#accessibility`) |
+| `/status` | Status: when the figures and the site were last rebuilt, and the sister sites' status pages |
+| `/data` | Data and API: the figures as files, with their licences (sections `#files`, `#api`, `#licences`, `#rebuild`) |
+| `/data/countries.json`, `/data/rankings.csv`, `/data/figures.csv`, `/data/indicators.csv` | The figures as files, written by `scripts/postbuild.mjs` under the balanced weights; any site may fetch them (`Access-Control-Allow-Origin: *`, `public/_headers`) |
 | anything else | "Page not found", status 404 |
 
 ## Weights and region
