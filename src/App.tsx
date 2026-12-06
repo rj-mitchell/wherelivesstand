@@ -18,7 +18,7 @@ import { LiveStrip } from './components/LiveStrip';
 import { CountryDossier } from './components/CountryDossier';
 import { CompareDialog } from './components/CompareDialog';
 import { BehindTheRankings } from './pages/BehindTheRankings';
-import { About, Method, Privacy, SmallPrint, Corrections, UseIt, NotFound } from './pages/StandardPages';
+import { About, Method, Privacy, SmallPrint, Corrections, UseIt, Status, Data, NotFound } from './pages/StandardPages';
 import { DATA_UPDATED, formatDate, measureTag, SITE_NAME, TAGLINE } from './config';
 import rawIndicators from './data/indicators.json';
 import rawCategories from './data/categories.json';
@@ -34,6 +34,8 @@ const PAGE_TITLES: Record<Exclude<View, 'map'>, string> = {
   'use-it': 'Use it',
   'small-print': 'The small print',
   corrections: 'Corrections',
+  status: 'Status',
+  data: 'Data and API',
   'not-found': 'Page not found',
 };
 
@@ -214,7 +216,9 @@ export default function App({ countries, location, lean = false }: Props) {
               {TAGLINE}: the map and rankings
             </MapTitle>
             {/* The map comes first in the page, then the weights, then the rankings, as on screen on a phone; at
-                desktop widths the grid puts the weights to the map's left (docs/DECISIONS.md) */}
+                desktop widths the grid puts the weights to the map's left (docs/DECISIONS.md). The map and the
+                weights have a grid of their own, so that the weights, which stick in view while the window is
+                shorter than them, stop where the map ends and never cover the rankings (decision 38) */}
             <div className="grid lg:grid-cols-[minmax(17rem,22rem)_1fr] gap-x-10 gap-y-8 items-start">
               <div className="lg:col-start-2 lg:row-start-1 min-w-0">
                 <h2 className="wts-visually-hidden">Map</h2>
@@ -268,24 +272,24 @@ export default function App({ countries, location, lean = false }: Props) {
                   />
                 )}
               </div>
-              {/* The rankings come last, after the weights, so that on a phone the weights are met before the long
-                  table; on a computer they run under both the weights and the map, across the whole column, so that
-                  every column of the table shows */}
-              {!lean && (
-                <div className="mt-4 lg:col-span-2 lg:row-start-2 min-w-0">
-                  <RankingsTable
-                    list={list}
-                    categories={categories}
-                    region={s.region}
-                    onRegion={setRegion}
-                    hrefFor={hrefFor}
-                    selectedIso={country?.iso3 ?? null}
-                    balanced={balanced}
-                    aside={<LiveStrip />}
-                  />
-                </div>
-              )}
             </div>
+            {/* The rankings come last, after the weights, so that on a phone the weights are met before the long
+                table; on a computer they run under both the weights and the map, across the whole column, so that
+                every column of the table shows */}
+            {!lean && (
+              <div className="mt-12 min-w-0">
+                <RankingsTable
+                  list={list}
+                  categories={categories}
+                  region={s.region}
+                  onRegion={setRegion}
+                  hrefFor={hrefFor}
+                  selectedIso={country?.iso3 ?? null}
+                  balanced={balanced}
+                  aside={<LiveStrip />}
+                />
+              </div>
+            )}
           </div>
         )}
         {s.view === 'behind-the-rankings' && <BehindTheRankings categories={categories} indicators={indicators} hrefFor={hrefFor} mapHref={mapHref} />}
@@ -295,6 +299,8 @@ export default function App({ countries, location, lean = false }: Props) {
         {s.view === 'small-print' && <SmallPrint />}
         {s.view === 'corrections' && <Corrections />}
         {s.view === 'use-it' && <UseIt rankedCount={rankedCount} indicatorCount={indicators.length} />}
+        {s.view === 'status' && <Status />}
+        {s.view === 'data' && <Data rankedCount={rankedCount} indicatorCount={indicators.length} />}
         {s.view === 'not-found' && <NotFound mapHref={mapHref} rankedCount={rankedCount} />}
       </main>
       <SiteFooter />
