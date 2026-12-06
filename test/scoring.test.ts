@@ -6,13 +6,13 @@ import { CATEGORY_ORDER, indicatorShares, defaultWeights } from '../src/lib/scor
 const catOf = (id: string) => indicators.find(i => i.id === id)!.category;
 const ids = (facts: { indicatorId: string }[]) => facts.map(f => f.indicatorId);
 
-test('185 countries are ranked, best first, and unranked ones follow', () => {
+test('186 countries are ranked, best first, and unranked ones follow', () => {
   const r = rank();
-  assert.equal(r.rankedCount, 185);
+  assert.equal(r.rankedCount, 186);
   assert.equal(r.list[0].rank, 1);
   const scores = r.list.filter(c => c.rank != null).map(c => c.compositeScore!);
   assert.deepEqual(scores, [...scores].sort((a, b) => b - a));
-  assert.ok(r.list.slice(185).every(c => c.rank == null));
+  assert.ok(r.list.slice(186).every(c => c.rank == null));
   assert.ok(r.list.every(c => !c.isDependency));
 });
 
@@ -29,7 +29,8 @@ test('indicator shares add up to the whole score', () => {
   const shares = indicatorShares(nor, nor.dimensions, indicators, w);
   const total = Object.values(shares).reduce((a, b) => a + b, 0);
   assert.ok(Math.abs(total - 1) < 1e-9);
-  assert.equal(shares.climate_comfort, 100 / 400);
+  // The weather and climate dimension's three indicators share its weight equally
+  for (const id of ['climate_heat', 'climate_cold', 'climate_rain']) assert.ok(Math.abs(shares[id] - 100 / 400 / 3) < 1e-12, id);
   assert.ok(Object.entries(shares).every(([id, s]) => catOf(id) !== 'rights' || s === 0));
 });
 
@@ -47,13 +48,14 @@ test('standouts follow the dials: a dimension at zero never appears', () => {
   }
 });
 
-test('standouts follow the dials: weather alone makes it Norway\'s weakness and Mexico\'s strength', () => {
+test('standouts follow the dials: weather alone makes the cold Norway\'s weakness and the dry Mexico\'s strength', () => {
   const only = Object.fromEntries(CATEGORY_ORDER.map(c => [c, c === 'climate' ? 100 : 5]));
   const r = rank(only);
-  assert.equal(r.byIso.NOR.activeWeaknesses[0].indicatorId, 'climate_comfort');
-  assert.equal(r.byIso.MEX.activeStrengths[0].indicatorId, 'climate_comfort');
-  // With the default dials neither is the case for Norway's strengths, which are institutional
-  assert.ok(!ids(rank().byIso.NOR.activeStrengths).includes('climate_comfort'));
+  assert.equal(r.byIso.NOR.activeWeaknesses[0].indicatorId, 'climate_cold');
+  assert.equal(r.byIso.MEX.activeStrengths[0].indicatorId, 'climate_rain');
+  // With the weather dial at zero, no weather indicator is among Norway's standouts
+  const off = rank({ climate: 0 }).byIso.NOR;
+  assert.ok(![...off.activeStrengths, ...off.activeWeaknesses].some(f => f.indicatorId.startsWith('climate_')));
 });
 
 test('per-indicator weights move the standouts too', () => {

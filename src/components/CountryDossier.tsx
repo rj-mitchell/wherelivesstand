@@ -5,7 +5,7 @@ import React, { useState } from 'react';
 import type { ComputedCountry, IndicatorMeta, MacroCategory, MacroCategoryConfig } from '../types';
 import { Dialog } from './Dialog';
 import { Link } from '../lib/nav';
-import { ordinal } from '../lib/scoring';
+import { MIN_INDICATORS, ordinal } from '../lib/scoring';
 import { Spine } from './family/Spine';
 import { unPageHref } from '../data/unPages';
 
@@ -265,7 +265,7 @@ export const CountryDossier: React.FC<Props> = ({
 
           {c.rawFacts?.keyFacts && c.rawFacts.keyFacts.length > 0 && (
             <section aria-labelledby="facts-title">
-              {/* The climate behind the climate comfort score; the indicators' own figures are in the table above */}
+              {/* The climate behind the three weather and climate scores; the indicators' own figures are in the table above */}
               <h2 id="facts-title" className="text-xl">
                 Climate where people live
               </h2>
@@ -278,7 +278,7 @@ export const CountryDossier: React.FC<Props> = ({
                 ))}
               </dl>
               <p className="text-sm text-muted mt-2">
-                1970 to 2000 WorldClim normals for the country’s cities, weighted by population.
+                Averages for 1991 to 2020 where the country’s people live, weighted by population (WorldClim and CRU TS climate, GHS-POP population).
               </p>
             </section>
           )}
@@ -305,7 +305,7 @@ export const CountryDossier: React.FC<Props> = ({
               ) : (
                 <li>
                   It has no place in <Link href={mapHref}>the rankings</Link> of {rankedCount} countries, which need at
-                  least 20 of the {indicators.length} indicators each.
+                  least {MIN_INDICATORS} of the {indicators.length} indicators each.
                 </li>
               )}
               <li>

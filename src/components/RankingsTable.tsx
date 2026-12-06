@@ -6,6 +6,7 @@ import { REGIONS, isCountryInRegion, type RegionId } from '../data/regions';
 import { Link } from '../lib/nav';
 import { Icon } from './Icon';
 import { aliasFor, fold, matcher, nationNote } from '../lib/filter';
+import { MIN_INDICATORS } from '../lib/scoring';
 
 const SHORT: Record<MacroCategory, string> = {
   safety: 'Safety',
@@ -219,7 +220,7 @@ export const RankingsTable: React.FC<Props> = ({ list, categories, region, onReg
         <div className="mt-6">
           <h3 className="text-lg">Not ranked{region !== 'global' ? ` in ${regionName}` : ''}</h3>
           <p className="text-sm text-muted mt-1">
-            A country needs at least 20 of the indicators to be ranked. Territories of another country are not listed.
+            A country needs at least {MIN_INDICATORS} of the indicators to be ranked. Territories of another country are not listed.
           </p>
           <ul className="mt-2 grid sm:grid-cols-2 gap-x-8 gap-y-1 text-sm">
             {unrankedShown.map(c => (

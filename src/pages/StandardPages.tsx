@@ -4,7 +4,7 @@ import React from 'react';
 import { Page } from './Page';
 import { Link } from '../lib/nav';
 import { renderMarkdown } from '../lib/markdown';
-import { ordinal } from '../lib/scoring';
+import { MIN_INDICATORS, ordinal } from '../lib/scoring';
 import { CORRECTIONS } from '../data/changes';
 import sourcesMd from '../../SOURCES.md?raw';
 import {
@@ -163,7 +163,7 @@ export const Method: React.FC = () => (
     <h2 id="places">Places and territories</h2>
     <p>
       Places that the publishers report apart from the state that claims or governs them, such as Hong Kong, Macao,
-      Taiwan, Kosovo and Palestine, are shown as places of their own and ranked like any country when at least 20 of
+      Taiwan, Kosovo and Palestine, are shown as places of their own and ranked like any country when at least {MIN_INDICATORS} of
       the indicators cover them. This follows how the publishers report them and implies no view on their status.
       Territories that most publishers report under the country they belong to, such as the Faroe Islands, Jersey and
       Puerto Rico, are not ranked separately, and selecting one opens that country. A place too few indices cover is
@@ -564,7 +564,7 @@ export const UseIt: React.FC<{ rankedCount: number; indicatorCount: number }> = 
         economy, health, infrastructure, climate and environment.
       </li>
       <li>
-        A country is ranked only if it has at least 20 of the {indicatorCount} indicators. Nothing is imputed: a
+        A country is ranked only if it has at least {MIN_INDICATORS} of the {indicatorCount} indicators. Nothing is imputed: a
         country a source doesn’t cover shows “n/a” for it.
       </li>
       <li>

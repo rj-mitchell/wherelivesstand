@@ -12,10 +12,10 @@
     "tierLabel": "Technocratic / Empirical",
     "inverted": true,
     "goalposts": [
-      0.217,
-      42.033
+      0.218,
+      41.97
     ],
-    "coverage": 147
+    "coverage": 148
   },
   {
     "id": "who_traffic_safety",
@@ -30,10 +30,10 @@
     "tierLabel": "Technocratic / Empirical",
     "inverted": true,
     "goalposts": [
-      2.353,
-      34.097
+      2.36,
+      35.447
     ],
-    "coverage": 182
+    "coverage": 183
   },
   {
     "id": "global_peace_index",
@@ -69,7 +69,7 @@
       2.712,
       7.474
     ],
-    "coverage": 184
+    "coverage": 185
   },
   {
     "id": "world_risk_index",
@@ -84,10 +84,10 @@
     "tierLabel": "Normative Consensus",
     "inverted": true,
     "goalposts": [
-      0.837,
-      38.211
+      0.838,
+      38.169
     ],
-    "coverage": 184
+    "coverage": 185
   },
   {
     "id": "ti_cpi",
@@ -121,9 +121,9 @@
     "inverted": false,
     "goalposts": [
       -1.853,
-      1.72
+      1.719
     ],
-    "coverage": 185
+    "coverage": 186
   },
   {
     "id": "wgi_gov_effectiveness",
@@ -138,10 +138,10 @@
     "tierLabel": "Expert / Institutional",
     "inverted": false,
     "goalposts": [
-      -1.886,
+      -1.885,
       1.948
     ],
-    "coverage": 185
+    "coverage": 186
   },
   {
     "id": "wgi_regulatory_quality",
@@ -156,10 +156,10 @@
     "tierLabel": "Expert / Institutional",
     "inverted": false,
     "goalposts": [
-      -1.838,
+      -1.837,
       1.653
     ],
-    "coverage": 185
+    "coverage": 186
   },
   {
     "id": "organized_crime_resilience",
@@ -177,7 +177,7 @@
       1.88,
       8.0
     ],
-    "coverage": 184
+    "coverage": 185
   },
   {
     "id": "gdp_per_capita_ppp",
@@ -192,10 +192,10 @@
     "tierLabel": "Technocratic / Empirical",
     "inverted": false,
     "goalposts": [
-      1790.772,
-      103313.937
+      1795.797,
+      103275.672
     ],
-    "coverage": 180
+    "coverage": 181
   },
   {
     "id": "gini_inequality",
@@ -282,10 +282,10 @@
     "tierLabel": "Technocratic / Empirical",
     "inverted": false,
     "goalposts": [
-      52.553,
+      52.555,
       71.2
     ],
-    "coverage": 182
+    "coverage": 183
   },
   {
     "id": "who_uhc_coverage",
@@ -300,10 +300,10 @@
     "tierLabel": "Normative Consensus",
     "inverted": false,
     "goalposts": [
-      35.875,
-      88.425
+      36.0,
+      88.4
     ],
-    "coverage": 184
+    "coverage": 185
   },
   {
     "id": "under5_mortality",
@@ -319,9 +319,9 @@
     "inverted": true,
     "goalposts": [
       2.4,
-      94.028
+      93.913
     ],
-    "coverage": 184
+    "coverage": 185
   },
   {
     "id": "undp_education",
@@ -339,7 +339,7 @@
       0.315,
       0.933
     ],
-    "coverage": 184
+    "coverage": 185
   },
   {
     "id": "rsf_press_freedom",
@@ -429,7 +429,7 @@
       0.398,
       0.92
     ],
-    "coverage": 175
+    "coverage": 176
   },
   {
     "id": "lgbtq_equality",
@@ -444,10 +444,10 @@
     "tierLabel": "Normative Consensus",
     "inverted": false,
     "goalposts": [
-      2.176,
-      97.551
+      2.198,
+      97.45
     ],
-    "coverage": 184
+    "coverage": 185
   },
   {
     "id": "ookla_broadband",
@@ -480,10 +480,10 @@
     "tierLabel": "Technocratic / Empirical",
     "inverted": false,
     "goalposts": [
-      14.094,
-      99.417
+      14.108,
+      99.401
     ],
-    "coverage": 183
+    "coverage": 184
   },
   {
     "id": "electricity_access",
@@ -498,10 +498,10 @@
     "tierLabel": "Technocratic / Empirical",
     "inverted": false,
     "goalposts": [
-      20.82,
+      20.85,
       100.0
     ],
-    "coverage": 185
+    "coverage": 186
   },
   {
     "id": "wb_lpi_infrastructure",
@@ -522,22 +522,58 @@
     "coverage": 167
   },
   {
-    "id": "climate_comfort",
-    "name": "Climate comfort (where people live)",
-    "shortName": "Climate comfort",
+    "id": "climate_heat",
+    "name": "Heat and humidity (where people live)",
+    "shortName": "Heat and humidity",
     "category": "climate",
-    "source": "WorldClim 2.1 normals and GeoNames city populations",
-    "sourceUrl": "https://www.worldclim.org/data/worldclim21.html",
-    "unit": "Score 0 to 100",
-    "description": "Population-weighted climate of every city over 15,000 people. Each month scores 100 minus penalties for daytime highs below 20°C (4/°C) or above 28°C (6/°C), nights below 5°C (2/°C), dew point above 16°C (5/°C) and rain above 100 mm (0.15/mm, max 30); the 12-month average makes up 80%, and sunshine (solar radiation 2.5–6 kWh/m²/day) the other 20%.",
+    "source": "CRU TS 4.09 and WorldClim 2.1, with GHS-POP 2020 populations",
+    "sourceUrl": "https://crudata.uea.ac.uk/cru/data/hrg/cru_ts_4.09/",
+    "unit": "Comfort score 0 to 100",
+    "description": "Afternoon heat stress month by month, from the average daily high and the humidity (the simplified wet-bulb globe temperature). A month scores 100 at 26°C or less, falling to 0 at 36°C. Scored for each place and averaged over the year and the population.",
     "tier": 4,
     "tierLabel": "Derived Empirical",
     "inverted": false,
     "goalposts": [
-      0,
-      100
+      28.775,
+      100.0
     ],
-    "coverage": 183
+    "coverage": 186
+  },
+  {
+    "id": "climate_cold",
+    "name": "Cold and dark (where people live)",
+    "shortName": "Cold and dark",
+    "category": "climate",
+    "source": "CRU TS 4.09 and WorldClim 2.1, with GHS-POP 2020 populations",
+    "sourceUrl": "https://crudata.uea.ac.uk/cru/data/hrg/cru_ts_4.09/",
+    "unit": "Comfort score 0 to 100",
+    "description": "Month by month, 4 points off for each °C the feels-like daytime high (with wind chill) is below 18°C, 2 for each °C the average low is below 5°C, and up to 40 for short, grey days. Scored for each place and averaged over the year and the population.",
+    "tier": 4,
+    "tierLabel": "Derived Empirical",
+    "inverted": false,
+    "goalposts": [
+      48.038,
+      100.0
+    ],
+    "coverage": 186
+  },
+  {
+    "id": "climate_rain",
+    "name": "Rain (where people live)",
+    "shortName": "Rain",
+    "category": "climate",
+    "source": "CRU TS 4.09 and WorldClim 2.1, with GHS-POP 2020 populations",
+    "sourceUrl": "https://crudata.uea.ac.uk/cru/data/hrg/cru_ts_4.09/",
+    "unit": "Comfort score 0 to 100",
+    "description": "Month by month, up to 50 points off as the days with rain rise from 8 to 26, and up to 50 as the rainfall rises from 50 to 400 mm. Scored for each place and averaged over the year and the population.",
+    "tier": 4,
+    "tierLabel": "Derived Empirical",
+    "inverted": false,
+    "goalposts": [
+      41.638,
+      100.0
+    ],
+    "coverage": 186
   },
   {
     "id": "who_pm25",
@@ -552,10 +588,10 @@
     "tierLabel": "Technocratic / Empirical",
     "inverted": true,
     "goalposts": [
-      5.473,
-      49.921
+      5.483,
+      49.887
     ],
-    "coverage": 184
+    "coverage": 185
   },
   {
     "id": "safe_drinking_water",
@@ -606,9 +642,9 @@
     "tierLabel": "Normative Consensus",
     "inverted": false,
     "goalposts": [
-      29.415,
-      68.544
+      29.468,
+      68.542
     ],
-    "coverage": 183
+    "coverage": 184
   }
 ]

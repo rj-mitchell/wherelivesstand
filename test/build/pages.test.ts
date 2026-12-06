@@ -94,7 +94,7 @@ test("a country's climate figures do not repeat the figures in its table of indi
       if (v) assert.ok(!facts.includes(v.formatted), `${iso}: ${v.formatted} is in the table and again under the climate`);
     }
     assert.ok(!text(html).includes('Selected figures'), iso);
-    assert.match(text(html), new RegExp(`${countries[iso].name} is covered by \\d+ of 34 indicators`), iso);
+    assert.match(text(html), new RegExp(`${countries[iso].name} is covered by \\d+ of 36 indicators`), iso);
   }
 });
 

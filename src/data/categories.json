@@ -73,9 +73,11 @@
   {
     "id": "climate",
     "name": "Weather and climate",
-    "description": "How pleasant the weather is where people live: mild days and nights, low mugginess, moderate rain, and sunshine.",
+    "description": "How pleasant the weather is where people live: heat and humidity, cold and darkness, and rain.",
     "indicators": [
-      "climate_comfort"
+      "climate_heat",
+      "climate_cold",
+      "climate_rain"
     ]
   },
   {

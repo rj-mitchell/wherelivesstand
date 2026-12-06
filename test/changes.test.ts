@@ -10,7 +10,7 @@ test('the changes are newest first, dated, and lead to a page of the site', () =
     for (const c of list) assert.match(c.date, /^\d{4}-\d{2}-\d{2}$/);
     assert.deepEqual([...list].map(c => c.date), [...list].map(c => c.date).sort().reverse());
   }
-  for (const c of CHANGES) assert.match(c.href, /^\/(corrections#log|country\/[A-Z]{3})$/, c.line);
+  for (const c of CHANGES) assert.match(c.href, /^\/(corrections#log|method|country\/[A-Z]{3})$/, c.line);
 });
 
 test('what the latest changes say of the figures is what the data says', () => {
@@ -20,6 +20,8 @@ test('what the latest changes say of the figures is what the data says', () => {
   assert.equal(r.byIso.PSE.rank, null, 'Palestine isn’t ranked');
   assert.equal(countries.PSE.indicators.ookla_broadband.formatted, '162 Mbps (2026)', 'Palestine’s broadband speed is 162 Mbps');
   assert.ok(CHANGES.some(c => c.line.includes('162 Mbps, not 261')));
+  assert.ok(r.byIso.FSM.rank != null && countries.FSM.indicators.climate_heat, 'Micronesia is ranked, with weather figures');
+  assert.ok(CHANGES.some(c => c.line.startsWith('Micronesia is ranked')));
   assert.equal(r.byIso.XKX.rank, null, 'Kosovo isn’t ranked');
   assert.ok(countries.XKX.indicators.ti_cpi && countries.XKX.indicators.ilo_working_hours, 'Kosovo’s CPI and working hours are in');
 });

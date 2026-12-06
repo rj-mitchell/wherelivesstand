@@ -75,6 +75,8 @@ test('fine-tuning keeps only changed indicators, sorted, and drops unknown ones'
   assert.equal(back.fine, true);
   assert.deepEqual(back.sub, { who_pm25: 80, yale_epi: 0 });
   assert.deepEqual(parse('/?fine=nonsense:10,who_pm25:20').sub, { who_pm25: 20 });
+  // A link from before the weather became three indicators (decision 33) keeps its other weights
+  assert.deepEqual(parse('/?fine=climate_comfort:0,who_pm25:20').sub, { who_pm25: 20 });
   assert.equal(parse('/?fine=').fine, true);
   // URL-encoded separators, as some apps rewrite them, read the same
   assert.deepEqual(parse('/?fine=who_pm25%3A80%2Cyale_epi%3A0').sub, { who_pm25: 80, yale_epi: 0 });

@@ -15,6 +15,16 @@ export interface Change {
 /** The latest changes a reader would notice in the figures, for the live strip (the newest two or three). */
 export const CHANGES: Change[] = [
   {
+    date: '2026-12-06',
+    line: 'The weather remade: heat and humidity, cold and dark, and rain, where people live',
+    href: '/method',
+  },
+  {
+    date: '2026-12-06',
+    line: 'Micronesia is ranked for the first time, now that it has weather figures',
+    href: '/country/FSM',
+  },
+  {
     date: '2026-12-05',
     line: 'Palestine’s broadband speed leaves out Israeli settlements: 162 Mbps, not 261',
     href: '/country/PSE',

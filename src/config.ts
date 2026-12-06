@@ -13,7 +13,7 @@ export const REPO_URL = 'https://github.com/rj-mitchell/wherelivesstand';
 export const SOURCES_URL = `${REPO_URL}/blob/main/SOURCES.md`;
 
 /** The date src/data was last rebuilt from the publishers' files. Change it with every data refresh. */
-export const DATA_UPDATED = '2026-12-05';
+export const DATA_UPDATED = '2026-12-06';
 
 /** The date the accessibility statement was last checked against the site. */
 export const ACCESSIBILITY_CHECKED = '2026-11-06';

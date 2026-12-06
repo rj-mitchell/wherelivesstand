@@ -19,13 +19,16 @@ SRC = os.path.join(ROOT, 'data', 'sources')
 OUT = os.path.join(ROOT, 'src', 'data')
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from country_names import CODE_ALIAS, to_iso3
+import climate_score as cs
 
-MIN_INDICATORS = 20  # countries with fewer indicator values are shown as "insufficient data"
+# Countries with fewer indicator values are shown but not ranked (decision 12). It was 20 of 34; when the climate
+# indicator became three (decision 33) it rose by the two added, so that splitting it changed nobody's ranking.
+MIN_INDICATORS = 22
 MIN_YEAR = 2015      # older observations are treated as missing
 MIN_DIM_SHARE = 0.5  # a dimension needs at least this share of its indicators, otherwise it is n/a
 # Places whose figures from before a war count as missing (docs/DECISIONS.md, decision 30), with the first year whose
 # figures are used and the sentence their page shows. The figures are annual, so for Palestine, where the war began on
-# 7 October 2023, every figure for 2023 or earlier is left out. Climate comfort has no year and is kept.
+# 7 October 2023, every figure for 2023 or earlier is left out. The climate indicators have no year and are kept.
 MISSING_BEFORE = {
     'PSE': (2024, 'Figures for Palestine from before the war that began on 7 October 2023 are left out, because they '
                   'don’t describe life there now. Most figures are published by year, so this leaves out every figure '
@@ -166,11 +169,14 @@ def ndgain():
     return {r['ISO3']: (float(r['2024']), 2024) for _, r in df.iterrows() if pd.notna(r['2024'])}
 
 
-CLIMATE = json.load(open(src('climate.json')))
+# The weather and climate indicators, scored where people live by scripts/derive_climate.py (decision 33). A place
+# whose population the grid covers too poorly has no scores ('excluded').
+CLIMATE = {k: v for k, v in json.load(open(src('climate.json'))).items() if not k.startswith('_') and 'excluded' not in v}
+CLIMATE_YEARS = '1991 to 2020 climate averages'
 
 
-def climate():
-    return {k: (v['score'], None) for k, v in CLIMATE.items() if v['popCovered'] >= 15000}
+def climate(key):
+    return lambda: {k: (v[key], None) for k, v in CLIMATE.items()}
 
 
 OOKLA = json.load(open(src('ookla_fixed.json')))
@@ -326,13 +332,25 @@ ind('wb_lpi_infrastructure', 'Logistics Performance Index', 'Logistics', 'infras
     'Efficiency of customs, quality of trade and transport infrastructure, shipment timeliness and tracking, from a survey of logistics professionals.',
     2, NORM, False, lambda: wb('LP.LPI.OVRL.XQ'), lambda v: f'{v:.1f} / 5')
 
-# Weather and climate
-ind('climate_comfort', 'Climate comfort (where people live)', 'Climate comfort', 'climate',
-    'WorldClim 2.1 normals and GeoNames city populations', 'https://www.worldclim.org/data/worldclim21.html', 'Score 0 to 100',
-    'Population-weighted climate of every city over 15,000 people. Each month scores 100 minus penalties for daytime highs below 20°C '
-    '(4/°C) or above 28°C (6/°C), nights below 5°C (2/°C), dew point above 16°C (5/°C) and rain above 100 mm (0.15/mm, max 30); '
-    'the 12-month average makes up 80%, and sunshine (solar radiation 2.5–6 kWh/m²/day) the other 20%.',
-    4, DER, False, climate, lambda v: f'{v:.0f} / 100')
+# Weather and climate: three indicators, each a comfort score from 0 to 100 (scripts/climate_score.py), then scored
+# between goalposts like any other indicator, so that the dimension spreads as widely as the others (decision 33)
+CLIMATE_SRC = ('CRU TS 4.09 and WorldClim 2.1, with GHS-POP 2020 populations',
+               'https://crudata.uea.ac.uk/cru/data/hrg/cru_ts_4.09/', 'Comfort score 0 to 100')
+ind('climate_heat', 'Heat and humidity (where people live)', 'Heat and humidity', 'climate', *CLIMATE_SRC,
+    'Afternoon heat stress month by month, from the average daily high and the humidity (the simplified wet-bulb globe '
+    f'temperature). A month scores 100 at {cs.HEAT_OK:g}°C or less, falling to 0 at {cs.HEAT_WORST:g}°C. Scored for each place '
+    'and averaged over the year and the population.',
+    4, DER, False, climate('climate_heat'), lambda v: f'{v:.0f} / 100')
+ind('climate_cold', 'Cold and dark (where people live)', 'Cold and dark', 'climate', *CLIMATE_SRC,
+    f'Month by month, {cs.COLD_PER_DEG:g} points off for each °C the feels-like daytime high (with wind chill) is below '
+    f'{cs.COLD_DAY_OK:g}°C, {cs.NIGHT_PER_DEG:g} for each °C the average low is below {cs.NIGHT_OK:g}°C, and up to '
+    f'{cs.DARK_MAX:g} for short, grey days. Scored for each place and averaged over the year and the population.',
+    4, DER, False, climate('climate_cold'), lambda v: f'{v:.0f} / 100')
+ind('climate_rain', 'Rain (where people live)', 'Rain', 'climate', *CLIMATE_SRC,
+    f'Month by month, up to {cs.RAIN_DAYS_MAX:g} points off as the days with rain rise from {cs.RAIN_DAYS_OK:g} to '
+    f'{cs.RAIN_DAYS_WORST:g}, and up to {cs.RAIN_MM_MAX:g} as the rainfall rises from {cs.RAIN_MM_OK:g} to '
+    f'{cs.RAIN_MM_WORST:g} mm. Scored for each place and averaged over the year and the population.',
+    4, DER, False, climate('climate_rain'), lambda v: f'{v:.0f} / 100')
 # Environment
 ind('who_pm25', 'Air pollution (PM2.5)', 'Clean air', 'environment',
     'WHO Global Health Observatory (SDG 11.6.2)', 'https://www.who.int/data/gho/data/themes/air-pollution', 'μg/m³ annual mean',
@@ -365,7 +383,7 @@ CATEGORIES = [
     dict(id='infrastructure', name='Infrastructure and tech',
          description='Measured broadband speeds, internet use, electricity access, and logistics quality.'),
     dict(id='climate', name='Weather and climate',
-         description='How pleasant the weather is where people live: mild days and nights, low mugginess, moderate rain, and sunshine.'),
+         description='How pleasant the weather is where people live: heat and humidity, cold and darkness, and rain.'),
     dict(id='environment', name='Environment and resilience',
          description='Clean air, safe drinking water, environmental performance, and readiness to cope with climate change.'),
 ]
@@ -434,11 +452,6 @@ def main():
     for d in I:
         vals = {k: v for k, (v, _) in raw[d['id']].items() if k in eligible}
         others = {k: v for k, (v, _) in raw[d['id']].items() if k in shown}
-        if d['id'] == 'climate_comfort':
-            scores[d['id']] = {k: round(v, 1) for k, v in vals.items()}
-            unranked_scores[d['id']] = {k: round(v, 1) for k, v in others.items()}
-            d['goalposts'] = [0, 100]
-            continue
         tf = (lambda x: math.log10(max(x, 1e-3))) if d['_transform'] == 'log' else (lambda x: x)
         if d['_transform'] == 'band':
             lo, hi = d['_band']
@@ -524,10 +537,10 @@ def main():
                 {'label': 'Mean temperature', 'value': deg(cl['meanTemp'])},
                 {'label': 'Hottest month, average high', 'value': deg(cl['hottestMonthHigh'])},
                 {'label': 'Coldest month, average low', 'value': deg(cl['coldestMonthLow'])},
-                {'label': 'Annual rainfall', 'value': f"{cl['annualPrecip']:,} mm"},
-                {'label': 'Comfortable months', 'value': f"{cl['comfortableMonths']} / 12"},
-                {'label': 'Peak dew point (mugginess)', 'value': deg(cl['maxDewPoint'])},
-                {'label': 'Solar radiation', 'value': f"{cl['solarKwh']} kWh/m²/day"},
+                {'label': 'Heat stress in the hottest month (sWBGT)', 'value': deg(cl['peakSwbgt'])},
+                {'label': 'Rainfall a year', 'value': f"{cl['annualPrecip']:,} mm"},
+                {'label': 'Days with rain a year', 'value': f"{cl['rainDays']:,}"},
+                {'label': 'Sunlight (solar radiation)', 'value': f"{cl['solarKwh']} kWh/m²/day"},
             ]
         c['rawFacts'] = {'keyFacts': facts} | ({'dataNote': data_note(k)} if data_note(k) else {})
 
@@ -585,6 +598,36 @@ def write_sources_md(inds, cats, n_ranked):
              'year. It is the only averaged value.', '',
              'The files as downloaded from each publisher are kept in `data/sources/`; `scripts/fetch_sources.sh` '
              'downloads them again.', '',
+             '## Weather and climate', '',
+             'The three weather and climate indicators are worked out for this site, from climate averages for 1991 '
+             'to 2020, where people live:', '',
+             '- The climate: monthly averages on a grid of 2.5 minutes of arc (about 4.6 km at the equator) from '
+             '[WorldClim 2.1](https://www.worldclim.org/data/worldclim21.html) for 1970 to 2000, brought to 1991 to '
+             '2020 by the change between the two periods in [CRU TS 4.09](https://crudata.uea.ac.uk/cru/data/hrg/cru_ts_4.09/) '
+             '(University of East Anglia). Days with rain are CRU TS’s own 1991 to 2020 averages. Sunlight and wind '
+             'are WorldClim’s 1970 to 2000 averages, which CRU TS doesn’t cover in the same form.',
+             '- The people: the [GHS-POP](https://human-settlement.emergency.copernicus.eu/ghs_pop2023.php) grid of '
+             'population in 2020 (European Commission, Joint Research Centre), about 1 km across, each square counted '
+             'in the country whose outline holds it.',
+             '- Each place on the climate grid is scored month by month, its 12 monthly scores are averaged, and a '
+             'country’s score is the average over its places, weighted by the people living in each. So a country of '
+             'hot coasts and cool highlands scores as its people find it, not as an average climate that nobody '
+             'lives in.', '',
+             'Each month scores from 0 to 100 on each indicator, higher being more pleasant:', '',
+             f'- **Heat and humidity**: the afternoon heat stress, as the Australian Bureau of Meteorology’s simplified '
+             'wet-bulb globe temperature: 0.567 × the average daily high (°C) + 0.393 × the vapour pressure (hPa) + '
+             f'3.94. A month scores 100 at {cs.HEAT_OK:g} or less and 0 at {cs.HEAT_WORST:g} or more, evenly between.',
+             f'- **Cold and dark**: 100, less {cs.COLD_PER_DEG:g} points for each degree the average high is below '
+             f'{cs.COLD_DAY_OK:g}°C (with wind chill when it is 10°C or less), less {cs.NIGHT_PER_DEG:g} points for '
+             f'each degree the average low is below {cs.NIGHT_OK:g}°C, and less up to {cs.DARK_MAX:g} points as the '
+             f'sunlight falls from {cs.DARK_OK:g} to {cs.DARK_WORST:g} kWh per square metre a day; never below 0.',
+             f'- **Rain**: 100, less up to {cs.RAIN_DAYS_MAX:g} points as the days with rain rise from '
+             f'{cs.RAIN_DAYS_OK:g} to {cs.RAIN_DAYS_WORST:g} in the month, and up to {cs.RAIN_MM_MAX:g} points as '
+             f'the rainfall rises from {cs.RAIN_MM_OK:g} to {cs.RAIN_MM_WORST:g} mm.', '',
+             'The three scores are then rescaled between goalposts like any other indicator. A place has no climate '
+             f'scores if fewer than {cs.MIN_COVERAGE * 100:g}% or more than {cs.MAX_COVERAGE * 100:g}% of the people '
+             'its population figure (GeoNames) counts are on the population grid, or if climate values are missing for more than 5% of '
+             'them. `scripts/climate_score.py` holds the formulas and `scripts/derive_climate.py` the rest.', '',
              '## The indicators', '',
              'Grouped by dimension. “Lower is better” marks an indicator turned round for scoring. The goalposts are '
              'the values that score 0 and 100, in the publisher’s units.', '']
@@ -596,7 +639,7 @@ def write_sources_md(inds, cats, n_ranked):
             if d['category'] != c['id']:
                 continue
             ys = sorted(years.get(d['id'], []))
-            yr = '1970 to 2000 climate averages' if d['id'] == 'climate_comfort' else (year_span(ys[0], ys[-1]) if ys else '')
+            yr = CLIMATE_YEARS if d['category'] == 'climate' else (year_span(ys[0], ys[-1]) if ys else '')
             gp = d['goalposts'] if not d['inverted'] else d['goalposts'][::-1]
             num = lambda v: f'{v:g}'.replace('-', '\u2212')  # a true minus sign in page text, as in the units
             lines.append(f"| [{d['name']}]({d['sourceUrl']}) | {d['source']} | {yr} | {d['coverage']} | "
@@ -610,6 +653,12 @@ def write_sources_md(inds, cats, n_ranked):
               '- The ITUC Global Rights Index was left out because its website was offline when this dataset was '
               'built. The ILO’s SDG indicator 8.8.2 was also left out, because the ILO says it “is not intended as '
               'a tool to compare compliance among ILO member States”.',
+              '- Wind on its own was left out of the weather and climate indicators: it counts only as wind chill on a '
+              'cold day, since a breeze is welcome in the heat, and monthly averages can’t tell a steady sea breeze '
+              'from a few gales.',
+              '- TerraClimate’s 1991 to 2020 climate averages, on the same grid, would have needed no adjustment, but '
+              'its servers couldn’t be reached when the climate indicators were built, so WorldClim’s were adjusted '
+              'with CRU TS instead.',
               '- Housing affordability, access to public transport and the KidsRights Index were left out because no '
               'source covers most countries.',
               '- Taiwan, Kosovo, Macao, Monaco, Liechtenstein and other small places are shown, with every figure '
