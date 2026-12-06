@@ -20,6 +20,8 @@ npm run check:family  # the family kit copy in public/family/ is present and une
 npm run build         # writes the site to dist/
 npm run test:build    # each page's static HTML and figures, the sitemap and the redirects in dist/
 npm run check:a11y    # accessibility and smoke checks of dist/ in Chromium
+npm run check:measure # the consent banner in Chromium, on a test build with measurement on
+npm run check:fixtures  # no email address in the tests that could be a real person's (needs Python 3)
 ```
 
 `check:a11y` needs a browser: run `npx playwright install chromium` once, or set `CHROME_PATH` to an installed

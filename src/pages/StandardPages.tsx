@@ -472,8 +472,8 @@ export const Corrections: React.FC = () => (
       into it.
     </p>
     {/* The family's report form is this section: the site has no server to take a form, so it gives the address
-        and what to put in the email (the family glossary, “The Corrections page”). The phase tag in the header and
-        the 404 page link here. */}
+        and what to put in the email (the family glossary, “The Corrections page”), a complaint about how we
+        handle someone’s information among them. The phase tag in the header and the 404 page link here. */}
     <h2 id="report">Reporting a problem</h2>
     <p>
       This site is still being improved. If something’s wrong or doesn’t work, email <Email /> and include:
@@ -484,6 +484,10 @@ export const Corrections: React.FC = () => (
       <li>for a figure, where you found the right one, with a link if you can.</li>
     </ul>
     <p>Every report is read by a person, and spotting mistakes is how the record stays right.</p>
+    <p>
+      For a complaint about how we handle your information, write to the same address and say that it is a complaint.
+      We acknowledge every complaint within 30 days, keep you told of progress and tell you the outcome.
+    </p>
     <h2>Checking and correcting</h2>
     <p>
       We check every report against the publisher’s own release. Where we got something wrong, we correct it and
