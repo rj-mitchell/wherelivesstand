@@ -28,6 +28,8 @@ const CLOUDFLARE_DPA_URL = 'https://www.cloudflare.com/cloudflare-customer-dpa/'
 // Rob Mitchell's note on the hub's About page, which every site's maker's credit links to (the family glossary)
 const ROB_URL = 'https://wheretheystand.uk/about#rob-mitchell';
 const DONATE_URL = 'https://wheretheystand.uk/donate';
+const CHARITY_URL = 'https://wheretheystand.uk/about#charity';
+const MONEY_URL = 'https://wheretheystand.uk/about#money';
 const SISTERS = [
   { name: 'Where MPs Stand', url: 'https://wherempsstand.com' },
   { name: 'Where Councils Stand', url: 'https://wherecouncilsstand.com' },
@@ -92,7 +94,8 @@ export const About: React.FC<{ rankedCount: number; indicatorCount: number }> = 
         </React.Fragment>
       ))}
       , and there’s a game, <a href={LUMAYA_URL}>Understudy: Lumaya</a>. <a href={HUB_URL}>wheretheystand.uk</a> has
-      the whole family and what the charity is for. The sites are paid for by the founder and by donations: the{' '}
+      the whole family, with <a href={CHARITY_URL}>the charity</a> and{' '}
+      <a href={MONEY_URL}>how the sites are paid for</a>: by the founder and by donations, and the{' '}
       <a href={DONATE_URL}>Donate page</a> says how to give.
     </p>
     <p>{INDEPENDENCE_LINE}</p>

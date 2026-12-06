@@ -240,7 +240,7 @@ test("every page's footer has the family's links and the maker's credit, and Cor
     ], page);
     // the family kit's footer (public/family/footer.html) under the shelf, with the site's notices in its slot
     const html = read(`${page}.html`);
-    assert.match(html, /<nav class="wts-shelf"[\s\S]*<\/nav>\s*(<\/div>)?\s*<div>\s*<!-- Where They Stand family kit 2\.8\.1: footer/, page);
+    assert.match(html, /<nav class="wts-shelf"[\s\S]*<\/nav>\s*(<\/div>)?\s*<div>\s*<!-- Where They Stand family kit \d+\.\d+\.\d+: footer/, page);
     assert.match(html, /<p class="wts-foot__notices">Independent\. Not affiliated with any of the publishers whose figures it uses\. Quote it, share it, use it: just say where it came from\. The code is under AGPL-3\.0 and the site’s own text under CC BY 4\.0; each figure is under its publisher’s terms\. Data last updated [^<]+\./, page);
     assert.match(html, /<p class="wts-foot__maker">Made by <a href="https:\/\/wheretheystand\.uk\/about#rob-mitchell">Rob Mitchell<\/a><\/p>/, page);
     assert.ok(!html.includes('wts:notices'), page);
