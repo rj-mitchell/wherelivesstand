@@ -60,7 +60,7 @@ export const RegionTabs: React.FC<{ region: RegionId; onRegion: (region: RegionI
             type="button"
             aria-pressed={region === r.id}
             onClick={() => onRegion(r.id)}
-            className={`press shrink-0 whitespace-nowrap min-h-(--wts-target) lg:pointer-fine:min-h-9 px-2.5 text-sm border cursor-pointer ${region === r.id ? 'bg-heather text-on-heather border-heather font-semibold' : 'bg-panel border-rule hover:border-heather'}`}
+            className={`press shrink-0 whitespace-nowrap min-h-(--wts-target) lg:pointer-fine:min-h-9 px-2.5 text-sm border cursor-pointer ${region === r.id ? 'bg-heather text-on-heather border-heather font-semibold' : 'bg-page border-rule hover:border-heather'}`}
           >
             {r.name}
           </button>

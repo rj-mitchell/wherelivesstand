@@ -31,7 +31,7 @@
     "inverted": true,
     "goalposts": [
       2.36,
-      34.055
+      35.447
     ],
     "coverage": 183
   },
@@ -49,9 +49,9 @@
     "inverted": true,
     "goalposts": [
       1.371,
-      3.124
+      3.126
     ],
-    "coverage": 161
+    "coverage": 160
   },
   {
     "id": "organized_crime_index",
@@ -69,7 +69,7 @@
       2.712,
       7.474
     ],
-    "coverage": 184
+    "coverage": 185
   },
   {
     "id": "world_risk_index",
@@ -84,10 +84,10 @@
     "tierLabel": "Normative Consensus",
     "inverted": true,
     "goalposts": [
-      0.837,
-      38.211
+      0.838,
+      38.169
     ],
-    "coverage": 184
+    "coverage": 185
   },
   {
     "id": "ti_cpi",
@@ -156,7 +156,7 @@
     "tierLabel": "Expert / Institutional",
     "inverted": false,
     "goalposts": [
-      -1.795,
+      -1.837,
       1.653
     ],
     "coverage": 186
@@ -177,7 +177,7 @@
       1.88,
       8.0
     ],
-    "coverage": 184
+    "coverage": 185
   },
   {
     "id": "gdp_per_capita_ppp",
@@ -211,9 +211,9 @@
     "inverted": true,
     "goalposts": [
       24.7,
-      54.19
+      54.197
     ],
-    "coverage": 149
+    "coverage": 148
   },
   {
     "id": "ilo_unemployment",
@@ -228,10 +228,10 @@
     "tierLabel": "Technocratic / Empirical",
     "inverted": true,
     "goalposts": [
-      0.986,
-      22.394
+      0.983,
+      20.029
     ],
-    "coverage": 180
+    "coverage": 179
   },
   {
     "id": "ilo_working_hours",
@@ -249,7 +249,7 @@
       35,
       50
     ],
-    "coverage": 136
+    "coverage": 135
   },
   {
     "id": "atlas_economic_complexity",
@@ -354,10 +354,10 @@
     "tierLabel": "Expert Rights",
     "inverted": false,
     "goalposts": [
-      19.25,
-      87.124
+      19.24,
+      87.158
     ],
-    "coverage": 175
+    "coverage": 174
   },
   {
     "id": "vdem_liberal_democracy",
@@ -372,10 +372,10 @@
     "tierLabel": "Expert Academic",
     "inverted": false,
     "goalposts": [
-      0.024,
+      0.023,
       0.832
     ],
-    "coverage": 174
+    "coverage": 173
   },
   {
     "id": "academic_freedom",
@@ -393,7 +393,7 @@
       0.056,
       0.936
     ],
-    "coverage": 174
+    "coverage": 173
   },
   {
     "id": "vdem_religious_freedom",
@@ -408,10 +408,10 @@
     "tierLabel": "Expert Academic",
     "inverted": false,
     "goalposts": [
-      -2.522,
-      2.486
+      -2.523,
+      2.487
     ],
-    "coverage": 174
+    "coverage": 173
   },
   {
     "id": "georgetown_wps",
@@ -444,10 +444,10 @@
     "tierLabel": "Normative Consensus",
     "inverted": false,
     "goalposts": [
-      2.176,
-      97.551
+      2.198,
+      97.45
     ],
-    "coverage": 184
+    "coverage": 185
   },
   {
     "id": "ookla_broadband",
@@ -462,10 +462,10 @@
     "tierLabel": "Technocratic / Empirical",
     "inverted": false,
     "goalposts": [
-      23.63,
-      412.626
+      23.587,
+      412.917
     ],
-    "coverage": 164
+    "coverage": 163
   },
   {
     "id": "itu_internet_penetration",
@@ -522,22 +522,58 @@
     "coverage": 167
   },
   {
-    "id": "climate_comfort",
-    "name": "Climate comfort (where people live)",
-    "shortName": "Climate comfort",
+    "id": "climate_heat",
+    "name": "Heat and humidity (where people live)",
+    "shortName": "Heat and humidity",
     "category": "climate",
-    "source": "WorldClim 2.1 normals and GeoNames city populations",
-    "sourceUrl": "https://www.worldclim.org/data/worldclim21.html",
-    "unit": "Score 0 to 100",
-    "description": "Population-weighted climate of every city over 15,000 people. Each month scores 100 minus penalties for daytime highs below 20°C (4/°C) or above 28°C (6/°C), nights below 5°C (2/°C), dew point above 16°C (5/°C) and rain above 100 mm (0.15/mm, max 30); the 12-month average makes up 80%, and sunshine (solar radiation 2.5–6 kWh/m²/day) the other 20%.",
+    "source": "CRU TS 4.09 and WorldClim 2.1, with GHS-POP 2020 populations",
+    "sourceUrl": "https://crudata.uea.ac.uk/cru/data/hrg/cru_ts_4.09/",
+    "unit": "Comfort score 0 to 100",
+    "description": "Afternoon heat stress month by month, from the average daily high and the humidity (the simplified wet-bulb globe temperature). A month scores 100 at 26°C or less, falling to 0 at 36°C. Scored for each place and averaged over the year and the population.",
     "tier": 4,
     "tierLabel": "Derived Empirical",
     "inverted": false,
     "goalposts": [
-      0,
-      100
+      28.775,
+      100.0
     ],
-    "coverage": 184
+    "coverage": 186
+  },
+  {
+    "id": "climate_cold",
+    "name": "Cold and dark (where people live)",
+    "shortName": "Cold and dark",
+    "category": "climate",
+    "source": "CRU TS 4.09 and WorldClim 2.1, with GHS-POP 2020 populations",
+    "sourceUrl": "https://crudata.uea.ac.uk/cru/data/hrg/cru_ts_4.09/",
+    "unit": "Comfort score 0 to 100",
+    "description": "Month by month, 4 points off for each °C the feels-like daytime high (with wind chill) is below 18°C, 2 for each °C the average low is below 5°C, and up to 40 for short, grey days. Scored for each place and averaged over the year and the population.",
+    "tier": 4,
+    "tierLabel": "Derived Empirical",
+    "inverted": false,
+    "goalposts": [
+      48.038,
+      100.0
+    ],
+    "coverage": 186
+  },
+  {
+    "id": "climate_rain",
+    "name": "Rain (where people live)",
+    "shortName": "Rain",
+    "category": "climate",
+    "source": "CRU TS 4.09 and WorldClim 2.1, with GHS-POP 2020 populations",
+    "sourceUrl": "https://crudata.uea.ac.uk/cru/data/hrg/cru_ts_4.09/",
+    "unit": "Comfort score 0 to 100",
+    "description": "Month by month, up to 50 points off as the days with rain rise from 8 to 26, and up to 50 as the rainfall rises from 50 to 400 mm. Scored for each place and averaged over the year and the population.",
+    "tier": 4,
+    "tierLabel": "Derived Empirical",
+    "inverted": false,
+    "goalposts": [
+      41.638,
+      100.0
+    ],
+    "coverage": 186
   },
   {
     "id": "who_pm25",
@@ -570,10 +606,10 @@
     "tierLabel": "Technocratic / Empirical",
     "inverted": false,
     "goalposts": [
-      12.417,
+      12.375,
       100.0
     ],
-    "coverage": 134
+    "coverage": 133
   },
   {
     "id": "yale_epi",
@@ -606,9 +642,9 @@
     "tierLabel": "Normative Consensus",
     "inverted": false,
     "goalposts": [
-      29.415,
-      68.544
+      29.468,
+      68.542
     ],
-    "coverage": 183
+    "coverage": 184
   }
 ]

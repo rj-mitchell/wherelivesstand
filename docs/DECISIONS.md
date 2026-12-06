@@ -4,7 +4,7 @@ The product decisions behind Where Lives Stand: what was decided, why, and when.
 [DESIGN.md](DESIGN.md), [DATA.md](DATA.md) and [URLS.md](URLS.md). Add new decisions at the end with the next number,
 and keep the numbers, since other documents refer to them.
 
-All of them are confirmed by the project's owner.
+Each says who decided: the owner, with the date, or the implementer, where the owner left the how to them.
 
 ### 1. Design
 
@@ -71,6 +71,8 @@ Nothing is imputed: a country a source does not cover shows "n/a" for that indic
 
 A country is ranked only if it has at least 20 of the 34 indicators. A dimension with fewer than half of its
 indicators is left out of that country's score, so that no dimension rests on one value (recorded 6 November 2026).
+Since the weather and climate dimension became three indicators, a country needs 22 of the 36
+([decision 33](#33-the-weather-and-climate-dimension-remade-the-owner-5-december-2026)).
 
 ### 13. V-Dem's religious-freedom score
 
@@ -102,11 +104,15 @@ its own (`/country/CYN` goes to `/country/CYP`). The map's caption and the metho
 drawn for illustration and imply no view on the status of any territory or border. `scripts/build_map.mjs` builds the
 map ([DATA.md](DATA.md#the-map)) (18 November 2026; confirmed by the owner on 19 November 2026).
 
+The map draws Crimea that way, but the figures count it with Russia, which runs it, de facto: the broadband speeds
+and the climate scores both put Crimea's people and Speedtest results in Russia's figures (the owner, 6 December
+2026; [decision 34](#34-east-jerusalem-micronesia-the-weather-scores-crimea-and-the-sources-terms-the-owner-6-december-2026)).
+
 ### 17. Places reported separately
 
 Places that the publishers report separately from the state that claims or governs them (Hong Kong, Macao, Taiwan,
 Kosovo and Palestine) are shown as places of their own, with their own page, and are ranked like any country when
-they have at least 20 of the 34 indicators (decision 12). A publisher's figure for one of them is used as the
+they have at least the number of indicators decision 12 sets (22 of the 36 since decision 33). A publisher's figure for one of them is used as the
 publisher gives it, and never taken from the row of the state that claims or governs it. This differs from decision
 8: territories such as the Faroe Islands, Jersey and Puerto Rico are reported by most publishers under the country
 they belong to, so they stay unranked and open that country, while these places are reported apart and so are
@@ -349,7 +355,246 @@ kit's stylesheets into one, `/family/kit.css`, which the kit's head links, so ev
 where it had two (`fonts.css` and `family.css`); and it gives each font stand-ins sized to it, so a page keeps its
 lines when the fonts arrive instead of rewrapping and moving. CI's kit job and the footer test name 2.7.0.
 
-### 30. Complaints, security headers, security.txt, the secret scan and the measurement test (the privacy plan of December 2026)
+### 30. Palestine’s figures from before the war count as missing (the owner, 5 December 2026)
+
+For Palestine, figures from before the war that began on 7 October 2023 count as missing (the owner, 5 December
+2026). Palestine’s safety and infrastructure scores had rested on figures that no longer describe life there: a
+homicide rate for 2022, road deaths for 2023 and internet use for 2023. How it is carried out is the implementer’s
+choice, not the owner’s:
+
+- The figures are annual, so every figure for 2023 or earlier counts as missing, and those for 2024 on are kept.
+  Some of the later ones may still rest on surveys from before the war, such as access to electricity, 100% for
+  2024; they are kept because their year is after the war began.
+- Climate comfort, from 1970 to 2000 climate averages, has no year and is kept, since the war does not change the
+  climate.
+- Otherwise the usual rules apply. Nine figures are left out (homicide, road deaths, income inequality,
+  unemployment, healthy life expectancy, essential health services, education, internet use and air pollution), which
+  leaves 16 of the 34 indicators, fewer than the 20 a place needs to be ranked (decision 12). So Palestine is no
+  longer ranked, and 185 countries are: its page shows its 16 figures with no world rank or dimension scores, as for
+  Taiwan or Kosovo. Before, it was 106th, with a score of 52.9.
+- Palestine’s page says why, in a sentence of its own: “Figures for Palestine from before the war that began on
+  7 October 2023 are left out, because they don’t describe life there now. Most figures are published by year, so this
+  leaves out every figure for 2023 or earlier.” Its “not ranked” line says that too few figures are left once those are
+  left out, and the methodology says the same.
+
+`MISSING_BEFORE` in `scripts/build_dataset.py` holds the rule, and `test/places.test.ts` checks it.
+
+### 31. Family kit 2.8.1 and the owner's new direction (the owner, 5 December 2026)
+
+The owner wants the family to feel like a talented developer doing interesting things, not like a government service,
+a think tank or a charity built from a template, and approved the playful touches below; accuracy about the figures
+and their sources comes first, and nothing makes fun of real people. What the owner decided on 5 December 2026:
+
+- Family kit 2.8.0 (now 2.8.1, which changes only the hub's link card): a lighter, larger look with no grey boxes.
+  The "Beta" tag sits beside the site's name and links to the report section of Corrections, in place of the strip
+  under the header; the report section's introduction starts "This site is still being improved." The footer's
+  links are About, Methodology, Use it, Corrections, Privacy, The small print and Source code, its licence paragraph
+  starts "Quote it, share it, use it: just say where it came from.", and it ends "Made by Rob Mitchell". CI's kit
+  job names 2.8.1.
+- Press is "Use it", at `/use-it`, opening with the family's paragraph ("Use it. Quote it, cite it, screenshot it
+  and share it …"). Terms and Accessibility are one short page, "The small print", at `/small-print`, with sections
+  `#terms` (and `#reuse`) and `#accessibility`. The old addresses, with or without a trailing slash or `.html`, are
+  sent there by a 301, keeping the query, which Cloudflare's own redirect handling was checked to do.
+- About is rewritten in the site's own words, without the headings every site shared, and credits Rob Mitchell with
+  a link to his note on the hub's About page.
+- The voice: warmer and plainer on the home page, About, Use it, The small print, Corrections, the 404 page and the
+  table's empty filter.
+- Something live on the home page, from figures the site already has: beside the rankings' heading and filter, the
+  newest changes to the figures with their dates, and a link to the corrections log.
+- The 404 page's own line, "This page ranks 186th of 185.", made from the count of ranked countries so it stays
+  true.
+- The table's filter: "UK", "Britain" and "Great Britain" find the United Kingdom (it had found Ukraine), "Holland"
+  the Netherlands, and England, Scotland, Wales and Northern Ireland the United Kingdom with the note "England isn’t
+  ranked on its own: the figures are for the United Kingdom." (for each nation). Its box says "For example, Norway",
+  and typing "Lumaya" says "Lumaya is fictional, so it isn’t ranked. You can run it, though: Understudy: Lumaya",
+  linking to the game.
+- "Shuffle the weights", by the presets: random weights, with the note "Random weights, not a recommendation. See how
+  far the order moves."
+- Presets: "Physical" is renamed and "Institutional" becomes "Rule of law", keeping their ids (`physical`,
+  `institutional`), so `?preset=` links still work; Institutional and Rights and liberties had nearly the same
+  weights and summaries, and are to be made genuinely different.
+- A hello for developers in every page's source, and `/humans.txt`, naming Rob Mitchell.
+- Where Countries Stand's country pages are linked without `.html` (its decision 46).
+
+The implementer's choices in carrying these out, which the owner may change:
+
+- "Physical" is "Fresh air and good weather" rather than "Fresh air and sunshine": the climate dimension measures
+  more than sunshine (mild days and nights, low mugginess, moderate rain, and sunshine), and the owner is
+  reconsidering the climate measure, so the name shouldn't promise one part of it.
+- Rule of law and Rights and liberties are now different starting points. Rule of law puts governance first, with
+  safety close behind ("Clean government, courts that work and safe streets first."; governance 100, safety 80,
+  economy 60, rights 45). Rights and liberties puts civil liberties first ("A free press, free elections and equal
+  rights first."; rights 100, governance 60, health 55, safety 45, economy 40). Before, both put rights (100) and
+  governance (95) first and the economy third, and their summaries differed by one word.
+- The live strip shows the newest two entries of `src/data/changes.ts` (Syria's and the Netherlands' corrected
+  governance figures, and Palestine's figures from before the war), which the Corrections log also reads; a "biggest
+  mover" needs an earlier copy of the figures that the site doesn't keep. `test/changes.test.ts` checks what each
+  entry says of the figures against the data. The strip sits beside the rankings, under the map and the weights,
+  because the map comes first (decision 6).
+- The filter also finds "US" and "USA" as the United States (which "us" in Russia and Australia had hidden), and its
+  empty state says what happened and what to try: "We can’t find a ranked country called “…”. Try part of the name,
+  or its three-letter code, such as NZL.", or that the place is under "Not ranked".
+- The shuffle sets each dial from 0 to 100 in steps of 5, never all at zero and never exactly a preset; the note
+  stays until the dials change. Nothing animates.
+- The Corrections page has no form (the site has no server), so the owner's thank-you line, "Every report is read by
+  a person, and spotting mistakes is how the record stays right.", follows the instructions for the email.
+- The family kit's description of the site says "186 countries" (its `projects.json`, in `head.html`'s link-card alt
+  text and in `site.webmanifest`). The kit's copy is kept unedited, so `scripts/postbuild.mjs` writes the count this
+  build ranks into the served pages and manifest. The link card's picture, `card.png`, still says 186 until the kit
+  redraws it.
+- The small print adds today's automated check to the accessibility testing record, and the terms' date moves to
+  5 December 2026, since their wording changed (nothing in them was dropped).
+
+### 32. Palestine's broadband speed leaves out Israeli settlements (the owner, 5 December 2026)
+
+Palestine's fixed-broadband speed (Ookla's tests for July to September 2026) was 261 Mbps, faster than Jordan's or
+Turkey's, because tests from Israeli settlements in the West Bank and from Israeli towns on the edge of Natural
+Earth's coarse outline counted as Palestine's. The owner decided that tests from settlements are left out. Palestine
+stays unranked (decision 30), so only its own page changes. Its page says so in one sentence after the note on figures
+from before the war: "Tests from Israeli settlements are left out of Palestine’s broadband speed."
+
+The implementer's choices in carrying it out, which the owner may change:
+
+- The settlements are Peace Now's published map (its GIS layers, settlements, outposts, settler farms and settlement
+  industrial areas as of 14 November 2024, and its settlements in East Jerusalem): built-up outlines, not points, so
+  a large settlement such as Ariel or Ma'ale Adumim is covered whole. The one planned settlement on the map (E1),
+  with nobody living there yet, is not counted. Peace Now's 2018 map on OCHA's data portal was the alternative; it
+  has 201 built-up areas to the newer map's 426, missing most outposts and farms.
+- A tile (a square about 520 m across there) is left out if any part of it comes within 250 m of a built-up area.
+  The margin covers building since November 2024 and the error in a phone's location. The result hardly depends on
+  it: 162.4 Mbps with no margin, 161.7 at 250 m, 163.4 at 500 m and 161.5 at 1 km; a wider margin starts to take in
+  Palestinian towns next to settlements.
+- The boundary: a tile counts for Palestine only if its centre is inside both Natural Earth's outline, which the map
+  draws, and OCHA's boundary of the West Bank and Gaza (COD-AB, from the Palestinian Ministry of Planning), and it
+  doesn't straddle OCHA's line, since its tests could come from either side. This leaves out 175 tiles along the
+  Green Line (5,533 tests, averaging 394 Mbps) without a blanket rule for every border; a rule dropping tiles within
+  1 km of any land border was considered and set aside, because it would move only Palestine and Myanmar. Leaving
+  out tiles within 1 km of OCHA's line instead would give 164.7 Mbps.
+- East Jerusalem stays where the map puts it. Natural Earth's de facto outline, which the site's map follows
+  (decision 16), counts East Jerusalem with Israel, so its tests, Palestinian neighbourhoods and Israeli settlements
+  alike, count in Israel's figure, as before; OCHA's boundary would add them to Palestine's. Whether East Jerusalem's
+  Palestinian neighbourhoods should count for Palestine is a question for the owner (answered in decision 34: they
+  stay with Israel, as the map draws them).
+- No other country changes: the tiles taken out of Palestine's figure are not added to Israel's.
+- Before: 261.2 Mbps from 32,533 tests in 1,091 tiles. After: 161.7 Mbps from 16,376 tests in 353 tiles. Tests near
+  settlements averaged 345 Mbps (10,624 tests). Ookla has no tests from Gaza for the quarter, so the figure is the
+  West Bank's.
+
+`scripts/derive_broadband.py` holds the rule, and copies of both maps are in `data/sources/`.
+
+### 33. The weather and climate dimension, remade (the owner, 5 December 2026)
+
+The owner decided that the climate measure is remade: climate averages for 1991 to 2020, at the finest resolution that
+is practical and openly downloadable; each place scored before the scores are averaged, weighted by population; heat
+stress (heat and humidity together), cold, rain and daylight counted, and wind if it helps; and the dimension split
+into two or three indicators. The old measure, "Climate comfort", took WorldClim's 1970 to 2000 averages at a
+resolution of 10 minutes (about 18 km) at every city of 15,000 people or more, averaged each country's climate over
+its cities and then scored that average climate, which nobody need live in.
+
+The implementer's choices in carrying it out, which the owner may change:
+
+- Three indicators: "Heat and humidity", "Cold and dark" and "Rain", each "(where people live)", each a comfort score
+  from 0 to 100, averaged over the 12 months. The formulas and thresholds are on the methodology page (SOURCES.md,
+  written from `scripts/climate_score.py`). Heat stress is the Australian Bureau of Meteorology's simplified wet-bulb
+  globe temperature of the average daily high and the vapour pressure (from 26, no penalty, to 36, the full penalty).
+  Cold counts the daytime high (with wind chill at 10°C or less, which is how wind counts), the night's low and the
+  sunlight, so the dark of a northern winter counts. Rain counts the days with rain and the rainfall. Wind on its own
+  is left out: a breeze is welcome in the heat, and monthly averages can't tell a sea breeze from a few gales.
+- The data. TerraClimate's 1991 to 2020 averages (on a 2.5-minute grid) were the first choice, but both its hosts,
+  `climate.northwestknowledge.net` and `thredds.northwestknowledge.net:8080`, refused or dropped the connection. So
+  the climate is WorldClim 2.1's 1970 to 2000 averages on a 2.5-minute grid (about 4.6 km), brought to 1991 to 2020 by
+  the change between the two periods in CRU TS 4.09 (University of East Anglia, 0.5°), month by month: the change in
+  the average high, low and vapour pressure is added, and rainfall is multiplied by the ratio of the two periods'
+  (with 10 mm added to both, and the ratio kept between 0.5 and 2, against small dry-season totals). This is the
+  "change factor" method WorldClim uses for its own monthly series. Days with rain are CRU TS's own 1991 to 2020
+  averages, interpolated to the finer grid. Sunlight and wind stay WorldClim's 1970 to 2000 averages, which CRU TS
+  doesn't give in the same form; Behind the rankings says so.
+- Where people live: the GHS-POP grid of population in 2020 (European Commission JRC, release 2023A, 30 seconds of
+  arc, about 1 km). Each 1 km square goes to the country whose Natural Earth 1:10m outline holds its centre, with
+  Crimea, Western Sahara and the Golan Heights drawn as on the site's map (decision 16; since decision 34, Crimea
+  counts with Russia, de facto, and only Western Sahara and the Golan Heights are drawn as on the map); squares on a coast that no
+  outline holds go to the outline they touch, then to one within 0.02° (about 2 km), so that atolls and small islands
+  are covered. A 2.5-minute climate square on a border is split between countries by its 1 km squares, so nobody is
+  counted twice; Northern Cyprus and Somaliland count with Cyprus and Somalia. Of the 7.84 billion people on the grid,
+  0.06% are in no country's outline even then.
+- Guard rails. A country's people on the grid are checked against GeoNames' population for it: under half or over one
+  and a half times, it has no climate scores, and over one and a half times in a country of a million or more the
+  build stops, since something would be counted twice. A place also has no scores if more than 5% of its people have
+  no climate values, or fewer than 1,000 people are on the grid. Eight places have no scores: Western Sahara (555,600
+  people on the grid against GeoNames' 273,000, which is out of date), Gibraltar, Montserrat, Saint-Martin, Saint
+  Helena, the Pitcairn Islands, and Natural Earth's outlines of the Siachen Glacier and the Southern Patagonian Ice
+  Field. No ranked country is among them. `test/climate_score_test.py` tests the formulas and the guard rails, and
+  `test/climate.test.ts` the published scores.
+- The scores are rescaled between goalposts at the 2.5th and 97.5th percentiles, like every other indicator. The old
+  climate score was used as it stood (0 to 100), which left the dimension narrower than the others; rescaled, the
+  climate counts as much as any dimension at the same weight.
+- Decision 12's rule moves from 20 of 34 indicators to 22 of 36, so that the split doesn't change who is ranked by
+  itself. Micronesia, which the old measure didn't cover (no city of 15,000), now has 22 of 36 and is ranked (119th at
+  the balanced weights, and last but one on the weather); 186 countries are ranked. Palestine has 18 of 36 and stays
+  unranked (decision 30): its climate has no year, as before, and is kept.
+- Checked against weather stations' averages (Wikipedia's weather boxes, which cite the national weather services,
+  most for 1991 to 2020; the WMO's own normals could not be reached): hottest-month highs are mostly within 1°C. The
+  exceptions are WorldClim's: Massawa, on Eritrea's Red Sea coast, is about 30°C on the grid against the station's
+  41°C; highland night lows are too warm (Sanaa 8°C against 3°C, Asmara 9°C against 4°C, for 1961 to 1990); and Mexico
+  City's lows are cooler than Tacubaya's, which is in the city's heat island. CRU TS counts a day with 0.1 mm of rain
+  as a day with rain, where most weather services count 1 mm, so its counts are higher (London 150 against 112); the
+  rain thresholds are set on CRU's counts.
+- What moved. On the weather, the dry, sunny subtropics now lead (Morocco, Namibia, Cabo Verde, South Africa, Jordan),
+  where Eritrea, South Africa and Zimbabwe did; humid Central America falls (Costa Rica from 54th to 144th, Guatemala
+  from 21st to 95th), and Kazakhstan and Mongolia rise. At the balanced weights, Finland moves from 6th to 2nd and
+  Iceland from 12th to 8th, since the cold is now one of three indicators, and the Nordic countries' mild summers
+  count in full; Andorra and Canada join the top 20, and Portugal (23rd) and Singapore (21st) leave it. Only Palau
+  (41st to 52nd), Uzbekistan (91st to 80th) and Colombia (86th to 100th) move more than ten places.
+
+`scripts/derive_climate.py` derives the scores into `data/sources/climate.json`, and `scripts/fetch_sources.sh`
+downloads its sources again.
+
+### 34. East Jerusalem, Micronesia, the weather scores, Crimea and the sources' terms (the owner, 6 December 2026)
+
+The owner answered the questions left open by decisions 32 and 33:
+
+- East Jerusalem: its broadband tests count for Israel, as the map draws it. The owner doesn't mind either way, so it
+  stays as decision 32 left it (the owner, 6 December 2026).
+- Micronesia, which now has 22 of the 36 indicators, stays ranked (the owner, 6 December 2026).
+- The weather scores are rescaled between goalposts at the 2.5th and 97.5th percentiles, like every other indicator,
+  which is why Finland and Iceland rose (decision 33). The owner approves (the owner, 6 December 2026).
+- Crimea: "Crimea is and will be de facto Russia" (the owner, 6 December 2026). So every figure counts Crimea with
+  Russia, which runs it. The broadband speeds already did, since they follow Natural Earth's de facto outlines (though Ookla
+  publishes no Speedtest results from Crimea for July to September 2026); the climate scores had put Crimea's people in Ukraine, as the map draws it, and now count them with Russia.
+  `scripts/derive_climate.py` takes only Western Sahara (and the Golan Heights) from Natural Earth's point of view for
+  the UK, and `test/climate_score_test.py` checks it. The map itself doesn't change: it still draws Crimea as part of
+  Ukraine (decision 16), and the methodology's account of the boundaries says that the figures count it with Russia.
+  Western Sahara and the Golan Heights stay as they were. Crimea's 2.3 million people on the population grid move
+  from Ukraine (43.9 million to 41.6 million) to Russia (145.8 million to 148.1 million), and only those two countries' climate scores change, by 0.4 points or less on
+  the comfort scale: Russia's "Cold and dark" from 49.3 to 49.5 and "Rain" from 84.8 to 84.9; Ukraine's "Heat and
+  humidity" from 99.7 to 99.8, "Cold and dark" from 57.3 to 56.9 and "Rain" from 91.5 to 91.4. On the weather
+  dimension Russia goes from 58.6 to 58.8 (140th to 138th, passing Lithuania and the Dominican Republic) and Ukraine
+  from 67.6 to 67.4 (99th, as before). At the balanced weights nobody moves: Ukraine stays 87th (57.6) and Russia
+  108th (52.4).
+- The sources' terms: the owner asked for the terms of every source added in decisions 32 and 33 to be checked, and
+  the site made to comply (the owner, 6 December 2026). What the implementer found on 6 December 2026, and did:
+
+| Source | Licence | Attribution asked for | Copy in the repository |
+|---|---|---|---|
+| Peace Now's GIS layers (ArcGIS item e3848dc0a04c44cc9ad9f7db228cd3a3) | None published: the item's licence field is empty, its credit is "Peace Now (www.peacenow.org.il)", and the site says "© 2026 Peace Now" | None prescribed; credited as "Peace Now (www.peacenow.org.il)" | Not granted, so the copy was taken out of `data/sources/`; `fetch_sources.sh` downloads it into `data/raw/` |
+| OCHA's COD-AB for the State of Palestine (HDX) | CC BY-IGO 3.0 | The licence's: the licensor's notices, the title, the licence's address, and no suggestion of endorsement | Allowed with the licence's address; the outline is kept unchanged, with its credit and licence in SOURCES.md |
+| WorldClim 2.1 | "The data are freely available for academic use and other non-commercial use. Redistribution or commercial use is not allowed without prior permission." | The citation: Fick and Hijmans (2017) | Not allowed; none is kept (only the site's own country averages, in `climate.json`) |
+| CRU TS 4.09 (University of East Anglia, CEDA) | Open Government Licence 3.0 | "Please use the attribution Climatic Research Unit (University of East Anglia) and Met Office", and CEDA's citation | Allowed; none is kept, because of its size |
+| GHS-POP R2023A (European Commission JRC) | "Reuse is authorised, provided the source is acknowledged" (Commission Decision 2011/833/EU, from the GHSL Data Package 2023; the AWS open data registry gives CC BY 4.0, but the JRC's catalogue page refused the request) | The dataset citation, Schiavina et al. (2023), with its DOI | Allowed; none is kept, because of its size |
+| GeoNames `countryInfo.txt` | CC BY 4.0 | Credit to GeoNames | Allowed; none is kept |
+| Natural Earth | Public domain | None needed; "Made with Natural Earth" suggested | Allowed |
+| Ookla's open Speedtest data | CC BY-NC-SA 4.0 | Ookla's suggested wording, now in SOURCES.md | Allowed, non-commercially and on the same terms; `ookla_fixed.json` is the site's analysis, so it is under CC BY-NC-SA 4.0 too |
+
+SOURCES.md, which the methodology page shows, now has a section of credits and licences for the derived figures
+with each source's wording; the CRU credit names the Met Office as CRU asks; and the small print says that the
+broadband speeds are under CC BY-NC-SA 4.0, since ShareAlike carries Ookla's licence to the site's analysis. The
+footer's sentence that each figure is under its publisher's terms stays. Two things are for the owner: WorldClim
+and Ookla both allow only non-commercial use. A charity's free site with no advertising looks non-commercial under
+both, but neither defines it for a charity; WorldClim (info@worldclim.org) could be asked to confirm that, and that
+the site's country averages, in `climate.json` and on its pages, are not a redistribution of its data. And the copy
+of Peace Now's map is still in the repository's history, which only rewriting the history would remove.
+
+### 35. Complaints, security headers, security.txt, the secret scan and the measurement test (the privacy plan of December 2026)
 
 The charity's privacy plan (Part C, items 4 to 9; 5 December 2026), as far as it applies to a static site.
 

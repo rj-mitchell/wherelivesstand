@@ -18,13 +18,20 @@ the data, so a figure that has moved fails the tests and names the text to corre
 ## Download the sources again
 
 ```bash
-pip install pandas python-calamine pyreadr pycountry rasterio geopandas pyarrow
-./scripts/fetch_sources.sh         # needs curl, unzip and pdftotext (poppler)
+pip install pandas python-calamine pyreadr pycountry rasterio geopandas pyarrow numpy
+./scripts/fetch_sources.sh         # needs curl, unzip, 7z and pdftotext (poppler)
 python3 scripts/build_dataset.py
 ```
 
 `fetch_sources.sh` downloads each source from its publisher into `data/sources/`. Large intermediate downloads go to
 `data/raw/`, which is not committed.
+
+The World Bank's API does not always file a value under the right country: in September 2026 it gave Taiwan's
+governance figures Syria's code, and the former Netherlands Antilles' the Netherlands'. So `fetch_worldbank.py` trusts
+a row's code only when the World Bank gives the row its own country id, and stops if two rows claim one country; and
+`build_dataset.py` stops if a country's average WGI score is more than 40 points from its Corruption Perceptions Index
+score (the widest gap in the 2025 data is 27), or if a WGI value is more than a year older than the newest
+(`check_governance`). `test/data.test.ts` checks the published figures in the same way.
 
 ## Method
 
@@ -39,9 +46,33 @@ their own codes ([DECISIONS.md](DECISIONS.md#17-places-reported-separately)): `s
 publishers' names and other codes to the site's, among them `KSV` (Transparency International) and `KOS` (the ILO)
 for Kosovo, `XKX`.
 
-Climate comfort is the one derived indicator. It is computed from WorldClim 2.1 monthly climate normals at every
-city of 15,000 or more people (GeoNames), weighted by population, so that it reflects the climate where people live.
-The comfort thresholds are in `scripts/derive_climate.py`.
+The three weather and climate indicators are derived
+([decision 33](DECISIONS.md#33-the-weather-and-climate-dimension-remade-the-owner-5-december-2026)):
+`scripts/derive_climate.py` scores each 2.5-minute square of WorldClim 2.1's climate grid, brought to 1991 to 2020
+with CRU TS 4.09, month by month, and averages the scores over each country's people on GHS-POP's 2020 grid. The
+formulas and thresholds are in `scripts/climate_score.py`, which SOURCES.md quotes; `test/climate_score_test.py`
+tests them and the guard rails on the population each score rests on, and `test/climate.test.ts` checks the
+published scores against `data/sources/climate.json`. To run the Python tests:
+
+```bash
+pip install numpy
+python3 -m unittest discover -s test -p '*_test.py'
+```
+
+The climate is derived again only when the sources change: `fetch_sources.sh` downloads WorldClim, CRU TS, GHS-POP,
+GeoNames' country populations and Natural Earth's 1:10m countries, de facto and from the UK's point of view (about 3 GB) into `data/raw/` and runs
+`python3 scripts/derive_climate.py data/raw data/sources/climate.json`, which needs rasterio built with netCDF,
+geopandas and NumPy, and takes about 15 minutes. Each person counts in the country whose de facto outline holds them,
+so Crimea's people count with Russia, which runs it ([decision 34](DECISIONS.md#34-east-jerusalem-micronesia-the-weather-scores-crimea-and-the-sources-terms-the-owner-6-december-2026)); only Western Sahara and the
+Golan Heights are taken from the UK's point of view, as the map draws them.
+
+Broadband speed is derived too: the test-weighted mean of Ookla's tile averages, each tile counted in the country
+whose Natural Earth de facto outline holds its centre (so Crimea's tiles count with Russia). Palestine's leaves out
+tests from Israeli settlements and from tiles on or outside OCHA's boundary of the West Bank and Gaza ([decision 32](DECISIONS.md#32-palestines-broadband-speed-leaves-out-israeli-settlements-the-owner-5-december-2026));
+`scripts/derive_broadband.py` reads OCHA's boundary from `data/sources/` and Peace Now's map of settlements from
+`data/raw/`. Peace Now publishes no licence for its map, so it is not kept in the repository; `fetch_sources.sh`
+downloads it ([decision 34](DECISIONS.md#34-east-jerusalem-micronesia-the-weather-scores-crimea-and-the-sources-terms-the-owner-6-december-2026)). Ookla's data is under CC BY-NC-SA 4.0, so the derived speeds in
+`data/sources/ookla_fixed.json` are too; SOURCES.md gives Ookla's credit and the other derived figures' credits.
 
 ## The map
 
@@ -59,6 +90,9 @@ npm test                          # test/map.test.ts checks the islands and the 
 The script gives the same file each time. The Golan line in it was traced from Natural Earth's 1:10m UK point of
 view (`ne_10m_admin_0_countries_gbr`), which is not needed to rebuild.
 
+The figures don't follow the map in Crimea: the map draws it as part of Ukraine, but the climate scores and the
+broadband speeds count it with Russia, de facto ([decision 34](DECISIONS.md#34-east-jerusalem-micronesia-the-weather-scores-crimea-and-the-sources-terms-the-owner-6-december-2026)).
+
 ## Files
 
 | Path | Contents |
@@ -66,7 +100,9 @@ view (`ne_10m_admin_0_countries_gbr`), which is not needed to rebuild.
 | `data/sources/` | Source snapshots (spreadsheets, CSVs and API responses) |
 | `scripts/fetch_sources.sh` | Downloads every source from its publisher |
 | `scripts/build_dataset.py` | The indicator catalogue, normalisation and ranking; writes `src/data/*.json` and `SOURCES.md` |
-| `scripts/derive_climate.py`, `scripts/derive_broadband.py` | Turn WorldClim/GeoNames and Ookla tile data into country values |
+| `scripts/derive_climate.py`, `scripts/climate_score.py` | Turn WorldClim, CRU TS and GHS-POP grids into the three climate scores (`data/sources/climate.json`) |
+| `scripts/derive_broadband.py` | Turns Ookla tile data into country values |
+| `data/sources/ocha_pse_admin0.geojson` | OCHA's boundary of the West Bank and Gaza (CC BY-IGO), for Palestine's broadband speed; Peace Now's built-up areas of Israeli settlements (November 2024) are downloaded into `data/raw/` |
 | `src/data/indexBiases.ts` | The commentary on Behind the rankings |
 | `src/lib/scoring.ts` | The scoring in the browser: overall scores, ranks, and each country's strengths and weaknesses |
 | `scripts/build_map.mjs` | Builds the map's geometry, `src/data/world-50m.json` |

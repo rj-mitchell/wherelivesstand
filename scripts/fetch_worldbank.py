@@ -11,16 +11,41 @@ IND = {
  'GOV_WGI_RL.EST':3,'GOV_WGI_GE.EST':3,'GOV_WGI_CC.EST':3,'GOV_WGI_VA.EST':3,'GOV_WGI_PV.EST':3,'GOV_WGI_RQ.EST':3,
  'GOV_WGI_RL.SC':3,'GOV_WGI_GE.SC':3,'GOV_WGI_PV.SC':3,
 }
+# The WGI rows for places outside the World Bank's list of economies come with no country id, and some with another
+# economy's ISO3 code: in September 2026 "Taiwan, China" came labelled SYR and "Netherlands Antilles" NLD, and so
+# overwrote Syria's and the Netherlands' values. So a row's code is trusted only when the World Bank gives the row
+# its own country id; a row without one is kept only if its name is listed here, and dropped otherwise.
+UNLISTED = {'Taiwan, China': 'TWN'}
+
+
+def code_of(r):
+    if r['country']['id']:
+        return r['countryiso3code'] or r['country']['id']
+    return UNLISTED.get(r['country']['value'])
+
+
 res = {}
 for code, src in IND.items():
     url = f'https://api.worldbank.org/v2/country/all/indicator/{code}?format=json&per_page=20000&mrnev=1&source={src}'
     for attempt in range(4):
         try:
-            data = json.load(urllib.request.urlopen(url, timeout=120)); break
+            data = json.load(urllib.request.urlopen(url, timeout=600)); break
         except Exception as e:
-            print('retry', code, e); time.sleep(3)
+            print('retry', code, e); time.sleep(3 * 2 ** attempt)
+    else:
+        raise SystemExit(f'{code}: the World Bank API did not answer')
     rows = data[1] if len(data) > 1 and data[1] else []
-    res[code] = {'name': rows[0]['indicator']['value'] if rows else None,
-                 'values': {r['countryiso3code'] or r['country']['id']: {'v': r['value'], 'y': r['date']} for r in rows if r['value'] is not None}}
-    print(code, src, len(res[code]['values']), res[code]['name'])
+    values = {}
+    for r in rows:
+        if r['value'] is None:
+            continue
+        k = code_of(r)
+        if k is None:
+            print(f"  {code}: dropped {r['country']['value']!r} (no World Bank country id)")
+            continue
+        if k in values:
+            raise SystemExit(f"{code}: two rows for {k} ({r['country']['value']!r} and an earlier one)")
+        values[k] = {'v': r['value'], 'y': r['date']}
+    res[code] = {'name': rows[0]['indicator']['value'] if rows else None, 'values': values}
+    print(code, src, len(values), res[code]['name'])
 json.dump(res, open(OUT, 'w'))

@@ -28,4 +28,4 @@ export const UN_PAGES: ReadonlySet<string> = new Set([...MEMBER_STATES, 'PSE', '
 
 /** The address of a place's page on Where Countries Stand, or null when it has none. */
 export const unPageHref = (iso3: string): string | null =>
-  UN_PAGES.has(iso3) ? `https://wherecountriesstand.com/countries/${iso3.toLowerCase()}.html` : null;
+  UN_PAGES.has(iso3) ? `https://wherecountriesstand.com/countries/${iso3.toLowerCase()}` : null;

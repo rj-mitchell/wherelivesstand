@@ -1,4 +1,4 @@
-# Response headers, read by Cloudflare Workers static assets. The family's set (docs/DECISIONS.md, 30): everything
+# Response headers, read by Cloudflare Workers static assets. The family's set (docs/DECISIONS.md, 35): everything
 # from this site alone, no plug-ins, no <base>, forms sent here only, no other site may frame a page; HTTPS only for
 # a year, with no preload; and nothing may ask for the camera, microphone, location, payment or USB.
 /*

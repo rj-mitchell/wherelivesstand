@@ -179,10 +179,17 @@ summary::-webkit-details-marker {
 .prose-page code {
   overflow-wrap: anywhere;
 }
+/* A citation to copy (Use it): the kit's panel, set apart by a spine down its edge rather than a grey box (kit 2.8.0) */
 .prose-page blockquote {
-  margin: 0 0 1em;
-  padding: 0.75rem 1rem;
-  background: var(--panel);
+  margin: 0 0 1.25em;
+}
+/* The small print's contents: its two sections side by side */
+.small-print-contents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  padding: 0;
+  list-style: none !important;
 }
 /* The map's two skip links, to the table and to the weights: the kit's skip link, shown over the map only while it
    has the keyboard's focus, however many lines it wraps to */

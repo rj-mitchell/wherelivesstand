@@ -13,12 +13,12 @@ version the job gives (`version:`) and this site. Its `check` job runs `npm ci`,
 `npm run test:build` (`test/build/`) checks `dist/`: that each country's page carries its name as its one h1 and
 the score, rank, standouts, neighbours and indicator values the app works out for the balanced weights; that the home
 page links to every country; that no page has an inline style, which the content security policy would block; that
-every page's header has the family's menu and its footer the family's six links; and the preloads, the sitemap's
+every page's header has the family's menu and its footer the family's links and the maker's credit; and the preloads, the sitemap's
 dates, the redirects and the structured data.
 
 `npm run check:a11y` (`scripts/a11y.mjs`) serves `dist/` as the Worker does, with its 404 page and the headers in
-`public/_headers`. It opens the home page, Norway's page, the comparison, Behind the rankings, About, Press and
-Corrections in Chromium, at 1280 and 390 pixels wide, in light and dark mode, both as the app and as the static HTML
+`public/_headers`. It opens the home page, Norway's page, the comparison, Behind the rankings, About, Use it, The
+small print and Corrections in Chromium, at 1280 and 390 pixels wide, in light and dark mode, both as the app and as the static HTML
 each page carries until the app has loaded (with the app's script left out). It runs axe-core against WCAG 2.2 A and AA and fails on any serious
 or critical finding, and on any console error, content security policy violation or request to another host.
 `--shots <dir>` also saves a screenshot of each page.

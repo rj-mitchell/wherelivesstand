@@ -19,10 +19,32 @@ SRC = os.path.join(ROOT, 'data', 'sources')
 OUT = os.path.join(ROOT, 'src', 'data')
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from country_names import CODE_ALIAS, to_iso3
+import climate_score as cs
 
-MIN_INDICATORS = 20  # countries with fewer indicator values are shown as "insufficient data"
+# Countries with fewer indicator values are shown but not ranked (decision 12). It was 20 of 34; when the climate
+# indicator became three (decision 33) it rose by the two added, so that splitting it changed nobody's ranking.
+MIN_INDICATORS = 22
 MIN_YEAR = 2015      # older observations are treated as missing
 MIN_DIM_SHARE = 0.5  # a dimension needs at least this share of its indicators, otherwise it is n/a
+# Places whose figures from before a war count as missing (docs/DECISIONS.md, decision 30), with the first year whose
+# figures are used and the sentence their page shows. The figures are annual, so for Palestine, where the war began on
+# 7 October 2023, every figure for 2023 or earlier is left out. The climate indicators have no year and are kept.
+MISSING_BEFORE = {
+    'PSE': (2024, 'Figures for Palestine from before the war that began on 7 October 2023 are left out, because they '
+                  'don’t describe life there now. Most figures are published by year, so this leaves out every figure '
+                  'for 2023 or earlier.'),
+}
+# How one place's figures are made differently, said on its page after any note on figures left out. Palestine's
+# broadband speed leaves out tests from Israeli settlements (decision 32, scripts/derive_broadband.py).
+FIGURE_NOTES = {
+    'PSE': 'Tests from Israeli settlements are left out of Palestine’s broadband speed.',
+}
+# Sanity checks on the governance figures (check_governance): the build stops if a country's average WGI score is
+# further than this from its Corruption Perceptions Index score (the widest gap in the 2025 data is 27 points; Syria's
+# was 84 when the World Bank's API gave it Taiwan's figures), or if a WGI value is more than a year older than the
+# newest. test/data.test.ts checks the published figures in the same way.
+MAX_WGI_CPI_GAP = 40
+WGI = ('wgi_rule_of_law', 'wgi_gov_effectiveness', 'wgi_regulatory_quality')
 
 
 def src(name):
@@ -147,15 +169,22 @@ def ndgain():
     return {r['ISO3']: (float(r['2024']), 2024) for _, r in df.iterrows() if pd.notna(r['2024'])}
 
 
-CLIMATE = json.load(open(src('climate.json')))
+# The weather and climate indicators, scored where people live by scripts/derive_climate.py (decision 33). A place
+# whose population the grid covers too poorly has no scores ('excluded').
+CLIMATE = {k: v for k, v in json.load(open(src('climate.json'))).items() if not k.startswith('_') and 'excluded' not in v}
+CLIMATE_YEARS = '1991 to 2020 climate averages'
 
 
-def climate():
-    return {k: (v['score'], None) for k, v in CLIMATE.items() if v['popCovered'] >= 15000}
+def climate(key):
+    return lambda: {k: (v[key], None) for k, v in CLIMATE.items()}
+
+
+OOKLA = json.load(open(src('ookla_fixed.json')))
+SETTLEMENT_MARGIN_M = OOKLA['PSE']['detail']['settlementMarginM']  # scripts/derive_broadband.py
 
 
 def ookla():
-    d = json.load(open(src('ookla_fixed.json')))
+    d = OOKLA
     return {k: (v['v'], 2026) for k, v in d.items() if v['tests'] >= 2000}
 
 
@@ -303,13 +332,25 @@ ind('wb_lpi_infrastructure', 'Logistics Performance Index', 'Logistics', 'infras
     'Efficiency of customs, quality of trade and transport infrastructure, shipment timeliness and tracking, from a survey of logistics professionals.',
     2, NORM, False, lambda: wb('LP.LPI.OVRL.XQ'), lambda v: f'{v:.1f} / 5')
 
-# Weather and climate
-ind('climate_comfort', 'Climate comfort (where people live)', 'Climate comfort', 'climate',
-    'WorldClim 2.1 normals and GeoNames city populations', 'https://www.worldclim.org/data/worldclim21.html', 'Score 0 to 100',
-    'Population-weighted climate of every city over 15,000 people. Each month scores 100 minus penalties for daytime highs below 20°C '
-    '(4/°C) or above 28°C (6/°C), nights below 5°C (2/°C), dew point above 16°C (5/°C) and rain above 100 mm (0.15/mm, max 30); '
-    'the 12-month average makes up 80%, and sunshine (solar radiation 2.5–6 kWh/m²/day) the other 20%.',
-    4, DER, False, climate, lambda v: f'{v:.0f} / 100')
+# Weather and climate: three indicators, each a comfort score from 0 to 100 (scripts/climate_score.py), then scored
+# between goalposts like any other indicator, so that the dimension spreads as widely as the others (decision 33)
+CLIMATE_SRC = ('CRU TS 4.09 and WorldClim 2.1, with GHS-POP 2020 populations',
+               'https://crudata.uea.ac.uk/cru/data/hrg/cru_ts_4.09/', 'Comfort score 0 to 100')
+ind('climate_heat', 'Heat and humidity (where people live)', 'Heat and humidity', 'climate', *CLIMATE_SRC,
+    'Afternoon heat stress month by month, from the average daily high and the humidity (the simplified wet-bulb globe '
+    f'temperature). A month scores 100 at {cs.HEAT_OK:g}°C or less, falling to 0 at {cs.HEAT_WORST:g}°C. Scored for each place '
+    'and averaged over the year and the population.',
+    4, DER, False, climate('climate_heat'), lambda v: f'{v:.0f} / 100')
+ind('climate_cold', 'Cold and dark (where people live)', 'Cold and dark', 'climate', *CLIMATE_SRC,
+    f'Month by month, {cs.COLD_PER_DEG:g} points off for each °C the feels-like daytime high (with wind chill) is below '
+    f'{cs.COLD_DAY_OK:g}°C, {cs.NIGHT_PER_DEG:g} for each °C the average low is below {cs.NIGHT_OK:g}°C, and up to '
+    f'{cs.DARK_MAX:g} for short, grey days. Scored for each place and averaged over the year and the population.',
+    4, DER, False, climate('climate_cold'), lambda v: f'{v:.0f} / 100')
+ind('climate_rain', 'Rain (where people live)', 'Rain', 'climate', *CLIMATE_SRC,
+    f'Month by month, up to {cs.RAIN_DAYS_MAX:g} points off as the days with rain rise from {cs.RAIN_DAYS_OK:g} to '
+    f'{cs.RAIN_DAYS_WORST:g}, and up to {cs.RAIN_MM_MAX:g} as the rainfall rises from {cs.RAIN_MM_OK:g} to '
+    f'{cs.RAIN_MM_WORST:g} mm. Scored for each place and averaged over the year and the population.',
+    4, DER, False, climate('climate_rain'), lambda v: f'{v:.0f} / 100')
 # Environment
 ind('who_pm25', 'Air pollution (PM2.5)', 'Clean air', 'environment',
     'WHO Global Health Observatory (SDG 11.6.2)', 'https://www.who.int/data/gho/data/themes/air-pollution', 'μg/m³ annual mean',
@@ -342,7 +383,7 @@ CATEGORIES = [
     dict(id='infrastructure', name='Infrastructure and tech',
          description='Measured broadband speeds, internet use, electricity access, and logistics quality.'),
     dict(id='climate', name='Weather and climate',
-         description='How pleasant the weather is where people live: mild days and nights, low mugginess, moderate rain, and sunshine.'),
+         description='How pleasant the weather is where people live: heat and humidity, cold and darkness, and rain.'),
     dict(id='environment', name='Environment and resilience',
          description='Clean air, safe drinking water, environmental performance, and readiness to cope with climate change.'),
 ]
@@ -356,9 +397,30 @@ def percentile(vals, q):
     return s[f] + (s[c] - s[f]) * (k - f)
 
 
+def check_governance(raw, scores):
+    """Stops the build when the WGI figures disagree wildly with Transparency International's, or are stale: the
+    signs of a value filed under the wrong country (see scripts/fetch_worldbank.py)."""
+    problems = []
+    for iid in WGI:
+        newest = max(y for _, y in raw[iid].values())
+        problems += [f'{iid} for {k} is from {y}, the newest is {newest}' for k, (_, y) in raw[iid].items() if y < newest - 1]
+    for k, cpi_score in scores['ti_cpi'].items():
+        w = [scores[i][k] for i in WGI if k in scores[i]]
+        if w and abs(sum(w) / len(w) - cpi_score) > MAX_WGI_CPI_GAP:
+            problems.append(f'{k}: average WGI score {sum(w) / len(w):.1f}, CPI score {cpi_score:.1f}')
+    if problems:
+        raise SystemExit('Governance figures fail the sanity checks (MAX_WGI_CPI_GAP = '
+                         f'{MAX_WGI_CPI_GAP}); check data/sources/worldbank.json against the publisher:\n  '
+                         + '\n  '.join(problems))
+
+
 # Places drawn on the map but counted with the country they belong to, and given no page of their own
 # (docs/DECISIONS.md, decision 16). A source's figures for them alone are not used.
 NOT_SEPARATE = {'CYN'}  # Northern Cyprus, counted with Cyprus as Somaliland is with Somalia
+
+
+def data_note(k):
+    return ' '.join(n for n in (MISSING_BEFORE.get(k, (None, None))[1], FIGURE_NOTES.get(k)) if n)
 
 
 def main():
@@ -377,7 +439,7 @@ def main():
                 raise SystemExit(f"{d['id']}: two values for {iso}")
             data[iso] = v
         raw[d['id']] = {k: v for k, v in data.items() if k in meta and v[0] is not None and not (isinstance(v[0], float) and math.isnan(v[0]))
-                        and (v[1] is None or v[1] >= MIN_YEAR)}
+                        and (v[1] is None or v[1] >= max(MIN_YEAR, MISSING_BEFORE.get(k, (0,))[0]))}
 
     eligible = {k for k, m in meta.items() if not m.get('isDependency')
                 and sum(1 for d in I if k in raw[d['id']]) >= MIN_INDICATORS}
@@ -390,11 +452,6 @@ def main():
     for d in I:
         vals = {k: v for k, (v, _) in raw[d['id']].items() if k in eligible}
         others = {k: v for k, (v, _) in raw[d['id']].items() if k in shown}
-        if d['id'] == 'climate_comfort':
-            scores[d['id']] = {k: round(v, 1) for k, v in vals.items()}
-            unranked_scores[d['id']] = {k: round(v, 1) for k, v in others.items()}
-            d['goalposts'] = [0, 100]
-            continue
         tf = (lambda x: math.log10(max(x, 1e-3))) if d['_transform'] == 'log' else (lambda x: x)
         if d['_transform'] == 'band':
             lo, hi = d['_band']
@@ -414,6 +471,8 @@ def main():
                 out[d['id']][k] = round(s * 100, 1)
         inv = (lambda x: 10 ** x) if d['_transform'] == 'log' else (lambda x: x)
         d['goalposts'] = [round(inv(lo), 3), round(inv(hi), 3)]
+
+    check_governance(raw, {i: scores[i] | unranked_scores[i] for i in ('ti_cpi',) + WGI})
 
     # Ranks (1 = best) use the raw values, so countries clipped to the same 0/100 score keep their true order
     ranks = {}
@@ -463,6 +522,10 @@ def main():
         if not c['hasData']:
             if c.get('isDependency'):
                 c['rawFacts'] = {'note': f"Territory of {c['parentName']}. Most source indices report it under its parent state, so it is not ranked separately."}
+            elif k in MISSING_BEFORE:
+                c['rawFacts'] = {'note': f"With the figures from before the war left out, {len([d for d in I if k in raw[d['id']]])} of "
+                                         f"the {len(I)} indicators cover {c['name']}, too few to rank it fairly.",
+                                 'dataNote': data_note(k)}
             else:
                 c['rawFacts'] = {'note': f"Only {len([d for d in I if k in raw[d['id']]])} of {len(I)} indices cover {c['name']}, too few to rank it fairly."}
             continue
@@ -474,12 +537,12 @@ def main():
                 {'label': 'Mean temperature', 'value': deg(cl['meanTemp'])},
                 {'label': 'Hottest month, average high', 'value': deg(cl['hottestMonthHigh'])},
                 {'label': 'Coldest month, average low', 'value': deg(cl['coldestMonthLow'])},
-                {'label': 'Annual rainfall', 'value': f"{cl['annualPrecip']:,} mm"},
-                {'label': 'Comfortable months', 'value': f"{cl['comfortableMonths']} / 12"},
-                {'label': 'Peak dew point (mugginess)', 'value': deg(cl['maxDewPoint'])},
-                {'label': 'Solar radiation', 'value': f"{cl['solarKwh']} kWh/m²/day"},
+                {'label': 'Heat stress in the hottest month (sWBGT)', 'value': deg(cl['peakSwbgt'])},
+                {'label': 'Rainfall a year', 'value': f"{cl['annualPrecip']:,} mm"},
+                {'label': 'Days with rain a year', 'value': f"{cl['rainDays']:,}"},
+                {'label': 'Sunlight (solar radiation)', 'value': f"{cl['solarKwh']} kWh/m²/day"},
             ]
-        c['rawFacts'] = {'keyFacts': facts}
+        c['rawFacts'] = {'keyFacts': facts} | ({'dataNote': data_note(k)} if data_note(k) else {})
 
     indicators_out = [{k: v for k, v in d.items() if not k.startswith('_')} | {'coverage': len(scores[d['id']])} for d in I]
     categories_out = [c | {'indicators': cat_inds[c['id']]} for c in CATEGORIES]
@@ -514,6 +577,21 @@ def write_sources_md(inds, cats, n_ranked):
              f'{n_ranked} countries are ranked. A country needs at least {MIN_INDICATORS} of the {len(inds)} indicators '
              f'to be ranked. Figures from before {MIN_YEAR} are left out, and nothing is imputed: a country a source '
              'does not cover has no value for it.', '',
+             'For Palestine, figures from before the war that began on 7 October 2023 are left out too, because they '
+             'don’t describe life there now. Most figures are published by year, so every figure for 2023 or earlier '
+             'counts as missing.', '',
+             'Palestine’s broadband speed leaves out tests from Israeli settlements, outposts and settler farms in the '
+             f'West Bank: every Speedtest tile within {SETTLEMENT_MARGIN_M} m of one of their built-up areas on '
+             '[Peace Now’s map](https://peacenow.org.il/en/maps-and-gis-layers) (November 2024). It also leaves out '
+             'every tile outside or straddling [OCHA’s boundary of the West Bank and Gaza]'
+             '(https://data.humdata.org/dataset/cod-ab-pse), whose tests could come from Israel. A copy of OCHA’s '
+             'boundary is in `data/sources/`; Peace Now publishes no licence for its map, so it isn’t copied there, '
+             'and `scripts/fetch_sources.sh` downloads it from Peace Now.', '',
+             'The figures count each place with the country that runs it, as Natural Earth’s de facto boundaries do. '
+             'So Crimea’s people count with Russia in the climate scores, and its Speedtest results would count with '
+             'Russia too (Ookla published none from Crimea for July to September 2026), although the map draws Crimea '
+             'as part of Ukraine. Western Sahara and the Golan Heights count as the map draws them in the climate scores, and '
+             'as Natural Earth’s de facto boundaries do in the broadband speeds.', '',
              '## Scoring each indicator', '',
              'Each indicator is rescaled to a score from 0 to 100 between two goalposts, set at the 2.5th and 97.5th '
              'percentiles of the countries’ values (on a log scale for skewed figures such as income), and turned '
@@ -524,8 +602,40 @@ def write_sources_md(inds, cats, n_ranked):
              f'V-Dem’s freedom-of-religion score is averaged over its last three years ({vdem_years}), because it '
              'rests on a single question rated by a handful of experts per country and moves a lot from year to '
              'year. It is the only averaged value.', '',
-             'The files as downloaded from each publisher are kept in `data/sources/`; `scripts/fetch_sources.sh` '
-             'downloads them again.', '',
+             'The files as downloaded from each publisher are kept in `data/sources/`, except the grids and tiles the '
+             'climate and broadband figures are worked out from, which are too large, and Peace Now’s map; '
+             '`scripts/fetch_sources.sh` downloads them all again.', '',
+             '## Weather and climate', '',
+             'The three weather and climate indicators are worked out for this site, from climate averages for 1991 '
+             'to 2020, where people live:', '',
+             '- The climate: monthly averages on a grid of 2.5 minutes of arc (about 4.6 km at the equator) from '
+             '[WorldClim 2.1](https://www.worldclim.org/data/worldclim21.html) for 1970 to 2000, brought to 1991 to '
+             '2020 by the change between the two periods in [CRU TS 4.09](https://crudata.uea.ac.uk/cru/data/hrg/cru_ts_4.09/) '
+             '(Climatic Research Unit, University of East Anglia, and the Met Office). Days with rain are CRU TS’s own 1991 to 2020 averages. Sunlight and wind '
+             'are WorldClim’s 1970 to 2000 averages, which CRU TS doesn’t cover in the same form.',
+             '- The people: the [GHS-POP](https://human-settlement.emergency.copernicus.eu/ghs_pop2023.php) grid of '
+             'population in 2020 (European Commission, Joint Research Centre), about 1 km across, each square counted '
+             'in the country whose outline holds it: Natural Earth’s de facto outlines, so Crimea counts with Russia, '
+             'with Western Sahara and the Golan Heights as the map draws them.',
+             '- Each place on the climate grid is scored month by month, its 12 monthly scores are averaged, and a '
+             'country’s score is the average over its places, weighted by the people living in each. So a country of '
+             'hot coasts and cool highlands scores as its people find it, not as an average climate that nobody '
+             'lives in.', '',
+             'Each month scores from 0 to 100 on each indicator, higher being more pleasant:', '',
+             f'- **Heat and humidity**: the afternoon heat stress, as the Australian Bureau of Meteorology’s simplified '
+             'wet-bulb globe temperature: 0.567 × the average daily high (°C) + 0.393 × the vapour pressure (hPa) + '
+             f'3.94. A month scores 100 at {cs.HEAT_OK:g} or less and 0 at {cs.HEAT_WORST:g} or more, evenly between.',
+             f'- **Cold and dark**: 100, less {cs.COLD_PER_DEG:g} points for each degree the average high is below '
+             f'{cs.COLD_DAY_OK:g}°C (with wind chill when it is 10°C or less), less {cs.NIGHT_PER_DEG:g} points for '
+             f'each degree the average low is below {cs.NIGHT_OK:g}°C, and less up to {cs.DARK_MAX:g} points as the '
+             f'sunlight falls from {cs.DARK_OK:g} to {cs.DARK_WORST:g} kWh per square metre a day; never below 0.',
+             f'- **Rain**: 100, less up to {cs.RAIN_DAYS_MAX:g} points as the days with rain rise from '
+             f'{cs.RAIN_DAYS_OK:g} to {cs.RAIN_DAYS_WORST:g} in the month, and up to {cs.RAIN_MM_MAX:g} points as '
+             f'the rainfall rises from {cs.RAIN_MM_OK:g} to {cs.RAIN_MM_WORST:g} mm.', '',
+             'The three scores are then rescaled between goalposts like any other indicator. A place has no climate '
+             f'scores if fewer than {cs.MIN_COVERAGE * 100:g}% or more than {cs.MAX_COVERAGE * 100:g}% of the people '
+             'its population figure (GeoNames) counts are on the population grid, or if climate values are missing for more than 5% of '
+             'them. `scripts/climate_score.py` holds the formulas and `scripts/derive_climate.py` the rest.', '',
              '## The indicators', '',
              'Grouped by dimension. “Lower is better” marks an indicator turned round for scoring. The goalposts are '
              'the values that score 0 and 100, in the publisher’s units.', '']
@@ -537,12 +647,54 @@ def write_sources_md(inds, cats, n_ranked):
             if d['category'] != c['id']:
                 continue
             ys = sorted(years.get(d['id'], []))
-            yr = '1970 to 2000 climate averages' if d['id'] == 'climate_comfort' else (year_span(ys[0], ys[-1]) if ys else '')
+            yr = CLIMATE_YEARS if d['category'] == 'climate' else (year_span(ys[0], ys[-1]) if ys else '')
             gp = d['goalposts'] if not d['inverted'] else d['goalposts'][::-1]
             num = lambda v: f'{v:g}'.replace('-', '\u2212')  # a true minus sign in page text, as in the units
             lines.append(f"| [{d['name']}]({d['sourceUrl']}) | {d['source']} | {yr} | {d['coverage']} | "
                          f"{'yes' if d['inverted'] else ''} | {num(gp[0])} to {num(gp[1])} {d['unit']} |")
         lines.append('')
+    lines += ['## Credits and licences for the derived figures', '',
+              'The climate, broadband and boundary data behind the figures this site works out for itself are used '
+              'under these terms. Each indicator’s other figures are its publisher’s, under the publisher’s terms.', '',
+              '- Climate: WorldClim 2.1, Fick, S.E. and R.J. Hijmans, 2017. WorldClim 2: new 1km spatial resolution '
+              'climate surfaces for global land areas. International Journal of Climatology 37 (12): 4302-4315. '
+              '[WorldClim’s licence](https://www.worldclim.org/about.html): “The data are freely available for '
+              'academic use and other non-commercial use. Redistribution or commercial use is not allowed without '
+              'prior permission.” No copy of its grids is kept here.',
+              '- Climate: Climatic Research Unit (University of East Anglia) and Met Office. CRU TS 4.09, under the '
+              '[Open Government Licence](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). '
+              'University of East Anglia Climatic Research Unit; Harris, I.C.; Jones, P.D.; Osborn, T. (2025): '
+              'CRU TS4.09: Climatic Research Unit (CRU) Time-Series (TS) version 4.09 of high-resolution gridded data '
+              'of month-by-month variation in climate (Jan. 1901- Dec. 2024). NERC EDS Centre for Environmental Data '
+              'Analysis, 6 December 2026. [Catalogue record](https://catalogue.ceda.ac.uk/uuid/9cf07e92afaa405da4f40b6733f362d3).',
+              '- Population: Schiavina, Marcello; Freire, Sergio; Alessandra Carioli; MacManus, Kytt (2023): GHS-POP '
+              'R2023A - GHS population grid multitemporal (1975-2030). European Commission, Joint Research Centre '
+              '(JRC) [Dataset] [doi:10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE]'
+              '(https://doi.org/10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE). © European Union, 2023; reuse is '
+              'authorised, provided the source is acknowledged (Commission Decision 2011/833/EU). The grid was '
+              'summed into the climate grid’s squares and each country’s people.',
+              '- Reference populations: [GeoNames](https://www.geonames.org/), under the [Creative Commons '
+              'Attribution 4.0 licence](https://creativecommons.org/licenses/by/4.0/); only its country populations '
+              'are used, to check the population grid.',
+              '- Broadband: Speedtest® by Ookla® Global Fixed and Mobile Network Performance Maps was accessed on '
+              '5 December 2026 from [AWS](https://aws.amazon.com/marketplace/pp/prodview-breawk6ljkovm#resources). Based on Where '
+              'Lives Stand’s analysis of Speedtest® by Ookla® Global Fixed and Mobile Network Performance Maps for '
+              'July to September 2026 (Q3 2026). Ookla trademarks used under license and reprinted with permission. '
+              'Ookla’s open data is under the [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 '
+              'licence](https://creativecommons.org/licenses/by-nc-sa/4.0/) (CC BY-NC-SA 4.0), so the broadband '
+              'speeds this site works out from it (`data/sources/ookla_fixed.json`, and the figures on the site) are '
+              'under the same licence: they may be reused only for non-commercial purposes, with this credit, and '
+              'shared on the same terms.',
+              '- Israeli settlements: Peace Now ([www.peacenow.org.il](https://peacenow.org.il/en/maps-and-gis-layers)), '
+              'its GIS layers of November 2024. Peace Now publishes no licence for them, so no copy is kept here.',
+              '- The boundary of the West Bank and Gaza: OCHA, from the Palestinian Ministry of Planning, State of '
+              'Palestine - Subnational Administrative Boundaries ([COD-AB](https://data.humdata.org/dataset/cod-ab-pse)), '
+              'under the [Creative Commons Attribution for Intergovernmental Organisations 3.0 '
+              'licence](https://creativecommons.org/licenses/by/3.0/igo/legalcode) (CC BY-IGO). The copy in '
+              '`data/sources/ocha_pse_admin0.geojson` is OCHA’s outline of the whole territory (admin level 0), '
+              'unchanged. OCHA has not endorsed this site or its use of the boundary.',
+              '- Country outlines: Made with Natural Earth. Free vector and raster map data @ '
+              '[naturalearthdata.com](https://www.naturalearthdata.com/). Natural Earth is in the public domain.', '']
     lines += ['## Considered and left out', '',
               '- The Global Terrorism Index (IEP) was left out because terrorism is already one of the 23 indicators '
               'in the Global Peace Index, and more than half of countries score exactly 0.',
@@ -551,6 +703,12 @@ def write_sources_md(inds, cats, n_ranked):
               '- The ITUC Global Rights Index was left out because its website was offline when this dataset was '
               'built. The ILO’s SDG indicator 8.8.2 was also left out, because the ILO says it “is not intended as '
               'a tool to compare compliance among ILO member States”.',
+              '- Wind on its own was left out of the weather and climate indicators: it counts only as wind chill on a '
+              'cold day, since a breeze is welcome in the heat, and monthly averages can’t tell a steady sea breeze '
+              'from a few gales.',
+              '- TerraClimate’s 1991 to 2020 climate averages, on the same grid, would have needed no adjustment, but '
+              'its servers couldn’t be reached when the climate indicators were built, so WorldClim’s were adjusted '
+              'with CRU TS instead.',
               '- Housing affordability, access to public transport and the KidsRights Index were left out because no '
               'source covers most countries.',
               '- Taiwan, Kosovo, Macao, Monaco, Liechtenstein and other small places are shown, with every figure '

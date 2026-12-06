@@ -32,7 +32,7 @@ const write = (path, text) => {
 
 const ssrEntry = new URL('../dist-ssr/prerender.js', import.meta.url);
 if (!existsSync(ssrEntry)) throw new Error('postbuild: dist-ssr/prerender.js is missing; run `vite build --ssr src/prerender.tsx` first');
-const { render, rankings, ordinal, countries, indicators, DATA_UPDATED, MEASURE_TAG, MEASURES } = await import(ssrEntry);
+const { render, rankings, ordinal, countries, indicators, DATA_UPDATED, MEASURE_TAG, MEASURES, MOVED } = await import(ssrEntry);
 const { list, rankedCount: ranked } = rankings;
 const index = read('index.html');
 
@@ -60,8 +60,15 @@ const jsonLd = value => `<script type="application/ld+json">${JSON.stringify(val
 const NOSCRIPT =
   '<noscript><p class="wts-wrap boot__status">Without JavaScript, this page shows the figures under the balanced weights, every dimension at 50%. Choosing your own weights, the map and the table’s filter need JavaScript.</p></noscript>';
 
+// The family kit's description of the site (its projects.json "short", in head.html's og:image:alt and in
+// site.webmanifest) gives a count of countries ranked. The kit is synced unedited (public/family), so the served
+// copies say the count this build ranks, and the indicators it has.
+const COUNT = /\b\d+ countries ranked on \d+ published indicators\b/g;
+const counted = text => text.replace(COUNT, `${ranked} countries ranked on ${indicators.length} published indicators`);
+write('family/site.webmanifest', counted(read('family/site.webmanifest')));
+
 function page({ path, title, description, noindex = false, map = false, lean = false, head = '' }) {
-  let html = index;
+  let html = counted(index);
   const url = ORIGIN + path;
   const set = (re, value) => {
     if (!re.test(html)) throw new Error(`postbuild: ${re} not found in index.html`);
@@ -99,9 +106,8 @@ const pages = [
   { path: '/about', file: 'about.html', title: `About | ${SITE}`, description: `What ${SITE} is, who runs it and how to contact us.` },
   { path: '/method', file: 'method.html', title: `Methodology | ${SITE}`, description: `How ${SITE} scores and combines ${indicators.length} published indicators, and the publisher, year and coverage of each.` },
   { path: '/privacy', file: 'privacy.html', title: `Privacy | ${SITE}`, description: MEASURE_TAG ? `${SITE} sets no cookies and measures nothing unless you agree, and never shows advertising.` : `${SITE} uses no cookies, advertising or tracking, and needs no account.` },
-  { path: '/terms', file: 'terms.html', title: `Terms of use | ${SITE}`, description: `The terms for using ${SITE} and reusing its work: the code, the site’s own text and the publishers’ figures.` },
-  { path: '/accessibility', file: 'accessibility.html', title: `Accessibility | ${SITE}`, description: `The accessibility of ${SITE}: what works, the testing done, and its known limitations.` },
-  { path: '/press', file: 'press.html', title: `Press | ${SITE}`, description: `Contact, how to cite ${SITE} and its figures, the site in brief, and its logo files.` },
+  { path: '/use-it', file: 'use-it.html', title: `Use it | ${SITE}`, description: `Quote it, cite it, screenshot it and share it: how to cite ${SITE} and its figures, the site in brief, and its logo files.` },
+  { path: '/small-print', file: 'small-print.html', title: `The small print | ${SITE}`, description: `The terms for using ${SITE} and reusing its work, and its accessibility statement.` },
   { path: '/corrections', file: 'corrections.html', title: `Corrections | ${SITE}`, description: `How to report a problem with ${SITE}, and the corrections log.` },
 ];
 for (const p of pages) write(p.file, page(p));
@@ -137,7 +143,7 @@ for (const c of countryPages) {
   write(`country/${c.iso3}.html`, page({ path, title: `${c.name} | ${SITE}`, description: countryDescription(c), map: true, lean: true, head: breadcrumbs }));
 }
 
-write('404.html', page({ path: '/404', title: `Page not found | ${SITE}`, description: 'There is no page at this address.', noindex: true }));
+write('404.html', page({ path: '/404', title: `Page not found | ${SITE}`, description: 'We can’t find a page at this address.', noindex: true }));
 
 // When each address last changed. The country pages, the map and the comparison show the figures, so they carry
 // the date the data was rebuilt (DATA_UPDATED in src/config.ts). The text pages carry the date of the last commit
@@ -187,6 +193,9 @@ const redirects = [
     .flatMap(c => [`/country/${c.iso3} /country/${c.parentIso} 302`, `/country/${c.iso3.toLowerCase()} /country/${c.parentIso} 302`]),
   ...Object.entries(MERGED).flatMap(([from, to]) => [`/country/${from} /country/${to} 301`, `/country/${from.toLowerCase()} /country/${to} 301`]),
   ...urls.filter(u => u !== '/').map(u => `${u}/ ${u} 301`),
+  // Pages that moved with family kit 2.8.0 (docs/DECISIONS.md, 31): Press is Use it, and Terms and Accessibility are
+  // sections of The small print. Every form the old addresses had, with or without a trailing slash or .html.
+  ...Object.entries(MOVED).flatMap(([from, to]) => ['', '/', '.html'].map(end => `/${from}${end} /${to.page}${to.hash} 301`)),
 ];
 write('_redirects', redirects.join('\n') + '\n');
 

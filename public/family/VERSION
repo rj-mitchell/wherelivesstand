@@ -1,6 +1,6 @@
 Where They Stand family kit
-kit 2.7.0
+kit 2.8.3
 site lives
 base /family/
-sha256 8a6167ba4ea8b45ecbfd7a777f775607966ef5d14054d953945d83a939e4a6c8
+sha256 d53d2e1a7f358fc4c16d1a67ef3ff57f54d9f96ed9db8cfa3ebf57b64a72a5b8
 Written by family/kit/sync.mjs. Don't edit these files: change the kit and sync again.

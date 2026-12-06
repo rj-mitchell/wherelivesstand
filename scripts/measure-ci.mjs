@@ -1,5 +1,5 @@
 // The browser test for measurement, on this site with its switch on in a test build (the charity's
-// family/MEASUREMENT.md, "Tests"; docs/DECISIONS.md, 30). CI's "measurement" job runs it; so can a maintainer:
+// family/MEASUREMENT.md, "Tests"; docs/DECISIONS.md, 35). CI's "measurement" job runs it; so can a maintainer:
 //
 //   node scripts/measure-ci.mjs            (after npm ci; needs Chromium: `npx playwright install chromium`)
 //   CHROME_PATH=/usr/bin/google-chrome node scripts/measure-ci.mjs     to use an installed Chrome instead

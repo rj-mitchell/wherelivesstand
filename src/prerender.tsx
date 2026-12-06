@@ -21,6 +21,8 @@ export { countries, indicators, DATA_UPDATED, MEASURES };
 /** The measurement switch as this build has it (src/config.ts, ADS): the Google tag's ID, or '' when off. */
 export const MEASURE_TAG = measureTag();
 export { ordinal } from './lib/scoring';
+/** Pages that moved (kit 2.8.0), for the redirects scripts/postbuild.mjs writes. */
+export { MOVED } from './lib/url';
 
 /**
  * The HTML that goes inside #root for an address. `lean` leaves out the weights and the table behind a dossier or

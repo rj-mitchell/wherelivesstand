@@ -9,8 +9,8 @@ test('the UN record has a page for each Member State, the two observer States an
 });
 
 test('a place with a page there links to it by its code in lower case', () => {
-  assert.equal(unPageHref('ITA'), 'https://wherecountriesstand.com/countries/ita.html');
-  assert.equal(unPageHref('PSE'), 'https://wherecountriesstand.com/countries/pse.html');
+  assert.equal(unPageHref('ITA'), 'https://wherecountriesstand.com/countries/ita');
+  assert.equal(unPageHref('PSE'), 'https://wherecountriesstand.com/countries/pse');
 });
 
 test('places the UN record does not treat as speakers have no link', () => {

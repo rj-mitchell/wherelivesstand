@@ -3,8 +3,9 @@
 How Where Lives Stand looks and why: the family kit, the mark, type, colour, the layout of the map view, and the
 map itself.
 
-Where Lives Stand uses the Where They Stand family's design: a white page, light grey panels, Source Serif 4 for
-headings and Source Sans 3 for everything else. Each family site has its own cloth colour; this site's is heather
+Where Lives Stand uses the Where They Stand family's design: a white page with no grey boxes (since kit 2.8.0, blocks
+are set apart by space, a rule, or a book's spine down their edge), large headings in Source Serif 4 and Source Sans 3
+for everything else. Each family site has its own cloth colour; this site's is heather
 (`#5E3F63`), used for the header band, links, selected controls and the map. Corners are square or nearly so, and
 there are no shadows, emoji or decorative icons.
 
@@ -25,34 +26,38 @@ node ../wheretheystand-charity/family/kit/sync.mjs --site lives --out public/fam
   type for link previews, and the link-preview card. `publisher.html`, after it, tells search engines that Where
   They Stand publishes the site. The site writes only its own title, description, canonical address and Open Graph
   title, type, description and address.
-- `endorsement.html` (the spine and "A Where They Stand project") sits under the site's name in the header, and
-  `shelf.html` (every project, the charity line and Donate) and `footer.html` under it (the family's six links under
-  "About this site", then the family's short independence line and the site's own notices in its slot) at the foot
-  of every page (`src/components/SiteFooter.tsx`). The app gets the three as strings from the virtual module
-  `virtual:family`.
+- `endorsement.html` (the spine and "A Where They Stand project") sits under the site's name in the header, with
+  `phase.html` (the "Beta" tag) beside the name, and `shelf.html` (every project, the charity line and Donate) and
+  `footer.html` under it (the family's links under "About this site": About, Methodology, Use it, Corrections,
+  Privacy, The small print and Source code; then the family's short independence line and the site's own notices in
+  its slot, which start "Quote it, share it, use it: just say where it came from."; then "Made by Rob Mitchell") at
+  the foot of every page (`src/components/SiteFooter.tsx`). The app gets the four as strings from the virtual module
+  `virtual:family`, and handles a click on one of their links to this site as it does its own (`useLinkClicks` in
+  `src/lib/nav.tsx`), so the weights are kept.
 - The header (`src/components/Masthead.tsx`) is drawn by the kit's classes in `family.css`, as on every site in the
   family (kit 2.4.0; [DECISIONS.md](DECISIONS.md), 21): `wts-masthead` is the band, which takes the site's cloth
   from `--wts-band`; `wts-masthead__inner` goes on the site's own column; `wts-masthead__brand`, `__mark` and
   `__name` are the mark, the name and the endorsement; `wts-nav` is the menu, with the current page marked by
-  `aria-current="page"`; `wts-phase` and `wts-phase__tag` are the beta banner, whose words are the family
-  glossary's ("Beta", a space, "This site is still being improved.", on a phone "Still being improved.", then
-  "Report a problem", which leads to `/corrections#report`; [DECISIONS.md](DECISIONS.md), 22). The kit sets the sizes, the gaps,
+  `aria-current="page"`; `wts-phase-tag` is the "Beta" tag beside the name (kit 2.8.0, in place of the grey
+  `wts-phase` strip under the band), which leads to `/corrections#report`, whose introduction starts "This site is
+  still being improved."; a screen reader hears the glossary's whole banner ([DECISIONS.md](DECISIONS.md), 22 and
+  31). The kit sets the sizes, the gaps,
   the current page's underline, the hover and the phone layout, so `src/index.css` adds nothing to the header.
-- `<body class="wts-base wts-headings wts-cloth--lives">` takes the kit's page (kit 2.5.0, its lists 2.5.1, now 2.7.0;
+- `<body class="wts-base wts-headings wts-cloth--lives">` takes the kit's page (kit 2.5.0, its lists 2.5.1, now 2.8.1;
   [DECISIONS.md](DECISIONS.md), 23): its text and heading sizes, links, lists, focus ring and the page as a column
   with the footer at its foot (`#root`, which holds the header, the main content and the footer, carries the column
   on); `wts-cloth--lives` gives the band, links and focus ring the site's heather. The kit's base has no weight, so
   any rule in `src/index.css` wins over it; Tailwind's utilities are left out of its layers for the same reason. The
   map, table, weights and dialogs (`.app-ui`) are spaced by their own utilities rather than by the kit's margins for
   running text.
-- The page's column is the kit's `wts-wrap` (72rem with its gutter): the header's inner row, the beta banner's
-  sentence, the map view and the text pages (`src/pages/Page.tsx`); the shelf and the footer keep to it by
+- The page's column is the kit's `wts-wrap` (72rem with its gutter): the header's inner row, the map view and the text pages (`src/pages/Page.tsx`); the shelf and the footer keep to it by
   themselves. The map view has no wider column of its own ([DECISIONS.md](DECISIONS.md), 23).
 - The kit's parts for the rest: `wts-skip` (the page's skip link, and the map's two in-page ones, shown only while
   focused), `wts-visually-hidden`, `wts-button` and `wts-button--secondary` (the zoom buttons, Close, Swap and
   Compare), `wts-field` and `wts-label` (the filters and the dialogs' menus), `wts-choice` (the map's choice of
-  colour scale in a region), and `wts-lede` (a
-  text page's first paragraph). `scripts/postbuild.mjs` copies `family/favicon.ico` to `/favicon.ico`.
+  colour scale in a region), `wts-lede` (a text page's first paragraph), `wts-panel` (the spine down the edge of
+  Use it's citations and Behind the rankings' contents), and `wts-live` with `wts-ask-live` (the live strip beside
+  the rankings' heading and filter, below). `scripts/postbuild.mjs` copies `family/favicon.ico` to `/favicon.ico`.
 - `measure.js` and `measure-csp.json` are the family's consent banner and Google tag loader, and the hosts the
   content security policy adds for it. While measurement is off, as it ships (`ADS` in `src/config.ts`;
   [DECISIONS.md](DECISIONS.md), 19), no page loads them. On, the banner sits at the top of the main content, or at
@@ -81,7 +86,7 @@ heather, pale to dark, as countries are on the map.
 - In the header it is the kit's size, 52 pixels at desktop and 44 on phones, about as tall as the name and the
   endorsement together. It links home, like the name, but is hidden from screen readers and takes no focus, so the name is
   announced once.
-- `/press` lists the mark's files beside the family icon and the sharing image.
+- `/use-it` lists the mark's files beside the family icon and the sharing image.
 - The favicons and link card show the mark. The kit draws `icon.svg` and the 16, 32 and 48 pixel icons from
   `mark-small.svg`, and the 180 and 512 pixel icons and the link card from `mark.svg`, using copies in the charity's
   `brand/assets/marks/lives/`. When the mark changes, copy the new files there and rebuild the kit; don't edit
@@ -121,8 +126,23 @@ colours give both values with `light-dark()`. Tailwind's default palette is not 
 ## The map and rankings view
 
 The map comes first ([DECISIONS.md](DECISIONS.md#6-the-map-comes-first)). Above it there are only the header band,
-the one-line beta banner, and one row with the region tabs and zoom buttons. The page's heading is visually hidden.
-The count of countries, the data date and "Copy a link to this view" sit under the map.
+and one row with the region tabs and zoom buttons. The page's heading is visually hidden. The count of countries, the
+data date and "Copy a link to this view" sit under the map.
+
+- Under the presets, "Shuffle the weights" sets the eight dials at random (`randomWeights` in `src/data/presets.ts`:
+  0 to 100 in the dials' steps of 5, never all zero and never a preset) and says "Random weights, not a
+  recommendation. See how far the order moves.", the last words a link to the table; the note goes once the dials
+  change again. Nothing moves but the dials, and the address holds the weights as for any other.
+- The rankings' heading, its count and its two controls have the live strip beside them from 56rem and under them on
+  a phone (the kit's `wts-ask-live` and `wts-live`; `src/components/LiveStrip.tsx`): "Latest changes to the figures",
+  the newest two from `src/data/changes.ts` with their dates, and a link to the corrections log. It is in the static
+  HTML, so it shows without JavaScript, and nothing in it moves. `test/changes.test.ts` fails if what an entry says
+  of the figures stops being true.
+- "Filter by name" (`src/lib/filter.ts`) finds a place by part of its name or its exact code, and a few names
+  people type that its own name doesn't contain, each as a whole: "UK", "Britain" and "Great Britain" find the
+  United Kingdom (not Ukraine), "Holland" the Netherlands, "US" the United States, and England, Scotland, Wales and
+  Northern Ireland the United Kingdom with a note that it is ranked as a whole. "Lumaya" says it is fictional and
+  links to the game. When nothing matches, a line under the controls says what happened and what to try.
 
 - The header band holds the mark, the name and endorsement, and the menu (Rankings, Compare, Behind the rankings,
   About), as on the family's other sites, with no search. On a tablet or a computer the menu is at the far end of
@@ -167,7 +187,8 @@ focus returns to where it was.
   view for the UK ([DECISIONS.md](DECISIONS.md#16-boundaries-on-the-map)); `scripts/build_map.mjs` builds the file
   ([DATA.md](DATA.md#the-map)) and `test/map.test.ts` checks a town in each. The caption under the map says the
   boundaries imply no view on the status of any territory or border, and links to the methodology's account of
-  them.
+  them. The figures count Crimea with Russia, de facto, although the map draws it as part of Ukraine
+  ([decision 34](DECISIONS.md#34-east-jerusalem-micronesia-the-weather-scores-crimea-and-the-sources-terms-the-owner-6-december-2026)).
 - Scale: one hue, heather, by lightness (`src/lib/colour.ts`). In light mode low scores are pale and high scores
   dark; in dark mode the scale flips. Order reads from lightness alone, so it holds for any colour vision. The seven
   sample steps were checked for even lightness steps and contrast with the surface in both modes. The world scale

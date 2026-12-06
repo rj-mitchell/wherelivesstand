@@ -5,6 +5,8 @@ import type { ComputedCountry, MacroCategory, MacroCategoryConfig } from '../typ
 import { REGIONS, isCountryInRegion, type RegionId } from '../data/regions';
 import { Link } from '../lib/nav';
 import { Icon } from './Icon';
+import { aliasFor, fold, matcher, nationNote } from '../lib/filter';
+import { MIN_INDICATORS } from '../lib/scoring';
 
 const SHORT: Record<MacroCategory, string> = {
   safety: 'Safety',
@@ -28,11 +30,13 @@ interface Props {
   selectedIso: string | null;
   /** The weights are the balanced ones, every dimension at 50%. */
   balanced: boolean;
+  /** Set beside the heading and the controls from 56rem, under them on a phone: the live strip (App.tsx). */
+  aside?: React.ReactNode;
 }
 
-const fold = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/’/g, "'").toLowerCase();
+const LUMAYA = 'https://wheretheystand.uk/understudy-lumaya/';
 
-export const RankingsTable: React.FC<Props> = ({ list, categories, region, onRegion, hrefFor, selectedIso, balanced }) => {
+export const RankingsTable: React.FC<Props> = ({ list, categories, region, onRegion, hrefFor, selectedIso, balanced, aside }) => {
   const [sort, setSort] = useState<{ key: SortKey; desc: boolean }>({ key: 'rank', desc: false });
   const [filter, setFilter] = useState('');
 
@@ -43,8 +47,10 @@ export const RankingsTable: React.FC<Props> = ({ list, categories, region, onReg
 
   // The filter finds a place by name or code among the ranked and the unranked alike: with the map, it is how a
   // place too small to pick out on the map, such as Macao, is found (docs/DECISIONS.md, 21)
-  const q = fold(filter.trim());
-  const matches = (c: ComputedCountry) => !q || fold(c.name).includes(q) || c.iso3.toLowerCase() === q;
+  // A few other names are found too (src/lib/filter.ts): "UK" finds the United Kingdom, not Ukraine
+  const q = fold(filter);
+  const alias = aliasFor(filter);
+  const matches = matcher(filter);
   const unrankedShown = unranked.filter(matches);
 
   const rows = useMemo(() => {
@@ -88,9 +94,29 @@ export const RankingsTable: React.FC<Props> = ({ list, categories, region, onReg
 
   const regionName = REGIONS.find(r => r.id === region)?.name ?? 'World';
 
+  // What the filter found, said in words and read out as it changes: a note on the name typed, or why nothing shows
+  let status: React.ReactNode = alias?.nation ? (
+    nationNote(alias.nation)
+  ) : alias?.fictional ? (
+    <>
+      Lumaya is fictional, so it isn’t ranked. You can run it, though: <a href={LUMAYA}>Understudy: Lumaya</a>
+    </>
+  ) : null;
+  if (!status && q && rows.length === 0) {
+    const where = region !== 'global' ? ` in ${regionName}` : '';
+    const elsewhere = region !== 'global' ? ' Or choose World under Region.' : '';
+    status =
+      unrankedShown.length === 1
+        ? `${unrankedShown[0].name} isn’t ranked${where}: it’s under “Not ranked”, below.`
+        : unrankedShown.length > 1
+          ? `No ranked country${where} matches “${filter.trim()}”, but some places under “Not ranked”, below, do.`
+          : `We can’t find a ranked country called “${filter.trim()}”${where}. Try part of the name, or its three-letter code, such as NZL.${elsewhere}`;
+  }
+
   return (
     <section id="rankings" aria-labelledby="rankings-title" tabIndex={-1} className="scroll-mt-4 outline-hidden">
-      <div className="flex flex-wrap items-end justify-between gap-3">
+      {/* The heading and the controls, with the live strip beside them from 56rem (the family kit's wts-ask-live) */}
+      <div className="wts-ask-live">
         <div>
           <h2 id="rankings-title" className="text-2xl">
             The rankings{region !== 'global' ? `: ${regionName}` : ''}
@@ -100,28 +126,40 @@ export const RankingsTable: React.FC<Props> = ({ list, categories, region, onReg
             {region !== 'global' ? ` in ${regionName}` : ''}, under {balanced ? 'the balanced weights' : 'your weights'}. Dimension scores are
             out of 100. Sort by any column.
           </p>
-        </div>
-        {/* On a phone the two controls share the row equally */}
-        <div className="flex flex-wrap gap-2 items-end no-print max-sm:w-full max-sm:[&>div]:flex-1 max-sm:[&>div]:min-w-[9rem]">
-          <div>
-            <label htmlFor="table-region" className="wts-label text-sm">
-              Region
-            </label>
-            <select id="table-region" value={region} onChange={e => onRegion(e.target.value as RegionId)} className="wts-field sm:w-44">
-              {REGIONS.map(r => (
-                <option key={r.id} value={r.id}>
-                  {r.name}
-                </option>
-              ))}
-            </select>
+          {/* On a phone the two controls share the row, the filter wider, so its example shows whole */}
+          <div className="mt-3 flex flex-wrap gap-2 items-end no-print max-sm:[&>div]:flex-[1_1_8rem] max-sm:[&>div:last-child]:flex-[1.5_1_11rem]">
+            <div>
+              <label htmlFor="table-region" className="wts-label text-sm">
+                Region
+              </label>
+              <select id="table-region" value={region} onChange={e => onRegion(e.target.value as RegionId)} className="wts-field sm:w-44">
+                {REGIONS.map(r => (
+                  <option key={r.id} value={r.id}>
+                    {r.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label htmlFor="table-filter" className="wts-label text-sm">
+                Filter by name
+              </label>
+              <input
+                id="table-filter"
+                type="search"
+                value={filter}
+                onChange={e => setFilter(e.target.value)}
+                placeholder="For example, Norway"
+                className="wts-field sm:w-56"
+                autoComplete="off"
+              />
+            </div>
           </div>
-          <div>
-            <label htmlFor="table-filter" className="wts-label text-sm">
-              Filter by name
-            </label>
-            <input id="table-filter" type="search" value={filter} onChange={e => setFilter(e.target.value)} className="wts-field sm:w-52" autoComplete="off" />
-          </div>
+          <p role="status" className="mt-3 max-w-(--wts-reading) text-[0.9375rem]">
+            {status}
+          </p>
         </div>
+        {aside}
       </div>
 
       {/* On a phone the table scrolls sideways, fading at the end with more columns off screen; the rank and the
@@ -174,13 +212,6 @@ export const RankingsTable: React.FC<Props> = ({ list, categories, region, onReg
                 ))}
               </tr>
             ))}
-            {rows.length === 0 && (
-              <tr>
-                <td colSpan={3 + categories.length} className="px-2! py-6! text-center! text-muted">
-                  No ranked country matches “{filter}”.{unrankedShown.length > 0 ? ' See “Not ranked” below.' : ''}
-                </td>
-              </tr>
-            )}
           </tbody>
         </table>
       </div>
@@ -189,7 +220,7 @@ export const RankingsTable: React.FC<Props> = ({ list, categories, region, onReg
         <div className="mt-6">
           <h3 className="text-lg">Not ranked{region !== 'global' ? ` in ${regionName}` : ''}</h3>
           <p className="text-sm text-muted mt-1">
-            A country needs at least 20 of the indicators to be ranked. Territories of another country are not listed.
+            A country needs at least {MIN_INDICATORS} of the indicators to be ranked. Territories of another country are not listed.
           </p>
           <ul className="mt-2 grid sm:grid-cols-2 gap-x-8 gap-y-1 text-sm">
             {unrankedShown.map(c => (

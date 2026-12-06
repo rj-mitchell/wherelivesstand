@@ -22,14 +22,17 @@ over the map. Other forms are accepted and rewritten to it:
 | `/country/CYN`, Northern Cyprus | `/country/CYP` (301): counted with Cyprus since 18 November 2026 ([DECISIONS.md](DECISIONS.md#16-boundaries-on-the-map)) |
 | `/country/GBR/`, `/about/`, any address with a trailing slash | The same without it (301, from the server) |
 | `/country/ZZZ`, a code the data does not have | "Page not found", status 404 |
+| `/press`, `/press/`, `/press.html` | `/use-it` (301, from the server; family kit 2.8.0) |
+| `/terms` and `/accessibility`, in the same three forms | `/small-print#terms` and `/small-print#accessibility` (301, from the server) |
 
 ## Links to sister sites
 
 A place's page links to its page on Where Countries Stand, `https://wherecountriesstand.com/countries/<code in lower
-case>.html`, when it has one there: the UN's Member States, the State of Palestine, the Holy See and Kosovo
+case>` (for example `/countries/ita`), when it has one there: the UN's Member States, the State of Palestine, the Holy See and Kosovo
 (`src/data/unPages.ts`; decision 20). Places with no page there (Hong Kong, Macao, Taiwan, Western Sahara, the Cook
 Islands, Niue) carry no link. Before 22 November 2026, when that site had no country pages, the link was a
-sources-only search for the country's name.
+sources-only search for the country's name, and until 5 December 2026 its address ended in `.html` (that site's
+decision 46 dropped it; the old form still works there, with a 301).
 
 ## Pages
 
@@ -39,7 +42,9 @@ sources-only search for the country's name.
 | `/country/NOR` | The same, with Norway's dossier open |
 | `/compare?a=ESP&b=NOR` | The same, with Spain and Norway compared (`a` and `b` are ISO3 codes) |
 | `/behind-the-rankings` | The limits of the indices (sections `#traps`, `#odd-results`, `#every-index`, `#your-weights`) |
-| `/about`, `/method`, `/privacy`, `/terms`, `/accessibility`, `/corrections`, `/press` | The standard pages |
+| `/about`, `/method`, `/privacy`, `/corrections` | The standard pages |
+| `/use-it` | Use it: quoting and citing the site, the site in brief, the logo files (Press until 5 December 2026) |
+| `/small-print` | The small print: the terms (`#terms`, with `#reuse`) and the accessibility statement (`#accessibility`) |
 | anything else | "Page not found", status 404 |
 
 ## Weights and region
@@ -49,7 +54,7 @@ when it has its default value, so a plain link shows the balanced weights and th
 
 | Parameter | Meaning | Example |
 |---|---|---|
-| `preset` | A preset's weights: `physical`, `institutional`, `remote-worker`, `young-family`, `rights` | `?preset=young-family` |
+| `preset` | A preset's weights: `physical` (Fresh air and good weather), `institutional` (Rule of law), `remote-worker`, `young-family`, `rights` (Rights and liberties). The ids are older than some of the names and stay, so old links work | `?preset=young-family` |
 | `w` | The eight dimension weights, 0 to 100, separated by hyphens, in the order of the dials: safety, governance, rights, economy, health, infrastructure, climate, environment. Used when no preset matches | `?w=50-50-50-50-50-50-100-50` |
 | `fine` | Per-indicator weights are on. Lists the indicators whose weight is not 50, as `id:weight`, separated by commas (ids from `src/data/indicators.json`) | `?fine=who_pm25:80,yale_epi:0` |
 | `region` | Zoom the map and rank within a region: `europe`, `middle-east`, `north-america`, `south-america`, `asia`, `africa`, `oceania` | `?region=europe` |
@@ -76,8 +81,8 @@ the balanced weights and the whole world, which the app replaces once it has loa
 so `/country/FRA?preset=young-family` first shows France's figures under the balanced weights, saying so, and then
 the Young family figures. In the same way `/compare?a=ESP&b=NOR` first shows the comparison a bare `/compare` opens.
 
-`_redirects` sends lower-case codes, territories, Northern Cyprus and addresses with a trailing slash on as in the
-table above. Without its trailing-slash lines the server would answer `/about/` itself, with a 307.
+`_redirects` sends lower-case codes, territories, Northern Cyprus, addresses with a trailing slash and the pages
+that moved on as in the table above. Without its trailing-slash lines the server would answer `/about/` itself, with a 307.
 
 The sitemap dates each country's page, the map and the comparison by the data (`DATA_UPDATED` in
 `src/config.ts`), and each text page by the last commit to the files that hold its text, or not at all where the

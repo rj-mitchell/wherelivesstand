@@ -75,6 +75,8 @@ test('fine-tuning keeps only changed indicators, sorted, and drops unknown ones'
   assert.equal(back.fine, true);
   assert.deepEqual(back.sub, { who_pm25: 80, yale_epi: 0 });
   assert.deepEqual(parse('/?fine=nonsense:10,who_pm25:20').sub, { who_pm25: 20 });
+  // A link from before the weather became three indicators (decision 33) keeps its other weights
+  assert.deepEqual(parse('/?fine=climate_comfort:0,who_pm25:20').sub, { who_pm25: 20 });
   assert.equal(parse('/?fine=').fine, true);
   // URL-encoded separators, as some apps rewrite them, read the same
   assert.deepEqual(parse('/?fine=who_pm25%3A80%2Cyale_epi%3A0').sub, { who_pm25: 80, yale_epi: 0 });
@@ -100,10 +102,18 @@ test('the comparison', () => {
 });
 
 test('pages, and everything else is not found', () => {
-  for (const p of ['behind-the-rankings', 'about', 'method', 'privacy', 'terms', 'accessibility', 'corrections', 'press']) {
+  for (const p of ['behind-the-rankings', 'about', 'method', 'privacy', 'use-it', 'small-print', 'corrections']) {
     assert.equal(parse(`/${p}`).view, p);
+    assert.equal(parse(`/${p}`).canonical, null, p);
     assert.equal(buildUrl({ ...defaultUrlState(), view: p as never }), `/${p}`);
   }
+  // The pages that moved with family kit 2.8.0: the server sends them on (dist/_redirects), and the app reads them
+  // as their new page and rewrites the address
+  for (const [old, page] of [['press', 'use-it'], ['terms', 'small-print'], ['accessibility', 'small-print']]) {
+    assert.equal(parse(`/${old}`).view, page, old);
+    assert.equal(parse(`/${old}`).canonical, `/${page}`, old);
+  }
+  assert.equal(parse('/constructor').view, 'not-found');
   for (const p of ['/robots.txt.bak', '/country', '/country/NOR/extra', '/wp-admin', '/About']) {
     assert.equal(parse(p).view, 'not-found', p);
   }

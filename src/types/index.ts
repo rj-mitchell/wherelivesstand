@@ -61,6 +61,8 @@ export interface CountryData {
   indicators: Record<string, IndicatorScore>;
   rawFacts: {
     note?: string;
+    /** Why some of a place's figures are left out (docs/DECISIONS.md, decision 30). */
+    dataNote?: string;
     keyFacts?: { label: string; value: string }[];
   };
 
