@@ -26,7 +26,7 @@ const jsonLd = (html: string) => [...html.matchAll(/<script type="application\/l
 
 const balanced = rank();
 const withPages = Object.values(countries).filter(c => !c.isDependency);
-const TEXT_PAGES = ['about', 'method', 'privacy', 'small-print', 'corrections', 'use-it', 'behind-the-rankings'];
+const TEXT_PAGES = ['about', 'method', 'privacy', 'small-print', 'corrections', 'use-it', 'behind-the-rankings', 'status', 'data'];
 
 test('every country page has its name as its one h1, and the score and rank the app gives it', () => {
   assert.ok(withPages.length > 190);
@@ -111,7 +111,7 @@ test('on the home page the weights come before the table, so a phone meets the p
 test('the text pages and the comparison carry their own text', () => {
   assert.deepEqual(h1s(read('about.html')), ['About']);
   // A page reached from the footer has the link's word as its title and heading (the family glossary, "Page names")
-  for (const [page, name] of [['about', 'About'], ['method', 'Methodology'], ['use-it', 'Use it'], ['corrections', 'Corrections'], ['privacy', 'Privacy'], ['small-print', 'The small print']]) {
+  for (const [page, name] of [['about', 'About'], ['method', 'Methodology'], ['use-it', 'Use it'], ['corrections', 'Corrections'], ['privacy', 'Privacy'], ['small-print', 'The small print'], ['status', 'Status'], ['data', 'Data and API']]) {
     assert.deepEqual(h1s(read(`${page}.html`)), [name], page);
     assert.match(read(`${page}.html`), new RegExp(`<title>${name} \\| Where Lives Stand</title>`), page);
   }
@@ -160,7 +160,8 @@ test('the figures the browser loads are the dataset without its raw values', () 
 test('the sitemap dates the country pages by the data, and no page by the build', () => {
   const sitemap = read('sitemap.xml');
   const entries = [...sitemap.matchAll(/<url><loc>([^<]+)<\/loc>(?:<lastmod>([^<]+)<\/lastmod>)?<\/url>/g)].map(m => [m[1], m[2]]);
-  assert.equal(entries.length, withPages.length + 9);
+  assert.equal(entries.length, withPages.length + 11);
+  for (const page of ['status', 'data']) assert.ok(sitemap.includes(`<loc>${ORIGIN}/${page}</loc>`), page);
   for (const old of ['press', 'terms', 'accessibility']) assert.ok(!sitemap.includes(`${ORIGIN}/${old}<`), old);
   for (const [loc, date] of entries) {
     if (loc.includes('/country/') || loc === `${ORIGIN}/` || loc === `${ORIGIN}/compare`) assert.equal(date, DATA_UPDATED, loc);
@@ -186,6 +187,12 @@ test('the pages that moved with family kit 2.8.0 are sent on permanently, in eve
     assert.ok(lines.has(`/accessibility${end} /small-print#accessibility 301`), `accessibility${end}`);
   }
   for (const old of ['press', 'terms', 'accessibility']) assert.ok(!existsSync(new URL(`${old}.html`, dist)), old);
+  // the sister sites' names for pages that have another name here (the audit of December 2026, WLI-07 and question 8)
+  for (const end of ['', '/', '.html']) {
+    assert.ok(lines.has(`/methodology${end} /method 301`), `methodology${end}`);
+    assert.ok(lines.has(`/named${end} /corrections#named 301`), `named${end}`);
+    assert.ok(lines.has(`/developers${end} /data 301`), `developers${end}`);
+  }
   const small = read('small-print.html');
   for (const id of ['terms', 'reuse', 'accessibility']) assert.match(small, new RegExp(`<h[23] id="${id}">`), id);
 });
@@ -445,4 +452,63 @@ test('the built site carries the family’s security headers, security.txt and t
   // no server takes a form here, so the Corrections page says how to complain about how information is handled
   const corrections = text(read('corrections.html'));
   assert.ok(corrections.includes('For a complaint about how we handle your information, write to the same address and say that it is a complaint. We acknowledge every complaint within 30 days, keep you told of progress and tell you the outcome.'));
+});
+
+test('the Data and API page links the figures as files, which hold what the pages show (decision 38)', () => {
+  const page = read('data.html');
+  for (const file of ['countries.json', 'rankings.csv', 'figures.csv', 'indicators.csv']) {
+    assert.ok(page.includes(`href="/data/${file}"`), file);
+    assert.ok(existsSync(new URL(`data/${file}`, dist)), file);
+  }
+  for (const words of ['CC BY-NC-SA 4.0', 'CC BY 4.0', 'publisher’s terms']) assert.ok(text(page).includes(words), words);
+  assert.ok(page.includes('href="/method#sources"'));
+  // linked from About and Use it, and not from the footer
+  for (const from of ['about', 'use-it']) assert.ok(read(`${from}.html`).includes('href="/data"'), from);
+  assert.ok(!read('index.html').includes('href="/data"'));
+  assert.match(read('_headers'), /^\/data\/\*\n {2}Access-Control-Allow-Origin: \*$/m);
+
+  const json = JSON.parse(read('data/countries.json'));
+  assert.equal(json.dataUpdated, DATA_UPDATED);
+  assert.equal(json.indicators.length, indicators.length);
+  assert.equal(json.countries.length, withPages.length);
+  const rows = read('data/rankings.csv').trim().split('\r\n');
+  assert.equal(rows.length, withPages.length + 1);
+  // the ranked first, in the order and with the scores the pages show under the balanced weights
+  for (const c of balanced.list.filter(c => c.rank != null)) {
+    const entry = json.countries[c.rank! - 1];
+    assert.equal(entry.iso3, c.iso3);
+    assert.equal(entry.score, c.compositeScore);
+    assert.ok(rows[c.rank!].startsWith(`${c.rank},${c.iso3},`), c.iso3);
+    // each figure as published, with the score and rank the country's page shows
+    for (const ind of indicators) {
+      const v = countries[c.iso3].indicators[ind.id];
+      if (!v) assert.equal(entry.figures[ind.id], null);
+      else assert.deepEqual([entry.figures[ind.id].value, entry.figures[ind.id].score, entry.figures[ind.id].formatted], [v.raw, v.score, v.formatted], `${c.iso3} ${ind.id}`);
+    }
+  }
+  const lower = json.indicators.filter((i: { lowerIsBetter: boolean }) => i.lowerIsBetter).map((i: { id: string }) => i.id);
+  assert.deepEqual(lower, indicators.filter(i => i.inverted).map(i => i.id));
+  const figures = read('data/figures.csv').trim().split('\r\n');
+  assert.equal(figures[0], 'iso3,country,indicator,value,year,score,rank,of');
+  const gbr = countries.GBR.indicators.unodc_homicide;
+  const year = gbr.formatted.match(/\((\d{4})\)$/)![1];
+  assert.ok(figures.includes(`GBR,United Kingdom,unodc_homicide,${gbr.raw},${year},${gbr.score},${gbr.rank},${gbr.total}`));
+});
+
+test('a country page says which of its figures are better lower (decision 38)', () => {
+  const page = text(read('country/GBR.html'));
+  const lower = indicators.filter(i => i.inverted && countries.GBR.indicators[i.id]);
+  assert.ok(lower.length > 5);
+  for (const i of lower) assert.ok(page.includes(`${countries.GBR.indicators[i.id].formatted}lower is better`), i.id);
+  assert.equal(page.split('lower is better').length - 1, lower.length + 1); // and once in the note under the table
+});
+
+test('Status says when the figures and the site were last rebuilt, and links the sister sites’ status pages', () => {
+  const page = read('status.html');
+  assert.ok(text(page).includes(`Last rebuilt from the publishers’ files on ${formatDate(DATA_UPDATED)}.`));
+  assert.match(text(page), /This copy was built on \d{1,2} [A-Z][a-z]+ \d{4}/);
+  for (const url of ['https://wherempsstand.com/status', 'https://wherecouncilsstand.com/status', 'https://wherelandlordsstand.com/status/', 'https://wherecountriesstand.com/status']) {
+    assert.ok(page.includes(`href="${url}"`), url);
+  }
+  assert.ok(read('small-print.html').includes('href="/status"'));
 });

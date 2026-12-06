@@ -1,5 +1,5 @@
 // The standard pages every Where They Stand site carries: About, Methodology, Privacy, The small print (the terms and
-// the accessibility statement, kit 2.8.0), Corrections, Use it, and not found.
+// the accessibility statement, kit 2.8.0), Corrections, Use it, Status, Data and API, and not found.
 import React from 'react';
 import { Page } from './Page';
 import { Link } from '../lib/nav';
@@ -10,6 +10,8 @@ import { CORRECTIONS } from '../data/changes';
 import sourcesMd from '../../SOURCES.md?raw';
 import { blocks, type PrivacyBlockName } from 'virtual:privacy';
 import {
+  BUILT,
+  DATA_FILES,
   FEEDBACK_EMAIL,
   feedbackMailto,
   INDEPENDENCE_LINE,
@@ -29,10 +31,10 @@ const DONATE_URL = 'https://wheretheystand.uk/donate';
 const CHARITY_URL = 'https://wheretheystand.uk/about#charity';
 const MONEY_URL = 'https://wheretheystand.uk/about#money';
 const SISTERS = [
-  { name: 'Where MPs Stand', url: 'https://wherempsstand.com' },
-  { name: 'Where Councils Stand', url: 'https://wherecouncilsstand.com' },
-  { name: 'Where Landlords Stand', url: 'https://wherelandlordsstand.com' },
-  { name: 'Where Countries Stand', url: 'https://wherecountriesstand.com' },
+  { name: 'Where MPs Stand', url: 'https://wherempsstand.com', status: 'https://wherempsstand.com/status' },
+  { name: 'Where Councils Stand', url: 'https://wherecouncilsstand.com', status: 'https://wherecouncilsstand.com/status' },
+  { name: 'Where Landlords Stand', url: 'https://wherelandlordsstand.com', status: 'https://wherelandlordsstand.com/status/' },
+  { name: 'Where Countries Stand', url: 'https://wherecountriesstand.com', status: 'https://wherecountriesstand.com/status' },
 ];
 const LUMAYA_URL = 'https://wheretheystand.uk/understudy-lumaya/';
 
@@ -48,7 +50,7 @@ const RUNS_THE_SITES_SHORT =
 // request. Where They Stand keeps no record of visits itself.
 const LEGAL_BASIS =
   'We rely on legitimate interests: running a free public website, replying to the people who write to us, including their reports of problems and corrections, and, through Cloudflare, delivering the site and keeping it secure.';
-const TERMS_UPDATED = '2026-12-05';
+const TERMS_UPDATED = '2026-12-06';
 // The day the automated accessibility check (scripts/a11y.mjs) was last run on every page it covers, by hand, for the
 // small print's testing record
 const A11Y_AUTOMATED = '2026-12-05';
@@ -101,7 +103,8 @@ export const About: React.FC<{ rankedCount: number; indicatorCount: number }> = 
     <p>
       The code is open source, under AGPL-3.0, <a href={REPO_URL}>on GitHub</a>, with a copy of every publisher’s file
       and the scripts that turn them into the figures you see, so anyone can rebuild the data and check our
-      arithmetic. Every source, with a link to its publisher, is listed in the <Link href="/method#sources">methodology</Link>. The site’s own text is under CC BY
+      arithmetic. Every source, with a link to its publisher, is listed in the <Link href="/method#sources">methodology</Link>, and
+      every figure is yours to download as JSON or CSV from <Link href="/data">Data and API</Link>. The site’s own text is under CC BY
       4.0; each figure stays under its publisher’s terms. <Link href="/use-it">Use it</Link> says how to quote and cite
       the site, and <Link href="/small-print">the small print</Link> has the rest.
     </p>
@@ -279,8 +282,9 @@ export const SmallPrint: React.FC = () => (
       <li><a href="#accessibility">Accessibility</a></li>
     </ul>
     <p>
-      How we handle information about you is in the <Link href="/privacy">privacy notice</Link>, and what we’ve put
-      right is on <Link href="/corrections">Corrections</Link>.
+      How we handle information about you is in the <Link href="/privacy">privacy notice</Link>, what we’ve put right
+      is on <Link href="/corrections">Corrections</Link>, and when the site and its figures were last rebuilt is on{' '}
+      <Link href="/status">Status</Link>.
     </p>
 
     <h2 id="terms">Terms</h2>
@@ -322,7 +326,8 @@ export const SmallPrint: React.FC = () => (
     </p>
     <h3>Fair use</h3>
     <p>
-      Please don’t send automated requests in bulk: every figure is in the <a href={REPO_URL}>repository</a>. Please
+      Please don’t send automated requests in bulk: every figure is in the files on{' '}
+      <Link href="/data">Data and API</Link>, and in the <a href={REPO_URL}>repository</a>. Please
       don’t try to break, overload or gain unauthorised access to the site, or present its figures as saying something
       they don’t. Access may be limited or blocked to protect the site.
     </p>
@@ -467,7 +472,9 @@ export const UseIt: React.FC<{ rankedCount: number; indicatorCount: number }> = 
     </p>
     <p>
       The site’s own text is under CC BY 4.0. The figures stay under their publishers’ terms, so when you reuse a
-      figure, credit its publisher too (<Link href="/small-print#reuse">the small print</Link> has the details).
+      figure, credit its publisher too (<Link href="/small-print#reuse">the small print</Link> has the details). To
+      work with the figures themselves, download them as a spreadsheet or JSON from <Link href="/data">Data and
+      API</Link>.
     </p>
     <h2>Citing the site</h2>
     <p>
@@ -558,6 +565,117 @@ export const UseIt: React.FC<{ rankedCount: number; indicatorCount: number }> = 
         alt="The Where Lives Stand sharing image: the mark, the name and A Where They Stand project"
         className="border border-rule"
       />
+    </p>
+  </Page>
+);
+
+// Status (the family glossary, "Page names"): the site has no service to watch, so it says when the figures and the
+// site were last rebuilt, and links to the sister sites' own status pages (the audit of December 2026; decision 38)
+export const Status: React.FC = () => (
+  <Page title="Status">
+    <p className="wts-lede">
+      Where Lives Stand is a set of pages and files that Cloudflare serves just as they were built, so if you can read
+      this, it’s working. Here’s how fresh it is.
+    </p>
+    <h2>The figures</h2>
+    <p>
+      Last rebuilt from the publishers’ files on {formatDate(DATA_UPDATED)}. Each figure carries its own year, which is
+      the publisher’s: most publish once a year and some less often, so a figure is often a year or more older than
+      the rebuild. The <Link href="/method#sources">methodology</Link> lists the years each indicator covers, and{' '}
+      <Link href="/corrections#log">Corrections</Link> lists what we’ve put right.
+    </p>
+    {BUILT && (
+      <>
+        <h2>The site</h2>
+        <p>
+          This copy was built on {formatDate(BUILT.date)}
+          {BUILT.commit ? (
+            <>
+              , from <a href={`${REPO_URL}/commit/${BUILT.commit}`}>version {BUILT.commit.slice(0, 7)}</a> of the code
+            </>
+          ) : null}
+          . Every change to the code or the figures is published by building the whole site again.
+        </p>
+      </>
+    )}
+    <h2>The sister sites</h2>
+    <p>Each has a status page of its own, which says whether it’s working and how up to date its record is:</p>
+    <ul>
+      {SISTERS.map(p => (
+        <li key={p.status}>
+          <a href={p.status}>{p.name}</a>
+        </li>
+      ))}
+    </ul>
+    <p>
+      Something not working? <Link href="/corrections#report">Please tell us</Link>.
+    </p>
+  </Page>
+);
+
+// Data and API (the owner, 6 December 2026, question 8 of the audit plan): the figures as files the build writes
+// (scripts/postbuild.mjs, into dist/data/), with their licences. Linked from About and Use it, not the footer.
+export const Data: React.FC<{ rankedCount: number; indicatorCount: number }> = ({ rankedCount, indicatorCount }) => (
+  <Page title="Data and API">
+    <p className="wts-lede">
+      Every figure on the site, as files you can download: JSON for programs and CSV for spreadsheets. The build that
+      makes the pages writes them too, so they always match what you see.
+    </p>
+    <h2 id="files">The files</h2>
+    <ul>
+      <li>
+        <a href={DATA_FILES.json}>countries.json</a>: everything in one file. Each country’s overall score and rank, its
+        eight dimension scores, and the figure, year, score and world rank of each of the {indicatorCount} indicators;
+        and each indicator’s name, dimension, publisher, source, unit and whether lower is better.
+      </li>
+      <li>
+        <a href={DATA_FILES.rankings}>rankings.csv</a>: one row per country, the {rankedCount} ranked first and then the
+        rest, with its rank, overall score and eight dimension scores.
+      </li>
+      <li>
+        <a href={DATA_FILES.figures}>figures.csv</a>: one row for each country and indicator, with the figure as its
+        publisher gives it, its year, its score out of 100 and its world rank.
+      </li>
+      <li>
+        <a href={DATA_FILES.indicators}>indicators.csv</a>: one row per indicator, with its name, dimension, publisher,
+        source, unit, whether lower is better and how many countries it covers.
+      </li>
+    </ul>
+    <p>
+      The scores and ranks are under the balanced weights, every dimension at 50%, as a plain link to the site shows
+      them; the <Link href="/method">methodology</Link> has the arithmetic, if you’d like to weight them your own way.
+      The files are UTF-8, and they change only when the figures are rebuilt, last on {formatDate(DATA_UPDATED)}.
+    </p>
+    <h2 id="api">The API</h2>
+    <p>
+      The files are the API: they sit at fixed addresses, and any program or web page can fetch them. For example:{' '}
+      <code>curl -O {SITE_URL}{DATA_FILES.rankings}</code>
+    </p>
+    <p>
+      Please be gentle. Once a day is plenty, since the files change only when the figures do.
+    </p>
+    <h2 id="licences">Licences</h2>
+    <p>
+      Each figure is under its publisher’s terms. The <Link href="/method#sources">methodology’s list of sources</Link>{' '}
+      names the publisher of every indicator and links to its source, with the credits and licences for the figures we
+      work out ourselves. The scores and ranks are our arithmetic on the publishers’ figures, so check their terms
+      before reusing those too.
+    </p>
+    <p>
+      The broadband speeds are our analysis of Ookla’s Speedtest data, which Ookla publishes under the{' '}
+      <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0 licence</a>, so they are under it
+      too: reuse them only for non-commercial purposes, credit Ookla as the methodology does, and share them on the same
+      terms.
+    </p>
+    <p>
+      The site’s own text, the indicators’ descriptions in the files among it, is under{' '}
+      <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Credit Where Lives Stand and link to{' '}
+      {SITE_URL.replace('https://', '')}; <Link href="/use-it">Use it</Link> says how to cite the site.
+    </p>
+    <h2 id="rebuild">Rebuilding the figures</h2>
+    <p>
+      The code that writes these files, and the scripts that turn the publishers’ files into the figures, are{' '}
+      <a href={REPO_URL}>open source on GitHub</a>, so you can rebuild the lot and check our arithmetic.
     </p>
   </Page>
 );

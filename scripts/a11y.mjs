@@ -42,6 +42,9 @@ const PAGES = [
   { name: 'use-it', path: '/use-it', ready: '#page-title' },
   { name: 'small-print', path: '/small-print', ready: '#page-title' },
   { name: 'corrections', path: '/corrections', ready: '#page-title' },
+  { name: 'method', path: '/method', ready: '#page-title' },
+  { name: 'status', path: '/status', ready: '#page-title' },
+  { name: 'data', path: '/data', ready: '#page-title' },
 ];
 const SIZES = [
   { name: '1280', viewport: { width: 1280, height: 900 } },
