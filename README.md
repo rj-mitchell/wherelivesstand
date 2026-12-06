@@ -58,7 +58,8 @@ publishers' files ──► scripts/build_dataset.py ──► src/data/*.json, 
 - Cloudflare Workers serves `dist/` as static assets (`wrangler.jsonc`); a push to `main` deploys it
   ([docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)). There's no server code, no cookies and no analytics.
 - The header, footer, typefaces and icons come from the Where They Stand family kit, copied into
-  `public/family/` and never edited here ([docs/DESIGN.md](docs/DESIGN.md)).
+  `public/family/` and never edited here ([docs/DESIGN.md](docs/DESIGN.md)). So do the parts of the privacy notice
+  that every family site shares, copied into `src/family-privacy/`, which is not served.
 
 The map is from Natural Earth (public domain), via the world-atlas package (ISC licence), with Crimea, Western
 Sahara and the Golan Heights drawn as in Natural Earth's point of view for the UK
@@ -87,7 +88,7 @@ The same checks CI runs:
 npm run typecheck     # TypeScript
 npm test              # scoring, addresses, presets, the filter, the map geometry, and every figure Behind the rankings quotes
 python3 -m unittest discover -s test -p '*_test.py'   # the climate scoring (needs NumPy)
-npm run check:family  # the family kit's copy in public/family/ is present and unedited
+npm run check:family  # the family kit's copies in public/family/ and src/family-privacy/ are present and unedited
 npm run build
 npm run test:build    # each page's static HTML and figures, the sitemap, the redirects and the structured data
 npm run check:a11y    # axe-core (WCAG 2.2 AA) and smoke checks of dist/ in Chromium, 1280 and 390 px, light and dark

@@ -13,7 +13,9 @@ version the job gives (`version:`) and this site. Its `check` job runs `npm ci`,
 `npm run test:build` (`test/build/`) checks `dist/`: that each country's page carries its name as its one h1 and
 the score, rank, standouts, neighbours and indicator values the app works out for the balanced weights; that the home
 page links to every country; that no page has an inline style, which the content security policy would block; that
-every page's header has the family's menu and its footer the family's links and the maker's credit; and the preloads, the sitemap's
+every page's header has the family's menu and its footer the family's links and the maker's credit; that the privacy
+notice holds each of the family kit's blocks once, and that no file of the build comes from the kit's privacy
+folder or says what only the kit's blocks for the measurement draft say; and the preloads, the sitemap's
 dates, the redirects and the structured data.
 
 `npm run check:a11y` (`scripts/a11y.mjs`) serves `dist/` as the Worker does, with its 404 page and the headers in
@@ -24,14 +26,17 @@ or critical finding, and on any console error, content security policy violation
 `--shots <dir>` also saves a screenshot of each page.
 
 `npm run check:measure` (`scripts/measure-ci.mjs`) builds a copy of the source with the measurement switch on, in a
-temporary folder, and runs the family's browser test on it: the consent banner asks before anything goes to Google.
+temporary folder, checks that its privacy notice is the measurement version with each of the family kit's six blocks
+once, and runs the family's browser test on it: the consent banner asks before anything goes to Google.
 CI runs it as a job of its own, "measurement". The "secrets" job scans the repository and its history for secrets,
 and the tests for real email addresses.
 
 `npm run check:family` checks the family kit copy in `public/family/` on its own: that `VERSION` is present, built
 for this site, from the kit version CI's `kit` job names (`version:` in `.github/workflows/ci.yml`, which
 `scripts/check-family.mjs` reads), that every file the build reads is there, and that no file has been edited
-since it was synced. Checking the copy against the kit itself needs the charity's repository, which is
+since it was synced. It checks the kit's blocks of the privacy notice in `src/family-privacy/` the same way: that
+its `VERSION` names the same kit version and this site, and that its files hash to the `sha256` its `VERSION`
+records. Checking the copies against the kit itself needs the charity's repository, which is
 private, so CI cannot do it.
 
 ## Before merging
@@ -40,7 +45,7 @@ The maintainer runs these from this repository, with the charity's repository (`
 beside it:
 
 ```bash
-node ../wheretheystand-charity/family/kit/sync.mjs --site lives --out public/family --check
+node ../wheretheystand-charity/family/kit/sync.mjs --site lives --out public/family --privacy src/family-privacy --check
 npm run typecheck && npm test && npm run check:family && npm run build && npm run test:build && npm run check:a11y
 npx wrangler dev   # serves dist/ as Cloudflare does; look at the changed pages, light and dark, desktop and phone
 ```
@@ -52,8 +57,9 @@ If the kit check fails, sync the kit ([DESIGN.md](DESIGN.md#the-family-kit)), co
 
 Measurement for Google Ad Grants ([DECISIONS.md](DECISIONS.md), 19; the charity's `family/MEASUREMENT.md`) is off:
 `ADS` in `src/config.ts` is `{ measurement: false, tag: '' }`. Turn it on only once the charity is registered and
-its Google Ads account has the conversions set up, in one pull request: finish `PrivacyMeasurement` in
-`src/pages/StandardPages.tsx` (the charity number for `NNNNNNN`, and the date), set `ADS` to
+its Google Ads account has the conversions set up, in one pull request: sync a family kit that has the charity's
+number in place of `NNNNNNN` (the number is in the kit's "Data controller" block, in `src/family-privacy/`), change
+the date of `PrivacyMeasurement` in `src/pages/StandardPages.tsx`, set `ADS` to
 `{ measurement: true, tag: 'AW-…' }`, run the checks above, and merge. The build then adds the kit's `measure.js` to
 every page and the Google tag's hosts to `dist/_headers`, and refuses while the notice is unfinished. Cloudflare
 serves the policy in `_headers` itself, so nothing else changes on the live side. Check in a private window: the

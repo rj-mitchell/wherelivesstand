@@ -17,9 +17,19 @@ edits those files here: the maintainer changes the kit in the charity's reposito
 of it beside this one.
 
 ```bash
-node ../wheretheystand-charity/family/kit/sync.mjs --site lives --out public/family           # update
-node ../wheretheystand-charity/family/kit/sync.mjs --site lives --out public/family --check   # verify
+node ../wheretheystand-charity/family/kit/sync.mjs --site lives --out public/family --privacy src/family-privacy           # update
+node ../wheretheystand-charity/family/kit/sync.mjs --site lives --out public/family --privacy src/family-privacy --check   # verify
 ```
+
+`--privacy src/family-privacy` also writes the blocks of the privacy notice that every family site shares, worded
+once in the kit (kit 2.9.0; [DECISIONS.md](DECISIONS.md), 36): "Data controller", the paragraph about Cloudflare,
+"Outside the UK", "Your rights", "Complaints" and, for the notice used while measurement is on, "Measuring visits for
+Google's advertising grant". It writes its own `VERSION`, `privacy.json` (the blocks as data, which the build reads)
+and the same blocks as HTML, with those of the measurement version under `measurement/`. The folder is in `src/`,
+not `public/`, so that nothing serves it: the measurement version is a draft until the charity is registered and
+says "charity number NNNNNNN". `vite.config.ts` hands the app the blocks of the notice the build shows, as the
+virtual module `virtual:privacy`, and `KitBlock` in `src/pages/StandardPages.tsx` draws each one: its heading as the
+page's `<h2>`, then its paragraphs and their links. Nobody edits those files here either.
 
 - `head.html` goes into every page's `<head>` at build time (`vite.config.ts`): the favicons, the web manifest,
   `theme-color`, the two typefaces' preloads, the kit's stylesheets and fonts, the site's name, locale and card

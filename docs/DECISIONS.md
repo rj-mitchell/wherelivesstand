@@ -616,3 +616,54 @@ The charity's privacy plan (Part C, items 4 to 9; 5 December 2026), as far as it
   on and the draft notice finished, serves it with its own headers, and runs the test on two pages (CI's
   "measurement" job; `npm run check:measure`): no request to a Google host before "Accept", the two buttons the
   same, "Reject" stores only the choice, withdrawing deletes the `_gcl_` cookies. Nothing in the repository changes.
+
+### 36. The privacy notice's shared blocks come from the family kit (the owner, 6 December 2026)
+
+The charity's privacy plan of December 2026 (Part C, item 10): the six sites' privacy notices share six blocks of
+wording, and each site held its own copy. They are now worded once, in the family kit (kit 2.9.0), and each site
+takes them from the kit, so a change is made once. The owner chose, on 6 December 2026, one contact address in every
+notice and one paragraph about Cloudflare for all six sites.
+
+The blocks are "Data controller", the paragraph about Cloudflare (under this site's "Visiting the site"), "Outside
+the UK", "Your rights", "Complaints" and, in the draft for when measurement is on (decision 19), "Measuring visits
+for Google's advertising grant". The sections between them stay the site's own: "Visiting the site", "Emails" and
+"Legal basis". Both notices are dated 6 December 2026.
+
+- Where they are. The kit's `sync.mjs --privacy src/family-privacy` writes the blocks for this site into
+  `src/family-privacy/`: `privacy.json`, which the build reads, and the same blocks as HTML ([DESIGN.md](DESIGN.md),
+  "The family kit"). The folder is in `src/`, not `public/`, because the measurement version is a draft until the
+  charity is registered and says "charity number NNNNNNN": it must not be at a public address. Only `dist/` is
+  served, and the build copies nothing from `src/` into it.
+- How the notices take them. `vite.config.ts` reads `privacy.json` at build time and hands the app, as
+  `virtual:privacy`, only the set its notice shows: the plain set as the site ships, the measurement set while the
+  switch is on. `KitBlock` in `src/pages/StandardPages.tsx` draws a block as the page's own `<h2>` and paragraphs.
+  Nothing is fetched in the reader's browser. Until now the whole draft, its "NNNNNNN" included, was in the script
+  every page loads, though no page showed it; with measurement off, no file of the build now holds the kit's
+  measurement blocks or "NNNNNNN". The draft's few sentences of the site's own are still in that script.
+- What changed for readers, in the notice as it is today. "Data controller" ends "Contact:
+  admin@wherelivesstand.com." The paragraph about Cloudflare is the kit's: Cloudflare hosts the site and delivers its
+  pages, as our processor; it sees each request as it passes, including the IP address, possibly outside the UK,
+  under Cloudflare's privacy policy, which is now a link; then the two sentences on analytics and the security
+  cookie, as before. That replaces "Cloudflare, Inc. ... handles every request", the sentence on what any web server
+  receives, and "Cloudflare's privacy policy describes how it treats that information". The site's own sentence,
+  "We do not add analytics, and Where They Stand does not receive or keep a record of visits.", stays, as a
+  paragraph of its own after it. "Outside the UK", "Your rights" and "Complaints" read as they did; the email address
+  in the last two is now a plain link to write to, without the subject line "a problem or a correction".
+- What changed in the draft. The same, and: "nothing is loaded from Google and no cookie is set" for "and Google
+  sets no cookie" (decision 25 chose the second because Cloudflare's security cookie is possible either way; the
+  family's one wording now stands, and the paragraph about Cloudflare still explains that cookie); "Google LLC, in
+  the United States, receives this information"; a last sentence on changing your mind, "Withdrawing your consent
+  does not affect measurement made before you withdrew it."; and in "Outside the UK" the kit's sentence, "If you
+  accept measurement, what the Google tag sends goes to Google LLC in the United States, under the same
+  certification.", after the sentence on email, which again ends "where Google is also certified under the UK
+  Extension".
+- Turning measurement on (decision 19) now needs a kit with the charity's number, synced, and the draft's date
+  changed in `src/pages/StandardPages.tsx`; the build still refuses the notice while it says "NNNNNNN" or "(draft".
+- Tests. `npm run check:family` checks `src/family-privacy/` as it does `public/family/`: the same kit version,
+  this site, and files that hash to the `sha256` in its `VERSION`. `scripts/notice.mjs` checks a built notice
+  against the kit: each block once, in the kit's own markup, in its place, and no second copy.
+  `npm run test:build` runs it on the notice as built and checks that no file of the build comes from the folder or
+  says what only the kit's measurement blocks say; `npm run check:measure` runs it on the measurement version in its
+  test build.
+  `test/privacy.test.ts` checks how the app reads a paragraph's links and that both notices take every block.
+  CI's kit job names 2.9.0.

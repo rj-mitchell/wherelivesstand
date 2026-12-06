@@ -56,24 +56,46 @@ test('on: the policy adds exactly the kit’s hosts for the Google tag, and noth
 });
 
 test('on: the privacy notice must be finished before it is built, and says what it must', () => {
+  // The notice's shared blocks are the family kit's since kit 2.9.0 (src/family-privacy/privacy.json;
+  // docs/DECISIONS.md, 36), so this test, which read the whole draft in src/pages/StandardPages.tsx, now reads the
+  // site's own part there and the kit's blocks for the measurement version. test/privacy.test.ts checks that the
+  // notice takes every block, and scripts/measure-ci.mjs the notice as built with measurement on.
   const source = read('src/pages/StandardPages.tsx');
-  const draft = source.slice(source.indexOf('const PRIVACY_MEASUREMENT_UPDATED'), source.indexOf('export const Terms'));
-  assert.deepEqual(draftProblems(draft), ['it still says NNNNNNN for the charity number', 'its date still says draft']);
+  const own = source.slice(source.indexOf('const PRIVACY_MEASUREMENT_UPDATED'), source.indexOf('// The small print'));
+  assert.ok(own.includes('const PrivacyMeasurement: React.FC'));
+  const blocks = (JSON.parse(read('src/family-privacy/privacy.json')) as { measurement: Record<string, { heading?: string; id?: string; paragraphs: string[] }> }).measurement;
+  const kit = Object.values(blocks).map(b => [b.heading, ...b.paragraphs].join(' ')).join(' ');
+  // the two placeholders the build refuses: the charity number, which is the kit's, and the date, which is the site's
+  assert.deepEqual(draftProblems(kit), ['it still says NNNNNNN for the charity number']);
+  assert.deepEqual(draftProblems(own), ['its date still says draft']);
+  assert.deepEqual(draftProblems(`${own} ${kit}`), ['it still says NNNNNNN for the charity number', 'its date still says draft']);
   assert.deepEqual(draftProblems('charity number 1234567. Last updated 1 March 2027.'), []);
-  const words = draft.replace(/\s+/g, ' ');
+  assert.match(own, /'Last updated 6 December 2026 \(draft, for when measurement is turned on\)\.'/);
+  // the site's own sections
+  for (const phrase of ['<h2>Legal basis</h2>', '{LEGAL_BASIS}', '<h2>Emails</h2>', 'Unless you agree to measurement (below), nothing is loaded from Google or any other third party.']) {
+    assert.ok(own.replace(/\s+/g, ' ').includes(phrase), phrase);
+  }
+  // the kit's blocks, as this site's draft had them, except where the kit's wording differs (the owner's choices of
+  // 6 December 2026): "nothing is loaded from Google and no cookie is set" for "and Google sets no cookie"; "Google
+  // LLC, in the United States, receives"; the kit's sentence on where the Google tag's information goes; and the
+  // address of each link in place of this file's old constants
+  assert.equal(blocks.measurement.id, 'measurement');
+  assert.deepEqual(Object.values(blocks).map(b => b.heading), ['Data controller', undefined, 'Outside the UK', 'Your rights', 'Complaints', 'Measuring visits for Google’s advertising grant']);
   for (const phrase of [
-    'id="measurement"', 'Google Ad Grants', 'open a publisher’s source or follow the Donate link', 'independent controller',
+    'Google Ad Grants', 'open a publisher’s source or follow the Donate link', 'independent controller',
     'The legal basis is your consent', '90 days', 'https://policies.google.com/technologies/retention',
     'https://business.safety.google/privacy/', '“Measurement choices”', 'Nothing is loaded from Google until you choose',
     'No ads are ever shown', 'nothing on them is personalised', 'registered in England and Wales (charity number',
-    '<h2>Data controller</h2>', '<h2>Legal basis</h2>', '{LEGAL_BASIS}', '<h2>Your rights</h2>', 'ICO_COMPLAINT_URL',
+    'https://ico.org.uk/make-a-complaint/',
     // the owner's privacy audit (docs/DECISIONS.md, 25)
-    'Google LLC receives this information as an independent controller', 'in your own browser (in its local storage',
+    'Google LLC, in the United States, receives this information as an independent controller', 'in your own browser (in its local storage',
     'cookies whose names start “_gcl_”', 'short-lived security cookie', 'Its analytics and visitor tracking are turned off',
-    '<h2>Outside the UK</h2>', 'goes to Google LLC, which is based in the United States',
-    'Google is also certified under the UK Extension', 'CLOUDFLARE_DPA_URL',
+    'If you reject, or don’t choose, nothing is loaded from Google and no cookie is set.',
+    'If you accept measurement, what the Google tag sends goes to Google LLC in the United States, under the same certification.',
+    'where Google is also certified under the UK Extension', 'https://www.cloudflare.com/cloudflare-customer-dpa/',
     'You can withdraw your consent to measurement at any time, as above; this does not affect measurement made before you withdrew it.',
-    'You also have the right to object', '<h2>Complaints</h2>', 'Information Commission (the ICO)',
-  ]) assert.ok(words.includes(phrase), phrase);
-  assert.ok(!words.includes('Commissioner'));
+    'You also have the right to object', 'Information Commission (the ICO)',
+  ]) assert.ok(kit.includes(phrase), phrase);
+  assert.ok(!kit.includes('Commissioner'));
+  assert.ok(!own.includes('Commissioner'));
 });

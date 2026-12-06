@@ -3,11 +3,13 @@
 // content security policy, and the sitemap, redirects, preloads and structured data scripts/postbuild.mjs writes.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { countries, indicators, rank } from '../helpers.ts';
 import { DATA_UPDATED, formatDate } from '../../src/config.ts';
 import { CHANGES } from '../../src/data/changes.ts';
 import { ordinal } from '../../src/lib/scoring.ts';
+// @ts-expect-error: a plain JavaScript module with no types
+import { NOTICE, kitNotice, noticeProblems } from '../../scripts/notice.mjs';
 
 const dist = new URL('../../dist/', import.meta.url);
 if (!existsSync(new URL('index.html', dist))) throw new Error('dist/ is missing: run npm run build first');
@@ -288,7 +290,8 @@ test("the family's words: the phase tag, the skip link, the report section, the 
   assert.ok(text(read('small-print.html')).includes(promise));
   const privacy = read('privacy.html');
   for (const h of ['Data controller', 'Your rights']) assert.ok(privacy.includes(`<h2>${h}</h2>`), h);
-  assert.match(text(privacy), /needs no account\.Last updated \d+ [A-Z][a-z]+ 20\d\d\.Data controllerWhere Lives Stand is a Where They Stand project\. Where They Stand is applying to register as a charity in England and Wales\. Until it is registered, the sites are run by its founder, Rob Mitchell, who is the data controller/);
+  // "Data controller" now ends with the site's one address for contact (the owner, 6 December 2026; docs/DECISIONS.md, 36)
+  assert.match(text(privacy), /needs no account\.Last updated \d+ [A-Z][a-z]+ 20\d\d\.Data controllerWhere Lives Stand is a Where They Stand project\. Where They Stand is applying to register as a charity in England and Wales\. Until it is registered, the sites are run by its founder, Rob Mitchell, who is the data controller for the personal information described here\. Once it is registered, the charity will be\. Contact: admin@wherelivesstand\.com\.Visiting the site/);
   assert.ok(privacy.includes('<a href="https://ico.org.uk/make-a-complaint/">'));
   // The owner's decisions of 2 December 2026 (docs/DECISIONS.md, 24): the legal basis, and the Terms' liability sentence
   assert.match(text(privacy), /Legal basisWe rely on legitimate interests: /);
@@ -296,8 +299,13 @@ test("the family's words: the phase tag, the skip link, the report section, the 
   // email through Cloudflare to Gmail, transfers, the right to object on its own, and complaints to us and the ICO
   for (const h of ['Outside the UK', 'Legal basis', 'Your rights', 'Complaints']) assert.ok(privacy.includes(`<h2>${h}</h2>`), h);
   assert.match(text(privacy), /Emails.*Outside the UK.*Legal basis.*Your rights.*Complaints/);
+  // The paragraph about Cloudflare is the family kit's since kit 2.9.0 (the owner chose one paragraph for all six
+  // sites on 6 December 2026; docs/DECISIONS.md, 36), so the first sentence pinned here is the kit's, in place of
+  // "Cloudflare, Inc. hosts the site on its network, as our processor, and handles every request." The site's own
+  // sentence that stood in the old paragraph follows it, as a paragraph of its own.
   for (const words of [
-    'Cloudflare, Inc. hosts the site on its network, as our processor, and handles every request.',
+    'Cloudflare hosts the site on its network and delivers its pages, as our processor. It sees each request as it passes, including your IP address, possibly outside the UK, under Cloudflare’s privacy policy.',
+    'for that purpose only.We do not add analytics, and Where They Stand does not receive or keep a record of visits.The typefaces, the map and the figures all come from this site;',
     'Its analytics and visitor tracking are turned off. If it has to check that a visitor isn’t an automated program, it may set a short-lived security cookie for that purpose only.',
     'Email sent to admin@wherelivesstand.com passes through Cloudflare’s email routing to the charity’s email account at Google (Gmail).',
     'Cloudflare is certified under the UK Extension to the EU–US Data Privacy Framework, and its data processing addendum adds the EU standard contractual clauses with the UK Addendum.',
@@ -308,6 +316,10 @@ test("the family's words: the phase tag, the skip link, the report section, the 
   assert.ok(privacy.includes('<a href="https://www.cloudflare.com/cloudflare-customer-dpa/">data processing addendum</a>'));
   assert.equal(privacy.split('https://ico.org.uk/make-a-complaint/').length, 2, 'the ICO once');
   assert.doesNotMatch(text(privacy), /Commissioner|Hostkey|Anthropic|Backblaze|backup/);
+  assert.ok(privacy.includes('<a href="https://www.cloudflare.com/privacypolicy/">Cloudflare’s privacy policy</a>'));
+  assert.ok(privacy.includes('<p>We do not add analytics, and Where They Stand does not receive or keep a record of visits.</p>'));
+  // the old paragraph's sentences that the kit's paragraph now covers are gone
+  assert.doesNotMatch(text(privacy), /Cloudflare, Inc\.|handles every request|Like any web server|describes how it treats that information/);
   assert.ok(text(read('small-print.html')).includes('To the extent the law allows, Where They Stand is not liable for any loss arising from use of, or reliance on, the site.'));
   // About (the family glossary, "About pages", 5 December 2026): its own words, none of the old shared headings
   const aboutHtml = read('about.html');
@@ -358,6 +370,46 @@ test('the source says hello, humans.txt says who made it, and the kit\'s descrip
   const humans = read('humans.txt');
   assert.ok(humans.includes('Maker: Rob Mitchell'));
   assert.ok(humans.includes(`Data: ${indicators.length} published indicators`));
+});
+
+test('the privacy notice holds each of the family kit’s blocks once, and nothing serves the kit’s privacy folder', () => {
+  // kit 2.9.0; the charity's privacy plan of December 2026, Part C, item 10 (docs/DECISIONS.md, 36). The build has
+  // measurement off, as it ships, so this is the notice readers get; scripts/measure-ci.mjs puts the measurement
+  // version through the same check in its test build.
+  const privacy = read('privacy.html');
+  assert.deepEqual(noticeProblems(privacy, NOTICE.plain, kitNotice('plain')), []);
+  assert.match(text(privacy), /Last updated 6 December 2026\.Data controller/);
+  // the contact address in the kit's blocks is a plain link to write to; the Emails section keeps the site's own
+  assert.equal(privacy.split('href="mailto:admin@wherelivesstand.com"').length - 1, 3, 'Data controller, Your rights and Complaints');
+  assert.doesNotMatch(text(privacy), /Measuring visits|Google LLC|NNNNNNN|draft/);
+
+  // The kit's privacy folder is source (src/family-privacy/), and only dist/ is served (wrangler.jsonc): no file of
+  // the build is one of its files or sits in a folder of that name, and, with measurement off, no file says the
+  // draft's "charity number NNNNNNN" or anything else that only the kit's measurement blocks say.
+  assert.match(readFileSync(new URL('../../wrangler.jsonc', import.meta.url), 'utf8'), /"assets": \{\s*"directory": "\.\/dist",/);
+  const privacyDir = new URL('../../src/family-privacy/', import.meta.url);
+  const walk = (dir: URL): string[] =>
+    readdirSync(dir).flatMap(name => (statSync(new URL(name, dir)).isDirectory() ? walk(new URL(`${name}/`, dir)).map(f => `${name}/${f}`) : [name]));
+  const kitFiles = walk(privacyDir);
+  assert.equal(kitFiles.length, 13, 'VERSION, privacy.json, five blocks and six for measurement');
+  const kitContents = new Set(kitFiles.map(f => readFileSync(new URL(f, privacyDir), 'utf8')));
+  const { blocks: plain } = kitNotice('plain') as { blocks: Record<string, { paragraphs: string[] }> };
+  const { blocks: measured } = kitNotice('measurement') as { blocks: Record<string, { paragraphs: string[] }> };
+  const plainWords = Object.values(plain).flatMap(b => b.paragraphs);
+  // the sentences of the measurement blocks that the plain blocks do not have, without their links
+  const sentences = (paragraphs: string[]) => paragraphs.flatMap(p => p.replace(/\[([^\]]+)\]\([^)\s]+\)/g, '$1').split(/(?<=\.) /));
+  const draftOnly = sentences(Object.values(measured).flatMap(b => b.paragraphs)).filter(sentence => sentence.length > 40 && !plainWords.some(p => p.includes(sentence)));
+  assert.ok(draftOnly.length > 15 && draftOnly.some(sentence => sentence.includes('NNNNNNN')));
+  const built = walk(dist);
+  assert.ok(built.length > 250);
+  for (const file of built) {
+    assert.doesNotMatch(file, /family-privacy|(^|\/)privacy\.json$|(^|\/)measurement\//, file);
+    if (!/\.(html|js|css|json|txt|xml|svg|webmanifest|map)$/.test(file) && file.includes('.')) continue;
+    const contents = read(file);
+    assert.ok(!kitContents.has(contents), `${file} is a file of the kit's privacy folder`);
+    assert.ok(!contents.includes('NNNNNNN'), `${file} says NNNNNNN`);
+    for (const sentence of draftOnly) assert.ok(!contents.includes(sentence), `${file} holds the measurement draft's "${sentence}"`);
+  }
 });
 
 test('the built site carries the family’s security headers, security.txt and the complaint route', () => {

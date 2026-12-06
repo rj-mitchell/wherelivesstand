@@ -6,8 +6,12 @@
 //
 // The switch is a line of src/config.ts (ADS), so the test build is made from a copy of the source in a temporary
 // folder: there the switch is turned on with a made-up tag and the measurement version of the privacy notice is
-// finished (the build refuses it while it says NNNNNNN or "(draft"). Nothing in this folder is changed. The copy is
-// built with `npm run build`, served as Cloudflare serves it, with the headers in its dist/_headers (so the content
+// finished (the build refuses it while it says NNNNNNN or "(draft"): its date in the copy's source, and the charity
+// number in the copy's family kit blocks (src/family-privacy/privacy.json), which only a test build may touch.
+// Nothing in this folder is changed. The copy is
+// built with `npm run build`. Its privacy notice must be the measurement version, with each of the kit's six blocks
+// once, in the notice's order (scripts/notice.mjs; docs/DECISIONS.md, 36). Then the copy is
+// served as Cloudflare serves it, with the headers in its dist/_headers (so the content
 // security policy is the measured one), and scripts/measure-check.mjs is run against two pages: nothing goes to
 // Google before "Accept", the two buttons look the same, "Reject" stores only the choice, and withdrawing deletes
 // Google's cookies. The test answers every request to Google itself, so nothing leaves this computer.
@@ -16,9 +20,10 @@ import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, statSync, symlin
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { extname, join, normalize } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
 import { checkMeasurement, report } from './measure-check.mjs';
+import { NOTICE, kitNotice, noticeProblems } from './notice.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const copy = mkdtempSync(join(tmpdir(), 'wls-measure-'));
@@ -39,7 +44,7 @@ try {
   symlinkSync(join(root, 'node_modules'), join(copy, 'node_modules'), 'dir');
   change('src/config.ts', "{ measurement: false, tag: '' }", "{ measurement: true, tag: 'AW-123456789' }");
   change('src/pages/StandardPages.tsx', / \(draft, for when measurement is turned on\)/, '');
-  change('src/pages/StandardPages.tsx', /NNNNNNN/g, '1234567');
+  change('src/family-privacy/privacy.json', /NNNNNNN/g, '1234567');
   execFileSync('npm', ['run', 'build'], { cwd: copy, stdio: ['ignore', 'ignore', 'inherit'] });
   const dist = join(copy, 'dist');
 
@@ -71,6 +76,18 @@ try {
 
   browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
   failed = 0;
+
+  // The notice as built with measurement on: the kit's blocks for the measurement version, with the made-up charity
+  // number the copy's privacy.json was given put into the kit's HTML too, so the two say the same
+  const kit = kitNotice('measurement', pathToFileURL(`${join(copy, 'src/family-privacy')}/`));
+  for (const name of Object.keys(kit.html)) kit.html[name] = kit.html[name].replace(/NNNNNNN/g, '1234567');
+  const noticeWrong = noticeProblems(readFileSync(join(dist, 'privacy.html'), 'utf8'), NOTICE.measurement, kit);
+  if (!/charity number 1234567\)/.test(readFileSync(join(dist, 'privacy.html'), 'utf8'))) noticeWrong.push('the notice does not give the charity number');
+  console.log(noticeWrong.length
+    ? `The test build's privacy notice is not the measurement version with each of the family kit's blocks once:\n${noticeWrong.map(p => `  - ${p}`).join('\n')}\n`
+    : 'The test build’s privacy notice is the measurement version, with each of the family kit’s six blocks once.\n');
+  failed += noticeWrong.length ? 1 : 0;
+
   for (const path of ['/privacy', '/about']) {
     const outcome = report(await checkMeasurement(browser, `${origin}${path}`), `the test build's ${path}`);
     console.log(`${outcome.text}\n`);

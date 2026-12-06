@@ -16,7 +16,7 @@ Run the same checks as CI before opening a pull request:
 ```bash
 npm run typecheck     # TypeScript
 npm test              # scoring, addresses, the mark, the map geometry, and the figures quoted on Behind the rankings
-npm run check:family  # the family kit copy in public/family/ is present and unedited
+npm run check:family  # the family kit copies in public/family/ and src/family-privacy/ are present and unedited
 npm run build         # writes the site to dist/
 npm run test:build    # each page's static HTML and figures, the sitemap and the redirects in dist/
 npm run check:a11y    # accessibility and smoke checks of dist/ in Chromium
@@ -35,7 +35,8 @@ change to an address needs `src/lib/url.ts`, `test/url.test.ts` and [docs/URLS.m
 - Write in plain British English, in sentence case, with dates in the form 6 November 2026.
 - Site text follows the Where They Stand family glossary (`family/GLOSSARY.md` in the charity's private
   repository).
-- Don't edit `public/family/`; it is a copy of the family kit (see [docs/DESIGN.md](docs/DESIGN.md)).
+- Don't edit `public/family/` or `src/family-privacy/`; they are copies of the family kit (see
+  [docs/DESIGN.md](docs/DESIGN.md)). The second holds the parts of the privacy notice that every family site shares.
 - Don't edit `SOURCES.md` or `src/data/*.json` by hand; `scripts/build_dataset.py` generates them, and
   `scripts/build_map.mjs` the map, `src/data/world-50m.json`.
 - Keep comments short and about the code as it is.
