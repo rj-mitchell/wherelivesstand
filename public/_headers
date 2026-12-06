@@ -12,3 +12,7 @@
 # Hashed build files
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
+
+# The figures as files (the Data and API page): any site may fetch them
+/data/*
+  Access-Control-Allow-Origin: *

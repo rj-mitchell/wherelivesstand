@@ -7,6 +7,8 @@
 //   /compare?a=ESP&b=NOR       the same, with the comparison open
 //   /behind-the-rankings       the page on the limits of the indices
 //   /about /method /privacy /use-it /small-print /corrections
+//   /status                    when the figures and the site were last rebuilt, and the sister sites' status pages
+//   /data                      Data and API: the figures as files the build writes (dist/data/)
 //
 // Any page may carry the weights and region as query parameters:
 //   ?preset=young-family       a preset's weights, or
@@ -17,8 +19,9 @@
 //
 // Old and short forms that are read but rewritten to the canonical form:
 //   /?country=NOR -> /country/NOR, lower-case codes -> upper case, ?preset=balanced -> no parameter.
-//   /press -> /use-it, and /terms and /accessibility -> /small-print (kit 2.8.0; the server sends them on with a 301,
-//   scripts/postbuild.mjs, so the browser meets these only on an address it was given some other way).
+//   /press -> /use-it, and /terms and /accessibility -> /small-print (kit 2.8.0); /methodology -> /method, /named ->
+//   /corrections#named and /developers -> /data (the audit of December 2026). The server sends them on with a 301
+//   (scripts/postbuild.mjs), so the browser meets these only on an address it was given some other way.
 // A territory's code is not known: its link goes to the country it belongs to (dist/_redirects).
 
 import type { MacroCategory } from '../types/index.ts';
@@ -26,12 +29,16 @@ import { CATEGORY_ORDER, DEFAULT_WEIGHT, defaultMacroWeights } from './scoring.t
 import { presetById, matchingPreset } from '../data/presets.ts';
 import { regionById, type RegionId } from '../data/regions.ts';
 
-export const PAGES = ['behind-the-rankings', 'about', 'method', 'privacy', 'use-it', 'small-print', 'corrections'] as const;
-/** Pages that moved, and where they went: the old address, the new page and the section in it. */
+export const PAGES = ['behind-the-rankings', 'about', 'method', 'privacy', 'use-it', 'small-print', 'corrections', 'status', 'data'] as const;
+/** Pages that moved, and where they went: the old address, the new page and the section in it. Also the addresses
+ * the sister sites use for a page that has another name here (docs/DECISIONS.md, 38). */
 export const MOVED: Record<string, { page: Page; hash: string }> = {
   press: { page: 'use-it', hash: '' },
   terms: { page: 'small-print', hash: '#terms' },
   accessibility: { page: 'small-print', hash: '#accessibility' },
+  methodology: { page: 'method', hash: '' },
+  named: { page: 'corrections', hash: '#named' },
+  developers: { page: 'data', hash: '' },
 };
 export type Page = (typeof PAGES)[number];
 export type View = 'map' | Page | 'not-found';

@@ -102,14 +102,16 @@ test('the comparison', () => {
 });
 
 test('pages, and everything else is not found', () => {
-  for (const p of ['behind-the-rankings', 'about', 'method', 'privacy', 'use-it', 'small-print', 'corrections']) {
+  for (const p of ['behind-the-rankings', 'about', 'method', 'privacy', 'use-it', 'small-print', 'corrections', 'status', 'data']) {
     assert.equal(parse(`/${p}`).view, p);
     assert.equal(parse(`/${p}`).canonical, null, p);
     assert.equal(buildUrl({ ...defaultUrlState(), view: p as never }), `/${p}`);
   }
   // The pages that moved with family kit 2.8.0: the server sends them on (dist/_redirects), and the app reads them
   // as their new page and rewrites the address
-  for (const [old, page] of [['press', 'use-it'], ['terms', 'small-print'], ['accessibility', 'small-print']]) {
+  // as their new page and rewrites the address; so are the sister sites' names for pages that have another name here
+  // (the audit of December 2026)
+  for (const [old, page] of [['press', 'use-it'], ['terms', 'small-print'], ['accessibility', 'small-print'], ['methodology', 'method'], ['named', 'corrections'], ['developers', 'data']]) {
     assert.equal(parse(`/${old}`).view, page, old);
     assert.equal(parse(`/${old}`).canonical, `/${page}`, old);
   }

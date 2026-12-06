@@ -48,8 +48,10 @@ export function renderMarkdown(md: string, { skipTitle = false, headingOffset = 
       const rows: string[] = [];
       while (i < lines.length && lines[i].trim().startsWith('|')) rows.push(lines[i++]);
       const [head, , ...body] = rows;
+      // A table too wide for a phone scrolls sideways, with the family kit's shadow at whichever edge has more to see
+      // (kit 2.10.0, wts-scroll; decision 38)
       out.push(
-        <div key={n++} className="overflow-x-auto my-4">
+        <div key={n++} className="wts-scroll my-4">
           <table className="w-full text-sm font-sans border-collapse min-w-[40rem]">
             <thead>
               <tr className="border-b border-ink text-left">

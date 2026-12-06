@@ -8,6 +8,8 @@
 //   loaded. A country's description gives its score and rank, and its page has a BreadcrumbList;
 // - dist/404.html, the app's "page not found", served with status 404 for any other address;
 // - dist/sitemap.xml, dist/_redirects, and dist/favicon.ico (the family kit's, which browsers ask for at the root);
+// - the figures as files for the Data and API page (dist/data/: countries.json, rankings.csv, figures.csv and
+//   indicators.csv), under the balanced weights, with the publishers' figures as published;
 // - on the map views only, a preload of the figures and the map, so they download alongside the app;
 // - the figures the browser loads (dist/assets/countries-*.json) without the whitespace and the publishers' raw
 //   values, which the app does not use (the scores, ranks and formatted values stay);
@@ -32,7 +34,7 @@ const write = (path, text) => {
 
 const ssrEntry = new URL('../dist-ssr/prerender.js', import.meta.url);
 if (!existsSync(ssrEntry)) throw new Error('postbuild: dist-ssr/prerender.js is missing; run `vite build --ssr src/prerender.tsx` first');
-const { render, rankings, ordinal, countries, indicators, DATA_UPDATED, MEASURE_TAG, MEASURES, MOVED } = await import(ssrEntry);
+const { render, rankings, ordinal, countries, indicators, categories, DATA_UPDATED, DATA_FILES, MEASURE_TAG, MEASURES, MOVED } = await import(ssrEntry);
 const { list, rankedCount: ranked } = rankings;
 const index = read('index.html');
 
@@ -109,6 +111,8 @@ const pages = [
   { path: '/use-it', file: 'use-it.html', title: `Use it | ${SITE}`, description: `Quote it, cite it, screenshot it and share it: how to cite ${SITE} and its figures, the site in brief, and its logo files.` },
   { path: '/small-print', file: 'small-print.html', title: `The small print | ${SITE}`, description: `The terms for using ${SITE} and reusing its work, and its accessibility statement.` },
   { path: '/corrections', file: 'corrections.html', title: `Corrections | ${SITE}`, description: `How to report a problem with ${SITE}, and the corrections log.` },
+  { path: '/status', file: 'status.html', title: `Status | ${SITE}`, description: `When ${SITE}’s figures and pages were last rebuilt, and the status pages of its sister sites.` },
+  { path: '/data', file: 'data.html', title: `Data and API | ${SITE}`, description: `Every figure on ${SITE} as JSON and CSV, written by the same build as the pages, with their licences.` },
 ];
 for (const p of pages) write(p.file, page(p));
 if (MEASURE_TAG) {
@@ -154,6 +158,8 @@ const PAGE_SOURCES = {
   '/method': ['src/pages/StandardPages.tsx', 'SOURCES.md'],
   // the notice's shared blocks are the family kit's (docs/DECISIONS.md, 36)
   '/privacy': ['src/pages/StandardPages.tsx', 'src/family-privacy/privacy.json'],
+  // the files it links are written from the figures
+  '/data': ['src/pages/StandardPages.tsx', 'scripts/postbuild.mjs', 'src/data/countries.json'],
 };
 const repo = new URL('..', import.meta.url);
 const git = args => execFileSync('git', args, { cwd: repo, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
@@ -197,11 +203,86 @@ const redirects = [
   ...Object.entries(MERGED).flatMap(([from, to]) => [`/country/${from} /country/${to} 301`, `/country/${from.toLowerCase()} /country/${to} 301`]),
   ...urls.filter(u => u !== '/').map(u => `${u}/ ${u} 301`),
   // Pages that moved with family kit 2.8.0 (docs/DECISIONS.md, 31): Press is Use it, and Terms and Accessibility are
-  // sections of The small print. Every form the old addresses had, with or without a trailing slash or .html.
+  // sections of The small print. Every form the old addresses had, with or without a trailing slash or .html. And the
+  // sister sites' names for pages that have another name here (docs/DECISIONS.md, 38): /methodology, /named and
+  // /developers.
   ...Object.entries(MOVED).flatMap(([from, to]) => ['', '/', '.html'].map(end => `/${from}${end} /${to.page}${to.hash} 301`)),
 ];
 write('_redirects', redirects.join('\n') + '\n');
 
 copyFileSync(new URL('family/favicon.ico', dist), new URL('favicon.ico', dist));
 
-console.log(`postbuild: ${pages.length} pages, ${countryPages.length} country pages, 404.html, sitemap.xml (${urls.length} addresses)`);
+// The figures as files (the Data and API page; docs/DECISIONS.md, 38): every place with a page, ranked first, under
+// the balanced weights as the static pages show them, with each publisher's figure as published (the raw values the
+// served copy above leaves out), its year, its score and its world rank. The climate averages behind the weather
+// scores (a dossier's "Climate where people live") are not in them: they are worked out from WorldClim's grids,
+// whose terms don't allow redistribution (docs/DECISIONS.md, 34).
+const yearOf = formatted => formatted?.match(/\((\d{4}(?:–\d{4})?)\)$/)?.[1] ?? null;
+const covered = c => Number(c.coverage?.split('/')[0] ?? 0);
+const dimensionIds = categories.map(cat => cat.id);
+const inDimension = Object.fromEntries(categories.flatMap(cat => cat.indicators.map(id => [id, cat.id])));
+const published = list.filter(c => !c.isDependency);
+const indicatorRows = indicators.map(ind => ({
+  id: ind.id,
+  name: ind.name,
+  dimension: ind.category,
+  publisher: ind.source,
+  sourceUrl: ind.sourceUrl ?? null,
+  unit: ind.unit,
+  lowerIsBetter: Boolean(ind.inverted),
+  countriesCovered: ind.coverage ?? null,
+  description: ind.description,
+}));
+const figureOf = (c, id) => {
+  const v = countries[c.iso3].indicators[id];
+  return v ? { value: v.raw ?? null, year: yearOf(v.formatted), formatted: v.formatted, score: v.score ?? null, rank: v.rank ?? null, of: v.total ?? null } : null;
+};
+const dataJson = {
+  site: SITE,
+  url: ORIGIN,
+  about: `${ORIGIN}/data`,
+  dataUpdated: DATA_UPDATED,
+  weights: 'balanced: every dimension at 50%',
+  licence:
+    'Each figure is under its publisher’s terms (see the sources on the methodology page); the broadband speeds are under CC BY-NC-SA 4.0; the site’s own text, the descriptions among it, is under CC BY 4.0.',
+  sources: `${ORIGIN}/method#sources`,
+  dimensions: categories.map(cat => ({ id: cat.id, name: cat.name, indicators: cat.indicators })),
+  indicators: indicatorRows,
+  countries: published.map(c => ({
+    iso3: c.iso3,
+    name: c.name,
+    region: c.region,
+    rank: c.rank ?? null,
+    score: c.rank != null ? c.compositeScore : null,
+    indicatorsCovered: covered(c),
+    dimensions: Object.fromEntries(dimensionIds.map(id => [id, c.dimensions[id] ?? null])),
+    figures: Object.fromEntries(indicators.map(ind => [ind.id, figureOf(c, ind.id)])),
+  })),
+};
+for (const ind of indicators) if (!inDimension[ind.id]) throw new Error(`postbuild: ${ind.id} is in no dimension`);
+// CSV (RFC 4180): a field with a comma, a quotation mark or a line break is quoted; empty for no figure
+const field = v => (v == null ? '' : /[",\n\r]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v));
+const csv = (header, rows) => [header, ...rows].map(row => row.map(field).join(',')).join('\r\n') + '\r\n';
+const dataFiles = {
+  [DATA_FILES.json]: JSON.stringify(dataJson),
+  [DATA_FILES.rankings]: csv(
+    ['rank', 'iso3', 'country', 'region', 'score', ...dimensionIds, 'indicators_covered'],
+    published.map(c => [c.rank, c.iso3, c.name, c.region, c.rank != null ? c.compositeScore : null, ...dimensionIds.map(id => c.dimensions[id]), covered(c)]),
+  ),
+  [DATA_FILES.figures]: csv(
+    ['iso3', 'country', 'indicator', 'value', 'year', 'score', 'rank', 'of'],
+    published.flatMap(c =>
+      indicators.flatMap(ind => {
+        const f = figureOf(c, ind.id);
+        return f ? [[c.iso3, c.name, ind.id, f.value, f.year, f.score, f.rank, f.of]] : [];
+      }),
+    ),
+  ),
+  [DATA_FILES.indicators]: csv(
+    ['id', 'name', 'dimension', 'publisher', 'source_url', 'unit', 'lower_is_better', 'countries_covered', 'description'],
+    indicatorRows.map(i => [i.id, i.name, i.dimension, i.publisher, i.sourceUrl, i.unit, i.lowerIsBetter ? 'yes' : 'no', i.countriesCovered, i.description]),
+  ),
+};
+for (const [path, contents] of Object.entries(dataFiles)) write(path.slice(1), contents);
+
+console.log(`postbuild: ${pages.length} pages, ${countryPages.length} country pages, 404.html, sitemap.xml (${urls.length} addresses), ${Object.keys(dataFiles).length} data files`);

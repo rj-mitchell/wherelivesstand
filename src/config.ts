@@ -10,10 +10,14 @@ export const feedbackMailto = (subject = 'Where Lives Stand: a problem or a corr
   `mailto:${FEEDBACK_EMAIL}?subject=${encodeURIComponent(subject)}`;
 
 export const REPO_URL = 'https://github.com/rj-mitchell/wherelivesstand';
-export const SOURCES_URL = `${REPO_URL}/blob/main/SOURCES.md`;
 
 /** The date src/data was last rebuilt from the publishers' files. Change it with every data refresh. */
 export const DATA_UPDATED = '2026-12-06';
+
+/** The build this copy of the site came from: the day it ran and its commit (vite.config.ts); null outside a build,
+ * as in the tests. Shown on the Status page. */
+declare const __BUILT__: { date: string; commit: string } | undefined;
+export const BUILT: { date: string; commit: string } | null = typeof __BUILT__ === 'undefined' ? null : __BUILT__;
 
 /** The date the accessibility statement was last checked against the site. */
 export const ACCESSIBILITY_CHECKED = '2026-11-06';
@@ -42,3 +46,12 @@ export const MEASURES = 'source_opened donate_click';
 
 export const INDEPENDENCE_LINE =
   'Where Lives Stand is independent. It is not affiliated with or endorsed by any of the publishers whose figures it uses.';
+
+/** The figures as files, which scripts/postbuild.mjs writes into dist/data/ and the Data and API page links
+ * (docs/DECISIONS.md, 38). */
+export const DATA_FILES = {
+  json: '/data/countries.json',
+  rankings: '/data/rankings.csv',
+  figures: '/data/figures.csv',
+  indicators: '/data/indicators.csv',
+} as const;

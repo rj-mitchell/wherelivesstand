@@ -166,14 +166,17 @@ data date and "Copy a link to this view" sit under the map.
 - In the page's source order the map comes first, then the weights, then the table, as on a phone's screen, so a
   reader meets the presets and sliders before the long table rather than after it (decision 26). From 1024 pixels
   wide the grid places the weights in the left-hand column beside the map, as tall as the map's foot (`App.tsx`
-  measures it), and the rankings under both, across the whole column.
+  measures it), and the rankings under both, across the whole column. The map and the weights have a grid of their
+  own, apart from the rankings, so the weights (sticky while the window is shorter than they are) stop where the map
+  ends and never cover the rankings' controls (decision 38).
 - The map has two skip links, shown when focused: to the weights and to the table.
 - The map's hover card is as wide as its longest line, so no line wraps.
 
 The weights panel has no introduction. Reset sits beside its heading, and the presets sit three to a row, each with
 its summary in a tooltip that is also read out to screen readers. Each dimension's indicators open from a small
 button beside its name, with a slider for each; moving one turns per-indicator weights on, so there is no separate
-switch. The dimensions are spread evenly down to the map's foot, never shorter than their content.
+switch. The dimensions are spread evenly down to the map's foot, never shorter than their content. That button is 24
+pixels square with a mouse and 44 on a touch screen (`pointer: coarse`), as the kit's targets are (decision 38).
 
 The table of rankings scrolls sideways where it is wider than its column (on a phone or tablet; from 1024 pixels
 wide every column shows). Its rank and country columns stay pinned at the start on their row's own background, with a rule at their edge once other columns have scrolled under them, so the country stays in
@@ -181,7 +184,14 @@ view; the fade marks only the far end.
 
 The country page and the comparison are modal dialogs. While one is open, everything else on the page is `inert`
 (out of reach of Tab, a screen reader's virtual cursor and the pointer), Tab stays inside it, Escape closes it and
-focus returns to where it was.
+focus returns to where it was. The close button sits in a strip of its own across the top, which doesn't scroll, so
+the figures scroll under the strip rather than behind the button (decision 38).
+
+On a country's page, on a phone (under 640 pixels), each dimension's row is a grid: its name, score, rank and weight
+on one line, and its bar the whole width under them. In the table of every indicator, a figure where lower is better
+(the indicator's `inverted` flag, `src/data/indicators.json`) says "lower is better" under it, since the score beside it
+reads the other way. The methodology's tables of indicators, too wide for a phone, scroll sideways with the family
+kit's `wts-scroll` (kit 2.10.0): a soft shadow at whichever edge has more to see, drawn in CSS alone.
 
 ## The map
 

@@ -402,7 +402,7 @@ and their sources comes first, and nothing makes fun of real people. What the ow
 - Something live on the home page, from figures the site already has: beside the rankings' heading and filter, the
   newest changes to the figures with their dates, and a link to the corrections log.
 - The 404 page's own line, "This page ranks 186th of 185.", made from the count of ranked countries so it stays
-  true.
+  true. Since 6 December 2026 it takes the place of the family's sentence rather than following it (the owner).
 - The table's filter: "UK", "Britain" and "Great Britain" find the United Kingdom (it had found Ukraine), "Holland"
   the Netherlands, and England, Scotland, Wales and Northern Ireland the United Kingdom with the note "England isn’t
   ranked on its own: the figures are for the United Kingdom." (for each nation). Its box says "For example, Norway",
@@ -665,3 +665,60 @@ for Google's advertising grant". The sections between them stay the site's own: 
   test build.
   `test/privacy.test.ts` checks how the app reads a paragraph's links and that both notices take every block.
   CI's kit job names 2.9.0.
+
+### 37. No links to Markdown files on the pages (the owner, 6 December 2026)
+
+- The pages link to no `.md` file and name none: they say it in plain English. About, the methodology, the small
+  print, Behind the rankings and the no-JavaScript notice pointed to `SOURCES.md` on GitHub; they now point to the
+  list of sources on the methodology page (`/method#sources`), which is the same file rendered, so nothing is lost.
+- The list of sources (written by `scripts/build_dataset.py`) no longer names the script, `data/sources/` or
+  `scripts/fetch_sources.sh`: it says the copies are "kept with the site's source code" and that the rebuild downloads
+  the rest. `npm run test:build` checks that no page links to or names a Markdown file.
+- The 404 page's own line now takes the place of the family's sentence (the owner, 6 December 2026; see the
+  decisions on the 404 page above).
+
+### 38. The live audit of December 2026: the weights, the dialogs, phones, Status and Data and API
+
+On 6 December 2026 the owner had an outside tool audit the six live sites, and the charity's plan
+(`plans/2026-12-06-audit-plan.md`) kept the findings that held up. Here:
+
+- The weights no longer cover the rankings (WLI-01). At 1440 by 900, scrolling to "The rankings" put "Your weights"
+  over the Region select and the filter box, because the panel stuck in view down the whole grid, the rankings'
+  row included. The map and the weights now have a grid of their own, so the panel stops sticking where the map ends,
+  as decision 23 already said ("they stay beside the map"). Nothing else moves, at any width. Checked in a browser at
+  1024, 1280 and 1440 pixels wide: with each control scrolled into view, the point at its left edge is the control.
+- The dialogs' close button has a strip of its own at the top that doesn't scroll, so it never covers a figure
+  (WLI-02); the title starts under it rather than beside it.
+- On a phone, each dimension's bar on a country's page sits the whole width under its name (334 pixels at 390, was
+  38) (WLI-06). The ten indicators where lower is better say "lower is better" under the figure, from the
+  `inverted` flag the data already had. The methodology's tables scroll sideways with the family kit's `wts-scroll`
+  (kit 2.10.0), which shows a shadow at whichever edge has more to see.
+- The buttons that open a dimension's indicators are 44 pixels square on a touch screen and 24 with a mouse, so
+  nothing changes on a computer (WLI-05; question 4, the owner, 6 December 2026: bigger targets on touch screens, not
+  at narrow widths).
+- The sister sites' addresses work here too (WLI-07): `/methodology` goes to `/method` and `/named` to
+  `/corrections#named`, by a 301 in every form (with or without a trailing slash or `.html`).
+- Status and Data and API (XF-04 and WLI-07; question 8, the owner, 6 December 2026: "yes", a `/data` page linking
+  the figures as JSON and CSV made by the build, and `/developers` sent to `/data`). `/status` says when the figures
+  were last rebuilt, when this copy of the site was built and from which commit (`vite.config.ts` hands the app
+  `__BUILT__`; Cloudflare's build names the commit), and links to the four sister sites' status pages; The small print
+  links to it, as the glossary asks. `/data`, "Data and API", links four files the build writes into `dist/data/`
+  (`scripts/postbuild.mjs`): `countries.json` (everything), `rankings.csv`, `figures.csv` (each figure as its
+  publisher gives it, with its year, score and world rank) and `indicators.csv`, under the balanced weights. It
+  gives their licences (each figure under its publisher's terms, the broadband speeds under CC BY-NC-SA 4.0, the
+  site's own text under CC BY 4.0) and points to the methodology's list of sources. `/developers` goes there by a 301.
+  About and Use it link to it, the footer doesn't (the glossary's "Footer links"), and both pages are in the
+  sitemap. The files may be fetched from any site (`Access-Control-Allow-Origin: *` for `/data/*`). The fair-use
+  terms now point to the files as well as the repository, so the terms are dated 6 December 2026.
+- The implementer's choices, which the owner may change: the page's words and the files' names and columns; leaving
+  out of the files the climate averages a country's page shows under "Climate where people live", which are worked
+  out from WorldClim's grids, whose terms forbid redistribution (decision 34); and the Status page's list of sister
+  sites, which leaves out the hub until it has a status page of its own. The kit's footer links Status on the other
+  sites; it can here too once the family kit's `projects.json` gives this site a `status` page.
+
+`test/build/pages.test.ts` checks the new pages, the files against the figures, the "lower is better" notes and the
+redirects; `test/url.test.ts` the new addresses; `scripts/a11y.mjs` now covers the methodology, Status and Data and
+API.
+- The family's list of projects (`family/projects.json`, kit 2.10.0) now names this site's Status page, so the kit's
+  footer links "Status" after "The small print", as on the sister sites; and Status links the hub's own status page,
+  which lists all six in one place.

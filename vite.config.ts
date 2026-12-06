@@ -2,6 +2,7 @@ import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { measureTag } from './src/config.ts';
 
 // The Where They Stand family kit, synced into public/family/ by the charity's kit/sync.mjs (see
@@ -50,7 +51,21 @@ function familyKit(): Plugin {
   };
 }
 
+// The build itself, for the Status page (src/config.ts, BUILT): the day it ran and the commit it was built from.
+// Cloudflare's build names the commit in WORKERS_CI_COMMIT_SHA; elsewhere git does, where there is a repository.
+function commit(): string {
+  if (process.env.WORKERS_CI_COMMIT_SHA) return process.env.WORKERS_CI_COMMIT_SHA;
+  try {
+    return execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+  } catch {
+    return '';
+  }
+}
+const sha = commit();
+const BUILT = { date: new Date().toISOString().slice(0, 10), commit: /^[0-9a-f]{40}$/.test(sha) ? sha : '' };
+
 export default defineConfig(({ isSsrBuild }) => ({
+  define: { __BUILT__: JSON.stringify(BUILT) },
   // Absolute asset paths: pages such as /country/NOR must still find /assets/.
   base: '/',
   plugins: [react(), tailwindcss(), familyKit()],
