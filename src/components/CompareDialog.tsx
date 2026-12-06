@@ -100,8 +100,8 @@ export const CompareDialog: React.FC<Props> = ({ a, b, choices, categories, indi
       {/* data-scroll: the static HTML's scroll position is carried over when the app takes over (main.tsx) */}
       <div className="flex-1 overflow-y-auto" data-scroll="compare">
         {/* A div: inside the dialog a header element would be read as a second banner landmark */}
-        <div className="px-5 sm:px-7 pt-6 pb-5 border-b border-rule">
-          <h1 id="compare-title" tabIndex={-1} className="text-2xl sm:text-3xl pr-12 outline-hidden">
+        <div className="px-5 sm:px-7 pt-4 pb-5 border-b border-rule">
+          <h1 id="compare-title" tabIndex={-1} className="text-2xl sm:text-3xl outline-hidden">
             {a.name} and {b.name} compared
           </h1>
           <div className="mt-4 flex flex-wrap items-end gap-3 no-print">

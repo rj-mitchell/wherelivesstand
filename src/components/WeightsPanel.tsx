@@ -124,6 +124,7 @@ export const WeightsPanel: React.FC<Props> = ({ categories, indicators, macro, s
         {categories.map(cat => {
           const inCat = indicators.filter(i => i.category === cat.id);
           const expanded = open === cat.id;
+          // 24 pixels square with a mouse, as beside the map on a computer; 44 on a touch screen (decision 38)
           const toggle = (
             <button
               type="button"
@@ -132,7 +133,7 @@ export const WeightsPanel: React.FC<Props> = ({ categories, indicators, macro, s
               aria-label={`${expanded ? 'Hide' : 'Show'} the ${inCat.length} ${inCat.length === 1 ? 'indicator' : 'indicators'} in ${cat.name}`}
               title={`${expanded ? 'Hide' : 'Show'} its ${inCat.length} ${inCat.length === 1 ? 'indicator' : 'indicators'}`}
               onClick={() => setOpen(expanded ? null : cat.id)}
-              className="shrink-0 inline-flex items-center justify-center w-6 h-6 -ml-1 text-heather hover:text-ink cursor-pointer"
+              className="shrink-0 inline-flex items-center justify-center w-6 h-6 -ml-1 pointer-coarse:w-(--wts-target) pointer-coarse:h-(--wts-target) pointer-coarse:-ml-3 text-heather hover:text-ink cursor-pointer"
             >
               <Icon name="chevron" className={`w-3.5 h-3.5 motion-safe:transition-transform ${expanded ? 'rotate-90' : ''}`} />
             </button>

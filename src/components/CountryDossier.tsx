@@ -66,8 +66,8 @@ export const CountryDossier: React.FC<Props> = ({
       {/* data-scroll: the static HTML's scroll position is carried over when the app takes over (main.tsx) */}
       <div className="flex-1 overflow-y-auto" data-scroll="dossier">
         {/* A div: inside the dialog a header element would be read as a second banner landmark */}
-        <div className="px-5 sm:px-7 pt-6 pb-5 border-b border-rule">
-          <h1 id="dossier-title" tabIndex={-1} className="text-3xl pr-12 outline-hidden">
+        <div className="px-5 sm:px-7 pt-4 pb-5 border-b border-rule">
+          <h1 id="dossier-title" tabIndex={-1} className="text-3xl outline-hidden">
             {c.name}
             <span className="wts-visually-hidden">: </span>
             <span className="block mt-1 font-sans text-lg font-normal text-muted">Quality of life</span>
@@ -149,12 +149,13 @@ export const CountryDossier: React.FC<Props> = ({
               <h2 id="dims-title" className="text-xl">
                 Dimensions
               </h2>
-              <table className="mt-3 w-full text-sm border-collapse">
+              {/* On a phone each row is a grid, the bar the whole width under the name and its figures (decision 38) */}
+              <table className="mt-3 w-full text-sm border-collapse [&_tr]:max-sm:grid [&_tr]:max-sm:grid-cols-[1fr_3.5rem_5.5rem_3.75rem] [&_tr]:max-sm:items-baseline">
                 <caption className="wts-visually-hidden">Dimension scores, ranks and your weights for {c.name}</caption>
                 <thead>
                   <tr className="border-b border-ink text-left">
                     <th scope="col" className="py-1.5 pr-2 font-semibold">Dimension</th>
-                    <th scope="col" className="py-1.5 px-2 font-semibold w-[38%]"><span className="wts-visually-hidden">Bar</span></th>
+                    <th scope="col" className="py-1.5 px-2 font-semibold w-[38%] max-sm:w-auto max-sm:col-span-4 max-sm:row-start-2 max-sm:p-0"><span className="wts-visually-hidden">Bar</span></th>
                     <th scope="col" className="py-1.5 px-2 font-semibold text-right">Score</th>
                     <th scope="col" className="py-1.5 px-2 font-semibold text-right">Rank</th>
                     <th scope="col" className="py-1.5 pl-2 font-semibold text-right">Weight</th>
@@ -167,7 +168,7 @@ export const CountryDossier: React.FC<Props> = ({
                     return (
                       <tr key={cat.id} className="border-b border-faint">
                         <th scope="row" className="py-1.5 pr-2 text-left font-normal">{cat.name}</th>
-                        <td className="py-1.5 px-2" aria-hidden="true">
+                        <td className="py-1.5 px-2 max-sm:col-span-4 max-sm:row-start-2 max-sm:pt-0 max-sm:pb-2 max-sm:px-0" aria-hidden="true">
                           {/* Drawn in SVG rather than sized with a style, which the static HTML could not carry (prerender.tsx) */}
                           <svg className="keep-colours block w-full h-2" focusable="false">
                             <rect width="100%" height="100%" className="fill-faint" />
@@ -245,7 +246,11 @@ export const CountryDossier: React.FC<Props> = ({
                               )}
                             </span>
                           </th>
-                          <td>{v?.formatted ?? <span className="text-muted">No figure</span>}</td>
+                          <td>
+                            {v?.formatted ?? <span className="text-muted">No figure</span>}
+                            {/* The publisher's figure reads the other way from the score beside it (decision 38) */}
+                            {v && ind.inverted && <span className="block text-muted">lower is better</span>}
+                          </td>
                           <td className="font-semibold">{v?.score != null ? Math.round(v.score) : ''}</td>
                           <td>{v?.rank != null ? `${v.rank} of ${v.total}` : ''}</td>
                         </tr>
