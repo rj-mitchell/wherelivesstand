@@ -755,3 +755,24 @@ from the publishers' own.
 `test/build/pages.test.ts` checks that no page says "world rank", the two ranks on the United Kingdom's page (17 of
 174 and RSF's own 18 of 180; 20 of 179 and the CPI's own 20 of 182), the files' columns, every ranked country's
 coverage in the table and on its page, and every unranked place's description.
+
+### 40. Everyday names in the filter, captions on the comparison, and the broadband speeds' licence in the files
+
+From the same plan's Batch 4:
+
+- The rankings table's "Filter by name" finds the names people and publishers use that the map's own names don't
+  contain (`src/lib/filter.ts`): Türkiye, Czech Republic, Ivory Coast, Burma, Bosnia and Herzegovina, Central
+  African Republic, Democratic Republic of the Congo (and DRC), Republic of the Congo, Dominican Republic, Cape
+  Verde, Swaziland, East Timor, Republic of Korea, DPRK, Russian Federation, Viet Nam, Lao PDR, Syrian Arab
+  Republic, Brunei Darussalam, Kyrgyz Republic, Slovak Republic, The Gambia, The Bahamas, the Federated States of
+  Micronesia, the Saints' full names, United States of America, UAE, State of Palestine, Holy See, Macau and others.
+  As before, each is found only as a whole name. Which names to add was the implementer's choice.
+- The comparison's two tables have captions (`CompareDialog.tsx`), visually hidden like the dossier's, as the
+  section's heading already shows.
+- The CSVs carry a `licence` column: on the broadband speeds' rows of `figures.csv` and `indicators.csv` it says
+  CC BY-NC-SA 4.0 (our analysis of Ookla Open Data; non-commercial use only, credit Ookla), and it is empty where a
+  figure is under its publisher's own terms, which the Data and API page explains. `countries.json` has the same
+  `licence` on each indicator and figure. Decisions 34 and 38 already said so on the pages and in the JSON's licence.
+
+`test/filter.test.ts` checks the new names and that every alias names a place with a page; `test/build/pages.test.ts`
+the licence column.

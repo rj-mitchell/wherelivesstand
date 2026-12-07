@@ -490,10 +490,10 @@ test('the Data and API page links the figures as files, which hold what the page
   const lower = json.indicators.filter((i: { lowerIsBetter: boolean }) => i.lowerIsBetter).map((i: { id: string }) => i.id);
   assert.deepEqual(lower, indicators.filter(i => i.inverted).map(i => i.id));
   const figures = read('data/figures.csv').trim().split('\r\n');
-  assert.equal(figures[0], 'iso3,country,indicator,value,year,score,rank_here,of_ranked_here,publisher_rank,publisher_of');
+  assert.equal(figures[0], 'iso3,country,indicator,value,year,score,rank_here,of_ranked_here,publisher_rank,publisher_of,licence');
   const gbr = countries.GBR.indicators.unodc_homicide;
   const year = gbr.formatted.match(/\((\d{4})\)$/)![1];
-  assert.ok(figures.includes(`GBR,United Kingdom,unodc_homicide,${gbr.raw},${year},${gbr.score},${gbr.rank},${gbr.total},,`));
+  assert.ok(figures.includes(`GBR,United Kingdom,unodc_homicide,${gbr.raw},${year},${gbr.score},${gbr.rank},${gbr.total},,,`));
 });
 
 test('ranks are among the countries ranked here, with RSF’s and the CPI’s own beside them (the plan of 7 December 2026)', () => {
@@ -515,7 +515,11 @@ test('ranks are among the countries ranked here, with RSF’s and the CPI’s ow
   assert.deepEqual(entry.figures.rsf_press_freedom.publisherRank, 18);
   assert.deepEqual(entry.figures.rsf_press_freedom.rankHere, rsf.rank);
   const figures = read('data/figures.csv').trim().split('\r\n');
-  assert.ok(figures.some(r => r.startsWith(`GBR,United Kingdom,rsf_press_freedom,79.45,2026,${rsf.score},${rsf.rank},${rsf.total},18,180`)));
+  assert.ok(figures.some(r => r.startsWith(`GBR,United Kingdom,rsf_press_freedom,79.45,2026,${rsf.score},${rsf.rank},${rsf.total},18,180,`)));
+  // the broadband speeds carry their own licence, in both CSVs
+  assert.ok(figures.filter(r => r.includes(',ookla_broadband,')).every(r => r.includes('CC BY-NC-SA 4.0')));
+  assert.ok(figures.filter(r => !r.includes(',ookla_broadband,')).slice(1).every(r => r.endsWith(',')));
+  assert.ok(read('data/indicators.csv').split('\r\n').find(r => r.startsWith('ookla_broadband,'))!.includes('CC BY-NC-SA 4.0'));
 });
 
 test('each ranked country’s coverage shows in the rankings and on its page (the plan of 7 December 2026)', () => {

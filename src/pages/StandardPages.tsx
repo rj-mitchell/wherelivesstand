@@ -640,11 +640,13 @@ export const Data: React.FC<{ rankedCount: number; indicatorCount: number }> = (
         <a href={DATA_FILES.figures}>figures.csv</a>: one row for each country and indicator, with the figure as its
         publisher gives it, its year, its score out of 100, its rank among the {rankedCount} countries ranked here
         (<code>rank_here</code>, of <code>of_ranked_here</code>) and, for RSF and Transparency International, the
-        publisher’s own rank (<code>publisher_rank</code>, of <code>publisher_of</code>).
+        publisher’s own rank (<code>publisher_rank</code>, of <code>publisher_of</code>). Its <code>licence</code> column
+        names the broadband speeds’ own licence on their rows (see below).
       </li>
       <li>
         <a href={DATA_FILES.indicators}>indicators.csv</a>: one row per indicator, with its name, dimension, publisher,
-        source, unit, whether lower is better and how many countries it covers.
+        source, unit, whether lower is better, how many countries it covers and, for the broadband speeds, their own
+        licence.
       </li>
     </ul>
     <p>

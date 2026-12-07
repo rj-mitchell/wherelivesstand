@@ -227,6 +227,9 @@ const covered = c => Number(c.coverage?.split('/')[0] ?? 0);
 const dimensionIds = categories.map(cat => cat.id);
 const inDimension = Object.fromEntries(categories.flatMap(cat => cat.indicators.map(id => [id, cat.id])));
 const published = list.filter(c => !c.isDependency);
+// A licence of its own, where a figure's differs from its publisher's terms: the broadband speeds are our analysis of
+// Ookla's open data, under its CC BY-NC-SA 4.0 (docs/DECISIONS.md, 34 and 40)
+const LICENCES = { ookla_broadband: 'CC BY-NC-SA 4.0 (our analysis of Ookla Open Data; non-commercial use only, credit Ookla)' };
 const indicatorRows = indicators.map(ind => ({
   id: ind.id,
   name: ind.name,
@@ -237,6 +240,7 @@ const indicatorRows = indicators.map(ind => ({
   lowerIsBetter: Boolean(ind.inverted),
   countriesCovered: ind.coverage ?? null,
   description: ind.description,
+  licence: LICENCES[ind.id] ?? null,
 }));
 const figureOf = (c, id) => {
   const v = countries[c.iso3].indicators[id];
@@ -250,6 +254,7 @@ const figureOf = (c, id) => {
         ofRankedHere: v.total ?? null,
         publisherRank: v.publisher_rank ?? null,
         publisherOf: v.publisher_of ?? null,
+        licence: LICENCES[id] ?? null,
       }
     : null;
 };
@@ -286,17 +291,17 @@ const dataFiles = {
     published.map(c => [c.rank, c.iso3, c.name, c.region, c.rank != null ? c.compositeScore : null, ...dimensionIds.map(id => c.dimensions[id]), covered(c)]),
   ),
   [DATA_FILES.figures]: csv(
-    ['iso3', 'country', 'indicator', 'value', 'year', 'score', 'rank_here', 'of_ranked_here', 'publisher_rank', 'publisher_of'],
+    ['iso3', 'country', 'indicator', 'value', 'year', 'score', 'rank_here', 'of_ranked_here', 'publisher_rank', 'publisher_of', 'licence'],
     published.flatMap(c =>
       indicators.flatMap(ind => {
         const f = figureOf(c, ind.id);
-        return f ? [[c.iso3, c.name, ind.id, f.value, f.year, f.score, f.rankHere, f.ofRankedHere, f.publisherRank, f.publisherOf]] : [];
+        return f ? [[c.iso3, c.name, ind.id, f.value, f.year, f.score, f.rankHere, f.ofRankedHere, f.publisherRank, f.publisherOf, f.licence]] : [];
       }),
     ),
   ),
   [DATA_FILES.indicators]: csv(
-    ['id', 'name', 'dimension', 'publisher', 'source_url', 'unit', 'lower_is_better', 'countries_covered', 'description'],
-    indicatorRows.map(i => [i.id, i.name, i.dimension, i.publisher, i.sourceUrl, i.unit, i.lowerIsBetter ? 'yes' : 'no', i.countriesCovered, i.description]),
+    ['id', 'name', 'dimension', 'publisher', 'source_url', 'unit', 'lower_is_better', 'countries_covered', 'description', 'licence'],
+    indicatorRows.map(i => [i.id, i.name, i.dimension, i.publisher, i.sourceUrl, i.unit, i.lowerIsBetter ? 'yes' : 'no', i.countriesCovered, i.description, i.licence]),
   ),
 };
 for (const [path, contents] of Object.entries(dataFiles)) write(path.slice(1), contents);
