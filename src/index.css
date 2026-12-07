@@ -515,6 +515,31 @@ tbody .table-pin {
   .no-print {
     display: none !important;
   }
+  /* With a dialog open (a country's dossier, the comparison), the paper shows the dialog alone, on as many pages as
+     it takes: everything but the dialog and what holds it is left off, and the dialog flows on the page instead of
+     staying fixed to the window, which printed it again over the page behind on every sheet (src/components/Dialog.tsx;
+     docs/DECISIONS.md, 41) */
+  body:has(.print-dialog) *:not(.print-dialog, .print-dialog *, :has(.print-dialog)) {
+    display: none !important;
+  }
+  body:has(.print-dialog) {
+    overflow: visible !important;
+  }
+  .print-dialog,
+  .print-dialog [role='dialog'],
+  .print-dialog [data-scroll] {
+    position: static !important;
+    inset: auto !important;
+    width: auto !important;
+    max-width: none !important;
+    height: auto !important;
+    overflow: visible !important;
+    border: 0 !important;
+    animation: none !important;
+  }
+  .print-dialog .backdrop {
+    display: none !important;
+  }
 }
 
 .rsm-geography {

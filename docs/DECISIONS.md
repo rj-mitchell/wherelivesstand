@@ -776,3 +776,21 @@ From the same plan's Batch 4:
 
 `test/filter.test.ts` checks the new names and that every alias names a place with a page; `test/build/pages.test.ts`
 the licence column.
+
+### 41. Family kit 2.11.0, and printing
+
+The charity's plan of 7 December 2026, Batch 3: the family kit is now 2.11.0 (`public/family` and
+`src/family-privacy`, synced unedited; CI's kit job names it). Its footer links reach 44 pixels on touch screens, and
+it brings the family's print rules: no search forms or kit buttons on paper, an outside link's address printed after
+its words, cards and rows kept whole, and closed `<details>` printed open.
+
+- The site already loads a script, so every page also loads the kit's `print.js` (`index.html`, deferred), which
+  opens closed `<details>` before printing in browsers whose CSS can't, as the family's README says.
+- Links whose words are already their address print without it again (`wts-print-bare`): About's link to the hub,
+  and in the methodology's sources any link the Markdown gives its own address as words (`src/lib/markdown.tsx`,
+  `wordsAreAddress`), such as naturalearthdata.com and the GHS-POP DOI.
+- Printing a country's page printed the dossier, which is fixed to the window, over the rankings behind it on every
+  sheet (nine sheets for the United Kingdom). With a dialog open (the dossier or the comparison), the paper now shows
+  the dialog alone, flowing over as many sheets as it takes (five for the United Kingdom), without its close strip
+  (`src/index.css`, `.print-dialog`). The implementer's choice; checked by printing `/country/GBR` to PDF in
+  Chromium.

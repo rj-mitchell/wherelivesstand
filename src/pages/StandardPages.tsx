@@ -92,7 +92,7 @@ export const About: React.FC<{ rankedCount: number; indicatorCount: number }> = 
           {i < SISTERS.length - 2 ? ', ' : i === SISTERS.length - 2 ? ' and ' : ''}
         </React.Fragment>
       ))}
-      , and there’s a game, <a href={LUMAYA_URL}>Understudy: Lumaya</a>. <a href={HUB_URL}>wheretheystand.uk</a> has
+      , and there’s a game, <a href={LUMAYA_URL}>Understudy: Lumaya</a>. <a href={HUB_URL} className="wts-print-bare">wheretheystand.uk</a> has
       the whole family, with <a href={CHARITY_URL}>the charity</a> and{' '}
       <a href={MONEY_URL}>how the sites are paid for</a>: by the founder and by donations, and the{' '}
       <a href={DONATE_URL}>Donate page</a> says how to give.

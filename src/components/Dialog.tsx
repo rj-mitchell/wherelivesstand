@@ -84,12 +84,12 @@ export const Dialog: React.FC<Props> = ({ labelledBy, onClose, closeHref, varian
   const closeClass = 'wts-button wts-button--secondary px-0';
 
   return (
-    <div ref={outer} className="fixed inset-0 z-50">
+    <div ref={outer} className="print-dialog fixed inset-0 z-50">
       <div className="absolute inset-0 backdrop" onClick={onClose} aria-hidden="true" />
       <div ref={panel} role="dialog" aria-modal="true" aria-labelledby={labelledBy} tabIndex={-1} className={`${frame} app-ui bg-page flex flex-col outline-hidden`}>
         {/* The close button has a strip of its own that doesn't scroll, so that the figures scroll under it rather
             than behind the button (docs/DECISIONS.md, 38) */}
-        <div className="shrink-0 flex justify-end px-3 pt-3 pb-2 border-b border-faint">
+        <div className="shrink-0 flex justify-end px-3 pt-3 pb-2 border-b border-faint no-print">
           {prerendering ? (
             <a href={closeHref} className={closeClass} aria-label={closeLabel} title={closeLabel}>
               <Icon name="close" className="w-5 h-5" />
