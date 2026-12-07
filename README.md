@@ -23,7 +23,7 @@ A Where They Stand project. Where They Stand is applying to register as a charit
 - A world map and a sortable table of every ranked country, for the world or one region, with a filter that finds a
   place by name, code or a common other name ("UK", "Holland").
 - A page for each country with its score and rank under the current weights, the indicators that lift and hold back
-  that score, and every indicator with its value, year, world rank and publisher.
+  that score, and every indicator with its value, year, rank among the countries ranked here (and the publisher's own, where it gives one) and publisher.
 - A side-by-side comparison of any two countries.
 - Behind the rankings: what each index misses, where it leans, and the traps in combining them.
 

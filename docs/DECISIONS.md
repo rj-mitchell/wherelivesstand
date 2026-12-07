@@ -722,3 +722,36 @@ API.
 - The family's list of projects (`family/projects.json`, kit 2.10.0) now names this site's Status page, so the kit's
   footer links "Status" after "The small print", as on the sister sites; and Status links the hub's own status page,
   which lists all six in one place.
+
+### 39. Ranks among the countries ranked here, the publishers' own ranks, and each country's coverage
+
+The overnight audit of 6 December 2026 (the charity's `plans/2026-12-07-overnight-audit-plan.md`, Batch 1, items 6 to
+8) found that the site called a country's rank on an indicator its "world rank", although it is worked out again over
+the countries ranked here (`scripts/build_dataset.py`), so 162 of RSF's 174 ranks and 154 of the CPI's 179 differ
+from the publishers' own.
+
+- Every "world rank" now says what it is: the rank among the countries ranked here that the publisher covers, with the
+  count worked out by the build, never written by hand (the methodology's list of sources, the dossier's table,
+  caption and note, "Where it stands out", the methodology's strengths and weaknesses, Behind the rankings and Data
+  and API; the owner, 7 Dec 2026, answer 8). The dossier's column is "Rank here".
+- Where the publisher's own file gives its rank, the build stores it with the figure as `publisher_rank` and
+  `publisher_of` (how many countries and territories it ranks): RSF's World Press Freedom Index (`rsf2026.csv`,
+  `Rank`, 180 ranked) and Transparency International's Corruption Perceptions Index (`cpi2025.xlsx`, sheet CPI2025,
+  `Rank`, 182 ranked). A country's page shows it under the rank here, as "RSF's own rank: 18 of 180" (the owner,
+  7 Dec 2026, answer 8). Unranked places show it too: the publisher ranks them, whether or not this site does.
+- RSF's scores show its two decimals, as RSF publishes them (79.45, not 79.5).
+- The figures as files name the columns so: `figures.csv` has `rank_here`, `of_ranked_here`, `publisher_rank` and
+  `publisher_of` in place of `rank` and `of`, and `countries.json` has `rankHere`, `ofRankedHere`, `publisherRank`
+  and `publisherOf`. Nothing outside this site reads those columns (the sister sites link to the country pages only).
+  The `rank` in `rankings.csv` is the overall rank on this site, which was never called a world rank, and stays.
+- The description an unranked place's page gives search engines and link previews said "a country needs 20"; it now
+  takes `MIN_INDICATORS` (22) from `src/lib/scoring.ts` through `src/prerender.tsx`. Palestine's says, as its page
+  does, that its figures from before the war are left out (A-13).
+- Each ranked country's coverage ("22 of 36") is a column of the rankings table, Indicators, which sorts like the
+  others, and a figure beside the score and rank on its page, so that Hong Kong (30th, with three of eight
+  dimensions n/a), Andorra, Palau and Brunei are visible as ranked on few indicators. Decision 12 is unchanged (the
+  owner, 7 Dec 2026, answer 9).
+
+`test/build/pages.test.ts` checks that no page says "world rank", the two ranks on the United Kingdom's page (17 of
+174 and RSF's own 18 of 180; 20 of 179 and the CPI's own 20 of 182), the files' columns, every ranked country's
+coverage in the table and on its page, and every unranked place's description.

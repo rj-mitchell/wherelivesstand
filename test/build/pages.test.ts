@@ -7,7 +7,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { countries, indicators, rank } from '../helpers.ts';
 import { DATA_UPDATED, formatDate } from '../../src/config.ts';
 import { CHANGES } from '../../src/data/changes.ts';
-import { ordinal } from '../../src/lib/scoring.ts';
+import { MIN_INDICATORS, ordinal } from '../../src/lib/scoring.ts';
 // @ts-expect-error: a plain JavaScript module with no types
 import { NOTICE, kitNotice, noticeProblems } from '../../scripts/notice.mjs';
 
@@ -490,10 +490,49 @@ test('the Data and API page links the figures as files, which hold what the page
   const lower = json.indicators.filter((i: { lowerIsBetter: boolean }) => i.lowerIsBetter).map((i: { id: string }) => i.id);
   assert.deepEqual(lower, indicators.filter(i => i.inverted).map(i => i.id));
   const figures = read('data/figures.csv').trim().split('\r\n');
-  assert.equal(figures[0], 'iso3,country,indicator,value,year,score,rank,of');
+  assert.equal(figures[0], 'iso3,country,indicator,value,year,score,rank_here,of_ranked_here,publisher_rank,publisher_of');
   const gbr = countries.GBR.indicators.unodc_homicide;
   const year = gbr.formatted.match(/\((\d{4})\)$/)![1];
-  assert.ok(figures.includes(`GBR,United Kingdom,unodc_homicide,${gbr.raw},${year},${gbr.score},${gbr.rank},${gbr.total}`));
+  assert.ok(figures.includes(`GBR,United Kingdom,unodc_homicide,${gbr.raw},${year},${gbr.score},${gbr.rank},${gbr.total},,`));
+});
+
+test('ranks are among the countries ranked here, with RSF’s and the CPI’s own beside them (the plan of 7 December 2026)', () => {
+  const { rankedCount } = balanced;
+  // no page calls a rank here a world rank
+  for (const page of [...TEXT_PAGES, 'index', 'country/GBR', 'country/PSE']) assert.ok(!/world rank/i.test(text(read(`${page}.html`))), page);
+  const gbr = text(read('country/GBR.html'));
+  const { rsf_press_freedom: rsf, ti_cpi: cpi } = countries.GBR.indicators;
+  assert.ok(gbr.includes(`${rsf.rank} of ${rsf.total}RSF’s own rank: ${rsf.publisher_rank} of ${rsf.publisher_of}`), 'RSF');
+  assert.ok(gbr.includes(`${cpi.rank} of ${cpi.total}Transparency International’s own rank: ${cpi.publisher_rank} of ${cpi.publisher_of}`), 'CPI');
+  assert.deepEqual([rsf.publisher_rank, rsf.publisher_of, cpi.publisher_rank, cpi.publisher_of], [18, 180, 20, 182]);
+  // RSF's score as RSF publishes it, to two decimals
+  assert.ok(gbr.includes('79.45 / 100 (2026)'));
+  assert.ok(gbr.includes(`its rank among the ${rankedCount} countries ranked here that the publisher covers`));
+  assert.ok(text(read('method.html')).includes(`its rank among the ${rankedCount} countries ranked here that the publisher covers`));
+  // in the files, under names that say so
+  const json = JSON.parse(read('data/countries.json'));
+  const entry = json.countries.find((c: { iso3: string }) => c.iso3 === 'GBR');
+  assert.deepEqual(entry.figures.rsf_press_freedom.publisherRank, 18);
+  assert.deepEqual(entry.figures.rsf_press_freedom.rankHere, rsf.rank);
+  const figures = read('data/figures.csv').trim().split('\r\n');
+  assert.ok(figures.some(r => r.startsWith(`GBR,United Kingdom,rsf_press_freedom,79.45,2026,${rsf.score},${rsf.rank},${rsf.total},18,180`)));
+});
+
+test('each ranked country’s coverage shows in the rankings and on its page (the plan of 7 December 2026)', () => {
+  const home = text(read('index.html'));
+  for (const c of balanced.list.filter(c => c.rank != null)) {
+    const [n, of] = c.coverage!.split('/');
+    assert.ok(home.includes(`${n} of ${of}`), c.iso3);
+    assert.ok(text(read(`country/${c.iso3}.html`)).includes(`Indicators${n} of ${of}`), c.iso3);
+  }
+});
+
+test('an unranked place’s description gives the threshold the ranking uses, and Palestine’s reason (the plan of 7 December 2026)', () => {
+  for (const c of balanced.list.filter(c => c.rank == null && !c.isDependency)) {
+    const d = meta(read(`country/${c.iso3}.html`), 'description')!;
+    assert.ok(d.includes(`a country needs ${MIN_INDICATORS}.`), `${c.iso3}: ${d}`);
+  }
+  assert.match(meta(read('country/PSE.html'), 'description')!, /^Palestine is not ranked on Where Lives Stand: with the figures from before the war left out, 18 of the 36/);
 });
 
 test('a country page says which of its figures are better lower (decision 38)', () => {

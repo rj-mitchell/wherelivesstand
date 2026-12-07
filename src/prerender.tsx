@@ -21,7 +21,7 @@ export { countries, indicators, DATA_UPDATED, MEASURES, DATA_FILES };
 export { default as categories } from './data/categories.json';
 /** The measurement switch as this build has it (src/config.ts, ADS): the Google tag's ID, or '' when off. */
 export const MEASURE_TAG = measureTag();
-export { ordinal } from './lib/scoring';
+export { ordinal, MIN_INDICATORS } from './lib/scoring';
 /** Pages that moved (kit 2.8.0), for the redirects scripts/postbuild.mjs writes. */
 export { MOVED } from './lib/url';
 

@@ -34,7 +34,7 @@ const write = (path, text) => {
 
 const ssrEntry = new URL('../dist-ssr/prerender.js', import.meta.url);
 if (!existsSync(ssrEntry)) throw new Error('postbuild: dist-ssr/prerender.js is missing; run `vite build --ssr src/prerender.tsx` first');
-const { render, rankings, ordinal, countries, indicators, categories, DATA_UPDATED, DATA_FILES, MEASURE_TAG, MEASURES, MOVED } = await import(ssrEntry);
+const { render, rankings, ordinal, countries, indicators, categories, DATA_UPDATED, DATA_FILES, MEASURE_TAG, MEASURES, MOVED, MIN_INDICATORS } = await import(ssrEntry);
 const { list, rankedCount: ranked } = rankings;
 const index = read('index.html');
 
@@ -126,7 +126,11 @@ if (MEASURE_TAG) {
 function countryDescription(c) {
   if (c.rank == null) {
     const covered = Number(c.coverage?.split('/')[0] ?? 0);
-    return `${c.name} is not ranked on ${SITE}: ${covered ? `${covered} of the ${indicators.length}` : `none of the ${indicators.length}`} published quality-of-life indicators cover it, and a country needs 20. ${covered ? 'Its figures, with the year and publisher of each.' : 'Why, and how the rankings work.'}`;
+    // The threshold is the ranking's own (MIN_INDICATORS, src/lib/scoring.ts), and a place whose figures from before a
+    // war are left out says so, as its page does (Palestine; docs/DECISIONS.md, 30)
+    const prewar = /^With the figures from before the war left out/.test(c.rawFacts?.note ?? '') ? 'with the figures from before the war left out, ' : '';
+    const why = `${prewar}${covered ? `${covered} of the ${indicators.length}` : `none of the ${indicators.length}`} published quality-of-life indicators cover it, and`;
+    return `${c.name} is not ranked on ${SITE}: ${why} a country needs ${MIN_INDICATORS}. ${covered ? 'Its figures, with the year and publisher of each.' : 'Why, and how the rankings work.'}`;
   }
   const [best] = c.activeStrengths;
   const [worst] = c.activeWeaknesses;
@@ -214,7 +218,8 @@ copyFileSync(new URL('family/favicon.ico', dist), new URL('favicon.ico', dist));
 
 // The figures as files (the Data and API page; docs/DECISIONS.md, 38): every place with a page, ranked first, under
 // the balanced weights as the static pages show them, with each publisher's figure as published (the raw values the
-// served copy above leaves out), its year, its score and its world rank. The climate averages behind the weather
+// served copy above leaves out), its year, its score, its rank among the countries ranked here and, where the
+// publisher's file gives one, the publisher's own rank (docs/DECISIONS.md, 39). The climate averages behind the weather
 // scores (a dossier's "Climate where people live") are not in them: they are worked out from WorldClim's grids,
 // whose terms don't allow redistribution (docs/DECISIONS.md, 34).
 const yearOf = formatted => formatted?.match(/\((\d{4}(?:–\d{4})?)\)$/)?.[1] ?? null;
@@ -235,7 +240,18 @@ const indicatorRows = indicators.map(ind => ({
 }));
 const figureOf = (c, id) => {
   const v = countries[c.iso3].indicators[id];
-  return v ? { value: v.raw ?? null, year: yearOf(v.formatted), formatted: v.formatted, score: v.score ?? null, rank: v.rank ?? null, of: v.total ?? null } : null;
+  return v
+    ? {
+        value: v.raw ?? null,
+        year: yearOf(v.formatted),
+        formatted: v.formatted,
+        score: v.score ?? null,
+        rankHere: v.rank ?? null,
+        ofRankedHere: v.total ?? null,
+        publisherRank: v.publisher_rank ?? null,
+        publisherOf: v.publisher_of ?? null,
+      }
+    : null;
 };
 const dataJson = {
   site: SITE,
@@ -270,11 +286,11 @@ const dataFiles = {
     published.map(c => [c.rank, c.iso3, c.name, c.region, c.rank != null ? c.compositeScore : null, ...dimensionIds.map(id => c.dimensions[id]), covered(c)]),
   ),
   [DATA_FILES.figures]: csv(
-    ['iso3', 'country', 'indicator', 'value', 'year', 'score', 'rank', 'of'],
+    ['iso3', 'country', 'indicator', 'value', 'year', 'score', 'rank_here', 'of_ranked_here', 'publisher_rank', 'publisher_of'],
     published.flatMap(c =>
       indicators.flatMap(ind => {
         const f = figureOf(c, ind.id);
-        return f ? [[c.iso3, c.name, ind.id, f.value, f.year, f.score, f.rank, f.of]] : [];
+        return f ? [[c.iso3, c.name, ind.id, f.value, f.year, f.score, f.rankHere, f.ofRankedHere, f.publisherRank, f.publisherOf]] : [];
       }),
     ),
   ),
