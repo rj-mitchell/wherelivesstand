@@ -92,7 +92,7 @@ export const About: React.FC<{ rankedCount: number; indicatorCount: number }> = 
           {i < SISTERS.length - 2 ? ', ' : i === SISTERS.length - 2 ? ' and ' : ''}
         </React.Fragment>
       ))}
-      , and there’s a game, <a href={LUMAYA_URL}>Understudy: Lumaya</a>. <a href={HUB_URL}>wheretheystand.uk</a> has
+      , and there’s a game, <a href={LUMAYA_URL}>Understudy: Lumaya</a>. <a href={HUB_URL} className="wts-print-bare">wheretheystand.uk</a> has
       the whole family, with <a href={CHARITY_URL}>the charity</a> and{' '}
       <a href={MONEY_URL}>how the sites are paid for</a>: by the founder and by donations, and the{' '}
       <a href={DONATE_URL}>Donate page</a> says how to give.
@@ -141,7 +141,7 @@ export const Method: React.FC = () => (
     </p>
     <p>
       The strengths and weaknesses in a country’s dossier are the indicators with the most pull on its score: how far
-      its world rank on each sits above or below the middle, times the share of the overall score that indicator
+      its rank on each, among the countries ranked here, sits above or below the middle, times the share of the overall score that indicator
       carries under your weights. An indicator you weight at zero is never among them.
     </p>
     <h2>The colour scale</h2>
@@ -628,7 +628,8 @@ export const Data: React.FC<{ rankedCount: number; indicatorCount: number }> = (
     <ul>
       <li>
         <a href={DATA_FILES.json}>countries.json</a>: everything in one file. Each country’s overall score and rank, its
-        eight dimension scores, and the figure, year, score and world rank of each of the {indicatorCount} indicators;
+        eight dimension scores, and the figure, year, score and rank among the {rankedCount} countries ranked here of each
+        of the {indicatorCount} indicators, with the publisher’s own rank where its file gives one;
         and each indicator’s name, dimension, publisher, source, unit and whether lower is better.
       </li>
       <li>
@@ -637,11 +638,15 @@ export const Data: React.FC<{ rankedCount: number; indicatorCount: number }> = (
       </li>
       <li>
         <a href={DATA_FILES.figures}>figures.csv</a>: one row for each country and indicator, with the figure as its
-        publisher gives it, its year, its score out of 100 and its world rank.
+        publisher gives it, its year, its score out of 100, its rank among the {rankedCount} countries ranked here
+        (<code>rank_here</code>, of <code>of_ranked_here</code>) and, for RSF and Transparency International, the
+        publisher’s own rank (<code>publisher_rank</code>, of <code>publisher_of</code>). Its <code>licence</code> column
+        names the broadband speeds’ own licence on their rows (see below).
       </li>
       <li>
         <a href={DATA_FILES.indicators}>indicators.csv</a>: one row per indicator, with its name, dimension, publisher,
-        source, unit, whether lower is better and how many countries it covers.
+        source, unit, whether lower is better, how many countries it covers and, for the broadband speeds, their own
+        licence.
       </li>
     </ul>
     <p>

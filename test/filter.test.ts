@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { countries } from './helpers.ts';
-import { aliasFor, matcher, nationNote } from '../src/lib/filter.ts';
+import { ALIASES, aliasFor, matcher, nationNote } from '../src/lib/filter.ts';
 
 const places = Object.values(countries).filter(c => !c.isDependency);
 const found = (typed: string) => places.filter(matcher(typed)).map(c => c.iso3).sort();
@@ -39,4 +39,35 @@ test('everything else is found by part of its name, without accents, or by its e
   assert.ok(found('cote').includes('CIV'));
   assert.equal(found('').length, places.length);
   assert.deepEqual(found('atlantis'), []);
+});
+
+test('everyday names and the publishers’ names find their country (the plan of 7 December 2026)', () => {
+  const cases: Record<string, string> = {
+    Türkiye: 'TUR',
+    Turkiye: 'TUR',
+    'Czech Republic': 'CZE',
+    'Ivory Coast': 'CIV',
+    'Côte d’Ivoire': 'CIV',
+    Burma: 'MMR',
+    'Bosnia and Herzegovina': 'BIH',
+    'Central African Republic': 'CAF',
+    'Democratic Republic of the Congo': 'COD',
+    DRC: 'COD',
+    'Republic of the Congo': 'COG',
+    'Dominican Republic': 'DOM',
+    'Cape Verde': 'CPV',
+    Swaziland: 'SWZ',
+    'East Timor': 'TLS',
+    'Russian Federation': 'RUS',
+    'Viet Nam': 'VNM',
+    'United States of America': 'USA',
+    'Saint Vincent and the Grenadines': 'VCT',
+    'Holy See': 'VAT',
+  };
+  for (const [name, iso3] of Object.entries(cases)) assert.deepEqual(found(name), [iso3], name);
+});
+
+test('every alias names a place that has a page', () => {
+  const codes = new Set(places.map(c => c.iso3));
+  for (const [name, alias] of Object.entries(ALIASES)) if (alias.iso3) assert.ok(codes.has(alias.iso3), `${name}: ${alias.iso3}`);
 });

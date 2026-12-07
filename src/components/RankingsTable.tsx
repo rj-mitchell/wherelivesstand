@@ -19,7 +19,10 @@ const SHORT: Record<MacroCategory, string> = {
   environment: 'Environ­ment',
 };
 
-type SortKey = 'rank' | 'name' | MacroCategory;
+type SortKey = 'rank' | 'name' | 'coverage' | MacroCategory;
+
+/** How many of the indicators cover a country, from its coverage ("22/36"). */
+const covered = (c: ComputedCountry) => Number(c.coverage?.split('/')[0] ?? 0);
 
 interface Props {
   list: ComputedCountry[];
@@ -42,6 +45,7 @@ export const RankingsTable: React.FC<Props> = ({ list, categories, region, onReg
 
   const inRegion = useMemo(() => list.filter(c => isCountryInRegion(c, region)), [list, region]);
   const ranked = inRegion.filter(c => c.rank != null);
+  const indicatorCount = list.find(c => c.coverage)?.coverage?.split('/')[1];
   const unranked = inRegion.filter(c => c.rank == null);
   const regionRank = useMemo(() => new Map(ranked.map((c, i) => [c.iso3, i + 1])), [ranked]);
 
@@ -56,7 +60,7 @@ export const RankingsTable: React.FC<Props> = ({ list, categories, region, onReg
   const rows = useMemo(() => {
     const shown = ranked.filter(matches);
     const value = (c: ComputedCountry): number | string | null =>
-      sort.key === 'rank' ? c.rank : sort.key === 'name' ? c.name : c.dimensions[sort.key];
+      sort.key === 'rank' ? c.rank : sort.key === 'name' ? c.name : sort.key === 'coverage' ? covered(c) : c.dimensions[sort.key];
     return [...shown].sort((a, b) => {
       const va = value(a);
       const vb = value(b);
@@ -124,7 +128,7 @@ export const RankingsTable: React.FC<Props> = ({ list, categories, region, onReg
           <p className="text-sm text-muted mt-1">
             {ranked.length} ranked {ranked.length === 1 ? 'country' : 'countries'}
             {region !== 'global' ? ` in ${regionName}` : ''}, under {balanced ? 'the balanced weights' : 'your weights'}. Dimension scores are
-            out of 100. Sort by any column.
+            out of 100, and Indicators says how many of the {indicatorCount} cover each country. Sort by any column.
           </p>
           {/* On a phone the two controls share the row, the filter wider, so its example shows whole */}
           <div className="mt-3 flex flex-wrap gap-2 items-end no-print max-sm:[&>div]:flex-[1_1_8rem] max-sm:[&>div:last-child]:flex-[1.5_1_11rem]">
@@ -172,7 +176,7 @@ export const RankingsTable: React.FC<Props> = ({ list, categories, region, onReg
             HTML (prerender.tsx), with every country in it, small. The selected country's row is tinted. */}
         <table className="w-full text-sm border-collapse min-w-[44rem] [&_tbody_tr]:border-b [&_tbody_tr]:border-faint [&_tbody_tr]:bg-page [&_tbody_tr:not([data-selected])]:hover:bg-panel [&_tbody_tr[data-selected]]:bg-heather-tint [&_tbody_tr>*]:px-1.5 [&_tbody_tr>*]:py-1.5 [&_tbody_td]:text-right [&_tbody_td]:tabular-nums [&_tbody_th]:text-left [&_tbody_th]:font-normal [&_tbody_a]:text-ink">
           <caption className="wts-visually-hidden">
-            Overall and dimension scores for each ranked country{region !== 'global' ? ` in ${regionName}` : ''}, under the current weights
+            Overall and dimension scores for each ranked country{region !== 'global' ? ` in ${regionName}` : ''}, under the current weights, and how many of the indicators cover it
           </caption>
           <thead className="border-b border-ink">
             <tr className="bg-page">
@@ -185,6 +189,7 @@ export const RankingsTable: React.FC<Props> = ({ list, categories, region, onReg
               {categories.map(c => (
                 <React.Fragment key={c.id}>{header(c.id, <abbr title={c.name} className="no-underline">{SHORT[c.id]}</abbr>, c.name)}</React.Fragment>
               ))}
+              {header('coverage', 'Indicators', 'how many of the indicators cover it')}
             </tr>
           </thead>
           <tbody>
@@ -210,6 +215,8 @@ export const RankingsTable: React.FC<Props> = ({ list, categories, region, onReg
                     {c.dimensions[cat.id] != null ? (c.dimensions[cat.id] as number).toFixed(1) : <span className="text-muted" title="Not enough data">n/a</span>}
                   </td>
                 ))}
+                {/* How many of the indicators cover it, so a country ranked on few of them is plain (docs/DECISIONS.md, 39) */}
+                <td className="text-muted whitespace-nowrap">{c.coverage?.replace('/', ' of ')}</td>
               </tr>
             ))}
           </tbody>

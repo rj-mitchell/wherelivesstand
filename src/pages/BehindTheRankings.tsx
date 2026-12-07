@@ -74,7 +74,7 @@ export const BehindTheRankings: React.FC<Props> = ({ categories, indicators, hre
 
       <section id="odd-results" aria-labelledby="odd-title" className="scroll-mt-4">
         <h2 id="odd-title">Results that look wrong</h2>
-        <p>All ranks are from the current data, with every dial at 50%.</p>
+        <p>All ranks are from the current data, with every dial at 50%, and are among the countries ranked here, not the publishers’ own ranks.</p>
         {COUNTRY_ANOMALIES.map(a => (
           <article key={a.id} className={`${twoCol} border-t border-rule pt-4 mt-6`}>
             <div>

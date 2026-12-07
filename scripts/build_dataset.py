@@ -74,6 +74,20 @@ def rsf():
     return {r['ISO']: (float(str(r['Score 2026']).replace(',', '.')), 2026) for _, r in df.iterrows()}
 
 
+# The publishers' own ranks, where their files give one (docs/DECISIONS.md, 39): each country's rank as the publisher
+# gives it, and how many countries and territories the publisher ranks. Shown beside the rank among the countries
+# ranked here, which is worked out again over those alone and so usually differs. Each returns ({iso3: rank}, count).
+def cpi_ranks():
+    df = pd.read_excel(src('cpi2025.xlsx'), 'CPI2025', header=3, engine='calamine')
+    rows = [r for _, r in df.iterrows() if isinstance(r['ISO3'], str)]
+    return {r['ISO3']: int(r['Rank']) for r in rows}, len(rows)
+
+
+def rsf_ranks():
+    df = pd.read_csv(src('rsf2026.csv'), sep=';', encoding='latin1')
+    return {r['ISO']: int(r['Rank']) for _, r in df.iterrows()}, len(df)
+
+
 VDEM = pd.read_csv(src('vdem_v16_2023_2025.csv'))
 VDEM_YEAR = int(VDEM.year.max())
 
@@ -291,7 +305,7 @@ ind('undp_education', 'Education Index (HDI)', 'Education', 'health',
 ind('rsf_press_freedom', 'World Press Freedom Index 2026', 'Press freedom', 'rights',
     'Reporters Without Borders (RSF)', 'https://rsf.org/en/index', 'Score 0 to 100',
     'Political, economic, legal, social and safety conditions for journalists, from expert questionnaires and abuse counts.',
-    3, 'Expert Rights', False, rsf, lambda v: f'{v:.1f} / 100')
+    3, 'Expert Rights', False, rsf, lambda v: f'{v:.2f} / 100')  # two decimals, as RSF publishes them
 ind('vdem_liberal_democracy', 'Liberal Democracy Index', 'Liberal democracy', 'rights',
     'V-Dem Institute (v16)', 'https://www.v-dem.net/data/the-v-dem-dataset/', 'Index 0 to 1',
     'Electoral democracy plus constraints on the executive, judicial independence and protection of individual liberties.',
@@ -423,6 +437,9 @@ def data_note(k):
     return ' '.join(n for n in (MISSING_BEFORE.get(k, (None, None))[1], FIGURE_NOTES.get(k)) if n)
 
 
+PUBLISHER_RANKS = {'ti_cpi': cpi_ranks, 'rsf_press_freedom': rsf_ranks}
+
+
 def main():
     base = json.load(open(os.path.join(OUT, 'countries.json')))  # geography metadata only (names, regions, map ids)
     base = {k: v for k, v in base.items() if k not in NOT_SEPARATE}
@@ -486,6 +503,11 @@ def main():
             out[k] = r
         ranks[d['id']] = (out, len(ordered))
 
+    publisher_ranks = {}
+    for iid, loader in PUBLISHER_RANKS.items():
+        pr, of = loader()
+        publisher_ranks[iid] = ({CODE_ALIAS.get(k, k): r for k, r in pr.items()}, of)
+
     cat_inds = {c['id']: [d['id'] for d in I if d['category'] == c['id']] for c in CATEGORIES}
     countries = {}
     for k, m in meta.items():
@@ -500,12 +522,15 @@ def main():
                 c['indicators'][d['id']] = {'raw': round(v, 4), 'formatted': d['_fmt'](v) + (f' ({y})' if y else ''),
                                             'score': scores[d['id']][k], 'rank': r[k], 'total': n}
         elif k in shown:
-            # Every figure a publisher reports for a place too few indices cover, with no world rank
+            # Every figure a publisher reports for a place too few indices cover, with no rank here
             for d in I:
                 if k in unranked_scores[d['id']]:
                     v, y = raw[d['id']][k]
                     c['indicators'][d['id']] = {'raw': round(v, 4), 'formatted': d['_fmt'](v) + (f' ({y})' if y else ''),
                                                 'score': unranked_scores[d['id']][k]}
+        for iid, (pr, of) in publisher_ranks.items():
+            if iid in c['indicators'] and k in pr:
+                c['indicators'][iid] |= {'publisher_rank': pr[k], 'publisher_of': of}
         c['hasData'] = k in eligible
         c['dimensions'] = {}
         for cid, ids in cat_inds.items():
@@ -595,8 +620,12 @@ def write_sources_md(inds, cats, n_ranked):
              '## Scoring each indicator', '',
              'Each indicator is rescaled to a score from 0 to 100 between two goalposts, set at the 2.5th and 97.5th '
              'percentiles of the countries’ values (on a log scale for skewed figures such as income), and turned '
-             'round where a lower value is better. A value beyond a goalpost scores 0 or 100. A country’s world rank on '
-             'an indicator comes from its value, so values beyond the goalposts still rank in order. A dimension’s score is the average of the indicator scores a country has in it; if the '
+             'round where a lower value is better. A value beyond a goalpost scores 0 or 100. A country’s rank on an '
+             f'indicator is its rank among the {n_ranked} countries ranked here that the publisher covers, worked out '
+             'from its value, so values beyond the goalposts still rank in order. It is not the publisher’s own rank, '
+             'which counts every country and territory the publisher covers, ranked here or not; where the publisher’s '
+             'file gives its own rank (RSF’s World Press Freedom Index and Transparency International’s Corruption '
+             'Perceptions Index), a country’s page shows that too. A dimension’s score is the average of the indicator scores a country has in it; if the '
              'country has fewer than half of them, the dimension is n/a and the overall score is the average of the '
              'other dimensions.', '',
              f'V-Dem’s freedom-of-religion score is averaged over its last three years ({vdem_years}), because it '

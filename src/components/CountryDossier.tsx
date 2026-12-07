@@ -36,6 +36,9 @@ const KINDS: Record<number, string> = {
 // Where Countries Stand's cloth, for its spine beside the link to a place's page there (src/data/unPages.ts)
 const COUNTRIES_CLOTH = '#1F5F8B';
 
+// The publishers whose files give their own rank, by the name the page gives them (docs/DECISIONS.md, 39)
+const OWN_RANK: Record<string, string> = { rsf_press_freedom: 'RSF', ti_cpi: 'Transparency International' };
+
 export const CountryDossier: React.FC<Props> = ({
   country: c,
   rankedCount,
@@ -87,6 +90,14 @@ export const CountryDossier: React.FC<Props> = ({
                 <span className="num text-3xl font-semibold">{c.rank}</span>
                 <span className="text-muted"> of {rankedCount}</span>
               </p>
+              {/* How many of the indicators cover it, so a country ranked on few of them is plain (docs/DECISIONS.md, 39) */}
+              {c.coverage && (
+                <p>
+                  <span className="block text-sm text-muted">Indicators</span>
+                  <span className="num text-3xl font-semibold">{c.coverage.split('/')[0]}</span>
+                  <span className="text-muted"> of {c.coverage.split('/')[1]}</span>
+                </p>
+              )}
               <p className="text-sm text-muted basis-full">
                 {balanced
                   ? 'Under the balanced weights, every dimension at 50%, where the site starts. Set your own weights and these figures change.'
@@ -113,7 +124,7 @@ export const CountryDossier: React.FC<Props> = ({
                 Where it stands out
               </h2>
               <p className="text-sm text-muted mt-1">
-                The indicators that lift its score most and hold it back most, given its world rank on each and how much
+                The indicators that lift its score most and hold it back most, given its rank on each among the countries ranked here and how much
                 each counts under {balanced ? 'the balanced weights' : 'your weights'}.
               </p>
               <div className="mt-3 grid sm:grid-cols-2 gap-x-6 gap-y-4">
@@ -211,13 +222,13 @@ export const CountryDossier: React.FC<Props> = ({
             {/* The rows' styles are set once on the table rather than on every cell, which keeps each country's static
                 page (prerender.tsx) small */}
             <table className="mt-3 w-full text-sm border-collapse [&_tbody_tr+tr]:border-b [&_tbody_tr+tr]:border-faint [&_tbody_tr+tr]:align-top [&_tbody_tr+tr>*]:py-2 [&_tbody_th[scope=row]]:pr-2 [&_tbody_th[scope=row]]:text-left [&_tbody_th[scope=row]]:font-normal [&_tbody_td]:pl-2 [&_tbody_td:not(:last-child)]:pr-2 [&_tbody_td]:text-right [&_tbody_td]:tabular-nums [&_tbody_td:last-child]:whitespace-nowrap">
-              <caption className="wts-visually-hidden">Each indicator for {c.name}: its published value and year, its score out of 100, and its world rank</caption>
+              <caption className="wts-visually-hidden">Each indicator for {c.name}: its published value and year, its score out of 100, and its rank among the {rankedCount} countries ranked here, with the publisher’s own rank where it gives one</caption>
               <thead>
                 <tr className="border-b border-ink text-left">
                   <th scope="col" className="py-1.5 pr-2 font-semibold">Indicator and publisher</th>
                   <th scope="col" className="py-1.5 px-2 font-semibold text-right">Value</th>
                   <th scope="col" className="py-1.5 px-2 font-semibold text-right">Score</th>
-                  <th scope="col" className="py-1.5 pl-2 font-semibold text-right">Rank</th>
+                  <th scope="col" className="py-1.5 pl-2 font-semibold text-right">Rank here</th>
                 </tr>
               </thead>
               {categories.map(cat => {
@@ -252,7 +263,14 @@ export const CountryDossier: React.FC<Props> = ({
                             {v && ind.inverted && <span className="block text-muted">lower is better</span>}
                           </td>
                           <td className="font-semibold">{v?.score != null ? Math.round(v.score) : ''}</td>
-                          <td>{v?.rank != null ? `${v.rank} of ${v.total}` : ''}</td>
+                          <td>
+                            {v?.rank != null ? `${v.rank} of ${v.total}` : ''}
+                            {v?.publisher_rank != null && (
+                              <span className="block text-muted whitespace-normal">
+                                {OWN_RANK[ind.id] ?? ind.source}’s own rank: {v.publisher_rank} of {v.publisher_of}
+                              </span>
+                            )}
+                          </td>
                         </tr>
                       );
                     })}
@@ -262,8 +280,9 @@ export const CountryDossier: React.FC<Props> = ({
             </table>
             <p className="text-sm text-muted mt-2">
               Score: the published value rescaled from 0 (2.5th percentile of countries) to 100 (97.5th), flipped where
-              lower is better. Ranks are among the ranked countries each publisher covers
-              {ranked ? '' : `; ${c.name} is not ranked, so its figures have no world rank`}. See the <Link href="/method">methodology</Link>.
+              lower is better. Rank here: its rank among the {rankedCount} countries ranked here that the publisher covers,
+              not the publisher’s own rank, which counts every country and territory it covers
+              {ranked ? '' : `; ${c.name} is not ranked, so its figures have no rank here`}. See the <Link href="/method">methodology</Link>.
               {c.coverage && <> {c.name} is covered by {c.coverage.replace('/', ' of ')} indicators.</>}
             </p>
           </section>

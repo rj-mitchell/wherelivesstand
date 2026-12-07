@@ -136,6 +136,9 @@ export const CompareDialog: React.FC<Props> = ({ a, b, choices, categories, indi
                 <span className="flex items-center gap-1.5">{b.name}<span className="keep-colours inline-block w-2.5 h-2.5 bg-compare-b" /></span>
               </p>
               <table className="mt-3 w-full text-sm border-collapse sm:min-w-[33rem] sm:table-fixed">
+                <caption className="wts-visually-hidden">
+                  {a.name} and {b.name} by dimension: each one’s score out of 100, and who leads, by how much
+                </caption>
                 <thead>{head}</thead>
                 <tbody>
                   {categories.map(cat => (
@@ -164,6 +167,9 @@ export const CompareDialog: React.FC<Props> = ({ a, b, choices, categories, indi
                 <span className="flex items-center gap-1.5">{b.name}<span className="keep-colours inline-block w-2.5 h-2.5 bg-compare-b" /></span>
               </p>
               <table className="mt-3 w-full text-sm border-collapse sm:min-w-[33rem] sm:table-fixed">
+                <caption className="wts-visually-hidden">
+                  {a.name} and {b.name} by indicator: each one’s score out of 100 with the publisher’s own figure, and who leads, by how much
+                </caption>
                 <thead>{head}</thead>
                 {categories.map(cat => (
                   <tbody key={cat.id}>

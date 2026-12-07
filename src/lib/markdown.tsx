@@ -3,6 +3,15 @@
 // itself rather than a copy that could drift.
 import React from 'react';
 
+/**
+ * Whether a link's words are already its address ("naturalearthdata.com", "doi:10.2905/…"), so that on paper the
+ * family kit doesn't print the address again after them (kit 2.11.0, wts-print-bare).
+ */
+export const wordsAreAddress = (words: string, href: string) => {
+  const bare = (s: string) => s.toLowerCase().replace(/^(https?:\/\/)?(www\.)?/, '').replace(/^doi\.org\//, 'doi:').replace(/\/$/, '');
+  return bare(words) === bare(href);
+};
+
 function inline(text: string, key = 0): React.ReactNode[] {
   const out: React.ReactNode[] = [];
   // A link's address may hold parentheses in pairs, as WHO's do ("…death-rate-(per-100-000-population)")
@@ -13,7 +22,7 @@ function inline(text: string, key = 0): React.ReactNode[] {
   while ((m = re.exec(text))) {
     if (m.index > last) out.push(text.slice(last, m.index));
     const k = `${key}-${i++}`;
-    if (m[1]) out.push(<a key={k} href={m[2]}>{m[1]}</a>);
+    if (m[1]) out.push(<a key={k} href={m[2]} className={wordsAreAddress(m[1], m[2]) ? 'wts-print-bare' : undefined}>{m[1]}</a>);
     else if (m[3]) out.push(<strong key={k}>{m[3]}</strong>);
     else if (m[4]) out.push(<code key={k} className="text-[0.9em]">{m[4]}</code>);
     last = re.lastIndex;
