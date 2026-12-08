@@ -15,6 +15,16 @@ export interface Change {
 /** The latest changes a reader would notice in the figures, for the live strip (the newest two or three). */
 export const CHANGES: Change[] = [
   {
+    date: '2026-12-08',
+    line: 'Life expectancy and median income added: 38 indicators, and 187 countries ranked',
+    href: '/corrections#log',
+  },
+  {
+    date: '2026-12-08',
+    line: 'Modelled figures show their publisher’s likely range, and each indicator its main caveat',
+    href: '/country/SSD',
+  },
+  {
     date: '2026-12-06',
     line: 'The weather remade: heat and humidity, cold and dark, and rain, where people live',
     href: '/method',
@@ -48,6 +58,24 @@ export const CHANGES: Change[] = [
 
 /** The corrections log: what we got wrong and put right, newest first, as on the Corrections page. */
 export const CORRECTIONS: { date: string; text: string }[] = [
+  {
+    date: '2026-12-08',
+    text:
+      'A change of method. Two indicators were added: life expectancy at birth (the UN Population Division, through ' +
+      'the World Bank) and the median income or consumption a day (the World Bank’s Poverty and Inequality ' +
+      'Platform), so there are 38. A country now needs 23 of the 38 to be ranked, about the same share as before, so ' +
+      'the Marshall Islands is ranked for the first time and 187 countries are. Every country’s score moved a little. ' +
+      'Under the balanced weights Denmark is still first, Switzerland is now second and Finland third, and the United ' +
+      'Kingdom is still 17th.',
+  },
+  {
+    date: '2026-12-08',
+    text:
+      'Behind the rankings called under-five mortality “among the most reliably recorded statistics”. Where births and ' +
+      'deaths are poorly recorded it is estimated by a model, sometimes with a wide range of uncertainty: UN IGME puts ' +
+      'South Sudan’s at 96.7 per 1,000, likely between 24.9 and 283.2. The page now says so, and a country’s page ' +
+      'shows the publisher’s likely range under each modelled figure that has one.',
+  },
   {
     date: '2026-12-05',
     text:

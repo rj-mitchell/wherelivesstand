@@ -100,6 +100,8 @@ broadband speeds count it with Russia, de facto ([decision 34](DECISIONS.md#34-e
 | `data/sources/` | Source snapshots (spreadsheets, CSVs and API responses) |
 | `scripts/fetch_sources.sh` | Downloads every source from its publisher |
 | `scripts/build_dataset.py` | The indicator catalogue, normalisation and ranking; writes `src/data/*.json` and `SOURCES.md` |
+| `scripts/fetch_pip.py` | Fetches the World Bank Poverty and Inequality Platform's surveys (`data/sources/pip.json`), for the median income or consumption ([decision 44](DECISIONS.md#44-life-expectancy-and-median-income-scored-the-charitys-research-plan-of-8-december-2026)) |
+| `data/sources/oecd_gdp_aic_2023.csv` | The OECD's GDP and actual individual consumption per head for 2023, for Behind the rankings; context, not scored ([decision 46](DECISIONS.md#46-why-gdp-consumption-and-the-hdi-disagree-the-charitys-research-plan-of-8-december-2026)). The build writes it with the HDI into `src/data/measures.json` |
 | `scripts/derive_climate.py`, `scripts/climate_score.py` | Turn WorldClim, CRU TS and GHS-POP grids into the three climate scores (`data/sources/climate.json`) |
 | `scripts/derive_broadband.py` | Turns Ookla tile data into country values |
 | `data/sources/ocha_pse_admin0.geojson` | OCHA's boundary of the West Bank and Gaza (CC BY-IGO), for Palestine's broadband speed; Peace Now's built-up areas of Israeli settlements (November 2024) are downloaded into `data/raw/` |

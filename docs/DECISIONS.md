@@ -72,7 +72,8 @@ Nothing is imputed: a country a source does not cover shows "n/a" for that indic
 A country is ranked only if it has at least 20 of the 34 indicators. A dimension with fewer than half of its
 indicators is left out of that country's score, so that no dimension rests on one value (recorded 6 November 2026).
 Since the weather and climate dimension became three indicators, a country needs 22 of the 36
-([decision 33](#33-the-weather-and-climate-dimension-remade-the-owner-5-december-2026)).
+([decision 33](#33-the-weather-and-climate-dimension-remade-the-owner-5-december-2026)). Since life expectancy and median income
+were added, it needs 23 of the 38 ([decision 44](#44-life-expectancy-and-median-income-scored-the-charitys-research-plan-of-8-december-2026)).
 
 ### 13. V-Dem's religious-freedom score
 
@@ -112,7 +113,7 @@ and the climate scores both put Crimea's people and Speedtest results in Russia'
 
 Places that the publishers report separately from the state that claims or governs them (Hong Kong, Macao, Taiwan,
 Kosovo and Palestine) are shown as places of their own, with their own page, and are ranked like any country when
-they have at least the number of indicators decision 12 sets (22 of the 36 since decision 33). A publisher's figure for one of them is used as the
+they have at least the number of indicators decision 12 sets (23 of the 38 since decision 44). A publisher's figure for one of them is used as the
 publisher gives it, and never taken from the row of the state that claims or governs it. This differs from decision
 8: territories such as the Faroe Islands, Jersey and Puerto Rico are reported by most publishers under the country
 they belong to, so they stay unranked and open that country, while these places are reported apart and so are
@@ -830,3 +831,74 @@ from what people search for that the site's pages were titled in its own words, 
 `test/url.test.ts` checks the addresses and the titles' words; `test/build/pages.test.ts` the eight pages, their
 titles, descriptions, text, links, sitemap entries and redirects, and every country's title. The accessibility check
 (`scripts/a11y.mjs`) covers `/compare/GBR-USA`.
+
+### 44. Life expectancy and median income, scored (the charity's research plan of 8 December 2026)
+
+The charity's research plan of 8 December 2026 (`plans/2026-12-08-research-plan.md` there, Batch 2, V3) adds two
+indicators, both from the World Bank under CC BY 4.0, so there are 38:
+
+- **Life expectancy at birth** (`life_expectancy`, health), WDI's `SP.DYN.LE00.IN`: the UN Population Division's World
+  Population Prospects, or national statistics offices. It was already in the World Bank snapshot. 187 ranked
+  countries. It overlaps healthy life expectancy (the two correlate at 0.96), which Behind the rankings says.
+- **Median income or consumption** (`pip_median_income`, economy), US dollars a person a day at 2021 purchasing-power
+  parities, from the Poverty and Inequality Platform's API (`scripts/fetch_pip.py`, release 20260922_2021_01_02_PROD,
+  kept as `data/sources/pip.json`). WDI carries no median, only the survey mean, so it comes from PIP itself; the World
+  Bank's data catalogue gives the Poverty and Equity database's licence as CC BY 4.0, and WDI's PIP series say the same.
+  Each country's newest national survey from 2015 on (149 ranked countries, as many as the Gini); Argentina's, the
+  only one PIP has for it, covers towns and cities, as WDI's Gini for Argentina does, and says so. Where a survey gives
+  both income and consumption for the year (the Philippines), the welfare type is the one WDI's Gini uses, so the two
+  indicators rest on the same survey. The figure says which it measures ("$54.55 a day, income (2021)"), since
+  consumption runs lower. Scored on a log scale, like GDP per head.
+
+Decision 12's minimum rises from 22 of 36 to 23 of 38, about the same share (60%). The implementer's choice: 22 would
+have ranked Kosovo, Dominica, Saint Kitts and Nevis and the Marshall Islands on the strength of the new figures alone,
+and 24 would have dropped Hong Kong, Andorra and Micronesia. With 23, the Marshall Islands, which both new indicators
+cover, is ranked for the first time (86th), and 187 countries are.
+
+Under the balanced weights Denmark stays first, Switzerland moves to second and Finland to third, and the United
+Kingdom stays 17th. The top ten are Denmark, Switzerland, Finland, Luxembourg, Norway, Sweden, Australia, the
+Netherlands, Iceland and Ireland (the Netherlands and Iceland swap); the bottom ten, from 178th, Eritrea, Haiti, the
+Democratic Republic of the Congo, Afghanistan, Chad, Somalia, Sudan, Yemen, the Central African Republic and South
+Sudan, last as before. The Corrections log lists it as a change of method, dated 8 December 2026, and the live strip
+links to it. `test/critique.test.ts` checks every figure Behind the rankings quotes, `test/changes.test.ts` what the log
+says, and `test/build/pages.test.ts` the figures on the United Kingdom's and India's pages.
+
+### 45. Likely ranges and each indicator's caveat beside its figure (the charity's research plan of 8 December 2026)
+
+From the same plan's V5 and V6, after the overnight audit of 7 and 8 December 2026 showed how a screenshot of a figure
+travels without its context:
+
+- **Likely ranges (V5).** Where the publisher of a modelled figure gives its uncertainty interval, a country's page
+  shows it under the figure, "likely range 24.9 to 283.2", with a line under the table saying what it means. WHO gives
+  one for road deaths, healthy life expectancy and air pollution (`scripts/fetch_who.py` now keeps WHO's `Low` and
+  `High`; the figures themselves were unchanged). Under-five mortality is UN IGME's estimate through WDI, which carries
+  no interval, so the interval comes from WHO's copy of the same estimate (`MDG_0000000007`), used only where it is the
+  same figure for the same year (it is, for every country that has the figure). South Sudan's is 96.7 per 1,000, likely between 24.9 and 283.2, as the plan
+  said, checked against UN IGME's own figures in UNICEF's data warehouse. The intervals are in `countries.json` and in
+  `figures.csv` (`likely_low`, `likely_high`, added at the end) and play no part in the scores. "Likely range" is the
+  implementer's wording, in place of "uncertainty interval".
+- **Behind the rankings corrected (V5).** It called under-five mortality "among the most reliably recorded
+  statistics". In many countries it is modelled from surveys, so the line now says so, with South Sudan's range; the
+  Corrections log records it.
+- **Each indicator's caveat (V6).** Every index on Behind the rankings has a `caveat`: one of its weaknesses or its
+  blind spot, or the start of one ("Leaves out insurance and affordability."; "Desert dust counts the same as smoke and
+  exhaust, which penalises the Gulf and the Sahel."). A country's page shows it under the indicator's name and
+  publisher, so that a screenshot of the row carries it. Which line to pick for each was the implementer's choice;
+  `test/critique.test.ts` checks that each is one of the index's own notes.
+
+### 46. Why GDP, consumption and the HDI disagree (the charity's research plan of 8 December 2026)
+
+The same plan's V4: a section of Behind the rankings, "GDP, consumption and the HDI", says what GDP per head, actual
+individual consumption (AIC) per head and UNDP's Human Development Index measure, and why the United Kingdom's place
+differs on each: among the 45 countries in the OECD's table for 2023 it is 17th for GDP per head, 10th for AIC per
+head (AIC is 76% of its GDP, the 5th largest share) and 12th for the HDI (13th of 193 in UNDP's own ranking). Ireland,
+2nd for GDP per head, is 19th for AIC.
+
+AIC is context, not scored, since a scored indicator needs wide coverage (decision 12). It comes from the publisher: the
+OECD's "Annual GDP and consumption per capita, US $, current prices, current PPPs" (`DSD_NAMAIN10@DF_TABLE1_EXPENDITURE_HCPC`),
+2023, the newest year with all 45 countries, New Zealand among them; kept as `data/sources/oecd_gdp_aic_2023.csv`. The
+OECD's terms allow any use of its data with credit to the OECD (the oecd.org pages refused automated reads, so the
+terms were read from a copy of them and from the OECD's statement of July 2024 that its data is openly licensed; worth
+the owner's confirming). The build writes the section's figures, with the HDI from UNDP's file, into
+`src/data/measures.json`, and the page shows the 45 countries in a closed table under the section. The section's name,
+the year and the table were the implementer's choices; `test/critique.test.ts` checks every figure the section quotes.

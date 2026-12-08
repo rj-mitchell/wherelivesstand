@@ -12,7 +12,7 @@ export const feedbackMailto = (subject = 'Where Lives Stand: a problem or a corr
 export const REPO_URL = 'https://github.com/rj-mitchell/wherelivesstand';
 
 /** The date src/data was last rebuilt from the publishers' files. Change it with every data refresh. */
-export const DATA_UPDATED = '2026-12-06';
+export const DATA_UPDATED = '2026-12-08';
 
 /** The build this copy of the site came from: the day it ran and its commit (vite.config.ts); null outside a build,
  * as in the tests. Shown on the Status page. */

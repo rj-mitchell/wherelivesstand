@@ -279,6 +279,8 @@ const figureOf = (c, id) => {
         publisherRank: v.publisher_rank ?? null,
         publisherOf: v.publisher_of ?? null,
         licence: LICENCES[id] ?? null,
+        // the publisher's uncertainty interval for a modelled figure, where it gives one (docs/DECISIONS.md, 45)
+        likelyRange: v.interval ?? null,
       }
     : null;
 };
@@ -315,11 +317,11 @@ const dataFiles = {
     published.map(c => [c.rank, c.iso3, c.name, c.region, c.rank != null ? c.compositeScore : null, ...dimensionIds.map(id => c.dimensions[id]), covered(c)]),
   ),
   [DATA_FILES.figures]: csv(
-    ['iso3', 'country', 'indicator', 'value', 'year', 'score', 'rank_here', 'of_ranked_here', 'publisher_rank', 'publisher_of', 'licence'],
+    ['iso3', 'country', 'indicator', 'value', 'year', 'score', 'rank_here', 'of_ranked_here', 'publisher_rank', 'publisher_of', 'licence', 'likely_low', 'likely_high'],
     published.flatMap(c =>
       indicators.flatMap(ind => {
         const f = figureOf(c, ind.id);
-        return f ? [[c.iso3, c.name, ind.id, f.value, f.year, f.score, f.rankHere, f.ofRankedHere, f.publisherRank, f.publisherOf, f.licence]] : [];
+        return f ? [[c.iso3, c.name, ind.id, f.value, f.year, f.score, f.rankHere, f.ofRankedHere, f.publisherRank, f.publisherOf, f.licence, f.likelyRange?.[0], f.likelyRange?.[1]]] : [];
       }),
     ),
   ),

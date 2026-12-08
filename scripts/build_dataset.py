@@ -22,8 +22,10 @@ from country_names import CODE_ALIAS, to_iso3
 import climate_score as cs
 
 # Countries with fewer indicator values are shown but not ranked (decision 12). It was 20 of 34; when the climate
-# indicator became three (decision 33) it rose by the two added, so that splitting it changed nobody's ranking.
-MIN_INDICATORS = 22
+# indicator became three (decision 33) it rose by the two added, so that splitting it changed nobody's ranking. With
+# life expectancy and median income added (decision 44) it is 23 of 38, about the same share (60%): 24 would have
+# dropped Hong Kong, Andorra and Micronesia, and 22 would have ranked four places more.
+MIN_INDICATORS = 23
 MIN_YEAR = 2015      # older observations are treated as missing
 MIN_DIM_SHARE = 0.5  # a dimension needs at least this share of its indicators, otherwise it is n/a
 # Places whose figures from before a war count as missing (docs/DECISIONS.md, decision 30), with the first year whose
@@ -62,6 +64,20 @@ def wb(code):
 
 def who(code):
     return {k: (v['v'], int(v['y'])) for k, v in WHO[code].items()}
+
+
+def who_interval(code):
+    """WHO's uncertainty interval for its modelled figures, where it gives one (docs/DECISIONS.md, 45)."""
+    return lambda: {k: (v['lo'], v['hi']) for k, v in WHO[code].items() if 'lo' in v}
+
+
+def igme_interval():
+    """UN IGME's uncertainty interval for under-five mortality, as WHO publishes it with the estimate. The figure
+    itself comes from the World Bank's WDI, so the interval is used only where WHO's copy of the estimate is the same
+    figure for the same year."""
+    wdi = WB['SH.DYN.MORT']['values']
+    return {k: (v['lo'], v['hi']) for k, v in WHO['MDG_0000000007'].items()
+            if 'lo' in v and k in wdi and int(wdi[k]['y']) == v['y'] and abs(wdi[k]['v'] - v['v']) < 0.051}
 
 
 def cpi():
@@ -184,6 +200,34 @@ def equaldex():
     return {k: (float(r.ei_legal), int(r.year)) for k, r in df.iterrows()}
 
 
+PIP = json.load(open(src('pip.json')))
+
+
+def pip_median():
+    """The median income or consumption per person a day, from the World Bank's Poverty and Inequality Platform (2021
+    PPP dollars; scripts/fetch_pip.py). Each country's newest national survey, or urban where PIP has no national one
+    (only Argentina). Where a survey gives both income and consumption for that year, the welfare type is the one the
+    World Bank's own Gini in WDI uses, so this figure and the Gini come from the same survey (docs/DECISIONS.md, 44)."""
+    gini = WB['SI.POV.GINI']['values']
+    rows = {}
+    for r in PIP['rows']:
+        rows.setdefault(r['country_code'], []).append(r)
+    out = {}
+    for k, rs in rows.items():
+        pool = [r for r in rs if r['reporting_level'] == 'national'] or [r for r in rs if r['reporting_level'] == 'urban']
+        year = max(r['reporting_year'] for r in pool)
+        pick = [r for r in pool if r['reporting_year'] == year]
+        g = gini.get(k)
+        same = [r for r in pick if g and int(g['y']) == year and abs(r['gini'] * 100 - g['v']) < 0.06]
+        r = (same or sorted(pick, key=lambda r: r['welfare_type'] != 'income'))[0]
+        out[k] = (r['median'], year)
+        PIP_WELFARE[k] = r['welfare_type'] + (', urban only' if r['reporting_level'] == 'urban' else '')
+    return out
+
+
+PIP_WELFARE = {}  # iso3 -> 'income' or 'consumption', said beside the figure
+
+
 def ndgain():
     df = pd.read_csv(src('ndgain_gain.csv'))
     return {r['ISO3']: (float(r['2024']), 2024) for _, r in df.iterrows() if pd.notna(r['2024'])}
@@ -208,14 +252,39 @@ def ookla():
     return {k: (v['v'], 2026) for k, v in d.items() if v['tests'] >= 2000}
 
 
+def three_measures(meta):
+    """GDP per head, actual individual consumption (AIC) per head and the HDI for the countries the OECD's table
+    covers, for Behind the rankings' section on why the three disagree (docs/DECISIONS.md, 46). Context only: AIC
+    covers too few countries to be scored (decision 12). Ranks are among these countries alone, 1 the highest."""
+    df = pd.read_csv(src('oecd_gdp_aic_2023.csv'))
+    df = df[df.REF_AREA.isin(meta) & (df.TIME_PERIOD == 2023)]
+    gdp = df[df.TRANSACTION == 'B1GQ_POP'].set_index('REF_AREA').OBS_VALUE
+    aic = df[df.TRANSACTION == 'P41_POP'].set_index('REF_AREA').OBS_VALUE
+    hdi = HDR.set_index('iso3')
+    both = sorted(set(gdp.index) & set(aic.index) & set(hdi.index[hdi.hdi_2023.notna()]))
+    rank = lambda s: s[both].rank(ascending=False, method='min').astype(int)
+    gr, ar, hr = rank(gdp), rank(aic), rank(hdi.hdi_2023)
+    # The HDI's parts the page names: life expectancy and adults' mean years of schooling
+    ler, mysr = rank(hdi.le_2023), rank(hdi.mys_2023)
+    share = (aic / gdp)[both]
+    shr = share.rank(ascending=False, method='min').astype(int)
+    rows = [{'iso3': k, 'name': meta[k]['name'], 'gdp': round(float(gdp[k])), 'aic': round(float(aic[k])),
+             'hdi': round(float(hdi.hdi_2023[k]), 3), 'gdpRank': int(gr[k]), 'aicRank': int(ar[k]), 'hdiRank': int(hr[k]),
+             'undpRank': int(hdi.hdi_rank_2023[k]),
+             'aicShare': round(float(share[k]), 3), 'aicShareRank': int(shr[k]), 'lifeRank': int(ler[k]),
+             'schoolingRank': int(mysr[k])} for k in both]
+    return {'year': 2023, 'count': len(rows), 'undpOf': int(hdi.hdi_rank_2023.notna().sum()),
+            'rows': sorted(rows, key=lambda r: r['aicRank'])}
+
+
 # Indicator catalogue. transform: 'log' rescales on a log10 scale; 'band' uses fixed goalposts (lo, hi)
 I = []
 
 
-def ind(id, name, short, cat, source, url, unit, desc, tier, tier_label, inverted, loader, fmt, transform=None, band=None):
+def ind(id, name, short, cat, source, url, unit, desc, tier, tier_label, inverted, loader, fmt, transform=None, band=None, kind=None, interval=None):
     I.append(dict(id=id, name=name, shortName=short, category=cat, source=source, sourceUrl=url, unit=unit,
                   description=desc, tier=tier, tierLabel=tier_label, inverted=inverted,
-                  _loader=loader, _fmt=fmt, _transform=transform, _band=band))
+                  _loader=loader, _fmt=fmt, _transform=transform, _band=band, _kind=kind, _interval=interval))
 
 
 EMP, EXP, NORM, DER = 'Technocratic / Empirical', 'Expert / Institutional', 'Normative Consensus', 'Derived Empirical'
@@ -228,7 +297,7 @@ ind('unodc_homicide', 'Intentional homicide rate', 'Homicide rate', 'safety',
 ind('who_traffic_safety', 'Road traffic death rate', 'Road deaths', 'safety',
     'WHO Global Health Observatory', 'https://www.who.int/data/gho/data/indicators/indicator-details/GHO/estimated-road-traffic-death-rate-(per-100-000-population)',
     'deaths per 100,000', 'WHO-modelled road traffic deaths per 100,000 people (Global Status Report on Road Safety).',
-    1, EMP, True, lambda: who('RS_198'), lambda v: f'{v:.1f} / 100k', 'log')
+    1, EMP, True, lambda: who('RS_198'), lambda v: f'{v:.1f} / 100k', 'log', interval=who_interval('RS_198'))
 ind('global_peace_index', 'Global Peace Index 2026', 'Peace Index', 'safety',
     'Institute for Economics & Peace (IEP)', 'https://www.visionofhumanity.org/maps/', 'Score 1 to 5 (lower is more peaceful)',
     '23 indicators of societal safety, ongoing domestic and international conflict, and militarisation. Includes terrorism impact.',
@@ -271,6 +340,12 @@ ind('gdp_per_capita_ppp', 'GDP per capita (PPP)', 'GDP per capita', 'economy',
     'World Bank WDI / ICP', 'https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.CD', 'current international $',
     'Gross domestic product per person at purchasing-power parity, i.e. adjusted for local price levels.',
     1, EMP, False, lambda: wb('NY.GDP.PCAP.PP.CD'), lambda v: f'${v:,.0f}', 'log')
+ind('pip_median_income', 'Median income or consumption', 'Median income', 'economy',
+    'World Bank Poverty and Inequality Platform', 'https://pip.worldbank.org/', '2021 PPP $ a person a day',
+    'Half of people live in households with more than this a person a day, half with less, from national household '
+    'surveys, adjusted for local prices (2021 purchasing-power parity). Some countries’ surveys measure income, others '
+    'consumption (what households spend), which runs lower; each figure says which. Survey years vary by country.',
+    1, EMP, False, pip_median, lambda v: f'${v:,.2f} a day', 'log', kind=lambda k: PIP_WELFARE.get(k))
 ind('gini_inequality', 'Income inequality (Gini)', 'Income equality', 'economy',
     'World Bank Poverty & Inequality Platform', 'https://data.worldbank.org/indicator/SI.POV.GINI', 'Gini 0 to 100 (lower is more equal)',
     'Gini index of household income or consumption from national surveys. Latest available survey year varies by country.',
@@ -292,7 +367,12 @@ ind('atlas_economic_complexity', 'Economic Complexity Index', 'Economic complexi
 ind('who_hale', 'Healthy life expectancy (HALE)', 'Healthy lifespan', 'health',
     'WHO Global Health Observatory', 'https://www.who.int/data/gho/data/indicators/indicator-details/GHO/gho-ghe-hale-healthy-life-expectancy-at-birth',
     'years', 'Average number of years a newborn can expect to live in full health.',
-    1, EMP, False, lambda: who('WHOSIS_000002'), lambda v: f'{v:.1f} years')
+    1, EMP, False, lambda: who('WHOSIS_000002'), lambda v: f'{v:.1f} years', interval=who_interval('WHOSIS_000002'))
+ind('life_expectancy', 'Life expectancy at birth', 'Life expectancy', 'health',
+    'UN Population Division via World Bank WDI', 'https://data.worldbank.org/indicator/SP.DYN.LE00.IN', 'years',
+    'Average number of years a newborn would live if the death rates of the year of its birth stayed the same all its '
+    'life (UN World Population Prospects, or national statistics offices).',
+    1, EMP, False, lambda: wb('SP.DYN.LE00.IN'), lambda v: f'{v:.1f} years')
 ind('who_uhc_coverage', 'Essential health services coverage', 'Essential health services', 'health',
     'WHO / World Bank (SDG 3.8.1)', 'https://www.who.int/data/gho/data/indicators/indicator-details/GHO/uhc-index-of-service-coverage',
     'Index 0 to 100', 'Coverage of essential health services (the UN Universal Health Coverage service index): reproductive and child health, '
@@ -301,7 +381,7 @@ ind('who_uhc_coverage', 'Essential health services coverage', 'Essential health 
 ind('under5_mortality', 'Under-5 mortality rate', 'Child survival', 'health',
     'UN IGME via World Bank WDI', 'https://data.worldbank.org/indicator/SH.DYN.MORT', 'per 1,000 live births',
     'Probability of a child dying before age five (UN Inter-agency Group for Child Mortality Estimation).',
-    1, EMP, True, lambda: wb('SH.DYN.MORT'), lambda v: f'{v:.1f} / 1,000', 'log')
+    1, EMP, True, lambda: wb('SH.DYN.MORT'), lambda v: f'{v:.1f} / 1,000', 'log', interval=igme_interval)
 ind('undp_education', 'Education Index (HDI)', 'Education', 'health',
     'UNDP Human Development Report 2025', 'https://hdr.undp.org/data-center/documentation-and-downloads', 'Index 0 to 1',
     'UNDP education index: average of mean years of schooling (adults) and expected years of schooling (children).',
@@ -375,7 +455,7 @@ ind('climate_rain', 'Rain (where people live)', 'Rain', 'climate', *CLIMATE_SRC,
 ind('who_pm25', 'Air pollution (PM2.5)', 'Clean air', 'environment',
     'WHO Global Health Observatory (SDG 11.6.2)', 'https://www.who.int/data/gho/data/themes/air-pollution', 'μg/m³ annual mean',
     'Population-weighted annual mean concentration of fine particulate matter. WHO guideline: 5 μg/m³.',
-    1, EMP, True, lambda: who('SDGPM25'), lambda v: f'{v:.1f} μg/m³', 'log')
+    1, EMP, True, lambda: who('SDGPM25'), lambda v: f'{v:.1f} μg/m³', 'log', interval=who_interval('SDGPM25'))
 ind('safe_drinking_water', 'Safely managed drinking water', 'Safe water', 'environment',
     'WHO/UNICEF JMP via World Bank WDI', 'https://data.worldbank.org/indicator/SH.H2O.SMDW.ZS', '% of population',
     'Share of people using an improved water source on premises, available when needed and free from contamination.',
@@ -397,9 +477,9 @@ CATEGORIES = [
     dict(id='rights', name='Civil liberties and inclusion',
          description="Press freedom, liberal democracy, academic and religious freedom, women’s status, and LGBTQ+ legal equality."),
     dict(id='economy', name='Economy, labour and living costs',
-         description='Income levels adjusted for local prices, inequality, joblessness, working hours, and economic sophistication.'),
+         description='Income levels adjusted for local prices, median income or spending, inequality, joblessness, working hours, and economic sophistication.'),
     dict(id='health', name='Health, education and family',
-         description='Healthy lifespan, access to essential health care, child survival, and schooling.'),
+         description='Life expectancy and healthy lifespan, access to essential health care, child survival, and schooling.'),
     dict(id='infrastructure', name='Infrastructure and tech',
          description='Measured broadband speeds, internet use, electricity access, and logistics quality.'),
     dict(id='climate', name='Weather and climate',
@@ -437,6 +517,13 @@ def check_governance(raw, scores):
 # Places drawn on the map but counted with the country they belong to, and given no page of their own
 # (docs/DECISIONS.md, decision 16). A source's figures for them alone are not used.
 NOT_SEPARATE = {'CYN'}  # Northern Cyprus, counted with Cyprus as Somaliland is with Somalia
+
+
+def formatted(d, k, v, y):
+    """The figure as a page shows it: the value, what it measures where that differs by country (income or
+    consumption), and the year."""
+    kind = d['_kind'](k) if d['_kind'] else None
+    return d['_fmt'](v) + (f', {kind}' if kind else '') + (f' ({y})' if y else '')
 
 
 def data_note(k):
@@ -514,6 +601,15 @@ def main():
         pr, of = loader()
         publisher_ranks[iid] = ({CODE_ALIAS.get(k, k): r for k, r in pr.items()}, of)
 
+    intervals = {d['id']: d['_interval']() for d in I if d['_interval']}
+
+    def with_interval(fig, d, k):
+        # The publisher's uncertainty interval for a modelled figure, in the figure's own decimals
+        lo_hi = intervals.get(d['id'], {}).get(k)
+        if lo_hi:
+            fig |= {'interval': [round(lo_hi[0], 4), round(lo_hi[1], 4)], 'formattedInterval': f'{lo_hi[0]:.1f} to {lo_hi[1]:.1f}'}
+        return fig
+
     cat_inds = {c['id']: [d['id'] for d in I if d['category'] == c['id']] for c in CATEGORIES}
     countries = {}
     for k, m in meta.items():
@@ -525,18 +621,21 @@ def main():
                     continue
                 v, y = raw[d['id']][k]
                 r, n = ranks[d['id']]
-                c['indicators'][d['id']] = {'raw': round(v, 4), 'formatted': d['_fmt'](v) + (f' ({y})' if y else ''),
+                c['indicators'][d['id']] = {'raw': round(v, 4), 'formatted': formatted(d, k, v, y),
                                             'score': scores[d['id']][k], 'rank': r[k], 'total': n}
         elif k in shown:
             # Every figure a publisher reports for a place too few indices cover, with no rank here
             for d in I:
                 if k in unranked_scores[d['id']]:
                     v, y = raw[d['id']][k]
-                    c['indicators'][d['id']] = {'raw': round(v, 4), 'formatted': d['_fmt'](v) + (f' ({y})' if y else ''),
+                    c['indicators'][d['id']] = {'raw': round(v, 4), 'formatted': formatted(d, k, v, y),
                                                 'score': unranked_scores[d['id']][k]}
         for iid, (pr, of) in publisher_ranks.items():
             if iid in c['indicators'] and k in pr:
                 c['indicators'][iid] |= {'publisher_rank': pr[k], 'publisher_of': of}
+        for d in I:
+            if d['id'] in c['indicators']:
+                with_interval(c['indicators'][d['id']], d, k)
         c['hasData'] = k in eligible
         c['dimensions'] = {}
         for cid, ids in cat_inds.items():
@@ -580,6 +679,7 @@ def main():
     json.dump(countries, open(os.path.join(OUT, 'countries.json'), 'w'), ensure_ascii=False, indent=1)
     json.dump(indicators_out, open(os.path.join(OUT, 'indicators.json'), 'w'), ensure_ascii=False, indent=2)
     json.dump(categories_out, open(os.path.join(OUT, 'categories.json'), 'w'), ensure_ascii=False, indent=2)
+    json.dump(three_measures(meta), open(os.path.join(OUT, 'measures.json'), 'w'), ensure_ascii=False, indent=1)
 
     write_sources_md(indicators_out, categories_out, len(eligible))
     print(f"{len(eligible)} countries ranked (>= {MIN_INDICATORS} of {len(I)} indicators); {len(countries) - len(eligible)} unranked")
@@ -634,6 +734,14 @@ def write_sources_md(inds, cats, n_ranked):
              'Perceptions Index and IEP’s Global Peace Index), a country’s page shows that too. A dimension’s score is the average of the indicator scores a country has in it; if the '
              'country has fewer than half of them, the dimension is n/a and the overall score is the average of the '
              'other dimensions.', '',
+             'Where the publisher of a modelled figure gives its uncertainty interval (WHO for road deaths, healthy '
+             'life expectancy and air pollution; UN IGME, through WHO, for under-five mortality), a country’s page shows '
+             'it under the figure as the likely range. It is not used in the scores.', '',
+             'The median income or consumption is each country’s newest national household survey in the World Bank’s '
+             f'[Poverty and Inequality Platform](https://pip.worldbank.org/) (release {PIP["_version"]}, '
+             '2021 purchasing-power parities; Argentina’s survey covers towns and cities only). Some surveys measure '
+             'income and others consumption, and each figure says which. Where a survey gives both for the same year, the '
+             'welfare type is the one the World Bank’s Gini in WDI uses, so the two indicators rest on the same survey.', '',
              f'V-Dem’s freedom-of-religion score is averaged over its last three years ({vdem_years}), because it '
              'rests on a single question rated by a handful of experts per country and moves a lot from year to '
              'year. It is the only averaged value.', '',
@@ -730,7 +838,16 @@ def write_sources_md(inds, cats, n_ranked):
               'the site’s source code is OCHA’s outline of the whole territory (admin level 0), unchanged. OCHA has not endorsed this site or its use of the boundary.',
               '- Country outlines: Made with Natural Earth. Free vector and raster map data @ '
               '[naturalearthdata.com](https://www.naturalearthdata.com/). Natural Earth is in the public domain.', '']
+    lines += ['## Context, not scored', '',
+              '- Behind the rankings compares GDP per head, actual individual consumption per head and the Human '
+              'Development Index for the 45 countries in the OECD’s table “Annual GDP and consumption per capita, US $, '
+              'current prices, current PPPs” for 2023 '
+              '([OECD Data Explorer](https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_NAMAIN10%40DF_TABLE1_EXPENDITURE_HCPC&df[ag]=OECD.SDD.NAD)), '
+              'used under the OECD’s terms, which allow any use with credit to the OECD. The HDI is UNDP’s, from the '
+              'Human Development Report 2025 file already used for the education index.', '']
     lines += ['## Considered and left out', '',
+              '- Actual individual consumption per head was left out of the scores, because the OECD and Eurostat publish '
+              'it for only about 45 countries; Behind the rankings shows it as context.',
               '- The Global Terrorism Index (IEP) was left out because terrorism is already one of the 23 indicators '
               'in the Global Peace Index, and more than half of countries score exactly 0.',
               '- The International Property Rights Index was left out because it is published by an advocacy group '

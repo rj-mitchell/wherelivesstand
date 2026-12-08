@@ -3,7 +3,8 @@
 // src/data/indexBiases.ts; its quoted figures are checked by test/critique.test.ts.
 import React, { useMemo, useState } from 'react';
 import type { IndicatorMeta, MacroCategoryConfig } from '../types';
-import { MACRO_THEMES, INDICATOR_CRITIQUES, COUNTRY_ANOMALIES } from '../data/indexBiases';
+import { MACRO_THEMES, INDICATOR_CRITIQUES, COUNTRY_ANOMALIES, THREE_MEASURES } from '../data/indexBiases';
+import measures from '../data/measures.json';
 import { Link } from '../lib/nav';
 import { Page } from './Page';
 import { Icon } from '../components/Icon';
@@ -51,6 +52,7 @@ export const BehindTheRankings: React.FC<Props> = ({ categories, indicators, hre
           <p className="!my-0 font-semibold">On this page</p>
           <ul className="!my-1 !pl-0 !list-none grid gap-1 [&_a]:inline-flex [&_a]:items-center [&_a]:min-h-6">
             <li className="!my-0"><a href="#traps">Traps in country rankings</a></li>
+            <li className="!my-0"><a href="#three-measures">GDP, consumption and the HDI</a></li>
             <li className="!my-0"><a href="#odd-results">Results that look wrong</a></li>
             <li className="!my-0"><a href="#every-index">Every index</a></li>
             <li className="!my-0"><a href="#your-weights">The weights are yours</a></li>
@@ -70,6 +72,68 @@ export const BehindTheRankings: React.FC<Props> = ({ categories, indicators, hre
             </div>
           </article>
         ))}
+      </section>
+
+      {/* Why GDP per head, AIC per head and the HDI disagree (docs/DECISIONS.md, 46). AIC is context, not scored. */}
+      <section id="three-measures" aria-labelledby="three-title" className="scroll-mt-4">
+        <h2 id="three-title">GDP, consumption and the HDI</h2>
+        <p>{THREE_MEASURES.intro}</p>
+        {THREE_MEASURES.measures.map(m => (
+          <article key={m.name} className={`${twoCol} border-t border-rule pt-4 mt-4`}>
+            <h3 className="!mt-0 !text-lg">{m.name}</h3>
+            <p className="lg:col-span-2 mt-2 lg:!mt-0">{m.text}</p>
+          </article>
+        ))}
+        <p className="border-t border-rule pt-4 mt-4">{THREE_MEASURES.which}</p>
+        <details className="mt-4 border-y border-rule">
+          <summary className="py-3 cursor-pointer font-semibold">
+            The {measures.count} countries, by consumption per head
+          </summary>
+          <div className="overflow-x-auto pb-3">
+            <table className="w-full text-sm border-collapse font-sans">
+              <caption className="wts-visually-hidden">
+                GDP and actual individual consumption per head in {measures.year} (OECD, US dollars at current purchasing
+                power parities) and the Human Development Index (UNDP), with each country’s rank among these {measures.count}
+              </caption>
+              <thead>
+                <tr className="border-b border-ink text-left">
+                  <th scope="col" className="py-1.5 pr-2 font-semibold">Country</th>
+                  <th scope="col" className="py-1.5 px-2 font-semibold text-right">Consumption (AIC) per head</th>
+                  <th scope="col" className="py-1.5 px-2 font-semibold text-right">GDP per head</th>
+                  <th scope="col" className="py-1.5 pl-2 font-semibold text-right">HDI</th>
+                </tr>
+              </thead>
+              <tbody>
+                {measures.rows.map(r => (
+                  <tr key={r.iso3} className="border-b border-faint align-top">
+                    <th scope="row" className="py-1.5 pr-2 text-left font-normal">
+                      <Link href={hrefFor(r.iso3)}>{r.name}</Link>
+                    </th>
+                    <td className="py-1.5 px-2 text-right num">
+                      ${r.aic.toLocaleString('en-GB')} <span className="block text-muted whitespace-nowrap">{r.aicRank} of {measures.count}</span>
+                    </td>
+                    <td className="py-1.5 px-2 text-right num">
+                      ${r.gdp.toLocaleString('en-GB')} <span className="block text-muted whitespace-nowrap">{r.gdpRank} of {measures.count}</span>
+                    </td>
+                    <td className="py-1.5 pl-2 text-right num">
+                      {r.hdi.toFixed(3)} <span className="block text-muted whitespace-nowrap">{r.hdiRank} of {measures.count}</span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p className="text-sm text-muted mt-2">
+              GDP and actual individual consumption per head in {measures.year}, in US dollars at current purchasing power
+              parities, from the{' '}
+              <a href="https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_NAMAIN10%40DF_TABLE1_EXPENDITURE_HCPC&df[ag]=OECD.SDD.NAD" data-wts-conversion="source_opened">
+                OECD’s national accounts
+              </a>
+              ; the Human Development Index for {measures.year} from{' '}
+              <a href="https://hdr.undp.org/data-center/human-development-index" data-wts-conversion="source_opened">UNDP</a>. Ranks
+              are among these {measures.count} countries. Used under the OECD’s and UNDP’s terms, with credit to each.
+            </p>
+          </div>
+        </details>
       </section>
 
       <section id="odd-results" aria-labelledby="odd-title" className="scroll-mt-4">

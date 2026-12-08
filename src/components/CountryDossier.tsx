@@ -8,6 +8,7 @@ import { Link } from '../lib/nav';
 import { MIN_INDICATORS, ordinal } from '../lib/scoring';
 import { Spine } from './family/Spine';
 import { unPageHref } from '../data/unPages';
+import { INDICATOR_CRITIQUES } from '../data/indexBiases';
 
 interface Props {
   country: ComputedCountry;
@@ -35,6 +36,10 @@ const KINDS: Record<number, string> = {
 
 // Where Countries Stand's cloth, for its spine beside the link to a place's page there (src/data/unPages.ts)
 const COUNTRIES_CLOTH = '#1F5F8B';
+
+// Each index's one-line caveat from Behind the rankings, shown under its name so that a screenshot of the row carries it
+// (the charity's research plan of 8 December 2026, V6; docs/DECISIONS.md, 45)
+const CAVEAT: Record<string, string> = Object.fromEntries(INDICATOR_CRITIQUES.map(c => [c.id, c.caveat]));
 
 // The publishers whose files give their own rank, by the name the page gives them (docs/DECISIONS.md, 39)
 const OWN_RANK: Record<string, string> = { rsf_press_freedom: 'RSF', ti_cpi: 'Transparency International', global_peace_index: 'IEP' };
@@ -256,11 +261,14 @@ export const CountryDossier: React.FC<Props> = ({
                                 ind.source
                               )}
                             </span>
+                            {CAVEAT[ind.id] && <span className="block text-muted mt-0.5">{CAVEAT[ind.id]}</span>}
                           </th>
                           <td>
                             {v?.formatted ?? <span className="text-muted">No figure</span>}
                             {/* The publisher's figure reads the other way from the score beside it (decision 38) */}
                             {v && ind.inverted && <span className="block text-muted">lower is better</span>}
+                            {/* The publisher's uncertainty interval for a modelled figure (decision 45) */}
+                            {v?.formattedInterval && <span className="block text-muted whitespace-normal">likely range {v.formattedInterval}</span>}
                           </td>
                           <td className="font-semibold">{v?.score != null ? Math.round(v.score) : ''}</td>
                           <td>
@@ -284,6 +292,10 @@ export const CountryDossier: React.FC<Props> = ({
               not the publisher’s own rank, which counts every country and territory it covers
               {ranked ? '' : `; ${c.name} is not ranked, so its figures have no rank here`}. See the <Link href="/method">methodology</Link>.
               {c.coverage && <> {c.name} is covered by {c.coverage.replace('/', ' of ')} indicators.</>}
+              {indicators.some(i => c.indicators[i.id]?.formattedInterval) && (
+                <> Likely range: for a modelled figure, the range within which its publisher puts the true value, where it
+                  gives one.</>
+              )}
             </p>
           </section>
 

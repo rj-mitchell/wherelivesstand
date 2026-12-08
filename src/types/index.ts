@@ -37,6 +37,10 @@ export interface IndicatorScore {
   /** The publisher's own rank and how many countries and territories it ranks, where its file gives one (RSF, CPI, GPI). */
   publisher_rank?: number;
   publisher_of?: number;
+  /** The publisher's uncertainty interval for a modelled figure, where it gives one, and as the page shows it
+   * ("24.9 to 283.2") (docs/DECISIONS.md, 45). */
+  interval?: [number, number];
+  formattedInterval?: string;
 }
 
 export interface StandoutFact {

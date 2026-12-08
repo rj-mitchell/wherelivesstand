@@ -25,3 +25,14 @@ test('what the latest changes say of the figures is what the data says', () => {
   assert.equal(r.byIso.XKX.rank, null, 'Kosovo isn’t ranked');
   assert.ok(countries.XKX.indicators.ti_cpi && countries.XKX.indicators.ilo_working_hours, 'Kosovo’s CPI and working hours are in');
 });
+
+test('what the change of method of 8 December 2026 says is what the data says', () => {
+  const r = rank();
+  assert.equal(r.rankedCount, 187);
+  assert.ok(r.byIso.MHL.rank != null, 'the Marshall Islands is ranked');
+  assert.deepEqual(r.list.slice(0, 3).map(c => c.iso3), ['DNK', 'CHE', 'FIN']);
+  assert.equal(r.byIso.GBR.rank, 17);
+  assert.ok(CORRECTIONS.some(c => c.text.includes('so there are 38') && c.text.includes('Kingdom is still 17th')));
+  assert.equal(countries.SSD.indicators.under5_mortality.formattedInterval, '24.9 to 283.2');
+  assert.ok(CORRECTIONS.some(c => c.text.includes('likely between 24.9 and 283.2')));
+});

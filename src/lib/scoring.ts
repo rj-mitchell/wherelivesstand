@@ -25,7 +25,7 @@ export const CATEGORY_ORDER: MacroCategory[] = [
 export const DEFAULT_WEIGHT = 50;
 
 /** A country needs at least this many indicators to be ranked (MIN_INDICATORS in scripts/build_dataset.py). */
-export const MIN_INDICATORS = 22;
+export const MIN_INDICATORS = 23;
 
 /** A dimension needs at least this share of its indicators, otherwise it is n/a (see scripts/build_dataset.py). */
 export const MIN_DIM_SHARE = 0.5;

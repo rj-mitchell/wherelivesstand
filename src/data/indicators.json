@@ -66,10 +66,10 @@
     "tierLabel": "Expert / Institutional",
     "inverted": true,
     "goalposts": [
-      2.712,
+      2.58,
       7.474
     ],
-    "coverage": 185
+    "coverage": 186
   },
   {
     "id": "world_risk_index",
@@ -84,10 +84,10 @@
     "tierLabel": "Normative Consensus",
     "inverted": true,
     "goalposts": [
-      0.838,
-      38.169
+      0.839,
+      38.128
     ],
-    "coverage": 185
+    "coverage": 186
   },
   {
     "id": "ti_cpi",
@@ -121,9 +121,9 @@
     "inverted": false,
     "goalposts": [
       -1.853,
-      1.719
+      1.718
     ],
-    "coverage": 186
+    "coverage": 187
   },
   {
     "id": "wgi_gov_effectiveness",
@@ -138,10 +138,10 @@
     "tierLabel": "Expert / Institutional",
     "inverted": false,
     "goalposts": [
-      -1.885,
-      1.948
+      -1.884,
+      1.947
     ],
-    "coverage": 186
+    "coverage": 187
   },
   {
     "id": "wgi_regulatory_quality",
@@ -156,10 +156,10 @@
     "tierLabel": "Expert / Institutional",
     "inverted": false,
     "goalposts": [
-      -1.837,
-      1.653
+      -1.835,
+      1.652
     ],
-    "coverage": 186
+    "coverage": 187
   },
   {
     "id": "organized_crime_resilience",
@@ -177,7 +177,7 @@
       1.88,
       8.0
     ],
-    "coverage": 185
+    "coverage": 186
   },
   {
     "id": "gdp_per_capita_ppp",
@@ -192,10 +192,28 @@
     "tierLabel": "Technocratic / Empirical",
     "inverted": false,
     "goalposts": [
-      1795.797,
-      103275.672
+      1800.835,
+      103237.422
     ],
-    "coverage": 181
+    "coverage": 182
+  },
+  {
+    "id": "pip_median_income",
+    "name": "Median income or consumption",
+    "shortName": "Median income",
+    "category": "economy",
+    "source": "World Bank Poverty and Inequality Platform",
+    "sourceUrl": "https://pip.worldbank.org/",
+    "unit": "2021 PPP $ a person a day",
+    "description": "Half of people live in households with more than this a person a day, half with less, from national household surveys, adjusted for local prices (2021 purchasing-power parity). Some countries’ surveys measure income, others consumption (what households spend), which runs lower; each figure says which. Survey years vary by country.",
+    "tier": 1,
+    "tierLabel": "Technocratic / Empirical",
+    "inverted": false,
+    "goalposts": [
+      1.845,
+      72.453
+    ],
+    "coverage": 149
   },
   {
     "id": "gini_inequality",
@@ -211,9 +229,9 @@
     "inverted": true,
     "goalposts": [
       24.7,
-      54.197
+      54.19
     ],
-    "coverage": 148
+    "coverage": 149
   },
   {
     "id": "ilo_unemployment",
@@ -249,7 +267,7 @@
       35,
       50
     ],
-    "coverage": 135
+    "coverage": 136
   },
   {
     "id": "atlas_economic_complexity",
@@ -288,6 +306,24 @@
     "coverage": 183
   },
   {
+    "id": "life_expectancy",
+    "name": "Life expectancy at birth",
+    "shortName": "Life expectancy",
+    "category": "health",
+    "source": "UN Population Division via World Bank WDI",
+    "sourceUrl": "https://data.worldbank.org/indicator/SP.DYN.LE00.IN",
+    "unit": "years",
+    "description": "Average number of years a newborn would live if the death rates of the year of its birth stayed the same all its life (UN World Population Prospects, or national statistics offices).",
+    "tier": 1,
+    "tierLabel": "Technocratic / Empirical",
+    "inverted": false,
+    "goalposts": [
+      58.558,
+      84.046
+    ],
+    "coverage": 187
+  },
+  {
     "id": "who_uhc_coverage",
     "name": "Essential health services coverage",
     "shortName": "Essential health services",
@@ -300,10 +336,10 @@
     "tierLabel": "Normative Consensus",
     "inverted": false,
     "goalposts": [
-      36.0,
-      88.4
+      36.125,
+      88.375
     ],
-    "coverage": 185
+    "coverage": 186
   },
   {
     "id": "under5_mortality",
@@ -319,9 +355,9 @@
     "inverted": true,
     "goalposts": [
       2.4,
-      93.913
+      93.799
     ],
-    "coverage": 185
+    "coverage": 186
   },
   {
     "id": "undp_education",
@@ -339,7 +375,7 @@
       0.315,
       0.933
     ],
-    "coverage": 185
+    "coverage": 186
   },
   {
     "id": "rsf_press_freedom",
@@ -429,7 +465,7 @@
       0.398,
       0.92
     ],
-    "coverage": 176
+    "coverage": 177
   },
   {
     "id": "lgbtq_equality",
@@ -444,10 +480,10 @@
     "tierLabel": "Normative Consensus",
     "inverted": false,
     "goalposts": [
-      2.198,
-      97.45
+      2.22,
+      97.349
     ],
-    "coverage": 185
+    "coverage": 186
   },
   {
     "id": "ookla_broadband",
@@ -480,10 +516,10 @@
     "tierLabel": "Technocratic / Empirical",
     "inverted": false,
     "goalposts": [
-      14.108,
-      99.401
+      14.123,
+      99.385
     ],
-    "coverage": 184
+    "coverage": 185
   },
   {
     "id": "electricity_access",
@@ -498,10 +534,10 @@
     "tierLabel": "Technocratic / Empirical",
     "inverted": false,
     "goalposts": [
-      20.85,
+      20.88,
       100.0
     ],
-    "coverage": 186
+    "coverage": 187
   },
   {
     "id": "wb_lpi_infrastructure",
@@ -534,10 +570,10 @@
     "tierLabel": "Derived Empirical",
     "inverted": false,
     "goalposts": [
-      28.775,
+      28.79,
       100.0
     ],
-    "coverage": 186
+    "coverage": 187
   },
   {
     "id": "climate_cold",
@@ -552,10 +588,10 @@
     "tierLabel": "Derived Empirical",
     "inverted": false,
     "goalposts": [
-      48.038,
+      48.075,
       100.0
     ],
-    "coverage": 186
+    "coverage": 187
   },
   {
     "id": "climate_rain",
@@ -570,10 +606,10 @@
     "tierLabel": "Derived Empirical",
     "inverted": false,
     "goalposts": [
-      41.638,
+      41.2,
       100.0
     ],
-    "coverage": 186
+    "coverage": 187
   },
   {
     "id": "who_pm25",
@@ -588,10 +624,10 @@
     "tierLabel": "Technocratic / Empirical",
     "inverted": true,
     "goalposts": [
-      5.483,
-      49.887
+      5.493,
+      49.853
     ],
-    "coverage": 185
+    "coverage": 186
   },
   {
     "id": "safe_drinking_water",
@@ -642,9 +678,9 @@
     "tierLabel": "Normative Consensus",
     "inverted": false,
     "goalposts": [
-      29.468,
-      68.542
+      29.521,
+      68.539
     ],
-    "coverage": 184
+    "coverage": 185
   }
 ]

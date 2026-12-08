@@ -13,6 +13,7 @@ get() { curl -fsSL -A "$UA" --retry 3 -o "$1" "$2"; }
 
 # APIs
 python3 scripts/fetch_worldbank.py "$OUT/worldbank.json"
+python3 scripts/fetch_pip.py "$OUT/pip.json"
 python3 scripts/fetch_who.py "$OUT/who.json"
 
 # Published files
@@ -25,6 +26,9 @@ get "$OUT/epi2026.xlsx"   https://epi.yale.edu/sites/default/files/2026-09/epi20
 get "$OUT/eci.csv"        "https://dataverse.harvard.edu/api/access/datafile/13439575?format=original"
 get "$OUT/owid_lgbt-legal-equality-index.csv" "https://ourworldindata.org/grapher/lgbt-legal-equality-index.csv?v=1&csvType=full&useColumnShortNames=true"
 get "$OUT/ilo_hours.csv"  "https://sdmx.ilo.org/rest/data/ILO,DF_HOW_TEMP_SEX_AGE_NB/.A..SEX_T.AGE_YTHADULT_YGE15?startPeriod=2015&format=csvfile"
+# OECD: GDP and actual individual consumption per head, US$ at current PPPs, for Behind the rankings (decision 46).
+# Context, not scored. 2023 is the newest year with every country the table covers, New Zealand included.
+get "$OUT/oecd_gdp_aic_2023.csv" "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NAMAIN10@DF_TABLE1_EXPENDITURE_HCPC/A....B1GQ_POP+P41_POP.......?startPeriod=2023&endPeriod=2023&format=csvfile"
 
 get "$RAW/ndgain.zip" https://gain.nd.edu/assets/647440/ndgain_countryindex_2026.zip
 unzip -o -q "$RAW/ndgain.zip" -d "$RAW/ndgain"

@@ -629,7 +629,8 @@ export const Data: React.FC<{ rankedCount: number; indicatorCount: number }> = (
       <li>
         <a href={DATA_FILES.json}>countries.json</a>: everything in one file. Each country’s overall score and rank, its
         eight dimension scores, and the figure, year, score and rank among the {rankedCount} countries ranked here of each
-        of the {indicatorCount} indicators, with the publisher’s own rank where its file gives one;
+        of the {indicatorCount} indicators, with the publisher’s own rank where its file gives one and the publisher’s likely
+        range for a modelled figure where it gives one;
         and each indicator’s name, dimension, publisher, source, unit and whether lower is better.
       </li>
       <li>
@@ -641,7 +642,8 @@ export const Data: React.FC<{ rankedCount: number; indicatorCount: number }> = (
         publisher gives it, its year, its score out of 100, its rank among the {rankedCount} countries ranked here
         (<code>rank_here</code>, of <code>of_ranked_here</code>) and, for RSF, Transparency International and IEP, the
         publisher’s own rank (<code>publisher_rank</code>, of <code>publisher_of</code>). Its <code>licence</code> column
-        names the broadband speeds’ own licence on their rows (see below).
+        names the broadband speeds’ own licence on their rows (see below), and <code>likely_low</code> and{' '}
+        <code>likely_high</code> give the publisher’s likely range for a modelled figure, where it gives one.
       </li>
       <li>
         <a href={DATA_FILES.indicators}>indicators.csv</a>: one row per indicator, with its name, dimension, publisher,
