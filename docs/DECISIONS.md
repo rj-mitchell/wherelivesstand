@@ -794,3 +794,12 @@ its words, cards and rows kept whole, and closed `<details>` printed open.
   the dialog alone, flowing over as many sheets as it takes (five for the United Kingdom), without its close strip
   (`src/index.css`, `.print-dialog`). The implementer's choice; checked by printing `/country/GBR` to PDF in
   Chromium.
+
+### 42. IEP's own rank for the Global Peace Index (the charity's research plan of 8 December 2026)
+
+As decision 39 shows RSF's and Transparency International's, a country's page now shows IEP's own rank under the rank
+here, "IEP’s own rank: 163 of 163" for Russia, so that a "ranked last" screenshot can be checked against the
+publisher's count (the plan's V2a). It comes from the results table of IEP's report already in the snapshot
+(`data/sources/gpi2026.json`, from `scripts/parse_gpi.py`), 163 countries and territories ranked; a tie ("=70") is
+shown as its number. The figures files' `publisher_rank` and `publisher_of` carry it, and the scores and ranks here
+are unchanged. `test/build/pages.test.ts` checks it for the United Kingdom (39 of 163) and Russia (163 of 163).

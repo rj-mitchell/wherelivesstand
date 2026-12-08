@@ -505,6 +505,13 @@ test('ranks are among the countries ranked here, with RSF’s and the CPI’s ow
   assert.ok(gbr.includes(`${rsf.rank} of ${rsf.total}RSF’s own rank: ${rsf.publisher_rank} of ${rsf.publisher_of}`), 'RSF');
   assert.ok(gbr.includes(`${cpi.rank} of ${cpi.total}Transparency International’s own rank: ${cpi.publisher_rank} of ${cpi.publisher_of}`), 'CPI');
   assert.deepEqual([rsf.publisher_rank, rsf.publisher_of, cpi.publisher_rank, cpi.publisher_of], [18, 180, 20, 182]);
+  // and IEP's own rank for the Global Peace Index (the research plan of 8 December 2026, V2a): last of its 163 is Russia
+  const gpi = countries.GBR.indicators.global_peace_index;
+  assert.ok(gbr.includes(`${gpi.rank} of ${gpi.total}IEP’s own rank: ${gpi.publisher_rank} of ${gpi.publisher_of}`), 'GPI');
+  assert.deepEqual([gpi.publisher_rank, gpi.publisher_of], [39, 163]);
+  const rus = countries.RUS.indicators.global_peace_index;
+  assert.deepEqual([rus.publisher_rank, rus.publisher_of], [163, 163]);
+  assert.ok(text(read('country/RUS.html')).includes('IEP’s own rank: 163 of 163'), 'Russia');
   // RSF's score as RSF publishes it, to two decimals
   assert.ok(gbr.includes('79.45 / 100 (2026)'));
   assert.ok(gbr.includes(`its rank among the ${rankedCount} countries ranked here that the publisher covers`));
