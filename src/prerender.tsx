@@ -24,6 +24,8 @@ export const MEASURE_TAG = measureTag();
 export { ordinal, MIN_INDICATORS } from './lib/scoring';
 /** Pages that moved (kit 2.8.0), for the redirects scripts/postbuild.mjs writes. */
 export { MOVED } from './lib/url';
+/** The United Kingdom's featured comparisons, each a page of its own (docs/URLS.md, docs/DECISIONS.md 43). */
+export { FEATURED_HOME, FEATURED_COMPARISONS, featuredPath, countryTitle, featuredTitle } from './lib/url';
 
 /**
  * The HTML that goes inside #root for an address. `lean` leaves out the weights and the table behind a dossier or

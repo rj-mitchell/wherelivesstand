@@ -803,3 +803,30 @@ publisher's count (the plan's V2a). It comes from the results table of IEP's rep
 (`data/sources/gpi2026.json`, from `scripts/parse_gpi.py`), 163 countries and territories ranked; a tie ("=70") is
 shown as its number. The figures files' `publisher_rank` and `publisher_of` carry it, and the scores and ranks here
 are unchanged. `test/build/pages.test.ts` checks it for the United Kingdom (39 of 163) and Russia (163 of 163).
+
+### 43. Titles in everyday words, and the United Kingdom's featured comparisons (the charity's research plan of 8 December 2026)
+
+The charity's research plan of 8 December 2026 (`plans/2026-12-08-research-plan.md` there, Batch 1, V1 and V2) found
+from what people search for that the site's pages were titled in its own words, not theirs.
+
+- **The United Kingdom's featured comparisons (V1).** A few interesting UK comparisons, not every pair (the owner, 8 Dec
+  2026, answer 6): the United Kingdom against the United States, Canada, Australia, New Zealand, Ireland, Germany,
+  France and Spain, the countries people ask about when they compare the UK (moving abroad, "UK vs Canada", "UK vs
+  Europe"). Each is the comparison page for its pair, prerendered at `/compare/GBR-<code>` (the scheme in
+  [URLS.md](URLS.md), "The United Kingdom's featured comparisons"), in the sitemap and titled "United Kingdom vs
+  {country}: quality of life compared | Where Lives Stand", with a description giving both ranks under the balanced
+  weights. The address follows decision 10: codes in capitals, one canonical address for each view, so the query form
+  for those pairs and a bare `/compare` (which opens the United Kingdom and France) are rewritten to it, and
+  `/compare`'s own page names `/compare/GBR-FRA` as its canonical address and is no longer in the sitemap. Any other
+  pair keeps `/compare?a=…&b=…`. Every comparison ends with "The United Kingdom compared", the eight as links (the
+  current one as text), 44 pixels tall on touch, left off paper. The scheme, the description and the list's place were
+  the implementer's choices.
+- **Country titles (V2).** "{name}: quality of life compared with {n} countries | Where Lives Stand", where {n} is the
+  number of other countries ranked, worked out from the data (185 when 186 are ranked), never typed in; the same in the
+  tab once the app has loaded (`countryTitle` in `src/lib/url.ts`, used by `scripts/postbuild.mjs` and `App.tsx`). A
+  place that isn't ranked is compared with none, so its title is "{name}: quality of life figures" (the implementer's
+  choice). Until 8 December 2026 a country's title was its name alone.
+
+`test/url.test.ts` checks the addresses and the titles' words; `test/build/pages.test.ts` the eight pages, their
+titles, descriptions, text, links, sitemap entries and redirects, and every country's title. The accessibility check
+(`scripts/a11y.mjs`) covers `/compare/GBR-USA`.

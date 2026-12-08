@@ -34,7 +34,7 @@ const write = (path, text) => {
 
 const ssrEntry = new URL('../dist-ssr/prerender.js', import.meta.url);
 if (!existsSync(ssrEntry)) throw new Error('postbuild: dist-ssr/prerender.js is missing; run `vite build --ssr src/prerender.tsx` first');
-const { render, rankings, ordinal, countries, indicators, categories, DATA_UPDATED, DATA_FILES, MEASURE_TAG, MEASURES, MOVED, MIN_INDICATORS } = await import(ssrEntry);
+const { render, rankings, ordinal, countries, indicators, categories, DATA_UPDATED, DATA_FILES, MEASURE_TAG, MEASURES, MOVED, MIN_INDICATORS, FEATURED_HOME, FEATURED_COMPARISONS, featuredPath, countryTitle, featuredTitle } = await import(ssrEntry);
 const { list, rankedCount: ranked } = rankings;
 const index = read('index.html');
 
@@ -69,9 +69,9 @@ const COUNT = /\b\d+ countries ranked on \d+ published indicators\b/g;
 const counted = text => text.replace(COUNT, `${ranked} countries ranked on ${indicators.length} published indicators`);
 write('family/site.webmanifest', counted(read('family/site.webmanifest')));
 
-function page({ path, title, description, noindex = false, map = false, lean = false, head = '' }) {
+function page({ path, title, description, noindex = false, map = false, lean = false, head = '', canonical = path }) {
   let html = counted(index);
-  const url = ORIGIN + path;
+  const url = ORIGIN + canonical;
   const set = (re, value) => {
     if (!re.test(html)) throw new Error(`postbuild: ${re} not found in index.html`);
     html = html.replace(re, value);
@@ -103,7 +103,9 @@ const defaultDescription = `${SITE} ranks ${ranked} countries on quality of life
 
 const pages = [
   { path: '/', file: 'index.html', title: `${SITE}: quality of life, country by country`, description: defaultDescription, map: true },
-  { path: '/compare', file: 'compare.html', title: `Compare two countries | ${SITE}`, description: `Compare any two countries on quality of life, dimension by dimension and on each of ${indicators.length} published indicators.`, map: true, lean: true },
+  // A bare /compare opens the United Kingdom and France, one of the featured comparisons below, whose page is the
+  // canonical address for that view (docs/URLS.md); this file also answers /compare?a=…&b=… until the app loads
+  { path: '/compare', file: 'compare.html', title: `Compare two countries | ${SITE}`, description: `Compare any two countries on quality of life, dimension by dimension and on each of ${indicators.length} published indicators.`, map: true, lean: true, canonical: featuredPath('FRA') },
   { path: '/behind-the-rankings', file: 'behind-the-rankings.html', title: `Behind the rankings | ${SITE}`, description: `What each of the ${indicators.length} indices behind ${SITE} measures, where it falls short, and the traps in combining them.` },
   { path: '/about', file: 'about.html', title: `About | ${SITE}`, description: `What ${SITE} is, who runs it and how to contact us.` },
   { path: '/method', file: 'method.html', title: `Methodology | ${SITE}`, description: `How ${SITE} scores and combines ${indicators.length} published indicators, and the publisher, year and coverage of each.` },
@@ -149,8 +151,26 @@ for (const c of countryPages) {
       { '@type': 'ListItem', position: 2, name: c.name, item: ORIGIN + path },
     ],
   });
-  write(`country/${c.iso3}.html`, page({ path, title: `${c.name} | ${SITE}`, description: countryDescription(c), map: true, lean: true, head: breadcrumbs }));
+  write(`country/${c.iso3}.html`, page({ path, title: `${countryTitle(c.name, c.rank != null, ranked)} | ${SITE}`, description: countryDescription(c), map: true, lean: true, head: breadcrumbs }));
 }
+
+// The United Kingdom's featured comparisons (docs/DECISIONS.md, 43): each the comparison page for its pair, at an
+// address of its own, with a title in the words people search with
+const home = list.find(c => c.iso3 === FEATURED_HOME);
+const rankPhrase = c => (c.rank == null ? 'not ranked' : ordinal(c.rank));
+const featured = FEATURED_COMPARISONS.map(iso3 => {
+  const other = list.find(c => c.iso3 === iso3);
+  if (!other || other.isDependency) throw new Error(`postbuild: the featured comparison's ${iso3} has no page`);
+  return {
+    path: featuredPath(iso3),
+    file: `${featuredPath(iso3).slice(1)}.html`,
+    title: `${featuredTitle(home.name, other.name)} | ${SITE}`,
+    description: `Quality of life under the balanced weights: ${home.name} ${rankPhrase(home)} of ${ranked} countries, ${other.name} ${rankPhrase(other)}. Compared dimension by dimension and on each of ${indicators.length} published indicators.`,
+    map: true,
+    lean: true,
+  };
+});
+for (const p of featured) write(p.file, page(p));
 
 write('404.html', page({ path: '/404', title: `Page not found | ${SITE}`, description: 'We can’t find a page at this address.', noindex: true }));
 
@@ -180,11 +200,13 @@ function committed(files) {
   }
 }
 const lastmod = path =>
-  path === '/' || path === '/compare' || path.startsWith('/country/') ? DATA_UPDATED : committed(PAGE_SOURCES[path] ?? ['src/pages/StandardPages.tsx']);
-const urls = [...pages.map(p => p.path), ...countryPages.map(c => `/country/${c.iso3}`)];
+  path === '/' || path.startsWith('/compare') || path.startsWith('/country/') ? DATA_UPDATED : committed(PAGE_SOURCES[path] ?? ['src/pages/StandardPages.tsx']);
+const urls = [...pages.map(p => p.path), ...featured.map(p => p.path), ...countryPages.map(c => `/country/${c.iso3}`)];
+// The sitemap lists each page at its canonical address: /compare's is the United Kingdom and France's page
+const canonicalUrls = urls.filter(u => u !== '/compare');
 write(
   'sitemap.xml',
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${canonicalUrls
     .map(u => {
       const date = lastmod(u);
       return `  <url><loc>${ORIGIN}${u}</loc>${date ? `<lastmod>${date}</lastmod>` : ''}</url>`;
@@ -205,6 +227,8 @@ const redirects = [
     .filter(c => c.isDependency && c.parentIso)
     .flatMap(c => [`/country/${c.iso3} /country/${c.parentIso} 302`, `/country/${c.iso3.toLowerCase()} /country/${c.parentIso} 302`]),
   ...Object.entries(MERGED).flatMap(([from, to]) => [`/country/${from} /country/${to} 301`, `/country/${from.toLowerCase()} /country/${to} 301`]),
+  // A featured comparison's address in lower case
+  ...featured.map(p => `${p.path.toLowerCase()} ${p.path} 301`),
   ...urls.filter(u => u !== '/').map(u => `${u}/ ${u} 301`),
   // Pages that moved with family kit 2.8.0 (docs/DECISIONS.md, 31): Press is Use it, and Terms and Accessibility are
   // sections of The small print. Every form the old addresses had, with or without a trailing slash or .html. And the
@@ -306,4 +330,4 @@ const dataFiles = {
 };
 for (const [path, contents] of Object.entries(dataFiles)) write(path.slice(1), contents);
 
-console.log(`postbuild: ${pages.length} pages, ${countryPages.length} country pages, 404.html, sitemap.xml (${urls.length} addresses), ${Object.keys(dataFiles).length} data files`);
+console.log(`postbuild: ${pages.length} pages, ${featured.length} featured comparisons, ${countryPages.length} country pages, 404.html, sitemap.xml (${canonicalUrls.length} addresses), ${Object.keys(dataFiles).length} data files`);

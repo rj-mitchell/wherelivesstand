@@ -42,6 +42,7 @@ decision 46 dropped it; the old form still works there, with a 301).
 | `/` | The map, the weights and the table of rankings |
 | `/country/NOR` | The same, with Norway's dossier open |
 | `/compare?a=ESP&b=NOR` | The same, with Spain and Norway compared (`a` and `b` are ISO3 codes) |
+| `/compare/GBR-USA` | The same, for one of the United Kingdom's eight featured comparisons, each a page of its own (below) |
 | `/behind-the-rankings` | The limits of the indices (sections `#traps`, `#odd-results`, `#every-index`, `#your-weights`) |
 | `/about`, `/method`, `/privacy`, `/corrections` | The standard pages |
 | `/use-it` | Use it: quoting and citing the site, the site in brief, the logo files (Press until 5 December 2026) |
@@ -50,6 +51,28 @@ decision 46 dropped it; the old form still works there, with a 301).
 | `/data` | Data and API: the figures as files, with their licences (sections `#files`, `#api`, `#licences`, `#rebuild`) |
 | `/data/countries.json`, `/data/rankings.csv`, `/data/figures.csv`, `/data/indicators.csv` | The figures as files, written by `scripts/postbuild.mjs` under the balanced weights; any site may fetch them (`Access-Control-Allow-Origin: *`, `public/_headers`) |
 | anything else | "Page not found", status 404 |
+
+## The United Kingdom's featured comparisons
+
+Eight comparisons have pages of their own, prerendered and in the sitemap: the United Kingdom against the United
+States, Canada, Australia, New Zealand, Ireland, Germany, France and Spain ([DECISIONS.md](DECISIONS.md), 43).
+
+```
+https://wherelivesstand.com/compare/GBR-USA
+```
+
+`/compare/GBR-<code>`, both codes ISO 3166-1 alpha-3 in capitals and the United Kingdom first, as a country's
+address is. It is the canonical address for that pair (decision 10): the comparison with `?a=GBR&b=USA`, or a bare
+`/compare`, which opens the United Kingdom and France, is rewritten to it in the browser, and the page for `/compare`
+names `/compare/GBR-FRA` as its canonical address. The weights and region ride along as on any map view
+(`/compare/GBR-USA?preset=young-family`). The list is `FEATURED_COMPARISONS` in `src/lib/url.ts`.
+
+| Address | Goes to |
+|---|---|
+| `/compare/gbr-usa` | `/compare/GBR-USA` (301, from the server) |
+| `/compare/GBR-USA/` | `/compare/GBR-USA` (301, from the server) |
+| `/compare?a=USA&b=GBR`, the other way round | Stays as it is: the United Kingdom is first on the featured pages |
+| `/compare/USA-GBR`, `/compare/GBR-NOR`, any other pair at this kind of address | "Page not found", status 404 |
 
 ## Weights and region
 
@@ -76,18 +99,20 @@ to the map restores them.
 ## How the server answers
 
 `scripts/postbuild.mjs` writes an HTML file for every address above (`index.html`, `about.html`,
-`country/NOR.html` and so on), plus `404.html`, `_redirects` and `sitemap.xml`. `wrangler.jsonc` serves
+`country/NOR.html`, `compare/GBR-USA.html` and so on), plus `404.html`, `_redirects` and `sitemap.xml`. `wrangler.jsonc` serves
 `404.html` with status 404 for anything without a file (`not_found_handling: "404-page"`), instead of the app with
 status 200.
 
 Each file carries that address's view as static HTML, rendered from the app at build time (`src/prerender.tsx`) for
 the balanced weights and the whole world, which the app replaces once it has loaded. The server ignores the query,
 so `/country/FRA?preset=young-family` first shows France's figures under the balanced weights, saying so, and then
-the Young family figures. In the same way `/compare?a=ESP&b=NOR` first shows the comparison a bare `/compare` opens.
+the Young family figures. In the same way `/compare?a=ESP&b=NOR` first shows the comparison a bare `/compare` opens
+(the United Kingdom and France); the featured comparisons show their own pair from the start.
 
-`_redirects` sends lower-case codes, territories, Northern Cyprus, addresses with a trailing slash and the pages
+`_redirects` sends lower-case codes (a featured comparison's too), territories, Northern Cyprus, addresses with a trailing slash and the pages
 that moved on as in the table above. Without its trailing-slash lines the server would answer `/about/` itself, with a 307.
 
-The sitemap dates each country's page, the map and the comparison by the data (`DATA_UPDATED` in
+The sitemap lists each page at its canonical address, so the featured comparisons and not `/compare`. It dates each
+country's page, the map and the featured comparisons by the data (`DATA_UPDATED` in
 `src/config.ts`), and each text page by the last commit to the files that hold its text, or not at all where the
 build's copy of the history doesn't reach that far.

@@ -5,6 +5,8 @@
 //   /                          the map and the rankings
 //   /country/NOR               the same, with Norway's dossier open (ISO 3166-1 alpha-3, upper case)
 //   /compare?a=ESP&b=NOR       the same, with the comparison open
+//   /compare/GBR-USA           the same, for one of the United Kingdom's featured comparisons, each a page of its own
+//                              (FEATURED_COMPARISONS); any other pair at this kind of address is not found
 //   /behind-the-rankings       the page on the limits of the indices
 //   /about /method /privacy /use-it /small-print /corrections
 //   /status                    when the figures and the site were last rebuilt, and the sister sites' status pages
@@ -40,6 +42,14 @@ export const MOVED: Record<string, { page: Page; hash: string }> = {
   named: { page: 'corrections', hash: '#named' },
   developers: { page: 'data', hash: '' },
 };
+/** The United Kingdom's featured comparisons, each prerendered at /compare/GBR-<code> and in the sitemap: the
+ * countries people ask about when they compare the UK (the charity's research plan of 8 December 2026, V1;
+ * docs/DECISIONS.md, 43). The United Kingdom is always the first country. */
+export const FEATURED_HOME = 'GBR';
+export const FEATURED_COMPARISONS = ['USA', 'CAN', 'AUS', 'NZL', 'IRL', 'DEU', 'FRA', 'ESP'] as const;
+const isFeatured = (a: string, b: string) => a === FEATURED_HOME && (FEATURED_COMPARISONS as readonly string[]).includes(b);
+/** The page of a featured comparison, without weights: /compare/GBR-USA. */
+export const featuredPath = (b: string) => `/compare/${FEATURED_HOME}-${b}`;
 export type Page = (typeof PAGES)[number];
 export type View = 'map' | Page | 'not-found';
 
@@ -130,6 +140,11 @@ export function parseUrl(pathname: string, search: string, opts: ParseOptions = 
     const a = known(params.get('a'));
     const b = known(params.get('b'));
     state.compare = [a ?? 'GBR', b && b !== (a ?? 'GBR') ? b : a === 'FRA' ? 'DEU' : 'FRA'];
+  } else if (segments[0] === 'compare' && segments.length === 2) {
+    // A featured comparison's page; the server has no page for any other pair at this kind of address
+    const [a, b] = segments[1].split('-').map(code => known(code));
+    if (a && b && isFeatured(a, b)) state.compare = [a, b];
+    else state.view = 'not-found';
   } else if (segments.length === 1 && (PAGES as readonly string[]).includes(segments[0])) {
     state.view = segments[0] as Page;
   } else if (segments.length === 1 && Object.prototype.hasOwnProperty.call(MOVED, segments[0])) {
@@ -181,7 +196,9 @@ export function buildUrl(state: UrlState): string {
     path = state.view === 'not-found' ? '/' : `/${state.view}`;
     return path;
   }
-  if (state.compare) {
+  if (state.compare && isFeatured(state.compare[0], state.compare[1])) {
+    path = featuredPath(state.compare[1]);
+  } else if (state.compare) {
     path = '/compare';
     extra.push(`a=${state.compare[0]}`, `b=${state.compare[1]}`);
   } else if (state.country) {
@@ -195,3 +212,11 @@ export function buildUrl(state: UrlState): string {
 
 /** The address of a country's dossier, as other sites should link to it. */
 export const countryPath = (iso3: string) => `/country/${iso3.toUpperCase()}`;
+
+/** A country page's title, before " | Where Lives Stand", in the words people search with (docs/DECISIONS.md, 43):
+ * the number of other countries ranked comes from the data. A place that isn't ranked is compared with none. */
+export const countryTitle = (name: string, isRanked: boolean, rankedCount: number) =>
+  isRanked ? `${name}: quality of life compared with ${rankedCount - 1} countries` : `${name}: quality of life figures`;
+
+/** A featured comparison's title, before " | Where Lives Stand" (docs/DECISIONS.md, 43). */
+export const featuredTitle = (home: string, other: string) => `${home} vs ${other}: quality of life compared`;

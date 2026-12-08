@@ -160,12 +160,51 @@ test('the figures the browser loads are the dataset without its raw values', () 
 test('the sitemap dates the country pages by the data, and no page by the build', () => {
   const sitemap = read('sitemap.xml');
   const entries = [...sitemap.matchAll(/<url><loc>([^<]+)<\/loc>(?:<lastmod>([^<]+)<\/lastmod>)?<\/url>/g)].map(m => [m[1], m[2]]);
-  assert.equal(entries.length, withPages.length + 11);
+  // the eleven pages, less /compare, whose canonical address is the United Kingdom and France's page, and the eight
+  // featured comparisons
+  assert.equal(entries.length, withPages.length + 10 + 8);
+  assert.ok(!sitemap.includes(`<loc>${ORIGIN}/compare</loc>`));
   for (const page of ['status', 'data']) assert.ok(sitemap.includes(`<loc>${ORIGIN}/${page}</loc>`), page);
   for (const old of ['press', 'terms', 'accessibility']) assert.ok(!sitemap.includes(`${ORIGIN}/${old}<`), old);
   for (const [loc, date] of entries) {
-    if (loc.includes('/country/') || loc === `${ORIGIN}/` || loc === `${ORIGIN}/compare`) assert.equal(date, DATA_UPDATED, loc);
+    if (loc.includes('/country/') || loc === `${ORIGIN}/` || loc.startsWith(`${ORIGIN}/compare/`)) assert.equal(date, DATA_UPDATED, loc);
     else if (date) assert.match(date, /^\d{4}-\d{2}-\d{2}$/, loc);
+  }
+});
+
+test("the United Kingdom's featured comparisons: a page each, titled in everyday words, with the comparison's text, in the sitemap and linked from every comparison (the research plan of 8 December 2026, V1)", () => {
+  const { rankedCount } = balanced;
+  const sitemap = read('sitemap.xml');
+  const redirects = new Set(read('_redirects').split('\n'));
+  const FEATURED = ['USA', 'CAN', 'AUS', 'NZL', 'IRL', 'DEU', 'FRA', 'ESP'];
+  for (const iso3 of FEATURED) {
+    const path = `/compare/GBR-${iso3}`;
+    const html = read(`${path.slice(1)}.html`);
+    const name = countries[iso3].name;
+    assert.match(html, new RegExp(`<title>United Kingdom vs ${name}: quality of life compared \\| Where Lives Stand</title>`), iso3);
+    assert.ok(html.includes(`<link rel="canonical" href="${ORIGIN}${path}"`), iso3);
+    assert.deepEqual(h1s(html), [`United Kingdom and ${name} compared`], iso3);
+    assert.ok(meta(html, 'description').includes(`United Kingdom ${ordinal(balanced.byIso.GBR.rank!)} of ${rankedCount} countries, ${name} ${ordinal(balanced.byIso[iso3].rank!)}`), iso3);
+    assert.ok(sitemap.includes(`<loc>${ORIGIN}${path}</loc>`), iso3);
+    assert.ok(redirects.has(`${path.toLowerCase()} ${path} 301`) && redirects.has(`${path}/ ${path} 301`), iso3);
+    // the same text as the comparison: the overall line and every indicator
+    for (const ind of indicators) assert.ok(text(html).includes(ind.name), `${iso3}: ${ind.name}`);
+    // its own name in the list of featured comparisons is not a link; the other seven are
+    const list = html.match(/<section aria-labelledby="cmp-featured"[\s\S]*?<\/section>/)![0];
+    assert.match(list, new RegExp(`<span aria-current="page"[^>]*>United Kingdom vs ${name}</span>`), iso3);
+    assert.equal([...list.matchAll(/<a href="\/compare\/GBR-([A-Z]{3})">/g)].length, 7, iso3);
+  }
+  // the bare comparison links to all eight, and its canonical address is the United Kingdom and France's page
+  const compare = read('compare.html');
+  for (const iso3 of FEATURED) assert.ok(compare.includes(`<a href="/compare/GBR-${iso3}">`) || iso3 === 'FRA', iso3);
+  assert.ok(compare.includes(`<link rel="canonical" href="${ORIGIN}/compare/GBR-FRA"`));
+});
+
+test("a country's title says how many countries it is compared with, worked out from the data (V2)", () => {
+  const { rankedCount } = balanced;
+  for (const c of withPages) {
+    const words = balanced.byIso[c.iso3]?.rank != null ? `quality of life compared with ${rankedCount - 1} countries` : 'quality of life figures';
+    assert.ok(read(`country/${c.iso3}.html`).includes(`<title>${c.name.replace(/&/g, '&amp;')}: ${words} | Where Lives Stand</title>`), c.iso3);
   }
 });
 
