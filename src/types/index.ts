@@ -34,7 +34,7 @@ export interface IndicatorScore {
   /** Its rank among the countries ranked here that the publisher covers, and how many those are (none if unranked). */
   rank?: number;
   total?: number;
-  /** The publisher's own rank and how many countries and territories it ranks, where its file gives one (RSF, CPI). */
+  /** The publisher's own rank and how many countries and territories it ranks, where its file gives one (RSF, CPI, GPI). */
   publisher_rank?: number;
   publisher_of?: number;
 }

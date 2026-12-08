@@ -5,6 +5,7 @@ import React from 'react';
 import type { ComputedCountry, IndicatorMeta, MacroCategoryConfig } from '../types';
 import { Dialog } from './Dialog';
 import { Icon } from './Icon';
+import { Link } from '../lib/nav';
 
 interface Props {
   a: ComputedCountry;
@@ -15,6 +16,11 @@ interface Props {
   /** The weights are the balanced ones, every dimension at 50%. */
   balanced: boolean;
   closeHref: string;
+  /** The United Kingdom's featured comparisons, each a page of its own (docs/DECISIONS.md, 43): the other
+      country's code and name, and the link, which keeps the reader's weights. */
+  featured: { iso3: string; name: string; href: string }[];
+  /** The United Kingdom's name, as the data gives it. */
+  featuredHome: { iso3: string; name: string };
   still?: boolean;
   onChange: (a: string, b: string) => void;
   onClose: () => void;
@@ -45,7 +51,7 @@ const Lead: React.FC<{ a: number | null | undefined; b: number | null | undefine
   );
 };
 
-export const CompareDialog: React.FC<Props> = ({ a, b, choices, categories, indicators, balanced, closeHref, still, onChange, onClose }) => {
+export const CompareDialog: React.FC<Props> = ({ a, b, choices, categories, indicators, balanced, closeHref, featured, featuredHome, still, onChange, onClose }) => {
   const weights = balanced ? 'the balanced weights' : 'your weights';
   const both = a.compositeScore != null && b.compositeScore != null;
   const diff = both ? Math.round((a.compositeScore! - b.compositeScore!) * 10) / 10 : 0;
@@ -208,6 +214,29 @@ export const CompareDialog: React.FC<Props> = ({ a, b, choices, categories, indi
               </table>
             </div>
           </section>
+
+          {featured.length > 0 && (
+            <section aria-labelledby="cmp-featured" className="no-print">
+              <h2 id="cmp-featured" className="text-xl">
+                The {featuredHome.name} compared
+              </h2>
+              <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm">
+                {featured.map(f => {
+                  const words = `${featuredHome.name} vs ${f.name}`;
+                  const current = a.iso3 === featuredHome.iso3 && b.iso3 === f.iso3;
+                  return (
+                    <li key={f.iso3} className="flex items-center min-h-6 pointer-coarse:min-h-11">
+                      {current ? (
+                        <span aria-current="page" className="font-semibold">{words}</span>
+                      ) : (
+                        <Link href={f.href}>{words}</Link>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          )}
         </div>
       </div>
     </Dialog>

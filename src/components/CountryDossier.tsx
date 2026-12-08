@@ -37,7 +37,7 @@ const KINDS: Record<number, string> = {
 const COUNTRIES_CLOTH = '#1F5F8B';
 
 // The publishers whose files give their own rank, by the name the page gives them (docs/DECISIONS.md, 39)
-const OWN_RANK: Record<string, string> = { rsf_press_freedom: 'RSF', ti_cpi: 'Transparency International' };
+const OWN_RANK: Record<string, string> = { rsf_press_freedom: 'RSF', ti_cpi: 'Transparency International', global_peace_index: 'IEP' };
 
 export const CountryDossier: React.FC<Props> = ({
   country: c,

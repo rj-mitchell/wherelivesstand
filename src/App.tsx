@@ -5,7 +5,7 @@ import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useSta
 import type { CountryData, IndicatorMeta, MacroCategory, MacroCategoryConfig } from './types';
 import { computeRankings, defaultMacroWeights } from './lib/scoring';
 import { matchingPreset, randomWeights } from './data/presets';
-import { parseUrl, buildUrl, type UrlState, type View } from './lib/url';
+import { parseUrl, buildUrl, countryTitle, featuredTitle, FEATURED_COMPARISONS, FEATURED_HOME, type UrlState, type View } from './lib/url';
 import { worldScale, regionScale } from './lib/colour';
 import { isCountryInRegion, type RegionId } from './data/regions';
 import { NavContext, type Navigate } from './lib/nav';
@@ -152,9 +152,20 @@ export default function App({ countries, location, lean = false }: Props) {
   const still = overlay !== null && overlay === firstOverlay.current;
 
   useEffect(() => {
-    const page = s.view !== 'map' ? PAGE_TITLES[s.view] : compare ? `${compare[0]?.name} and ${compare[1]?.name} compared` : country ? country.name : null;
+    // The same titles as the static pages (scripts/postbuild.mjs)
+    const featured = compare && compare[0]?.iso3 === FEATURED_HOME && (FEATURED_COMPARISONS as readonly string[]).includes(compare[1]?.iso3 ?? '');
+    const page =
+      s.view !== 'map'
+        ? PAGE_TITLES[s.view]
+        : compare
+          ? featured
+            ? featuredTitle(compare[0]!.name, compare[1]!.name)
+            : `${compare[0]?.name} and ${compare[1]?.name} compared`
+          : country
+            ? countryTitle(country.name, country.rank != null, rankedCount)
+            : null;
     document.title = page ? `${page} | ${SITE_NAME}` : `${SITE_NAME}: ${TAGLINE.toLowerCase()}`;
-  }, [s.view, country, compare]);
+  }, [s.view, country, compare, rankedCount]);
 
   const update = (patch: Partial<UrlState>) => setS(prev => ({ ...prev, ...patch }));
   const setRegion = (region: RegionId) => update({ region, relative: true });
@@ -334,6 +345,12 @@ export default function App({ countries, location, lean = false }: Props) {
           indicators={indicators}
           balanced={balanced}
           closeHref={mapHref}
+          featuredHome={{ iso3: FEATURED_HOME, name: byIso[FEATURED_HOME]?.name ?? 'United Kingdom' }}
+          featured={FEATURED_COMPARISONS.filter(iso3 => byIso[iso3]).map(iso3 => ({
+            iso3,
+            name: byIso[iso3].name,
+            href: buildUrl({ ...mapState, compare: [FEATURED_HOME, iso3] }),
+          }))}
           still={still}
           onChange={(a, b) => navigate(buildUrl({ ...mapState, compare: [a, b] }), { replace: true })}
           onClose={closeOverlay}

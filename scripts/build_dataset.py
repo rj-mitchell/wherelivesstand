@@ -88,6 +88,12 @@ def rsf_ranks():
     return {r['ISO']: int(r['Rank']) for _, r in df.iterrows()}, len(df)
 
 
+def gpi_ranks():
+    # IEP's own rank, from the results table of its report (scripts/parse_gpi.py); "=70" is a tie, shown as 70
+    d = json.load(open(src('gpi2026.json')))
+    return {k: int(v['rank'].lstrip('=')) for k, v in d.items()}, len(d)
+
+
 VDEM = pd.read_csv(src('vdem_v16_2023_2025.csv'))
 VDEM_YEAR = int(VDEM.year.max())
 
@@ -437,7 +443,7 @@ def data_note(k):
     return ' '.join(n for n in (MISSING_BEFORE.get(k, (None, None))[1], FIGURE_NOTES.get(k)) if n)
 
 
-PUBLISHER_RANKS = {'ti_cpi': cpi_ranks, 'rsf_press_freedom': rsf_ranks}
+PUBLISHER_RANKS = {'ti_cpi': cpi_ranks, 'rsf_press_freedom': rsf_ranks, 'global_peace_index': gpi_ranks}
 
 
 def main():
@@ -624,8 +630,8 @@ def write_sources_md(inds, cats, n_ranked):
              f'indicator is its rank among the {n_ranked} countries ranked here that the publisher covers, worked out '
              'from its value, so values beyond the goalposts still rank in order. It is not the publisher’s own rank, '
              'which counts every country and territory the publisher covers, ranked here or not; where the publisher’s '
-             'file gives its own rank (RSF’s World Press Freedom Index and Transparency International’s Corruption '
-             'Perceptions Index), a country’s page shows that too. A dimension’s score is the average of the indicator scores a country has in it; if the '
+             'file gives its own rank (RSF’s World Press Freedom Index, Transparency International’s Corruption '
+             'Perceptions Index and IEP’s Global Peace Index), a country’s page shows that too. A dimension’s score is the average of the indicator scores a country has in it; if the '
              'country has fewer than half of them, the dimension is n/a and the overall score is the average of the '
              'other dimensions.', '',
              f'V-Dem’s freedom-of-religion score is averaged over its last three years ({vdem_years}), because it '

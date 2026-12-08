@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseUrl, buildUrl, defaultUrlState, countryPath } from '../src/lib/url.ts';
+import { parseUrl, buildUrl, defaultUrlState, countryPath, countryTitle, featuredTitle, FEATURED_COMPARISONS } from '../src/lib/url.ts';
 import { PRESETS } from '../src/data/presets.ts';
 import { countries, indicators } from './helpers.ts';
 
@@ -99,6 +99,34 @@ test('the comparison', () => {
   assert.equal(s.canonical, '/compare?a=ESP&b=NOR');
   assert.deepEqual(parse('/compare').compare, ['GBR', 'FRA']);
   assert.deepEqual(parse('/compare?a=FRA&b=FRA').compare, ['FRA', 'DEU']);
+});
+
+test("the United Kingdom's featured comparisons have addresses of their own (docs/DECISIONS.md, 43)", () => {
+  assert.deepEqual([...FEATURED_COMPARISONS], ['USA', 'CAN', 'AUS', 'NZL', 'IRL', 'DEU', 'FRA', 'ESP']);
+  for (const b of FEATURED_COMPARISONS) {
+    const s = parse(`/compare/GBR-${b}`);
+    assert.equal(s.view, 'map');
+    assert.deepEqual(s.compare, ['GBR', b]);
+    assert.equal(s.canonical, null, b);
+    // the query form and lower case are rewritten to it; the weights ride along as elsewhere
+    assert.equal(parse(`/compare?a=GBR&b=${b}`).canonical, `/compare/GBR-${b}`);
+    assert.equal(parse(`/compare/gbr-${b.toLowerCase()}`).canonical, `/compare/GBR-${b}`);
+    assert.equal(parse(`/compare?a=gbr&b=${b}&preset=young-family`).canonical, `/compare/GBR-${b}?preset=young-family`);
+  }
+  // A bare /compare opens the United Kingdom and France, whose page is the canonical address for it
+  assert.equal(parse('/compare').canonical, '/compare/GBR-FRA');
+  // The other way round, or any other pair, stays a query; at a featured page's kind of address it is not found
+  assert.equal(parse('/compare?a=USA&b=GBR').canonical, null);
+  assert.equal(parse('/compare/USA-GBR').view, 'not-found');
+  assert.equal(parse('/compare/GBR-NOR').view, 'not-found');
+  assert.equal(parse('/compare/GBR-ZZZ').view, 'not-found');
+  assert.equal(parse('/compare/GBR').view, 'not-found');
+});
+
+test('country titles say how many countries each is compared with, from the data', () => {
+  assert.equal(countryTitle('Norway', true, 186), 'Norway: quality of life compared with 185 countries');
+  assert.equal(countryTitle('Palestine', false, 186), 'Palestine: quality of life figures');
+  assert.equal(featuredTitle('United Kingdom', 'Canada'), 'United Kingdom vs Canada: quality of life compared');
 });
 
 test('pages, and everything else is not found', () => {

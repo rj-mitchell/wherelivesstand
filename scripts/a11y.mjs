@@ -37,6 +37,7 @@ const PAGES = [
   { name: 'home', path: '/', ready: '#main svg path' },
   { name: 'country', path: '/country/NOR', ready: '[role="dialog"]' },
   { name: 'compare', path: '/compare?a=ESP&b=NOR', ready: '[role="dialog"]' },
+  { name: 'compare-featured', path: '/compare/GBR-USA', ready: '[role="dialog"]' },
   { name: 'behind-the-rankings', path: '/behind-the-rankings', ready: '#page-title' },
   { name: 'about', path: '/about', ready: '#page-title' },
   { name: 'use-it', path: '/use-it', ready: '#page-title' },

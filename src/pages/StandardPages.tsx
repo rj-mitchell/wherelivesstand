@@ -639,7 +639,7 @@ export const Data: React.FC<{ rankedCount: number; indicatorCount: number }> = (
       <li>
         <a href={DATA_FILES.figures}>figures.csv</a>: one row for each country and indicator, with the figure as its
         publisher gives it, its year, its score out of 100, its rank among the {rankedCount} countries ranked here
-        (<code>rank_here</code>, of <code>of_ranked_here</code>) and, for RSF and Transparency International, the
+        (<code>rank_here</code>, of <code>of_ranked_here</code>) and, for RSF, Transparency International and IEP, the
         publisher’s own rank (<code>publisher_rank</code>, of <code>publisher_of</code>). Its <code>licence</code> column
         names the broadband speeds’ own licence on their rows (see below).
       </li>
