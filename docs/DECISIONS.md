@@ -441,8 +441,9 @@ The implementer's choices in carrying these out, which the owner may change:
   a person, and spotting mistakes is how the record stays right.", follows the instructions for the email.
 - The family kit's description of the site says "186 countries" (its `projects.json`, in `head.html`'s link-card alt
   text and in `site.webmanifest`). The kit's copy is kept unedited, so `scripts/postbuild.mjs` writes the count this
-  build ranks into the served pages and manifest. The link card's picture, `card.png`, still says 186 until the kit
-  redraws it.
+  build ranks into the served pages and manifest. The link card's picture, `card.png`, said 186 until family kit
+  2.11.1 (8 December 2026), which redrew it, and the kit's description, for 187 countries on 38 published indicators
+  (decision 44). The card is a picture, so it says those numbers until the kit redraws it again.
 - The small print adds today's automated check to the accessibility testing record, and the terms' date moves to
   5 December 2026, since their wording changed (nothing in them was dropped).
 
