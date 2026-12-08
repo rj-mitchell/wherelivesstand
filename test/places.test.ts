@@ -5,11 +5,11 @@ import { countries, rank } from './helpers.ts';
 
 test('Taiwan, Kosovo and Macao have their own figures, though too few to be ranked', () => {
   const r = rank();
-  for (const [iso, n] of [['TWN', 17], ['XKX', 20], ['MAC', 13]] as const) {
+  for (const [iso, n] of [['TWN', 18], ['XKX', 22], ['MAC', 14]] as const) {
     const c = countries[iso];
     assert.ok(!c.isDependency, iso);
     assert.equal(Object.keys(c.indicators).length, n, iso);
-    assert.equal(c.coverage, `${n}/36`, iso);
+    assert.equal(c.coverage, `${n}/38`, iso);
     assert.ok(Object.values(c.indicators).every(v => v.rank == null && v.score != null), iso);
     assert.equal(r.byIso[iso].rank, null, iso);
     assert.ok(r.list.some(x => x.iso3 === iso), iso);
@@ -38,8 +38,8 @@ test('Palestine shows no figure for 2023 or earlier, and says why', () => {
   // Its broadband speed leaves out tests from Israeli settlements (decision 32), and says so
   assert.match(c.rawFacts.dataNote ?? '', /Tests from Israeli settlements are left out of Palestine’s broadband speed\./);
   assert.ok(c.indicators.ookla_broadband.raw < 200, `${c.indicators.ookla_broadband.raw}`);
-  // 18 of the 36 indicators are left, too few to rank it (decision 12)
-  assert.equal(c.coverage, '18/36');
+  // 19 of the 38 indicators are left, too few to rank it (decision 12)
+  assert.equal(c.coverage, '19/38');
   assert.equal(rank().byIso.PSE.rank, null);
   assert.match(c.rawFacts.note ?? '', /figures from before the war left out/);
 });
@@ -47,6 +47,6 @@ test('Palestine shows no figure for 2023 or earlier, and says why', () => {
 test("every place's coverage counts the figures it shows", () => {
   for (const c of Object.values(countries)) {
     if (c.isDependency) continue;
-    assert.equal(c.coverage, `${Object.keys(c.indicators).length}/36`, c.iso3);
+    assert.equal(c.coverage, `${Object.keys(c.indicators).length}/38`, c.iso3);
   }
 });

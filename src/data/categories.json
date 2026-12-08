@@ -39,9 +39,10 @@
   {
     "id": "economy",
     "name": "Economy, labour and living costs",
-    "description": "Income levels adjusted for local prices, inequality, joblessness, working hours, and economic sophistication.",
+    "description": "Income levels adjusted for local prices, median income or spending, inequality, joblessness, working hours, and economic sophistication.",
     "indicators": [
       "gdp_per_capita_ppp",
+      "pip_median_income",
       "gini_inequality",
       "ilo_unemployment",
       "ilo_working_hours",
@@ -51,9 +52,10 @@
   {
     "id": "health",
     "name": "Health, education and family",
-    "description": "Healthy lifespan, access to essential health care, child survival, and schooling.",
+    "description": "Life expectancy and healthy lifespan, access to essential health care, child survival, and schooling.",
     "indicators": [
       "who_hale",
+      "life_expectancy",
       "who_uhc_coverage",
       "under5_mortality",
       "undp_education"

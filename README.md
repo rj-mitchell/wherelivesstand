@@ -2,8 +2,8 @@
 
 [![CI](https://github.com/rj-mitchell/wherelivesstand/actions/workflows/ci.yml/badge.svg)](https://github.com/rj-mitchell/wherelivesstand/actions/workflows/ci.yml)
 
-Where Lives Stand ranks 186 countries on quality of life, and lets you decide what quality of life means. It brings
-together 36 indicators published by the World Bank, WHO, UNDP, Transparency International, Reporters Without
+Where Lives Stand ranks 187 countries on quality of life, and lets you decide what quality of life means. It brings
+together 38 indicators published by the World Bank, WHO, UNDP, Transparency International, Reporters Without
 Borders, V-Dem, the Institute for Economics and Peace, Yale, Notre Dame, Ookla and others; you turn up the eight
 dimensions you care about (safety, governance, rights, the economy, health, infrastructure, the weather and the
 environment), and the map, the rankings and every country's page follow. Every value gives its year and links to its
@@ -43,7 +43,7 @@ publishers' files ──► scripts/build_dataset.py ──► src/data/*.json, 
 - The data is built offline. `scripts/build_dataset.py` reads the publishers' files kept in `data/sources/`
   (fetched by `scripts/fetch_sources.sh` and its helpers), scores each indicator from 0 to 100 between fixed
   goalposts, and writes `src/data/*.json` and [SOURCES.md](SOURCES.md). Nothing is imputed: a country a source
-  doesn't cover shows "n/a", and a country needs 22 of the 36 indicators to be ranked.
+  doesn't cover shows "n/a", and a country needs 23 of the 38 indicators to be ranked.
 - The checking: the build stops on figures that can't be right, such as a country whose governance figures disagree
   wildly with Transparency International's (added after the World Bank's data service filed Taiwan's figures under
   Syria's code). The tests check every figure Behind the rankings quotes against the data, the URL scheme, the

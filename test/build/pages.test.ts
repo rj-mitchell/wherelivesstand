@@ -96,7 +96,7 @@ test("a country's climate figures do not repeat the figures in its table of indi
       if (v) assert.ok(!facts.includes(v.formatted), `${iso}: ${v.formatted} is in the table and again under the climate`);
     }
     assert.ok(!text(html).includes('Selected figures'), iso);
-    assert.match(text(html), new RegExp(`${countries[iso].name} is covered by \\d+ of 36 indicators`), iso);
+    assert.match(text(html), new RegExp(`${countries[iso].name} is covered by \\d+ of ${indicators.length} indicators`), iso);
   }
 });
 
@@ -529,10 +529,10 @@ test('the Data and API page links the figures as files, which hold what the page
   const lower = json.indicators.filter((i: { lowerIsBetter: boolean }) => i.lowerIsBetter).map((i: { id: string }) => i.id);
   assert.deepEqual(lower, indicators.filter(i => i.inverted).map(i => i.id));
   const figures = read('data/figures.csv').trim().split('\r\n');
-  assert.equal(figures[0], 'iso3,country,indicator,value,year,score,rank_here,of_ranked_here,publisher_rank,publisher_of,licence');
+  assert.equal(figures[0], 'iso3,country,indicator,value,year,score,rank_here,of_ranked_here,publisher_rank,publisher_of,licence,likely_low,likely_high');
   const gbr = countries.GBR.indicators.unodc_homicide;
   const year = gbr.formatted.match(/\((\d{4})\)$/)![1];
-  assert.ok(figures.includes(`GBR,United Kingdom,unodc_homicide,${gbr.raw},${year},${gbr.score},${gbr.rank},${gbr.total},,,`));
+  assert.ok(figures.includes(`GBR,United Kingdom,unodc_homicide,${gbr.raw},${year},${gbr.score},${gbr.rank},${gbr.total},,,,,`));
 });
 
 test('ranks are among the countries ranked here, with RSF’s and the CPI’s own beside them (the plan of 7 December 2026)', () => {
@@ -564,7 +564,8 @@ test('ranks are among the countries ranked here, with RSF’s and the CPI’s ow
   assert.ok(figures.some(r => r.startsWith(`GBR,United Kingdom,rsf_press_freedom,79.45,2026,${rsf.score},${rsf.rank},${rsf.total},18,180,`)));
   // the broadband speeds carry their own licence, in both CSVs
   assert.ok(figures.filter(r => r.includes(',ookla_broadband,')).every(r => r.includes('CC BY-NC-SA 4.0')));
-  assert.ok(figures.filter(r => !r.includes(',ookla_broadband,')).slice(1).every(r => r.endsWith(',')));
+  // every other row's licence is empty: it is the third field from the end, before the likely range
+  assert.ok(figures.filter(r => !r.includes(',ookla_broadband,')).slice(1).every(r => /,,[\d.]*,[\d.]*$/.test(r)));
   assert.ok(read('data/indicators.csv').split('\r\n').find(r => r.startsWith('ookla_broadband,'))!.includes('CC BY-NC-SA 4.0'));
 });
 
@@ -582,7 +583,7 @@ test('an unranked place’s description gives the threshold the ranking uses, an
     const d = meta(read(`country/${c.iso3}.html`), 'description')!;
     assert.ok(d.includes(`a country needs ${MIN_INDICATORS}.`), `${c.iso3}: ${d}`);
   }
-  assert.match(meta(read('country/PSE.html'), 'description')!, /^Palestine is not ranked on Where Lives Stand: with the figures from before the war left out, 18 of the 36/);
+  assert.match(meta(read('country/PSE.html'), 'description')!, /^Palestine is not ranked on Where Lives Stand: with the figures from before the war left out, 19 of the 38/);
 });
 
 test('a country page says which of its figures are better lower (decision 38)', () => {
@@ -601,4 +602,31 @@ test('Status says when the figures and the site were last rebuilt, and links the
     assert.ok(page.includes(`href="${url}"`), url);
   }
   assert.ok(read('small-print.html').includes('href="/status"'));
+});
+
+// The charity's research plan of 8 December 2026, V3, V5 and V6 (docs/DECISIONS.md, 44 and 45)
+test('life expectancy and median income, likely ranges and each indicator’s caveat on a country’s page', async () => {
+  const { INDICATOR_CRITIQUES } = await import('../../src/data/indexBiases.ts');
+  const gbr = text(read('country/GBR.html'));
+  assert.ok(gbr.includes('Life expectancy at birth') && gbr.includes(countries.GBR.indicators.life_expectancy.formatted));
+  assert.ok(gbr.includes('Median income or consumption') && gbr.includes('$54.55 a day, income (2021)'));
+  assert.ok(text(read('country/IND.html')).includes('$5.94 a day, consumption (2023)'));
+  // the caveat of every indicator beside its figure, so a screenshot of the row carries it
+  for (const c of INDICATOR_CRITIQUES) assert.ok(gbr.includes(c.caveat), c.id);
+  assert.ok(gbr.includes('Desert dust counts the same as smoke and exhaust') && gbr.includes('Leaves out insurance and affordability.'));
+  // the publisher's likely range under a modelled figure, and what it means
+  const ssd = text(read('country/SSD.html'));
+  assert.ok(ssd.includes('96.7 / 1,000 (2024)lower is betterlikely range 24.9 to 283.2'), 'South Sudan');
+  assert.ok(ssd.includes('Likely range: for a modelled figure, the range within which its publisher puts the true value'));
+  assert.ok(gbr.includes(`likely range ${countries.GBR.indicators.who_pm25.formattedInterval}`));
+  const figures = read('data/figures.csv').trim().split('\r\n');
+  assert.ok(figures.some(r => r.startsWith('SSD,South Sudan,under5_mortality,96.7,2024,') && r.endsWith(',,24.9357,283.181')));
+  const json = JSON.parse(read('data/countries.json'));
+  const ssdEntry = json.countries.find((c: { iso3: string }) => c.iso3 === 'SSD');
+  assert.deepEqual(ssdEntry.figures.under5_mortality.likelyRange, [24.9357, 283.181]);
+  // Behind the rankings: why GDP, consumption and the HDI disagree, with the OECD's countries as context
+  const btr = text(read('behind-the-rankings.html'));
+  assert.ok(btr.includes('GDP, consumption and the HDI'));
+  assert.ok(btr.includes('The 45 countries, by consumption per head'));
+  assert.ok(!btr.includes('most reliably recorded'));
 });

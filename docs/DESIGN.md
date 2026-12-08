@@ -190,7 +190,9 @@ the figures scroll under the strip rather than behind the button (decision 38).
 On a country's page, on a phone (under 640 pixels), each dimension's row is a grid: its name, score, rank and weight
 on one line, and its bar the whole width under them. In the table of every indicator, a figure where lower is better
 (the indicator's `inverted` flag, `src/data/indicators.json`) says "lower is better" under it, since the score beside it
-reads the other way. The methodology's tables of indicators, too wide for a phone, scroll sideways with the family
+reads the other way. A modelled figure whose publisher gives an uncertainty interval says "likely range" and the
+interval under it, and under each indicator's name and publisher is its one-line caveat from Behind the rankings
+(`caveat` in `src/data/indexBiases.ts`), so that a screenshot of the row carries both (decision 45). The methodology's tables of indicators, too wide for a phone, scroll sideways with the family
 kit's `wts-scroll` (kit 2.10.0): a soft shadow at whichever edge has more to see, drawn in CSS alone.
 
 ## The map
