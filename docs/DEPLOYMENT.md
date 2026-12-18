@@ -11,7 +11,8 @@ version the job gives (`version:`) and this site. Its `check` job runs `npm ci`,
 `npm run check:a11y`. It does not deploy anything.
 
 `npm run test:build` (`test/build/`) checks `dist/`: that each country's page carries its name as its one h1 and
-the score, rank, standouts, neighbours and indicator values the app works out for the balanced weights; that the home
+the score, rank, standouts, neighbours and indicator values the app works out for the balanced weights, with its
+heading and opening sentences before the map and the footer; that the home
 page links to every country; that no page has an inline style, which the content security policy would block; that
 every page's header has the family's menu and its footer the family's links and the maker's credit; that the privacy
 notice holds each of the family kit's blocks once, and that no file of the build comes from the kit's privacy

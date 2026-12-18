@@ -4,7 +4,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
-import { countries, indicators, rank } from '../helpers.ts';
+import { categories, countries, indicators, rank } from '../helpers.ts';
+import { countrySummary, summaryText } from '../../src/lib/summary.ts';
 import { DATA_UPDATED, formatDate } from '../../src/config.ts';
 import { CHANGES } from '../../src/data/changes.ts';
 import { MIN_INDICATORS, ordinal } from '../../src/lib/scoring.ts';
@@ -59,6 +60,33 @@ test('every country page has its name as its one h1, and the score and rank the 
     assert.ok(html.includes('href="/method"'), c.iso3);
     const crumbs = jsonLd(html).find(d => d['@type'] === 'BreadcrumbList');
     assert.equal(crumbs?.itemListElement[1].item, `${ORIGIN}/country/${c.iso3}`, c.iso3);
+  }
+});
+
+test("a country page starts with the country: its heading and its own sentences come before the map, the notes and the footer (decision 47)", () => {
+  for (const c of withPages) {
+    const html = read(`country/${c.iso3}.html`);
+    const at = (s: string) => {
+      const i = html.indexOf(s);
+      assert.ok(i >= 0, `${c.iso3}: ${s}`);
+      return i;
+    };
+    const [header, h1, summary, map, notes, footer] = ['</header>', '<h1 id="dossier-title"', '<p id="dossier-summary"', 'id="map-title"', 'Data last updated', '<footer'].map(at);
+    assert.ok(header < h1 && h1 < summary && summary < map && map < notes && notes < footer, c.iso3);
+    // Between the header and the heading, nothing a reader sees but the dialog's close link, which has no text
+    assert.equal(text(html.slice(header, h1)).trim(), '', c.iso3);
+    // The sentences are the ones the app writes for the balanced weights, with the neighbours as links to their pages
+    const p = html.slice(summary, html.indexOf('</p>', summary) + 4);
+    const parts = countrySummary(balanced.byIso[c.iso3], balanced, categories, indicators, true);
+    assert.equal(text(p).trim(), summaryText(parts), c.iso3);
+    for (const part of parts) if (typeof part !== 'string') assert.ok(p.includes(`<a href="/country/${part.iso3}">`), `${c.iso3}: ${part.iso3}`);
+  }
+  // Two by their words, worked out again from the figures
+  for (const iso3 of ['BGD', 'GBR']) {
+    const c = balanced.byIso[iso3];
+    const page = text(read(`country/${iso3}.html`));
+    const name = iso3 === 'GBR' ? 'the United Kingdom' : c.name;
+    assert.ok(page.includes(`Under the balanced weights, ${name} scores ${c.compositeScore!.toFixed(1)} out of 100 for quality of life, ${ordinal(c.rank!)} of the ${balanced.rankedCount} countries ranked.`), iso3);
   }
 });
 

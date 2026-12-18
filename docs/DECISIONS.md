@@ -903,3 +903,38 @@ terms were read from a copy of them and from the OECD's statement of July 2024 t
 the owner's confirming). The build writes the section's figures, with the HDI from UNDP's file, into
 `src/data/measures.json`, and the page shows the 45 countries in a closed table under the section. The section's name,
 the year and the table were the implementer's choices; `test/critique.test.ts` checks every figure the section quotes.
+
+### 47. Each country page has its own opening (the owner, 18 December 2026)
+
+Google Search Console, checked on 18 December 2026, listed country pages as "Crawled - currently not indexed"
+(`/country/BGD`, `/country/MAC`) or "Discovered - currently not indexed" (`/country/GBR`, `/country/PRK`). Each page's
+static HTML has about 2,000 words, but read in order its first 340 or so were the same on every page: the header, the
+map's heading, region tabs and legend, the data date, the footer and its notices, and only then the country's own
+heading. Nor did any page say anything in words of its own; it gave figures. The owner's decision: give each country
+page its own opening.
+
+- **The country first.** An open dossier or comparison comes straight after the header in the page, before the map,
+  the notes under it and the footer (`App.tsx`), in the static HTML and in the app alike. Both are fixed to the window,
+  so nothing moves on screen, and the page behind stays inert while one is open. The map's frame stays in the static
+  HTML behind the dossier, as before. While measuring, the main content's slot for the family kit's banner is left out
+  while a dialog is open, since the kit puts the banner in the last slot in the page and the dialog's own slot now comes
+  first (decision 19).
+- **A few sentences of its own.** Under its heading, each page says in two to four sentences, written from its own
+  figures (`src/lib/summary.ts`): its score and rank; its place among the countries ranked in its region, with the
+  countries just above and below it there (as links) and the median score there; its highest- and lowest-ranked
+  dimensions, "shared by" where tied; and how many of the indicators cover it, with any dimension left out of its score
+  (named if one, counted if several). A place that isn't ranked says why (with Palestine's figures from before the war
+  left out, as its note says), its highest and lowest scores among the figures it has, and how many countries its
+  region ranks, with their median score. Every figure is one the page or the map's region tab shows, under the weights
+  the page is showing ("Under the balanced weights", or "Under your weights"), so the sentences follow the weights and
+  the data and need no editing when either changes.
+
+The implementer's choices: the region is the map's (`src/data/regions.ts`), so that the figures match its tabs: the one
+the page names where that is a tab, otherwise the first tab that takes the country in, so Saudi Arabia, whose page says
+Asia, is placed in the Middle East, and the Caribbean countries the data calls "Americas" in North America. The
+dimensions are compared by rank, not score, since their scores aren't on the same footing. Names that read with "the"
+("the United Kingdom") are listed in the code. The comparison moved with the dossier, since it is the same kind of
+page. The title and description are unchanged. `test/summary.test.ts` works every figure out again from the data and
+checks the edge cases (no figures, a region of one, ties, dimensions left out, other weights); `test/build/pages.test.ts`
+checks that on every country page the heading and the sentences come before the map, its notes and the footer, and that
+the sentences are those the app writes.

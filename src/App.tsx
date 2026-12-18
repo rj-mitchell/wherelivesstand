@@ -17,6 +17,7 @@ import { RankingsTable } from './components/RankingsTable';
 import { LiveStrip } from './components/LiveStrip';
 import { CountryDossier } from './components/CountryDossier';
 import { CompareDialog } from './components/CompareDialog';
+import { countrySummary } from './lib/summary';
 import { BehindTheRankings } from './pages/BehindTheRankings';
 import { About, Method, Privacy, SmallPrint, Corrections, UseIt, Status, Data, NotFound } from './pages/StandardPages';
 import { DATA_UPDATED, formatDate, measureTag, SITE_NAME, TAGLINE } from './config';
@@ -216,10 +217,55 @@ export default function App({ countries, location, lean = false }: Props) {
         mapHref={mapHref}
         compareHref={compareHref()}
       />
+      {/* An open dossier or comparison comes straight after the header, before the map behind it, so that a country's
+          page starts with the country rather than with what every page shares (docs/DECISIONS.md, 47). Both are fixed
+          to the window, so where they are in the page changes nothing on screen. */}
+      {country && (
+        <CountryDossier
+          key={country.iso3}
+          country={country}
+          rankedCount={rankedCount}
+          categories={categories}
+          indicators={indicators}
+          macro={s.macro}
+          balanced={balanced}
+          summary={countrySummary(country, rankings, categories, indicators, balanced)}
+          neighbours={{
+            above: country.rank != null && country.rank > 1 ? list[country.rank - 2] : undefined,
+            below: country.rank != null && list[country.rank]?.rank != null ? list[country.rank] : undefined,
+          }}
+          hrefFor={hrefFor}
+          mapHref={mapHref}
+          compareHref={compareHref(country.iso3)}
+          still={still}
+          onClose={closeOverlay}
+        />
+      )}
+      {compare && compare[0] && compare[1] && (
+        <CompareDialog
+          a={compare[0]}
+          b={compare[1]}
+          choices={list}
+          categories={categories}
+          indicators={indicators}
+          balanced={balanced}
+          closeHref={mapHref}
+          featuredHome={{ iso3: FEATURED_HOME, name: byIso[FEATURED_HOME]?.name ?? 'United Kingdom' }}
+          featured={FEATURED_COMPARISONS.filter(iso3 => byIso[iso3]).map(iso3 => ({
+            iso3,
+            name: byIso[iso3].name,
+            href: buildUrl({ ...mapState, compare: [FEATURED_HOME, iso3] }),
+          }))}
+          still={still}
+          onChange={(a, b) => navigate(buildUrl({ ...mapState, compare: [a, b] }), { replace: true })}
+          onClose={closeOverlay}
+        />
+      )}
       <main id="main" tabIndex={-1} className="outline-hidden">
         {/* While measuring (src/config.ts, ADS), where the family kit's banner goes: in the page's column, at the top
-            of the main content (docs/DECISIONS.md, 19) */}
-        {measureTag() ? <div data-wts-measure-slot="" className="wts-wrap" /> : null}
+            of the main content (docs/DECISIONS.md, 19). Not while a dialog is open: the kit puts the banner in the last
+            slot in the page, and the dialog's own slot now comes before this one */}
+        {measureTag() && !country && !compare ? <div data-wts-measure-slot="" className="wts-wrap" /> : null}
         {s.view === 'map' && (
           <div className="wts-wrap app-ui pt-3 md:pt-4">
             {/* The map comes first (docs/DECISIONS.md): the page's heading is for screen readers and the outline */}
@@ -316,46 +362,6 @@ export default function App({ countries, location, lean = false }: Props) {
       </main>
       <SiteFooter />
 
-      {country && (
-        <CountryDossier
-          key={country.iso3}
-          country={country}
-          rankedCount={rankedCount}
-          categories={categories}
-          indicators={indicators}
-          macro={s.macro}
-          balanced={balanced}
-          neighbours={{
-            above: country.rank != null && country.rank > 1 ? list[country.rank - 2] : undefined,
-            below: country.rank != null && list[country.rank]?.rank != null ? list[country.rank] : undefined,
-          }}
-          hrefFor={hrefFor}
-          mapHref={mapHref}
-          compareHref={compareHref(country.iso3)}
-          still={still}
-          onClose={closeOverlay}
-        />
-      )}
-      {compare && compare[0] && compare[1] && (
-        <CompareDialog
-          a={compare[0]}
-          b={compare[1]}
-          choices={list}
-          categories={categories}
-          indicators={indicators}
-          balanced={balanced}
-          closeHref={mapHref}
-          featuredHome={{ iso3: FEATURED_HOME, name: byIso[FEATURED_HOME]?.name ?? 'United Kingdom' }}
-          featured={FEATURED_COMPARISONS.filter(iso3 => byIso[iso3]).map(iso3 => ({
-            iso3,
-            name: byIso[iso3].name,
-            href: buildUrl({ ...mapState, compare: [FEATURED_HOME, iso3] }),
-          }))}
-          still={still}
-          onChange={(a, b) => navigate(buildUrl({ ...mapState, compare: [a, b] }), { replace: true })}
-          onClose={closeOverlay}
-        />
-      )}
     </NavContext.Provider>
   );
 }
