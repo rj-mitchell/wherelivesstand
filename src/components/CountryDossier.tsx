@@ -9,6 +9,7 @@ import { MIN_INDICATORS, ordinal } from '../lib/scoring';
 import { Spine } from './family/Spine';
 import { unPageHref } from '../data/unPages';
 import { INDICATOR_CRITIQUES } from '../data/indexBiases';
+import type { SummaryPart } from '../lib/summary';
 
 interface Props {
   country: ComputedCountry;
@@ -20,6 +21,8 @@ interface Props {
   balanced: boolean;
   /** The ranked countries just above and just below it, under the same weights. */
   neighbours: { above?: ComputedCountry; below?: ComputedCountry };
+  /** The sentences at the top of the page, written from its figures under the same weights (src/lib/summary.ts). */
+  summary: SummaryPart[];
   hrefFor: (iso3: string) => string;
   mapHref: string;
   compareHref: string;
@@ -52,6 +55,7 @@ export const CountryDossier: React.FC<Props> = ({
   macro,
   balanced,
   neighbours,
+  summary,
   hrefFor,
   mapHref,
   compareHref,
@@ -82,6 +86,10 @@ export const CountryDossier: React.FC<Props> = ({
           </h1>
           <p className="text-sm text-muted mt-1">
             {c.region}, country code <abbr title="ISO 3166 country code" className="no-underline">{c.iso3}</abbr>
+          </p>
+          {/* Its own opening, before the figures, so that the page doesn't start like every other (docs/DECISIONS.md, 47) */}
+          <p id="dossier-summary" className="mt-3">
+            {summary.map((part, i) => (typeof part === 'string' ? part : <Link key={i} href={hrefFor(part.iso3)}>{part.name}</Link>))}
           </p>
           {ranked ? (
             <div className="mt-4 flex flex-wrap items-end gap-x-8 gap-y-2">

@@ -186,6 +186,9 @@ The country page and the comparison are modal dialogs. While one is open, everyt
 (out of reach of Tab, a screen reader's virtual cursor and the pointer), Tab stays inside it, Escape closes it and
 focus returns to where it was. The close button sits in a strip of its own across the top, which doesn't scroll, so
 the figures scroll under the strip rather than behind the button (decision 38).
+In the page, an open dialog comes straight after the header, before the map and the footer, so that a country's page
+starts with the country; being fixed to the window, it looks the same wherever it is (decision 47). Under a
+country's heading, a few sentences written from its figures (`src/lib/summary.ts`) open the page.
 
 On a country's page, on a phone (under 640 pixels), each dimension's row is a grid: its name, score, rank and weight
 on one line, and its bar the whole width under them. In the table of every indicator, a figure where lower is better
