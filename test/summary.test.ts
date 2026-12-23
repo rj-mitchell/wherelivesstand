@@ -3,9 +3,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { categories, countries, indicators, rank } from './helpers.ts';
-import { countrySummary, homeRegion, summaryText } from '../src/lib/summary.ts';
+import { countrySummary, summaryText, WITH_THE } from '../src/lib/summary.ts';
 import { MIN_INDICATORS, ordinal } from '../src/lib/scoring.ts';
-import { isCountryInRegion } from '../src/data/regions.ts';
+import { homeRegion, isCountryInRegion, shownRegion } from '../src/data/regions.ts';
 import type { ComputedCountry } from '../src/types/index.ts';
 
 const balanced = rank();
@@ -94,6 +94,35 @@ test('a country the map puts in another region than its page names is placed as 
   assert.equal(homeRegion(countries.EGY)?.id, 'africa');
   assert.equal(homeRegion(countries.ATG)?.id, 'north-america');
   assert.match(summary('SAU'), / ranked countries in the Middle East it is /);
+});
+
+test("the header's region is the sentences' region, for every place", () => {
+  for (const c of Object.values(countries)) {
+    const region = homeRegion(c);
+    // Every place in the data has a map region; one with none would keep the data's own name
+    assert.ok(region, c.iso3);
+    assert.equal(shownRegion(c), region.name, c.iso3);
+  }
+  for (const c of withPages) {
+    const t = summary(c.iso3);
+    const named = t.match(/ (?:countries in|ranked in|In) (?:the )?(Europe|Middle East|North America|South America|Asia|Africa|Oceania)\b/);
+    assert.ok(named, `${c.iso3}: ${t}`);
+    assert.equal(named[1], shownRegion(c), c.iso3);
+  }
+  assert.equal(shownRegion({ iso3: 'ATA', region: 'Antarctica' }), 'Antarctica');
+});
+
+// Names that look as though they take "the" and don't, as the site writes them
+const WITHOUT_THE = new Set(['Seychelles']);
+const LOOKS_LIKE_THE = /Republic|Rep\.|Kingdom|States|Islands\b|Isle\b|Emirates|Territory|Federation|^(?:Netherlands|Philippines|Bahamas|Gambia|Maldives|Comoros|Seychelles)$/;
+
+test('every name in the data that looks as though it takes "the" has it, or is a listed exception', () => {
+  const names = new Set(Object.values(countries).map(c => c.name));
+  const missing = [...names].filter(n => LOOKS_LIKE_THE.test(n) && !WITH_THE.has(n) && !WITHOUT_THE.has(n));
+  assert.deepEqual(missing, []);
+  // and neither list holds a name the data doesn't have, such as one since respelt
+  assert.deepEqual([...WITH_THE, ...WITHOUT_THE].filter(n => !names.has(n)), []);
+  assert.deepEqual([...WITHOUT_THE].filter(n => WITH_THE.has(n)), []);
 });
 
 test('a dimension left out for want of indicators is named, or counted when there are several', () => {

@@ -10,6 +10,7 @@ import { Spine } from './family/Spine';
 import { unPageHref } from '../data/unPages';
 import { INDICATOR_CRITIQUES } from '../data/indexBiases';
 import type { SummaryPart } from '../lib/summary';
+import { shownRegion } from '../data/regions';
 
 interface Props {
   country: ComputedCountry;
@@ -85,7 +86,7 @@ export const CountryDossier: React.FC<Props> = ({
             <span className="block mt-1 font-sans text-lg font-normal text-muted">Quality of life</span>
           </h1>
           <p className="text-sm text-muted mt-1">
-            {c.region}, country code <abbr title="ISO 3166 country code" className="no-underline">{c.iso3}</abbr>
+            {shownRegion(c)}, country code <abbr title="ISO 3166 country code" className="no-underline">{c.iso3}</abbr>
           </p>
           {/* Its own opening, before the figures, so that the page doesn't start like every other (docs/DECISIONS.md, 47) */}
           <p id="dossier-summary" className="mt-3">

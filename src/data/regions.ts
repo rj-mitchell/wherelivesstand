@@ -60,3 +60,13 @@ export function isCountryInRegion(country: { iso3: string; region: string }, reg
       return country.region === 'Oceania';
   }
 }
+
+/** A country's region among the map's regions, whose tabs rank the same countries: the one the data names where that
+    is one of them, otherwise the first that takes it in (Saudi Arabia: the Middle East). */
+export function homeRegion(c: { iso3: string; region: string }): RegionDefinition | undefined {
+  const regions = REGIONS.filter(r => r.id !== 'global' && isCountryInRegion(c, r.id));
+  return regions.find(r => r.name === c.region) ?? regions[0];
+}
+
+/** The region a country's page names: its map region, or the data's own where no tab takes it in. */
+export const shownRegion = (c: { iso3: string; region: string }): string => homeRegion(c)?.name ?? c.region;

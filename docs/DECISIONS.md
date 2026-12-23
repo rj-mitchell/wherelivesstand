@@ -938,3 +938,12 @@ page. The title and description are unchanged. `test/summary.test.ts` works ever
 checks the edge cases (no figures, a region of one, ties, dimensions left out, other weights); `test/build/pages.test.ts`
 checks that on every country page the heading and the sentences come before the map, its notes and the footer, and that
 the sentences are those the app writes.
+
+On 23 December 2026 the owner approved naming one region on each page. The line under the heading gave the data's
+region and the sentences the map's, so Saudi Arabia's page said both Asia and the Middle East. The line now gives the
+map's, from the same function as the sentences (`shownRegion`, `src/data/regions.ts`): the countries the data puts in
+Asia that the map's Middle East tab takes in say "Middle East", the Caribbean's "Americas" say "North America", and
+Turkey, on both the Europe and Middle East tabs, says "Europe". A place no tab took in would keep the data's name;
+today every place has a tab. The downloads keep the data's region (`data.json`, `rankings.csv`), and nothing worked
+out from regions changes. `test/summary.test.ts` also looks for names that read as though they take "the" and aren't
+listed, with Seychelles left without it.
