@@ -5,25 +5,38 @@
 // Pure, like scoring.ts, so the app, the static HTML and the tests write the same words.
 
 import type { ComputedCountry, IndicatorMeta, MacroCategoryConfig } from '../types/index.ts';
-import { REGIONS, isCountryInRegion, type RegionDefinition } from '../data/regions.ts';
+import { homeRegion, isCountryInRegion, type RegionDefinition } from '../data/regions.ts';
 import { MIN_INDICATORS, ordinal } from './scoring.ts';
 
 /** A piece of the text: words, or a country's name, which the page shows as a link to its page. */
 export type SummaryPart = string | { iso3: string; name: string };
 
-/** The names that read with "the" in running text ("the United Kingdom"), as the data spells them. */
-const WITH_THE = new Set([
+/** The names that read with "the" in running text ("the United Kingdom"), as the data spells them;
+    test/summary.test.ts looks for any the data has that are missing. */
+export const WITH_THE = new Set([
+  'Åland Islands',
   'Bahamas',
+  'British Indian Ocean Territory',
+  'British Virgin Islands',
+  'Cayman Islands',
   'Central African Rep.',
   'Comoros',
+  'Cook Islands',
   'Dem. Rep. Congo',
   'Dominican Rep.',
+  'Falkland Islands',
+  'Faroe Islands',
   'Gambia',
+  'Isle of Man',
   'Maldives',
   'Marshall Islands',
   'Netherlands',
+  'Northern Mariana Islands',
   'Philippines',
+  'Pitcairn Islands',
   'Solomon Islands',
+  'Turks and Caicos Islands',
+  'U.S. Virgin Islands',
   'United Arab Emirates',
   'United Kingdom',
   'United States',
@@ -31,13 +44,6 @@ const WITH_THE = new Set([
 
 /** The regions' names in running text. */
 const REGION_IN_TEXT: Partial<Record<RegionDefinition['id'], string>> = { 'middle-east': 'the Middle East' };
-
-/** A country's region among the map's regions (src/data/regions.ts), whose tabs rank the same countries: the one its
-    page names where that is one of them, otherwise the first that takes it in (Saudi Arabia: the Middle East). */
-export function homeRegion(c: { iso3: string; region: string }): RegionDefinition | undefined {
-  const regions = REGIONS.filter(r => r.id !== 'global' && isCountryInRegion(c, r.id));
-  return regions.find(r => r.name === c.region) ?? regions[0];
-}
 
 const regionName = (r: RegionDefinition) => REGION_IN_TEXT[r.id] ?? r.name;
 

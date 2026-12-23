@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { categories, countries, indicators, rank } from '../helpers.ts';
 import { countrySummary, summaryText } from '../../src/lib/summary.ts';
+import { shownRegion } from '../../src/data/regions.ts';
 import { DATA_UPDATED, formatDate } from '../../src/config.ts';
 import { CHANGES } from '../../src/data/changes.ts';
 import { MIN_INDICATORS, ordinal } from '../../src/lib/scoring.ts';
@@ -80,6 +81,8 @@ test("a country page starts with the country: its heading and its own sentences 
     const parts = countrySummary(balanced.byIso[c.iso3], balanced, categories, indicators, true);
     assert.equal(text(p).trim(), summaryText(parts), c.iso3);
     for (const part of parts) if (typeof part !== 'string') assert.ok(p.includes(`<a href="/country/${part.iso3}">`), `${c.iso3}: ${part.iso3}`);
+    // and the line under the heading names the region they do
+    assert.ok(text(html).includes(`${shownRegion(c)}, country code ${c.iso3}`), `${c.iso3}: region`);
   }
   // Two by their words, worked out again from the figures
   for (const iso3 of ['BGD', 'GBR']) {
